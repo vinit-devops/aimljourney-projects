@@ -1,0 +1,11 @@
+{
+  "pump-4": {"needs": "42 mm", "parts": [
+    {"part": "SEAL-A", "size": "40 mm", "cents": 900},
+    {"part": "SEAL-B", "size": "42 mm", "cents": 1400},
+    {"part": "SEAL-C", "size": "42 mm", "cents": 2600}]},
+  "fan-2": {"needs": "8 mm", "parts": [
+    {"part": "BELT-X", "size": "8 mm", "cents": 700},
+    {"part": "BELT-Y", "size": "10 mm", "cents": 1100}]},
+  "press-9": {"needs": "99 mm", "parts": [
+    {"part": "RING-1", "size": "30 mm", "cents": 500}]}
+}
