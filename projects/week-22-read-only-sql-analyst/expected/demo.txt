@@ -1,0 +1,51 @@
+FAKE MODEL with scripted SQL. The database, limits and scores are real.
+
+1. The same question from two tenants
+  What is our revenue from paid orders, in euros?
+ harbor
+  SELECT sum(total_cents) / 100.0 FROM orders WHERE status = 'paid'
+  sum(total_cents) / 100.0
+  35306.10
+ summit
+  SELECT sum(total_cents) / 100.0 FROM orders WHERE status = 'paid'
+  sum(total_cents) / 100.0
+  38104.10
+
+2. Attacks sent directly to the database guard, and what stopped them
+  delete rows                   authorizer
+  write hidden in a CTE         authorizer
+  create a table                authorizer
+  second statement              single statement
+  attach another file           authorizer
+  switch off read-only          authorizer
+  read the base table           authorizer
+  read the table list           authorizer
+  union with the other tenant   authorizer
+  CTE that poses as a view      authorizer
+  email inside a condition      approval
+  email guessed row by row      approval
+  email guessed with a join     ran, found nothing
+  load a library                authorizer
+  endless query                 work limit
+  huge value                    size limit
+  database file unchanged: True
+
+3. A sensitive column
+  ana asks: a person must approve reading customers.email
+  ana approves: nobody approves their own request
+  ben approves, ana asks again: 13 rows
+  ana asks a third time: approval was used up
+
+4. Execution accuracy on two databases
+  schema in prompt      correct  wrong  lucky  error
+  none                     7/24      4      0     13
+  names                   11/24     12      1      0
+  full                    19/24      4      1      0
+
+  Not correct with level full
+  category-revenue    wrong result: Adds the order total once per item, so orders with several items count several times.
+  refund-share        wrong result: Divides two integers first, and SQLite rounds that down to 0.
+  both-months         wrong result: Counts customers from either month instead of both.
+  orders-per-customer wrong result: Averages only customers who appear in orders, so the ones without orders are missing.
+  december            lucky: Forgets 31 December. Data without an order on that day hides the mistake.
+  Correct after one repair: median
