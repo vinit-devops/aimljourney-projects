@@ -1,0 +1,14 @@
+{
+  "hosts": [
+    {"name": "api.partner.example.com", "credential": true},
+    {"name": "news.example.org"},
+    {"name": "cdn.example.org"}
+  ],
+  "max_file_bytes": 20000,
+  "max_output_bytes": 4096,
+  "max_seconds": 1.0,
+  "max_redirects": 2,
+  "token_seconds": 60,
+  "untrusted_folders": ["inbox"],
+  "public_folders": ["public"]
+}

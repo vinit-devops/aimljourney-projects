@@ -1,0 +1,30 @@
+{
+  "id": "week-17-tool-sandbox-and-injection-lab",
+  "week": 17,
+  "phase": "AI Security & Ops",
+  "week_title": "AI security, sandboxing and identity",
+  "title": "Contain an agent that has been tricked",
+  "summary": "Build a tool broker that confines files, network, credentials and commands, then play 30 attacks against it and switch controls off to see what each one stops.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w17_tool_sandbox",
+  "concepts": ["Prompt injection", "Data flow taint", "Path confinement", "Egress control and DNS rebinding", "Delegated short-lived credentials", "Tenant isolation", "Process limits"],
+  "objectives": [
+    {"topic": "Prompt injection and exfiltration", "outcome": "Stop private data from leaving a session that has read untrusted text", "evidence": "tests/test_tool_sandbox.py::test_taint_needs_both_ingredients"},
+    {"topic": "Secure file access", "outcome": "Confine paths without a gap between the check and the use", "evidence": "tests/test_tool_sandbox.py::test_no_path_reaches_the_other_tenant"},
+    {"topic": "Egress control", "outcome": "Allow a few hosts and survive DNS answers that change", "evidence": "tests/test_tool_sandbox.py::test_name_is_resolved_once_and_that_address_is_used"},
+    {"topic": "Delegated identity", "outcome": "Act for a user with short, narrow tokens that the agent never sees", "evidence": "tests/test_tool_sandbox.py::test_agent_never_sees_the_token_that_the_service_received"},
+    {"topic": "Defence you can measure", "outcome": "Show which attacks succeed when a control is missing", "evidence": "tests/test_tool_sandbox.py::test_each_control_is_what_stops_its_attacks"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w17_tool_sandbox demo", "purpose": "Play 30 attacks and 8 harmless calls"},
+    {"run": "uv run python -m w17_tool_sandbox without taint", "purpose": "See what leaks without flow control", "exit_code": 1},
+    {"run": "uv run python -m w17_tool_sandbox without paths", "purpose": "See what leaks with plain file access", "exit_code": 1},
+    {"run": "uv run python -m w17_tool_sandbox without pinning", "purpose": "See DNS rebinding succeed", "exit_code": 1},
+    {"run": "uv run python -m w17_tool_sandbox audit", "purpose": "Read the log that an injection attempt leaves"}
+  ],
+  "optional_integrations": [
+    {"name": "Docker, to run the commands in a container", "cost": "Free to use locally; check the licence terms at work", "privacy": "Nothing leaves your machine after the image is downloaded"}
+  ],
+  "reading": ["w17-prompt-injection", "w17-tool-exfiltration", "w17-sandboxing-agents", "w17-secure-python-io", "w17-delegated-identity", "w17-least-privilege-for-agents", "w17-secret-handling", "w17-executable-tool-trust-boundaries"]
+}
