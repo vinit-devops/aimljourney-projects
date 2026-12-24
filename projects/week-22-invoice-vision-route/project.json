@@ -1,0 +1,29 @@
+{
+  "id": "week-22-invoice-vision-route",
+  "week": 22,
+  "order": 2,
+  "phase": "Serving & Platform",
+  "week_title": "Structured-data agents and multimodal capabilities",
+  "title": "Decide when an invoice needs eyes",
+  "summary": "Route each invoice to its embedded text, its pixels or both, use layout to find the fields, and let arithmetic decide what a person must check.",
+  "difficulty": "intermediate",
+  "hours": [5, 8],
+  "package": "w22_invoice_vision",
+  "concepts": ["Text and vision routing", "Layout reasoning", "Structured extraction", "Cross-checks and human review", "Typed plugins"],
+  "objectives": [
+    {"topic": "Text and vision routing", "outcome": "Choose a route from cheap signals and explain what each choice costs", "evidence": "tests/test_invoice_vision.py::test_text_in_column_order_loses_its_values_and_goes_to_vision"},
+    {"topic": "Layout reasoning", "outcome": "Find regions, labels and table columns by position", "evidence": "tests/test_invoice_vision.py::test_table_columns_are_found_by_heading_not_by_position"},
+    {"topic": "Cross-checks", "outcome": "Catch an altered total with arithmetic", "evidence": "tests/test_invoice_vision.py::test_tampered_total_fails_the_arithmetic_check"},
+    {"topic": "Limits of validation", "outcome": "Name the tampering that no internal check can find", "evidence": "tests/test_invoice_vision.py::test_consistent_tampering_passes_every_check"},
+    {"topic": "Typed plugins", "outcome": "Expose the extractor with validated input, validated output and stable error codes", "evidence": "tests/test_invoice_vision.py::test_plugin_validates_input_and_hides_nothing_about_review"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w22_invoice_vision demo", "purpose": "Compare four routing policies on 23 documents"},
+    {"run": "uv run python -m w22_invoice_vision inspect columns-1", "purpose": "See regions next to the stored text order"},
+    {"run": "uv run python -m w22_invoice_vision threshold --verify-above 0 100 500 100000", "purpose": "Vary the amount that triggers a pixel check"},
+    {"run": "uv run python -m w22_invoice_vision noise --levels 0,0.1,0.2,0.3", "purpose": "Add noise until reading fails"},
+    {"run": "uv run python -m w22_invoice_vision call '{\"document_id\": \"tampered-total-1\"}'", "purpose": "Call the typed plugin as an agent would"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w22-document-and-vision-inputs", "w22-typed-plugins", "w04-vision-language-models", "w08-multimodal-document-extraction"]
+}
