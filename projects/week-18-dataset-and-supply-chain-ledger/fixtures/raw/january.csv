@@ -1,0 +1,15 @@
+id,text,label
+ticket-001,"I was charged twice for the same order",billing
+ticket-002,"My parcel has not arrived after ten days",delivery
+ticket-003,"I can't log in with my new password",account
+ticket-004,"Please send the invoice to eva@example.com again",billing
+ticket-005,"The courier left the parcel at the wrong door",delivery
+ticket-006,"How do I change the email address of my account",account
+ticket-007,"The refund for my broken lamp is missing, call +44 20 7946 0000",billing
+ticket-008,"I was charged twice for the same order",billing
+ticket-009,"Tracking says delivered but there is no parcel",delivery
+ticket-010,"My account is locked after three tries",account
+ticket-011,"The invoice shows the wrong tax number",billing
+ticket-012,"Can the parcel be delivered on Saturday",delivery
+ticket-013,"Delete my account and all my data please",account
+ticket-014,"My card was charged but the order failed",billing

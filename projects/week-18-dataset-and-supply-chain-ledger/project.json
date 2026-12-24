@@ -1,0 +1,32 @@
+{
+  "id": "week-18-dataset-and-supply-chain-ledger",
+  "week": 18,
+  "phase": "AI Security & Ops",
+  "week_title": "AI data provenance, supply chain and governance",
+  "title": "Prove what your model release is made of",
+  "summary": "Rebuild two dataset versions byte for byte, trace a bad file to every model it reached, and block a release over a flawed library or an unproven artifact.",
+  "difficulty": "intermediate",
+  "hours": [5, 8],
+  "package": "w18_supply_chain",
+  "concepts": ["Dataset lineage", "Typed dataset schemas", "Synthetic data policy", "AI bill of materials", "Signed provenance", "Reproducible builds", "NIST AI RMF"],
+  "objectives": [
+    {"topic": "Dataset lineage", "outcome": "Rebuild any dataset version from its record and trace files in both directions", "evidence": "tests/test_supply_chain.py::test_two_dataset_versions_rebuild_byte_for_byte"},
+    {"topic": "Synthetic data policy", "outcome": "Refuse a synthetic batch that copies people or outweighs real data", "evidence": "tests/test_supply_chain.py::test_synthetic_policy_finds_every_seeded_problem"},
+    {"topic": "AI bill of materials", "outcome": "List code, model and data in one graph and find who pulled a library in", "evidence": "tests/test_supply_chain.py::test_bom_connects_code_model_and_data"},
+    {"topic": "Provenance", "outcome": "Verify a signed statement against expectations, not only its signature", "evidence": "tests/test_supply_chain.py::test_forged_releases_are_refused"},
+    {"topic": "Reproducible builds", "outcome": "Remove the reasons why two builds of the same content differ", "evidence": "tests/test_supply_chain.py::test_reproducible_archive_ignores_file_times"},
+    {"topic": "Governance", "outcome": "Tie each risk to an owner and to a check that produces evidence", "evidence": "tests/test_supply_chain.py::test_every_measured_threat_points_to_a_real_check"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w18_supply_chain demo", "purpose": "Build, check and attack two releases"},
+    {"run": "uv run python -m w18_supply_chain release --lock lock-1", "purpose": "See a release blocked", "exit_code": 1},
+    {"run": "uv run python -m w18_supply_chain release --today 2026-07-01", "purpose": "Let a waiver expire", "exit_code": 1},
+    {"run": "uv run python -m w18_supply_chain trace raw-january@1", "purpose": "Find everything a source file reached"},
+    {"run": "uv run python -m w18_supply_chain bom", "purpose": "Print the bill of materials"},
+    {"run": "uv run python -m w18_supply_chain threats", "purpose": "Read the risk register by NIST AI RMF function"}
+  ],
+  "optional_integrations": [
+    {"name": "Sigstore cosign, for real signatures", "cost": "Free", "privacy": "Keyless signing writes your email address and the artifact digest to a public log"}
+  ],
+  "reading": ["w18-dataset-lineage", "w18-typed-dataset-schemas", "w18-synthetic-data-policy", "w18-ai-bill-of-materials", "w18-supply-chain-integrity-slsa", "w18-reproducible-python-builds", "w18-nist-ai-rmf"]
+}

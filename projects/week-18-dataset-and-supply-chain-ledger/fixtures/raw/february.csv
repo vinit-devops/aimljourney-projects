@@ -1,0 +1,11 @@
+id,text,label
+ticket-015,"The parcel was opened when it arrived",delivery
+ticket-016,"I need a copy of the invoice for March",billing
+ticket-017,"The reset link for my password has expired",account
+ticket-018,"The courier never rang the bell",delivery
+ticket-019,"Why was I charged for shipping",billing
+ticket-020,"I want to change the name on my account",account
+ticket-021,"The tracking page has not changed for a week",delivery
+ticket-022,"The refund went to my old card",billing
+ticket-023,"I get no login code on my phone",account
+ticket-024,"My order was split and one parcel is late",delivery

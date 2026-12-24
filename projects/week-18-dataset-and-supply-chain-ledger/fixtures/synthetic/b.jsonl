@@ -1,0 +1,10 @@
+{"id": "synthetic-101", "text": "I was charged twice for the same order today", "label": "billing", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-102", "text": "Write to maria@example.com about my login", "label": "account", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-103", "text": "The van drove past our house", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-104", "text": "Nobody told us about the delay", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-105", "text": "The driver was very late", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-106", "text": "A neighbour has our box now", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-107", "text": "The label was unreadable", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-108", "text": "The box went back to the sender", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-109", "text": "The shop sent it to the old street", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-110", "text": "The door code did not work", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}

@@ -1,0 +1,30 @@
+{
+  "application": "ticket-router",
+  "version": "1.0.0",
+  "needs": [
+    "webkit-mini",
+    "tablefmt"
+  ],
+  "libraries": [
+    {
+      "name": "webkit-mini",
+      "version": "3.2.0",
+      "sha256": "3a7c913a7c913a7c913a7c913a7c913a7c913a7c913a7c913a7c913a7c913a7c",
+      "license": "MIT",
+      "needs": [
+        "yamlette"
+      ]
+    },
+    {
+      "name": "yamlette",
+      "version": "2.9.1",
+      "sha256": "b04e6db04e6db04e6db04e6db04e6db04e6db04e6db04e6db04e6db04e6db04e",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "tablefmt",
+      "version": "1.4.0",
+      "sha256": "7d20ea7d20ea7d20ea7d20ea7d20ea7d20ea7d20ea7d20ea7d20ea7d20ea7d20"
+    }
+  ]
+}
