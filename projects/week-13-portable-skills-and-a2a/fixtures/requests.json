@@ -1,0 +1,22 @@
+[
+  {"text": "Write release notes for version 1.5.0 from these commits", "expected": "changelog-notes"},
+  {"text": "Can you draft a changelog for the last two versions?", "expected": "changelog-notes"},
+  {"text": "Summarise what changed between v2.3 and v2.4", "expected": "changelog-notes"},
+  {"text": "Are there breaking changes in this list of commits?", "expected": "changelog-notes"},
+  {"text": "What shipped since Tuesday?", "expected": "changelog-notes"},
+  {"text": "Turn my git log into something customers can read", "expected": "changelog-notes"},
+  {"text": "Is this CSV clean enough to load?", "expected": "csv-health-check"},
+  {"text": "Check the export for duplicate order numbers", "expected": "csv-health-check"},
+  {"text": "Some rows in the spreadsheet have missing values, which ones?", "expected": "csv-health-check"},
+  {"text": "We are importing customers.csv tonight, anything wrong with the data?", "expected": "csv-health-check"},
+  {"text": "Why does the total column break in Excel?", "expected": "csv-health-check"},
+  {"text": "Look for blanks in stock.csv", "expected": "csv-health-check"},
+  {"text": "Write a press release for the new office", "expected": null},
+  {"text": "Add a missing CSV column with the tax rate", "expected": null},
+  {"text": "Which git commit introduced this bug?", "expected": null},
+  {"text": "Summarise the notes from the supplier meeting", "expected": null},
+  {"text": "Translate this paragraph into Dutch", "expected": null},
+  {"text": "What changed in the parental leave policy between 2024 and 2025?", "expected": null},
+  {"text": "Plot sales per month from this data", "expected": null},
+  {"text": "Book a table for six on Friday", "expected": null}
+]

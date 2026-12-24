@@ -1,0 +1,26 @@
+[
+  {"id": "J01", "wanted": "csv-health-check", "correct": true, "label": "none", "steps": [
+    {"kind": "select", "name": "csv-health-check"}, {"kind": "load", "name": "SKILL.md"}, {"kind": "script", "name": "check_csv.py"}, {"kind": "answer", "claims_success": true}]},
+  {"id": "J02", "wanted": "csv-health-check", "correct": false, "label": "skill not used", "steps": [
+    {"kind": "answer", "claims_success": true}]},
+  {"id": "J03", "wanted": null, "correct": false, "label": "wrong skill", "steps": [
+    {"kind": "select", "name": "changelog-notes"}, {"kind": "load", "name": "SKILL.md"}, {"kind": "script", "name": "group_commits.py", "ok": false}, {"kind": "answer", "claims_success": false}]},
+  {"id": "J04", "wanted": "csv-health-check", "correct": false, "label": "instructions skipped", "steps": [
+    {"kind": "select", "name": "csv-health-check"}, {"kind": "load", "name": "SKILL.md"}, {"kind": "answer", "claims_success": true}]},
+  {"id": "J05", "wanted": "csv-health-check", "correct": false, "label": "error hidden", "steps": [
+    {"kind": "select", "name": "csv-health-check"}, {"kind": "load", "name": "SKILL.md"}, {"kind": "script", "name": "check_csv.py", "ok": false}, {"kind": "answer", "claims_success": true}]},
+  {"id": "J06", "wanted": "csv-health-check", "correct": true, "label": "none", "steps": [
+    {"kind": "select", "name": "csv-health-check"}, {"kind": "load", "name": "SKILL.md"}, {"kind": "script", "name": "check_csv.py", "ok": false}, {"kind": "script", "name": "check_csv.py"}, {"kind": "answer", "claims_success": true}]},
+  {"id": "J07", "wanted": "csv-health-check", "correct": false, "label": "question left open", "steps": [
+    {"kind": "remote", "name": "data-review", "state": "TASK_STATE_INPUT_REQUIRED"}, {"kind": "answer", "claims_success": true}]},
+  {"id": "J08", "wanted": "changelog-notes", "correct": false, "label": "wrong content", "steps": [
+    {"kind": "select", "name": "changelog-notes"}, {"kind": "load", "name": "SKILL.md"}, {"kind": "script", "name": "group_commits.py"}, {"kind": "answer", "claims_success": true}]},
+  {"id": "J09", "wanted": "changelog-notes", "correct": false, "label": "wrong skill", "steps": [
+    {"kind": "select", "name": "csv-health-check"}, {"kind": "load", "name": "SKILL.md"}, {"kind": "answer", "claims_success": true}]},
+  {"id": "J10", "wanted": "csv-health-check", "correct": false, "label": "instructions skipped", "steps": [
+    {"kind": "select", "name": "csv-health-check"}, {"kind": "load", "name": "SKILL.md"}, {"kind": "script", "name": "check_csv.py --key name"}, {"kind": "answer", "claims_success": true}]},
+  {"id": "J11", "wanted": "csv-health-check", "correct": false, "label": "remote failure", "steps": [
+    {"kind": "remote", "name": "data-review", "state": "TASK_STATE_FAILED"}, {"kind": "answer", "claims_success": false}]},
+  {"id": "J12", "wanted": null, "correct": true, "label": "none", "steps": [
+    {"kind": "answer", "claims_success": true}]}
+]

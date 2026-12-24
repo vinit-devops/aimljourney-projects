@@ -1,0 +1,6 @@
+a1b2c3d feat(orders): let customers edit an address before dispatch
+b2c3d4e fix: stop double emails when a payment is retried
+c3d4e5f feat(api)!: remove the v1 orders endpoint
+d4e5f6a chore: bump build image
+e5f6a7b perf: load the order list in one query
+f6a7b8c Quick patch for Friday
