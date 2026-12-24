@@ -1,0 +1,22 @@
+{
+  "plain": {
+    "late": ["my parcel is late", "delivery has not arrived", "still waiting for the driver", "the order is delayed", "nothing came on the promised day"],
+    "damaged": ["the box arrived broken", "contents are cracked", "the item is damaged", "the lid was crushed", "glass was smashed inside"],
+    "refund": ["please return my money", "I want a refund", "you charged me too much", "cancel the payment", "the fee is wrong"],
+    "address": ["please change the address", "I moved to a new house", "wrong street on the label", "send it to my office", "the postcode is incorrect"],
+    "account": ["I cannot sign in", "my password does not work", "the login page fails", "please delete my profile", "update my email"],
+    "collection": ["please pick up a parcel", "book a collection", "send a van to the shop", "I have boxes ready to go", "when can you fetch my order"]
+  },
+  "jargon": {
+    "late": ["dwell over SLA at hub", "linehaul no-show", "OFD but no POD", "trailer rolled to next wave"],
+    "damaged": ["carton blown out", "pallet stoved in", "wet freight on dock", "OSD raised at tailgate"],
+    "refund": ["raise a credit memo", "dim weight overbilled", "accessorials disputed", "short pay on the BOL"],
+    "address": ["reconsign the freight", "RDC code mismatch", "reroute before cross-dock", "consignee has relocated"],
+    "account": ["EDI feed down", "portal token expired", "shipper ID locked", "carrier onboarding stuck"],
+    "collection": ["drop trailer needed", "live load at dock", "tender a pickup", "milk run add-on"]
+  },
+  "glossary": {
+    "dwell": "waiting delayed", "linehaul": "driver", "ofd": "delivery", "blown": "broken", "stoved": "crushed", "credit": "refund", "overbilled": "charged too much", "reconsign": "change address", "reroute": "change address", "portal": "login page", "token": "password", "tender": "book", "pickup": "collection"
+  },
+  "filler": ["hello", "for the third time", "as of this morning", "thanks", "can someone check", "from the Leeds branch", "please advise", "regards", "order from last week", "this is urgent"]
+}

@@ -1,0 +1,38 @@
+Base model: 6 message types, trained on 600 plain messages. Tests: 599 plain and 599 jargon
+
+1. Quantization: fewer bits for each weight (last column is arithmetic, not a test)
+
+Weights    file bytes   size  mean error  correct  same answer  8B model
+float32       197,926   100%      0.0000    87.3%       100.0%   32.0 GB
+int8           55,955    28%      0.0012    87.3%       100.0%    9.0 GB
+int4           31,235    16%      0.0222    87.6%        98.8%    5.0 GB
+int3           25,055    13%      0.0526    86.6%        98.2%    4.0 GB
+int2           18,874    10%      0.1774    85.1%        93.3%    3.0 GB
+
+2. Adapting to depot jargon with 180 examples
+
+Option                 numbers trained  file bytes   jargon   plain
+base, unchanged                      0           0    19.0%   87.3%
+base with glossary                   0           0    40.9%   87.3%
+LoRA rank 1                      1,126       4,830    55.6%   62.1%
+LoRA rank 4                      4,504      18,349    82.5%   64.4%
+full fine-tune                  49,440     197,926    85.0%   83.1%
+Base weights unchanged by adapter training: yes
+Merged and side-by-side scores equal to within 1e-9: yes
+
+3. Checkpoint provenance
+
+  untouched                             loaded 2 tensors
+  one bit flipped in the weights        REFUSED model.safetensors: contents changed since approval
+  weights and manifest both replaced    REFUSED manifest is not the one that was approved
+  a pickle file added                   REFUSED optimizer.pkl: this format can run code when it is loaded
+  restored                              loaded 2 tensors
+
+4. Facts that change: 24 depot closing times, then 8 change and one depot opens
+
+                                         correct  wrong  no answer
+before the change   fine-tuned                17      7          0
+before the change   lookup                    21      0          3
+after the change    fine-tuned                11     14          0
+after the change    trained again             13     12          0
+after the change    lookup                    22      0          3
