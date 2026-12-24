@@ -40,6 +40,11 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | 4 | [Shrink, adapt and verify an open-weight model](projects/week-04-open-weight-model-workbench/README.md)<br>Open-weight models and fine-tuning choice | intermediate | 6 to 9 |
 | 5 | [Build document search that survives a crash](projects/week-05-tenant-document-search/README.md)<br>Vector retrieval and ingestion | intermediate | 7 to 10 |
 | 6 | [Prove whether hybrid search helps your queries](projects/week-06-hybrid-search-benchmark/README.md)<br>Hybrid retrieval and reranking | intermediate | 7 to 10 |
+| 7 | [Build a knowledge base that can't leak across tenants](projects/week-07-tenant-safe-knowledge-base/README.md)<br>Enterprise knowledge controls | advanced | 6 to 9 |
+| 8 | [Find out whether graph retrieval really helped](projects/week-08-rag-evaluation-lab/README.md)<br>RAG evaluation and multimodal introduction | intermediate | 5 to 8 |
+| 8 | [Read scanned PDFs and prove where each value came from](projects/week-08-document-extraction-provenance/README.md)<br>RAG evaluation and multimodal introduction | advanced | 5 to 8 |
+| 9 | [Decide between a workflow and an agent with evidence](projects/week-09-workflow-versus-agent/README.md)<br>Agent patterns and simple execution | intermediate | 5 to 8 |
+| 10 | [Kill an agent mid-task and have it finish correctly](projects/week-10-durable-agent-runtime/README.md)<br>Durable agent runtime basics | advanced | 6 to 9 |
 | 11 | [Give an assistant the right past, not all of it](projects/week-11-context-and-memory-lab/README.md)<br>Context engineering and advanced memory | advanced | 6 to 9 |
 | 12 | [Run an agent team that can't approve itself](projects/week-12-approval-gated-agent-team/README.md)<br>Multi-agent planning and MCP | advanced | 7 to 10 |
 | 13 | [Package a skill once and share it across agents](projects/week-13-portable-skills-and-a2a/README.md)<br>Agent skills and protocol interoperability | intermediate | 5 to 8 |

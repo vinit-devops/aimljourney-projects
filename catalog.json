@@ -207,6 +207,176 @@
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-06-hybrid-search-benchmark/w06_hybrid_search"
     },
     {
+      "id": "week-07-tenant-safe-knowledge-base",
+      "week": 7,
+      "order": 1,
+      "phase": "RAG & Knowledge",
+      "week_title": "Enterprise knowledge controls",
+      "title": "Build a knowledge base that can't leak across tenants",
+      "summary": "Search private documents through a boundary that forgotten filters can't bypass, push revocations and deletions to every copy, and catch hidden documents leaking through counts and scores.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Tenant, user and agent authority",
+        "Row-level access boundary",
+        "ACL checks before ranking",
+        "Outbox and tombstones",
+        "Read-time staleness guard",
+        "Retrieval provenance",
+        "Side channels"
+      ],
+      "reading": [
+        "w07-access-control-in-rag",
+        "w07-tenant-user-agent-authorization",
+        "w07-tenant-safe-database-access",
+        "w07-row-level-security",
+        "w07-index-refresh-and-deletion",
+        "w07-retrieval-provenance",
+        "w07-tenant-isolation"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-07-tenant-safe-knowledge-base/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-07-tenant-safe-knowledge-base/w07_safe_knowledge"
+    },
+    {
+      "id": "week-08-rag-evaluation-lab",
+      "week": 8,
+      "order": 1,
+      "phase": "RAG & Knowledge",
+      "week_title": "RAG evaluation and multimodal introduction",
+      "title": "Find out whether graph retrieval really helped",
+      "summary": "Compare vector and graph retrieval on 56 labelled questions, name why each answer failed, test the grader against human labels, and fix the dataset without rewriting history.",
+      "difficulty": "intermediate",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Labelled evaluation datasets",
+        "Retrieval metrics",
+        "Groundedness grading",
+        "Grader agreement and kappa",
+        "Graph retrieval",
+        "Human corrections",
+        "Property-based tests"
+      ],
+      "reading": [
+        "w08-labeled-evaluation-datasets",
+        "w08-evaluation-dataset-versioning",
+        "w08-rag-evaluation-metrics",
+        "w08-faithfulness-and-groundedness",
+        "w08-graphrag",
+        "w08-human-feedback-loops",
+        "w08-llm-as-judge",
+        "w08-property-based-testing-hypothesis"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-08-rag-evaluation-lab/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-08-rag-evaluation-lab/w08_rag_eval"
+    },
+    {
+      "id": "week-08-document-extraction-provenance",
+      "week": 8,
+      "order": 2,
+      "phase": "RAG & Knowledge",
+      "week_title": "RAG evaluation and multimodal introduction",
+      "title": "Read scanned PDFs and prove where each value came from",
+      "summary": "Parse a real PDF with typed and scanned pages, attach a page and box to every value, send doubtful ones to a person, and measure what gets through as the scan gets noisier.",
+      "difficulty": "advanced",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "PDF structure",
+        "Text and image pages",
+        "Template-matching OCR",
+        "Bounding-box provenance",
+        "Confidence and human review",
+        "Untrusted file limits",
+        "Property-based tests"
+      ],
+      "reading": [
+        "w08-multimodal-document-extraction",
+        "w08-faithfulness-and-groundedness",
+        "w08-property-based-testing-hypothesis",
+        "w08-human-feedback-loops"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-08-document-extraction-provenance/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-08-document-extraction-provenance/w08_doc_extraction"
+    },
+    {
+      "id": "week-09-workflow-versus-agent",
+      "week": 9,
+      "order": 1,
+      "phase": "Agents & Runtime",
+      "week_title": "Agent patterns and simple execution",
+      "title": "Decide between a workflow and an agent with evidence",
+      "summary": "Solve one refund desk as a fixed workflow, a tool-using agent, an agent that reviews itself and a router, then compare success, cost, safety and traceability on 33 tickets.",
+      "difficulty": "intermediate",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Workflow versus agent",
+        "Ports and adapters",
+        "Strategy pattern",
+        "Well-scoped tools",
+        "Execution budgets",
+        "Routing and reflection",
+        "Traceability"
+      ],
+      "reading": [
+        "w09-workflow-vs-agent",
+        "w09-deterministic-alternatives",
+        "w09-agentic-patterns",
+        "w09-well-scoped-tools",
+        "w09-agent-execution-budgets",
+        "w09-ports-and-adapters",
+        "w09-strategy-pattern",
+        "w09-messages-api-basics"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-09-workflow-versus-agent/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-09-workflow-versus-agent/w09_workflow_agent"
+    },
+    {
+      "id": "week-10-durable-agent-runtime",
+      "week": 10,
+      "order": 1,
+      "phase": "Agents & Runtime",
+      "week_title": "Durable agent runtime basics",
+      "title": "Kill an agent mid-task and have it finish correctly",
+      "summary": "Build a small SQLite runtime with checkpoints, leases, retries and an outbox, then kill real worker processes at 32 points and check that nothing is ordered twice.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Durable execution",
+        "Checkpoints and replay",
+        "Leases and fencing tokens",
+        "Idempotency keys",
+        "Transactional outbox",
+        "Cancellation",
+        "Checkpoint versus memory"
+      ],
+      "reading": [
+        "w10-durable-execution",
+        "w10-checkpoints-and-replay",
+        "w10-idempotency",
+        "w10-transactional-outbox",
+        "w10-retries-leases-and-cancellation",
+        "w10-checkpoint-vs-memory",
+        "w10-langgraph-persistence",
+        "w10-state-machines"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-10-durable-agent-runtime/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-10-durable-agent-runtime/w10_durable_runtime"
+    },
+    {
       "id": "week-11-context-and-memory-lab",
       "week": 11,
       "order": 1,

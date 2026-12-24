@@ -145,7 +145,7 @@ Similarity can't tell "this page mentions the robot" from "this page has the pri
 | One reviewer overwrites another | Two corrections for one case | The whole batch is refused |
 | A small test set makes noise look like progress | Three questions decide the result | Nothing here. Week 16 adds intervals |
 
-Keep the last row in mind. With 30 test questions, one case moves the score by more than 3 points. The human labels are also a hard set, built around known traps, so the kappa of 0.00 describes those traps and not everyday answers.
+Keep the last row in mind. With 30 test questions, one case moves the score by more than 3 points. The human labels are also a hard set, built around known traps, so the kappa of 0.00 describes those traps and not everyday answers. One person, the author of this project, wrote the pages, the questions, all 36 "human" labels and the label mistakes that version 2 corrects. Real labels come from several people who sometimes disagree.
 
 ## Verify your work
 
