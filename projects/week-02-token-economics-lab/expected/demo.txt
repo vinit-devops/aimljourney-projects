@@ -1,0 +1,47 @@
+1. Tokens: byte-pair tokenizer, 300 merges learned from 22 support paragraphs
+
+Text              characters   bytes  tokens  chars/token
+English                   44      44      15         2.93
+German                    49      49      34         1.44
+Hindi                     36      96      96         0.38
+Tracking code             19      19      19         1.00
+JSON                      36      36      27         1.33
+
+2. The KV cache: a tiny random-weight transformer run both ways
+
+64 prompt tokens, 16 new tokens, counted multiplications
+               read prompt    write rest  numbers kept
+no cache         2,106,752    36,675,200             0
+KV cache         2,106,752       650,880        10,112
+Same tokens, and scores equal to within 1e-9: yes
+
+3. Sampling: hand-written scores for the word after 'Your parcel is'
+
+temperature  top-p  delayed    ready     here     lost    heavy   purple  singing
+          0      1   100.0%        -        -        -        -        -        -
+        0.5      1    59.2%    32.5%     6.6%     1.6%     0.1%     0.0%     0.0%
+          1      1    43.5%    32.2%    14.5%     7.2%     2.2%     0.4%     0.1%
+          1    0.8    48.2%    35.7%    16.1%        -        -        -        -
+          2      1    31.1%    26.7%    17.9%    12.6%     6.9%     3.0%     1.7%
+
+4. Cost and waiting: simulated clock, example speeds and prices, 150 output tokens
+   The last three columns reuse the prompt prefix from the previous request.
+
+Model  Prompt                input    TTFT   total       cost   cached    TTFT       cost
+swift  question only           200   0.20s   1.44s  $0.000400      138   0.17s  $0.000338
+swift  with documents          606   0.30s   1.54s  $0.000603      138   0.27s  $0.000541
+swift  turn 10, history      5,700   1.57s   2.82s  $0.003150    5,232   0.27s  $0.000796
+deep   question only           171   0.51s   4.24s  $0.002763      120   0.43s  $0.002439
+deep   with documents          522   0.75s   4.47s  $0.003816      120   0.67s  $0.003492
+deep   turn 10, history      4,887   3.66s   7.38s  $0.016911    4,485   0.67s  $0.004802
+
+5. Streaming: real loopback sockets, scripted replies
+
+  complete     12 pieces  leaked tasks 0  finished
+  silent        0 pieces  leaked tasks 0  FirstTokenTimeout: nothing arrived in 0.2 s (retry)
+  stalls        3 pieces  leaked tasks 0  StreamStalled: silent for 0.2 s (do not retry)
+  drops         5 pieces  leaked tasks 0  StreamBroken: stream ended without a final event (do not retry)
+  garbage       2 pieces  leaked tasks 0  StreamBroken: unreadable event (do not retry)
+  fails         4 pieces  leaked tasks 0  StreamBroken: server error: worker restarted (do not retry)
+  overloaded    0 pieces  leaked tasks 0  Overloaded: server answered 503 (retry)
+  endless       4 pieces  leaked tasks 0  reader left early

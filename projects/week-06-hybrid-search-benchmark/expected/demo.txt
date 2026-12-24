@@ -1,0 +1,45 @@
+144 chunks, 36 labelled queries. Small learned vectors, no LLM
+
+1. Scores (the last three columns are MRR by kind of query)
+  chunks        method   recall@5    MRR        code       words  paraphrase
+  bare          bm25          58%   0.43        1.00        0.51        0.08
+  bare          dense         64%   0.37        0.46        0.51        0.21
+  bare          hybrid        67%   0.44        0.82        0.51        0.20
+  bare          rerank        69%   0.46        0.90        0.51        0.21
+  with context  bm25          69%   0.61        1.00        0.93        0.16
+  with context  dense         86%   0.70        0.80        0.93        0.48
+  with context  hybrid        75%   0.63        0.83        0.93        0.30
+  with context  rerank        78%   0.70        1.00        0.93        0.38
+
+2. The same queries before and after each change, with context
+  bm25 to hybrid    better  6  worse  3  same 27  MRR +0.02  p = 0.607
+  dense to hybrid   better  3  worse 10  same 23  MRR -0.07  p = 0.037
+  hybrid to rerank  better  6  worse  1  same 29  MRR +0.07  p = 0.048
+  dense to rerank   better  2  worse  6  same 28  MRR +0.00  p = 1.000
+
+3. Queries where hybrid ranks the right chunk lower than BM25 alone
+  code          1 to 3    CR-7004 in the log
+  code          1 to 3    error A2-6120
+  paraphrase    3 to 4    browser says server not found behind a Cirrus
+
+4. Still not in the top 5 after reranking
+  paraphrase miss  my Atlas 200 keeps rebooting, what should I do
+  paraphrase miss  forgot the login for my Breeze
+  paraphrase   10  upgrade got stuck on the Atlas 100
+  paraphrase    9  vpn on the Atlas 200 disconnects during calls
+  paraphrase miss  timestamps are off on the Atlas 100
+  paraphrase    6  can I pile two Atlas 100 units on top of each other
+  paraphrase miss  will I lose my configuration if I wipe the Cirrus
+  paraphrase miss  is it safe to unplug a Breeze while it installs an upgrade
+
+5. Packing the reranked chunks into a token budget
+    budget  chunks used  tokens used  right chunk inside
+        60          1.2           43                 67%
+       120          2.9          107                 67%
+       240          6.0          223                 83%
+
+6. Embedding 18 batches: service allows 3 at once and 5 a second (simulated clock)
+  client setting                     accepted  refused  seconds  result
+  no limits                                11       39        -  failed: a batch was refused 4 times
+  3 at once, no pacing                     18       24      5.5  144 vectors in order
+  3 at once, 5 a second                    18        0      3.9  144 vectors in order

@@ -1,0 +1,32 @@
+{
+  "id": "week-03-model-comparison-harness",
+  "week": 3,
+  "order": 1,
+  "phase": "Foundation",
+  "week_title": "Model APIs, structured outputs and model evaluation",
+  "title": "Compare models on your own cases before you pick one",
+  "summary": "Put three model services with different wire formats behind one interface, reject bad output, repair it once, and compare quality, speed and cost on the same 36 support tickets.",
+  "difficulty": "intermediate",
+  "hours": [6, 9],
+  "package": "w03_model_harness",
+  "concepts": ["Provider interfaces", "Structured outputs", "Capability matrix", "Error taxonomy", "Paired evaluation", "Model routing"],
+  "objectives": [
+    {"topic": "Model APIs and streaming", "outcome": "Hide three wire formats behind one typed interface", "evidence": "tests/test_model_harness.py::test_streams_join_into_the_same_json_as_a_whole_reply"},
+    {"topic": "Structured outputs", "outcome": "Reject output that has the wrong shape or an invented fact", "evidence": "tests/test_model_harness.py::test_contract_rejects_wrong_shape_and_invented_facts"},
+    {"topic": "Capability matrix", "outcome": "Check a published claim with a probe instead of trusting it", "evidence": "tests/test_model_harness.py::test_probe_contradicts_a_published_claim"},
+    {"topic": "Error taxonomy", "outcome": "Retry only the failures that a retry can fix", "evidence": "tests/test_model_harness.py::test_only_temporary_errors_are_retried"},
+    {"topic": "Model evaluation", "outcome": "Compare two models with a paired bootstrap interval", "evidence": "tests/test_model_harness.py::test_bootstrap_matches_a_known_interval"},
+    {"topic": "Model routing", "outcome": "Explain which mistakes a fallback router can and cannot catch", "evidence": "tests/test_model_harness.py::test_router_escalates_invalid_answers_but_not_wrong_ones"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w03_model_harness demo", "purpose": "Run the whole comparison"},
+    {"run": "uv run python -m w03_model_harness score --no-repair", "purpose": "See what the repair step is worth"},
+    {"run": "uv run python -m w03_model_harness shortlist --needs strict_schema,eu_region", "purpose": "Apply hard capability gates"},
+    {"run": "uv run python -m w03_model_harness failures router", "purpose": "Read every mistake one configuration makes"},
+    {"run": "uv run python -m w03_model_harness errors", "purpose": "Print the retry and fallback policy"}
+  ],
+  "optional_integrations": [
+    {"name": "Ollama with a local model", "cost": "Free to run, but needs a model download of several gigabytes and enough memory", "privacy": "Prompts stay on your machine when the server is local"}
+  ],
+  "reading": ["w03-provider-capability-matrix", "w03-structured-outputs", "w03-error-taxonomy", "w03-paired-quality-latency-trials", "w03-model-routing", "w03-python-protocols-and-generics", "w03-function-calling", "w03-streaming-responses"]
+}

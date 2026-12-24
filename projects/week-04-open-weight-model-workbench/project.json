@@ -1,0 +1,32 @@
+{
+  "id": "week-04-open-weight-model-workbench",
+  "week": 4,
+  "order": 1,
+  "phase": "Foundation",
+  "week_title": "Open-weight models and fine-tuning choice",
+  "title": "Shrink, adapt and verify an open-weight model",
+  "summary": "Train a small text classifier, quantize it down to 2 bits, adapt it with LoRA, refuse tampered checkpoints, and find out when a lookup beats fine-tuning.",
+  "difficulty": "intermediate",
+  "hours": [6, 9],
+  "package": "w04_open_weights",
+  "concepts": ["Quantization", "LoRA adapters", "Checkpoint provenance", "Fine-tuning versus retrieval", "Profiling", "Command line packaging"],
+  "objectives": [
+    {"topic": "Quantization", "outcome": "Measure what each bit width saves and what it costs in answers", "evidence": "tests/test_open_weights.py::test_fewer_bits_mean_smaller_files_and_more_error"},
+    {"topic": "LoRA and PEFT", "outcome": "Train a low-rank adapter on frozen weights and merge it without changing the result", "evidence": "tests/test_open_weights.py::test_adapter_learns_with_a_frozen_base_and_merges_exactly"},
+    {"topic": "Forgetting", "outcome": "Check what adaptation did to the task the model already handled", "evidence": "tests/test_open_weights.py::test_adapting_to_jargon_damages_plain_messages"},
+    {"topic": "Checkpoint provenance", "outcome": "Refuse weights that changed since approval, and formats that can run code", "evidence": "tests/test_open_weights.py::test_replacing_the_manifest_too_is_caught_by_the_separate_digest"},
+    {"topic": "Fine-tuning versus retrieval", "outcome": "Choose a lookup for facts that change and training for how to read a message", "evidence": "tests/test_open_weights.py::test_memorised_facts_go_stale_and_a_lookup_does_not"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w04_open_weights demo", "purpose": "Run all four parts"},
+    {"run": "uv run python -m w04_open_weights quantize --bits 3 --block 8", "purpose": "Try one bit width and block size"},
+    {"run": "uv run python -m w04_open_weights lora --ranks 1,2,4,6", "purpose": "Compare adapters of several ranks"},
+    {"run": "uv run python -m w04_open_weights facts --changes 16", "purpose": "Change more facts and ask again"},
+    {"run": "uv run python -m w04_open_weights verify", "purpose": "Tamper with a checkpoint and try to load it"},
+    {"run": "uv run python -m w04_open_weights profile --lines 12", "purpose": "Measure where the time goes on your machine"}
+  ],
+  "optional_integrations": [
+    {"name": "Hugging Face Transformers with a small open-weight model", "cost": "Free software, but the model download can be several gigabytes", "privacy": "Inference stays on your machine. The download itself is visible to the hub"}
+  ],
+  "reading": ["w04-quantization", "w04-lora-and-peft", "w04-model-checkpoint-provenance", "w04-rag-vs-fine-tuning", "w04-open-weight-models", "w04-python-profiling-baseline", "w04-python-packaging-and-cli"]
+}
