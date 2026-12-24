@@ -1,0 +1,16 @@
+{
+  "tasks": [
+    {"name": "read brief", "minutes": 2, "needs": []},
+    {"name": "search web", "minutes": 6, "needs": ["read brief"]},
+    {"name": "query sales", "minutes": 4, "needs": ["read brief"]},
+    {"name": "survey notes", "minutes": 3, "needs": ["read brief"]},
+    {"name": "check sources", "minutes": 5, "needs": ["search web"]},
+    {"name": "find outliers", "minutes": 3, "needs": ["query sales"]},
+    {"name": "outline", "minutes": 2, "needs": ["check sources", "find outliers", "survey notes"]},
+    {"name": "write text", "minutes": 7, "needs": ["outline"]},
+    {"name": "draw charts", "minutes": 5, "needs": ["outline"]},
+    {"name": "translate", "minutes": 4, "needs": ["write text"]},
+    {"name": "assemble", "minutes": 2, "needs": ["translate", "draw charts"]},
+    {"name": "send report", "minutes": 1, "needs": ["assemble"]}
+  ]
+}

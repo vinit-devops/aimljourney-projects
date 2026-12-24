@@ -1,0 +1,32 @@
+{
+  "id": "week-11-context-and-memory-lab",
+  "week": 11,
+  "order": 1,
+  "phase": "Agents & Runtime",
+  "week_title": "Context engineering and advanced memory",
+  "title": "Give an assistant the right past, not all of it",
+  "summary": "Assemble model context under an enforced token budget, then score full history, compaction and retrieved memory on success, tokens and leakage across 27 tasks.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w11_context_lab",
+  "concepts": ["Context budgets", "Context managers", "Compaction", "Long-term memory", "Write and retention policies", "Provenance and tenant scope"],
+  "objectives": [
+    {"topic": "Context budgeting", "outcome": "Enforce a token budget with a reserved reply and prove it is never exceeded", "evidence": "tests/test_context_lab.py::test_the_window_never_exceeds_its_budget"},
+    {"topic": "Context managers", "outcome": "Use a context manager to make a section of the prompt all or nothing", "evidence": "tests/test_context_lab.py::test_a_failed_section_is_rolled_back_and_earlier_ones_survive"},
+    {"topic": "Compaction and retrieval", "outcome": "Show a task each strategy loses and name the information it dropped", "evidence": "tests/test_context_lab.py::test_every_strategy_loses_a_case_another_one_wins"},
+    {"topic": "Memory write policy", "outcome": "Decide which turns may change long-term memory and who may write", "evidence": "tests/test_context_lab.py::test_write_policy"},
+    {"topic": "Retention", "outcome": "Hide expired memory at once and delete it from disk later", "evidence": "tests/test_context_lab.py::test_expired_memory_is_hidden_first_and_purged_later"},
+    {"topic": "Tenant scoping", "outcome": "Prove memory reads stay inside one tenant and see what breaks without the filter", "evidence": "tests/test_context_lab.py::test_the_tenant_filter_is_what_prevents_cross_tenant_reads"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w11_context_lab demo", "purpose": "Score the three strategies on every task"},
+    {"run": "uv run python -m w11_context_lab show T17 memory", "purpose": "Print the exact context behind one failure"},
+    {"run": "uv run python -m w11_context_lab show T17 compacted", "purpose": "Compare it with a strategy that passes"},
+    {"run": "uv run python -m w11_context_lab writes", "purpose": "Print every memory write decision"},
+    {"run": "uv run python -m w11_context_lab sweep window 1200,2200,3200", "purpose": "Vary the window size"},
+    {"run": "uv run python -m w11_context_lab sweep top_k 1,3,6", "purpose": "Vary how many memories are retrieved"},
+    {"run": "uv run python -m w11_context_lab demo --no-tenant-filter", "purpose": "Break tenant isolation on purpose"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w11-context-engineering", "w11-context-budgeting", "w11-context-compaction", "w11-agent-memory-short-and-long-term", "w11-memory-write-and-read-policies", "w11-context-managers"]
+}

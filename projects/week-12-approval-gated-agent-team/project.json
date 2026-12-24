@@ -1,0 +1,32 @@
+{
+  "id": "week-12-approval-gated-agent-team",
+  "week": 12,
+  "order": 1,
+  "phase": "Agents & Runtime",
+  "week_title": "Multi-agent planning and MCP",
+  "title": "Run an agent team that can't approve itself",
+  "summary": "Coordinate research, planning and execution agents through typed handoffs, an MCP-style tool server with scoped tokens, and approvals tied to one exact action.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w12_agent_team",
+  "concepts": ["Supervisor pattern", "Typed handoffs", "MCP messages", "Token audience and scope", "Human approval", "Context isolation"],
+  "objectives": [
+    {"topic": "Multi-agent planning", "outcome": "Split work between agents and measure what the split costs and protects", "evidence": "tests/test_agent_team.py::test_isolation_costs_a_booking_that_sharing_gets_right"},
+    {"topic": "Isolated handoffs", "outcome": "Pass typed handoffs that cannot carry another agent's private context", "evidence": "tests/test_agent_team.py::test_private_notes_never_leave_the_research_agent"},
+    {"topic": "Model Context Protocol", "outcome": "Read and write the initialize, tools/list and tools/call messages", "evidence": "tests/test_agent_team.py::test_malformed_messages_get_json_rpc_errors"},
+    {"topic": "MCP authorization", "outcome": "Check a token's signature, audience, expiry and scope on every request", "evidence": "tests/test_agent_team.py::test_scope_and_audience_are_both_required"},
+    {"topic": "Human in the loop", "outcome": "Bind an approval to one action, one use and one time window", "evidence": "tests/test_agent_team.py::test_an_approval_covers_one_exact_action"},
+    {"topic": "Secure tool contracts", "outcome": "Return errors an agent can act on and keep refused calls free of side effects", "evidence": "tests/test_agent_team.py::test_bad_arguments_come_back_as_tool_errors_the_agent_can_read"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w12_agent_team demo", "purpose": "Run six tickets, compare exposure and attack the write path"},
+    {"run": "uv run python -m w12_agent_team wire", "purpose": "Print the JSON-RPC messages of one session"},
+    {"run": "uv run python -m w12_agent_team team --share-context", "purpose": "Pass whole transcripts between agents"},
+    {"run": "uv run python -m w12_agent_team team --approval-minutes 60", "purpose": "Vary how long an approval lasts"},
+    {"run": "uv run python -m w12_agent_team loopback --calls 200", "purpose": "Time tool calls over a real local socket"}
+  ],
+  "optional_integrations": [
+    {"name": "Official MCP Python SDK", "cost": "None, it is open source", "privacy": "None when client and server both run on your machine"}
+  ],
+  "reading": ["w12-multi-agent-systems", "w12-agent-handoffs", "w12-isolated-handoff-contexts", "w12-model-context-protocol", "w12-mcp-authorization-and-approvals", "w12-human-in-the-loop", "w12-secure-tool-contracts"]
+}

@@ -1,0 +1,37 @@
+Progressive disclosure: one CSV request, estimated tokens
+    104  labels of every skill
+    226  csv-health-check/SKILL.md body
+     62  output of csv-health-check/scripts/check_csv.py
+    177  csv-health-check/references/fixes.md
+    569  total, against 1892 for every file
+
+Skill selection: 13 of 20 right
+  changelog-notes   precision 75%           recall 50%
+  csv-health-check  precision 80%           recall 67%
+  picked nothing           wanted changelog-notes   Summarise what changed between v2.3 and v2.4
+  picked nothing           wanted changelog-notes   What shipped since Tuesday?
+  picked nothing           wanted changelog-notes   Turn my git log into something customers can read
+  picked nothing           wanted csv-health-check  Why does the total column break in Excel?
+  picked nothing           wanted csv-health-check  Look for blanks in stock.csv
+  picked csv-health-check  wanted nothing           Add a missing CSV column with the tax rate
+  picked changelog-notes   wanted nothing           Which git commit introduced this bug?
+
+The same check as an MCP-style tool
+  tools/call -> error: missing argument: key
+  tools/call -> result
+and as an A2A agent, over HTTP requests handled in this process
+  agent card -> Data review desk, A2A 1.0
+  SendMessage -> TASK_STATE_INPUT_REQUIRED: Which column should be unique?
+  SendMessage -> TASK_STATE_WORKING
+  GetTask -> TASK_STATE_COMPLETED
+  artifact: uneven lines [6], duplicates {'K-101': [3, 4]}
+
+Failures in 12 invented runs, 9 of them wrong
+  2  wrong content         read the run: the process looks fine, the result isn't
+  2  wrong skill           sharpen the description, add this request to the selection test
+  1  error hidden          block success claims after a failed script
+  1  instructions skipped  move the step up, or make a script do it
+  1  question left open    treat input-required as unfinished work
+  1  remote failure        retry if safe, then tell the user
+  1  skill not used        add the user's words to the description
+  J10: the rules say 'wrong content', a person said 'instructions skipped'

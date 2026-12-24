@@ -1,0 +1,33 @@
+{
+  "id": "week-13-portable-skills-and-a2a",
+  "week": 13,
+  "order": 1,
+  "phase": "Agents & Runtime",
+  "week_title": "Agent skills and protocol interoperability",
+  "title": "Package a skill once and share it across agents",
+  "summary": "Load two useful agent skills layer by layer, test when they get picked wrongly, and offer the same check as an MCP-style tool and an A2A agent that can ask questions.",
+  "difficulty": "intermediate",
+  "hours": [5, 8],
+  "package": "w13_skills_a2a",
+  "concepts": ["Agent skills", "Progressive disclosure", "Skill selection", "A2A tasks", "MCP tool calls", "Failure taxonomy"],
+  "objectives": [
+    {"topic": "Agent skills", "outcome": "Write and load a portable skill, paying tokens only for the layers you open", "evidence": "tests/test_skills_a2a.py::test_each_layer_costs_tokens_only_when_opened"},
+    {"topic": "Skill safety", "outcome": "Keep a skill's file access inside its own folder, symlinks included", "evidence": "tests/test_skills_a2a.py::test_a_symlink_cannot_lead_out_of_the_skill"},
+    {"topic": "Skill selection", "outcome": "Measure precision and recall and read the wrong picks", "evidence": "tests/test_skills_a2a.py::test_selection_evaluation_reports_wrong_picks_of_both_kinds"},
+    {"topic": "A2A protocol", "outcome": "Discover an agent, answer its question and follow the task to its end", "evidence": "tests/test_skills_a2a.py::test_agent_asks_then_finishes_the_same_task"},
+    {"topic": "MCP or A2A", "outcome": "Choose between a skill, a tool and a remote agent and defend the choice", "evidence": "tests/test_skills_a2a.py::test_the_tool_needs_every_input_at_once"},
+    {"topic": "Failure taxonomy", "outcome": "Name the first consequential failure in a run and check the rules against a person", "evidence": "tests/test_skills_a2a.py::test_the_earliest_failure_is_the_one_named"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w13_skills_a2a demo", "purpose": "Disclosure, selection, both protocols and failures"},
+    {"run": "uv run python -m w13_skills_a2a run changelog-notes 1.5.0", "purpose": "Group the sample commits into release notes"},
+    {"run": "uv run python -m w13_skills_a2a run csv-health-check sku", "purpose": "Check the sample CSV"},
+    {"run": "uv run python -m w13_skills_a2a select --vague", "purpose": "Repeat the selection test with poor descriptions"},
+    {"run": "uv run python -m w13_skills_a2a select --threshold 3", "purpose": "Vary how eager the selector is"},
+    {"run": "uv run python -m w13_skills_a2a exchange --key colour", "purpose": "Give the remote agent a wrong answer"}
+  ],
+  "optional_integrations": [
+    {"name": "A coding agent that supports Agent Skills", "cost": "Your existing plan or the provider's token prices", "privacy": "The prompt, the opened skill files and script output go to the model provider"}
+  ],
+  "reading": ["w13-agent-skills", "w13-a2a-protocol", "w13-agent-failure-taxonomy", "w13-trajectory-evaluation", "w13-agent-tool-schemas"]
+}

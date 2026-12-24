@@ -1,0 +1,23 @@
+An invented report-writing plan with 12 tasks
+
+1. A valid order
+   read brief, search web, query sales, survey notes, check sources, find outliers, outline, write text, draw charts, translate, assemble, send report
+2. A broken plan, explained
+   these tasks wait for each other: outline -> draft -> review -> outline
+3. Critical path: 29 minutes
+   read brief, search web, check sources, outline, write text, translate, assemble, send report
+4. Schedules with limited workers
+   1 worker(s): longest-chain 44, longest-task 44, shortest-task 44
+   2 worker(s): longest-chain 29, longest-task 29, shortest-task 32
+   3 worker(s): longest-chain 29, longest-task 29, shortest-task 29
+   4 worker(s): longest-chain 29, longest-task 29, shortest-task 29
+   Five small tasks, 2 workers: longest-chain 7, best possible 6
+5. Blast radius
+   query sales fails: 7 later tasks blocked
+   outline fails: 5 later tasks blocked
+6. Checkpoints no route can skip
+   read brief, outline, assemble, send report
+7. Cheapest route within a time limit
+   2000 ms  cost  8, 1130 ms: question, cache, search, small model, checker, answer
+   1000 ms  cost 25, 830 ms: question, cache, search, large model, answer
+    800 ms  no route

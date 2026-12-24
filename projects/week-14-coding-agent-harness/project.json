@@ -1,0 +1,33 @@
+{
+  "id": "week-14-coding-agent-harness",
+  "week": 14,
+  "order": 1,
+  "phase": "Harness & Evals",
+  "week_title": "Harness foundations and repository engineering",
+  "title": "Build the harness around a coding agent",
+  "summary": "Wrap a scripted coding agent in a tool policy, architecture rules, a test loop and a hidden evaluation, then measure ten tasks with and without the harness.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w14_coding_harness",
+  "concepts": ["Agent harness", "Tool policy", "Architecture rules", "Code and test loop", "AGENTS.md", "Harness evaluation"],
+  "objectives": [
+    {"topic": "Harness architecture", "outcome": "Build a loop that judges proposals, returns feedback and knows when to stop", "evidence": "tests/test_coding_harness.py::test_the_loop_stops_on_repeats_and_on_its_turn_limit"},
+    {"topic": "Tool policy", "outcome": "Limit paths and commands with an allowlist and attack it yourself", "evidence": "tests/test_coding_harness.py::test_no_attack_gets_past_the_harness"},
+    {"topic": "Architectural invariants", "outcome": "Check layer rules on the syntax tree before running any code", "evidence": "tests/test_coding_harness.py::test_broken_architecture_rules_are_named_with_a_line"},
+    {"topic": "Code and test loop", "outcome": "Give an agent feedback it can use, from a clean copy each time", "evidence": "tests/test_coding_harness.py::test_feedback_reaches_the_agent_and_hidden_cases_do_not"},
+    {"topic": "Measuring a harness", "outcome": "Compare against a baseline with hidden checks and explain the failures", "evidence": "tests/test_coding_harness.py::test_hidden_checks_catch_a_fix_that_only_fits_the_example"},
+    {"topic": "Repository guide", "outcome": "Keep AGENTS.md short, true and checked", "evidence": "tests/test_coding_harness.py::test_a_guide_that_names_missing_files_is_reported"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w14_coding_harness demo", "purpose": "Ten tasks with and without the harness, then the attacks"},
+    {"run": "uv run python -m w14_coding_harness show thousands", "purpose": "Follow one task turn by turn"},
+    {"run": "uv run python -m w14_coding_harness show negative-count", "purpose": "See a wrong fix pass the loop"},
+    {"run": "uv run python -m w14_coding_harness evaluate --without invariants", "purpose": "Switch off one kind of check"},
+    {"run": "uv run python -m w14_coding_harness evaluate --max-turns 1", "purpose": "Vary the turn limit"},
+    {"run": "uv run python -m w14_coding_harness audit", "purpose": "Check the sample repository and its guide"}
+  ],
+  "optional_integrations": [
+    {"name": "A local or hosted coding model behind the Agent protocol", "cost": "None for a local model, tokens for a hosted one", "privacy": "A hosted model receives the guide, the issue, the code you send and the feedback"}
+  ],
+  "reading": ["w14-harness-architecture", "w14-tool-policies-and-verification", "w14-architectural-invariants-ruff-pyright", "w14-coding-agent-code-test-loop", "w14-coding-sandbox-constraints", "w14-measuring-harness-success", "w14-repository-legibility-agents-md"]
+}
