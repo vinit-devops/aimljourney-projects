@@ -1,0 +1,32 @@
+{
+  "id": "week-20-eks-gpu-scheduling-planner",
+  "week": 20,
+  "order": 2,
+  "phase": "Serving & Platform",
+  "week_title": "Inference architecture, serving and optimization",
+  "title": "Plan GPU inference on EKS before you pay for a node",
+  "summary": "Place GPU pods with a small scheduler, explain why pods stay pending, compare the device plugin with DRA, and generate and lint a vLLM Deployment without a cluster.",
+  "difficulty": "advanced",
+  "hours": [5, 8],
+  "package": "w20_eks_gpu",
+  "concepts": ["GPU scheduling", "Taints and tolerations", "Bin-packing and fragmentation", "Device plugin and DRA", "EKS Auto Mode and Karpenter", "Secure vLLM manifests"],
+  "objectives": [
+    {"topic": "GPU scheduling", "outcome": "Read a pending pod as a list of nodes with a reason for each", "evidence": "tests/test_eks_gpu.py::test_pending_pod_names_the_reason_for_every_node"},
+    {"topic": "Bin-packing", "outcome": "Show how spreading small pods can block a large one", "evidence": "tests/test_eks_gpu.py::test_binpacking_leaves_room_for_the_large_pod"},
+    {"topic": "Device plugin and DRA", "outcome": "Explain what a ResourceClaim can ask for that a GPU count cannot", "evidence": "tests/test_eks_gpu.py::test_claim_carries_the_memory_need_that_a_count_cannot"},
+    {"topic": "Auto Mode and Karpenter", "outcome": "Check a combination against a Kubernetes version and know which parts you install", "evidence": "tests/test_eks_gpu.py::test_capability_depends_on_the_version_as_a_number"},
+    {"topic": "Secure manifests", "outcome": "Generate a hardened vLLM Deployment and catch each mistake in a careless one", "evidence": "tests/test_eks_gpu.py::test_each_single_mistake_is_reported"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w20_eks_gpu demo", "purpose": "Run the full offline plan"},
+    {"run": "uv run python -m w20_eks_gpu place --strategy spread", "purpose": "Place every example pod on one shared cluster"},
+    {"run": "uv run python -m w20_eks_gpu capabilities --kubernetes 1.34", "purpose": "See which combinations a cluster version allows"},
+    {"run": "uv run python -m w20_eks_gpu manifest --compute karpenter --devices dra", "purpose": "Print the vLLM Deployment as JSON"},
+    {"run": "uv run python -m w20_eks_gpu provision --replicas 6 --weights-gib 8 --cache-gib 8", "purpose": "Choose nodes for a model size and replica count you pick"},
+    {"run": "uv run python -m w20_eks_gpu lint fixtures/unsafe-deployment.json", "purpose": "Lint a careless manifest, which exits with 1", "exit_code": 1}
+  ],
+  "optional_integrations": [
+    {"name": "kubectl client-side dry run", "cost": "Free, no cluster resources are created", "privacy": "With --dry-run=client nothing is created, but kubectl may still contact the cluster in your current context to look up resource types"}
+  ],
+  "reading": ["w20-eks-gpu-foundations", "w20-vllm-serving", "w20-gpu-economics", "w20-paged-attention"]
+}

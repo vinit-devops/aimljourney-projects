@@ -1,0 +1,52 @@
+{
+  "snapshot": "December 2026",
+  "note": "Copied by hand from the linked pages. Cloud features change often, so open the source before you rely on a row.",
+  "rows": [
+    {
+      "compute": "auto",
+      "devices": "plugin",
+      "minimum_kubernetes": null,
+      "you_install": [],
+      "limits": [
+        "GPU sharing cannot be configured"
+      ],
+      "source": "https://docs.aws.amazon.com/eks/latest/userguide/auto-accelerated.html"
+    },
+    {
+      "compute": "auto",
+      "devices": "dra",
+      "minimum_kubernetes": "1.36",
+      "you_install": [
+        "DeviceClass gpu.nvidia.com"
+      ],
+      "limits": [
+        "dynamic MIG and time-slicing are not available"
+      ],
+      "source": "https://docs.aws.amazon.com/eks/latest/userguide/auto-accelerated.html"
+    },
+    {
+      "compute": "karpenter",
+      "devices": "plugin",
+      "minimum_kubernetes": null,
+      "you_install": [
+        "NVIDIA device plugin, unless the node image includes it"
+      ],
+      "limits": [],
+      "source": "https://docs.aws.amazon.com/eks/latest/userguide/device-management-nvidia-dra-device-plugin.html"
+    },
+    {
+      "compute": "karpenter",
+      "devices": "dra",
+      "minimum_kubernetes": "1.34",
+      "you_install": [
+        "NVIDIA DRA driver, whose chart also creates the DeviceClass",
+        "Karpenter 1.15 or later, with feature gates for dynamic provisioning"
+      ],
+      "limits": [
+        "dynamic MIG and time-slicing are alpha",
+        "never run the device plugin on the same node"
+      ],
+      "source": "https://docs.aws.amazon.com/eks/latest/userguide/device-management-nvidia-dra-device-plugin.html"
+    }
+  ]
+}

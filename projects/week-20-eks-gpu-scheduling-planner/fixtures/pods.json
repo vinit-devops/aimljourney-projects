@@ -1,0 +1,100 @@
+[
+  {
+    "name": "embed-1",
+    "cpu": 4,
+    "memory_gib": 16,
+    "gpus": 1,
+    "tolerations": [
+      {
+        "key": "nvidia.com/gpu",
+        "operator": "Exists"
+      }
+    ]
+  },
+  {
+    "name": "embed-2",
+    "cpu": 4,
+    "memory_gib": 16,
+    "gpus": 1,
+    "tolerations": [
+      {
+        "key": "nvidia.com/gpu",
+        "operator": "Exists"
+      }
+    ]
+  },
+  {
+    "name": "reranker",
+    "cpu": 16,
+    "memory_gib": 64,
+    "gpus": 4,
+    "tolerations": [
+      {
+        "key": "nvidia.com/gpu",
+        "operator": "Exists"
+      }
+    ]
+  },
+  {
+    "name": "forgot-toleration",
+    "cpu": 4,
+    "memory_gib": 16,
+    "gpus": 1,
+    "tolerations": []
+  },
+  {
+    "name": "wrong-label",
+    "cpu": 4,
+    "memory_gib": 16,
+    "gpus": 1,
+    "tolerations": [
+      {
+        "key": "nvidia.com/gpu",
+        "operator": "Exists"
+      }
+    ],
+    "node_selector": {
+      "gpu-name": "h100"
+    }
+  },
+  {
+    "name": "chat-by-claim",
+    "cpu": 4,
+    "memory_gib": 32,
+    "gpus": 1,
+    "tolerations": [
+      {
+        "key": "nvidia.com/gpu",
+        "operator": "Exists"
+      }
+    ],
+    "claim": true,
+    "min_gpu_memory_gib": 40
+  },
+  {
+    "name": "too-big-claim",
+    "cpu": 4,
+    "memory_gib": 32,
+    "gpus": 1,
+    "tolerations": [
+      {
+        "key": "nvidia.com/gpu",
+        "operator": "Exists"
+      }
+    ],
+    "claim": true,
+    "min_gpu_memory_gib": 80
+  },
+  {
+    "name": "memory-hog",
+    "cpu": 4,
+    "memory_gib": 400,
+    "gpus": 1,
+    "tolerations": [
+      {
+        "key": "nvidia.com/gpu",
+        "operator": "Exists"
+      }
+    ]
+  }
+]
