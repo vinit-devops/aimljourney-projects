@@ -41,7 +41,7 @@ A **skill** is a folder with a `SKILL.md`. Its first lines hold a name and a des
 
 ## Design decisions and trade-offs
 
-**Labels first.** For one CSV request the demo loads 569 estimated tokens instead of 1,891 for every file. The price is an extra decision: if the label doesn't match the user's words, the skill stays shut. With two tiny skills you could load everything. The gap grows with every skill you add.
+**Labels first.** For one CSV request the demo loads 569 estimated tokens instead of 1,892 for every file. The price is an extra decision: if the label doesn't match the user's words, the skill stays shut. With two tiny skills you could load everything. The gap grows with every skill you add.
 
 **Scripts for exact work.** Counting duplicate keys is a job for code. The script's source never enters the context, only its short report does. Writing notes that a customer can follow is a job for the model, so that stays in the instructions.
 
