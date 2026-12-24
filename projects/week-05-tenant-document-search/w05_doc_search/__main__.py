@@ -205,7 +205,8 @@ async def crash_and_reopen() -> None:
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "crash.db"
         process = await asyncio.create_subprocess_exec(
-            sys.executable, "-m", "w05_doc_search", "crash-child", str(path)
+            *(sys.executable, "-m", "w05_doc_search", "crash-child", str(path)),
+            cwd=Path(__file__).parent.parent,  # So the child finds this package from anywhere.
         )
         code = await process.wait()
         async with workspace(path) as engine:
