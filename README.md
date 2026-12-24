@@ -50,6 +50,11 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | 13 | [Package a skill once and share it across agents](projects/week-13-portable-skills-and-a2a/README.md)<br>Agent skills and protocol interoperability | intermediate | 5 to 8 |
 | 13 | [Answer hard questions about an agent's plan](projects/week-13-agent-graph-toolkit/README.md)<br>Agent skills and protocol interoperability | intermediate | 5 to 8 |
 | 14 | [Build the harness around a coding agent](projects/week-14-coding-agent-harness/README.md)<br>Harness foundations and repository engineering | advanced | 6 to 9 |
+| 20 | [See why a model server slows down under load](projects/week-20-llm-serving-simulator/README.md)<br>Inference architecture, serving and optimization | advanced | 6 to 9 |
+| 20 | [Plan GPU inference on EKS before you pay for a node](projects/week-20-eks-gpu-scheduling-planner/README.md)<br>Inference architecture, serving and optimization | advanced | 5 to 8 |
+| 21 | [Build an AI gateway that keeps budgets and promises](projects/week-21-ai-gateway/README.md)<br>AI gateway and enterprise platform design | advanced | 7 to 10 |
+| 21 | [Scale GPUs on the right signal and find the break-even](projects/week-21-gpu-autoscaling-economics/README.md)<br>AI gateway and enterprise platform design | advanced | 5 to 8 |
+| 22 | [Let a model write SQL without trusting its SQL](projects/week-22-read-only-sql-analyst/README.md)<br>Structured-data agents and multimodal capabilities | advanced | 6 to 9 |
 
 <!-- index:end -->
 

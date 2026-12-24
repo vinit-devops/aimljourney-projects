@@ -534,6 +534,167 @@
       ],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-14-coding-agent-harness/README.md",
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-14-coding-agent-harness/w14_coding_harness"
+    },
+    {
+      "id": "week-20-llm-serving-simulator",
+      "week": 20,
+      "order": 1,
+      "phase": "Serving & Platform",
+      "week_title": "Inference architecture, serving and optimization",
+      "title": "See why a model server slows down under load",
+      "summary": "Simulate static and continuous batching over a paged KV cache, find where latency breaks, price each successful answer, then measure a real local stub server.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Continuous batching",
+        "Paged KV cache and preemption",
+        "Chunked prefill",
+        "TTFT, TPOT and tail latency",
+        "Cost per successful request",
+        "Concurrent benchmark clients"
+      ],
+      "reading": [
+        "w20-continuous-batching",
+        "w20-paged-attention",
+        "w20-vllm-serving",
+        "w20-concurrent-benchmark-clients",
+        "w20-serving-variance",
+        "w20-gpu-economics",
+        "w20-provider-selection"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-20-llm-serving-simulator/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-20-llm-serving-simulator/w20_serving_sim"
+    },
+    {
+      "id": "week-20-eks-gpu-scheduling-planner",
+      "week": 20,
+      "order": 2,
+      "phase": "Serving & Platform",
+      "week_title": "Inference architecture, serving and optimization",
+      "title": "Plan GPU inference on EKS before you pay for a node",
+      "summary": "Place GPU pods with a small scheduler, explain why pods stay pending, compare the device plugin with DRA, and generate and lint a vLLM Deployment without a cluster.",
+      "difficulty": "advanced",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "GPU scheduling",
+        "Taints and tolerations",
+        "Bin-packing and fragmentation",
+        "Device plugin and DRA",
+        "EKS Auto Mode and Karpenter",
+        "Secure vLLM manifests"
+      ],
+      "reading": [
+        "w20-eks-gpu-foundations",
+        "w20-vllm-serving",
+        "w20-gpu-economics",
+        "w20-paged-attention"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-20-eks-gpu-scheduling-planner/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-20-eks-gpu-scheduling-planner/w20_eks_gpu"
+    },
+    {
+      "id": "week-21-ai-gateway",
+      "week": 21,
+      "order": 1,
+      "phase": "Serving & Platform",
+      "week_title": "AI gateway and enterprise platform design",
+      "title": "Build an AI gateway that keeps budgets and promises",
+      "summary": "Put one FastAPI door in front of two model paths, with fallback, circuit breakers, per-tenant limits, budget reservations, a private cache and nine injected failures.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "AI gateway",
+        "Fallback and circuit breakers",
+        "Budget reservation and settlement",
+        "Token buckets",
+        "Idempotency",
+        "Tenant-scoped caching",
+        "Service catalog"
+      ],
+      "reading": [
+        "w21-ai-gateway",
+        "w21-fastapi-gateway-design",
+        "w21-quotas-and-budgets",
+        "w21-circuit-breakers",
+        "w21-litellm-routing-and-failover",
+        "w21-semantic-and-prompt-caching",
+        "w21-ai-service-catalog"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-21-ai-gateway/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-21-ai-gateway/w21_ai_gateway"
+    },
+    {
+      "id": "week-21-gpu-autoscaling-economics",
+      "week": 21,
+      "order": 2,
+      "phase": "Serving & Platform",
+      "week_title": "AI gateway and enterprise platform design",
+      "title": "Scale GPUs on the right signal and find the break-even",
+      "summary": "Simulate a rush on GPU replicas with slow starts, compare three scaling signals and three ways to buy capacity, and work out when hosting beats a managed API.",
+      "difficulty": "advanced",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Autoscaling signals",
+        "Cold starts",
+        "Spot interruptions",
+        "Shared GPUs",
+        "Cost per successful request",
+        "Break-even analysis"
+      ],
+      "reading": [
+        "w21-eks-inference-autoscaling",
+        "w20-gpu-economics",
+        "w20-provider-selection",
+        "w20-eks-gpu-foundations",
+        "w21-enterprise-integration-readiness"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-21-gpu-autoscaling-economics/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-21-gpu-autoscaling-economics/w21_autoscaling"
+    },
+    {
+      "id": "week-22-read-only-sql-analyst",
+      "week": 22,
+      "order": 1,
+      "phase": "Serving & Platform",
+      "week_title": "Structured-data agents and multimodal capabilities",
+      "title": "Let a model write SQL without trusting its SQL",
+      "summary": "Answer shop questions with generated SQL behind limits that SQLite enforces, attack them in 16 ways, require approval for private columns and score 24 questions.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Text-to-SQL",
+        "Schema grounding",
+        "Defense in depth",
+        "Tenant isolation",
+        "Human approval",
+        "Execution accuracy",
+        "Typed plugins"
+      ],
+      "reading": [
+        "w22-text-to-sql",
+        "w22-schema-grounding",
+        "w22-safe-sql-execution",
+        "w22-typed-plugins",
+        "w22-sdk-developer-experience",
+        "w22-layered-safety-controls"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-22-read-only-sql-analyst/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-22-read-only-sql-analyst/w22_sql_analyst"
     }
   ]
 }

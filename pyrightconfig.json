@@ -25,6 +25,11 @@
     "projects/week-12-approval-gated-agent-team",
     "projects/week-13-portable-skills-and-a2a",
     "projects/week-13-agent-graph-toolkit",
-    "projects/week-14-coding-agent-harness"
+    "projects/week-14-coding-agent-harness",
+    "projects/week-20-llm-serving-simulator",
+    "projects/week-20-eks-gpu-scheduling-planner",
+    "projects/week-21-ai-gateway",
+    "projects/week-21-gpu-autoscaling-economics",
+    "projects/week-22-read-only-sql-analyst"
   ]
 }
