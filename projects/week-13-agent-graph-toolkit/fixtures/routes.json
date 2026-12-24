@@ -1,0 +1,17 @@
+{
+  "start": "question",
+  "goal": "answer",
+  "links": [
+    {"source": "question", "target": "cache", "cost": 0, "ms": 5},
+    {"source": "question", "target": "router", "cost": 1, "ms": 40},
+    {"source": "cache", "target": "search", "cost": 1, "ms": 120},
+    {"source": "router", "target": "search", "cost": 1, "ms": 120},
+    {"source": "router", "target": "large model", "cost": 30, "ms": 900},
+    {"source": "search", "target": "small model", "cost": 3, "ms": 400},
+    {"source": "search", "target": "large model", "cost": 24, "ms": 700},
+    {"source": "small model", "target": "checker", "cost": 4, "ms": 600},
+    {"source": "checker", "target": "small model", "cost": 3, "ms": 400},
+    {"source": "checker", "target": "answer", "cost": 0, "ms": 5},
+    {"source": "large model", "target": "answer", "cost": 0, "ms": 5}
+  ]
+}

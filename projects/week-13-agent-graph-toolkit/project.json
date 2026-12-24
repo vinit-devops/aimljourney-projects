@@ -1,0 +1,30 @@
+{
+  "id": "week-13-agent-graph-toolkit",
+  "week": 13,
+  "order": 2,
+  "phase": "Agents & Runtime",
+  "week_title": "Agent skills and protocol interoperability",
+  "title": "Answer hard questions about an agent's plan",
+  "summary": "Use graph algorithms to order an agent's tasks, explain cycles, schedule limited workers, trace failures and pick routes, then check each one against brute force.",
+  "difficulty": "intermediate",
+  "hours": [5, 8],
+  "package": "w13_graph_toolkit",
+  "concepts": ["Topological order", "Critical path", "Scheduling", "Reachability", "Constrained shortest path", "Complexity", "Design patterns"],
+  "objectives": [
+    {"topic": "Topological order", "outcome": "Order a plan, and explain the exact cycle when no order exists", "evidence": "tests/test_graph_toolkit.py::test_cycles_are_found_exactly_when_no_order_exists"},
+    {"topic": "Critical path and scheduling", "outcome": "Tell which tasks set the finish time and how close a simple rule gets to the best schedule", "evidence": "tests/test_graph_toolkit.py::test_no_rule_is_worse_than_the_proven_bound"},
+    {"topic": "Reachability", "outcome": "Find what a failure blocks and which tasks no route can skip", "evidence": "tests/test_graph_toolkit.py::test_checkpoints_are_the_tasks_every_route_shares"},
+    {"topic": "Shortest path with a limit", "outcome": "Extend Dijkstra's algorithm to a second measure and see what that costs", "evidence": "tests/test_graph_toolkit.py::test_cheapest_route_matches_brute_force"},
+    {"topic": "Complexity", "outcome": "Check a complexity claim by counting steps", "evidence": "tests/test_graph_toolkit.py::test_linear_algorithms_stay_within_a_constant_times_the_plan_size"},
+    {"topic": "Design patterns", "outcome": "Use builder, visitor and strategy where they remove real duplication", "evidence": "tests/test_graph_toolkit.py::test_schedules_respect_needs_and_workers"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w13_graph_toolkit demo", "purpose": "Solve seven problems on the sample plan"},
+    {"run": "uv run python -m w13_graph_toolkit schedule --workers 2 --rule shortest-task", "purpose": "Print a timetable for one rule"},
+    {"run": "uv run python -m w13_graph_toolkit impact outline", "purpose": "List what a failed task blocks"},
+    {"run": "uv run python -m w13_graph_toolkit route 2000,1000,800", "purpose": "Vary the time limit for a route"},
+    {"run": "uv run python -m w13_graph_toolkit scale --sizes 100,200,400,800", "purpose": "Count steps as plans grow"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w13-graph-data-structures", "w13-design-patterns-for-agents", "w13-trajectory-evaluation"]
+}
