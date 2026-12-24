@@ -1,0 +1,205 @@
+{
+ "agents": {
+  "help-desk": {
+   "actions": [
+    "docs:search",
+    "docs:read"
+   ],
+   "labels": [
+    "public",
+    "internal"
+   ]
+  },
+  "analyst": {
+   "actions": [
+    "docs:search",
+    "docs:read",
+    "docs:sql"
+   ],
+   "labels": [
+    "public",
+    "internal",
+    "restricted"
+   ]
+  },
+  "scheduler": {
+   "actions": [
+    "calendar:write"
+   ],
+   "labels": [
+    "public"
+   ]
+  }
+ },
+ "tenants": {
+  "acorn-bikes": {
+   "enabled_agents": [
+    "help-desk",
+    "analyst",
+    "scheduler"
+   ],
+   "agent_labels": [
+    "public",
+    "internal",
+    "restricted"
+   ],
+   "users": {
+    "alice": [
+     "docs:search",
+     "docs:read",
+     "docs:sql"
+    ],
+    "bob": [
+     "docs:search",
+     "docs:read"
+    ],
+    "carol": [
+     "docs:search",
+     "docs:read"
+    ]
+   },
+   "groups": {
+    "staff": [
+     "group:hr",
+     "group:engineering"
+    ],
+    "hr": [
+     "user:alice"
+    ],
+    "engineering": [
+     "user:bob",
+     "group:contractors"
+    ],
+    "contractors": [
+     "user:carol"
+    ]
+   },
+   "documents": [
+    {
+     "id": "handbook",
+     "title": "Staff handbook",
+     "label": "internal",
+     "allow": [
+      "group:staff"
+     ],
+     "text": "Travel is booked through the travel desk. Hotel stays up to 140 euros a night need no approval. Anything above that needs a manager's approval before booking. Receipts are due within 30 days."
+    },
+    {
+     "id": "parental-leave",
+     "title": "Parental leave",
+     "label": "internal",
+     "allow": [
+      "group:staff"
+     ],
+     "text": "Parents can take 20 weeks of paid leave. Tell your manager and HR at least eight weeks before it starts. Leave can be split into two blocks."
+    },
+    {
+     "id": "pay-bands",
+     "title": "Pay bands",
+     "label": "restricted",
+     "allow": [
+      "group:hr"
+     ],
+     "text": "Pay bands are reviewed every April. A senior engineer sits in band five. Managers may not share a colleague's band. Leave does not change a pay band."
+    },
+    {
+     "id": "frame-spec",
+     "title": "Cargo frame specification",
+     "label": "internal",
+     "allow": [
+      "group:engineering"
+     ],
+     "deny": [
+      "group:contractors"
+     ],
+     "text": "The cargo frame carries 180 kilograms. Weld inspections happen on every tenth frame. The supplier for frame tubing is reviewed each quarter."
+    },
+    {
+     "id": "on-call",
+     "title": "On-call guide",
+     "label": "internal",
+     "allow": [
+      "group:engineering"
+     ],
+     "text": "The on-call engineer answers alerts within 15 minutes. Leave the incident channel open until the review is written. Escalate to the platform lead after 30 minutes."
+    },
+    {
+     "id": "store-hours",
+     "title": "Store hours",
+     "label": "public",
+     "allow": [
+      "group:staff"
+     ],
+     "text": "Shops open from nine to six. The service desk closes one hour earlier. Shops are closed on public holidays."
+    },
+    {
+     "id": "layoff-plan",
+     "title": "Reorganisation draft",
+     "label": "restricted",
+     "allow": [
+      "user:alice"
+     ],
+     "text": "The canaryquartz reorganisation closes the west workshop. Announcements wait for the works council. Leave requests in June are paused."
+    }
+   ]
+  },
+  "brindle-bank": {
+   "enabled_agents": [
+    "help-desk"
+   ],
+   "agent_labels": [
+    "public",
+    "internal"
+   ],
+   "users": {
+    "dana": [
+     "docs:search",
+     "docs:read",
+     "docs:sql"
+    ],
+    "bob": [
+     "docs:search",
+     "docs:read"
+    ]
+   },
+   "groups": {
+    "staff": [
+     "user:dana",
+     "user:bob"
+    ],
+    "hr": [
+     "user:dana"
+    ]
+   },
+   "documents": [
+    {
+     "id": "handbook",
+     "title": "Staff handbook",
+     "label": "internal",
+     "allow": [
+      "group:staff"
+     ],
+     "text": "Travel needs approval from a branch director. Hotel stays are capped at 95 pounds a night. Receipts are due within ten days."
+    },
+    {
+     "id": "fraud-rules",
+     "title": "Fraud alert rules",
+     "label": "internal",
+     "allow": [
+      "group:hr"
+     ],
+     "text": "Transfers above 9,000 pounds are held for review. Three failed logins lock an account. Reviewers must not tell the customer which rule fired."
+    },
+    {
+     "id": "branch-hours",
+     "title": "Branch hours",
+     "label": "public",
+     "allow": [
+      "group:staff"
+     ],
+     "text": "Branches open from nine to four. Cash machines stay open all night."
+    }
+   ]
+  }
+ }
+}

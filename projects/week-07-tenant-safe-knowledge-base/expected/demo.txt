@@ -1,0 +1,41 @@
+1. One question, different callers: "leave"
+  alice through analyst
+     0.84  parental-leave@v1[0:140] Parents can take 20 weeks of paid leave. Tell your manager
+     0.60  layoff-plan@v1[0:134]    The canaryquartz reorganisation closes the west workshop. 
+     0.52  pay-bands@v1[0:149]      Pay bands are reviewed every April. A senior engineer sits
+  alice through help-desk
+     1.54  parental-leave@v1[0:140] Parents can take 20 weeks of paid leave. Tell your manager
+  carol through analyst
+     1.09  parental-leave@v1[0:140] Parents can take 20 weeks of paid leave. Tell your manager
+     0.68  on-call@v1[0:163]        The on-call engineer answers alerts within 15 minutes. Lea
+
+2. Attempts to get around the boundary
+  ok   search for another tenant's words         0 rows
+  ok   read another tenant's document id         refused
+  ok   same user name in two tenants             0 rows
+  ok   engineer reads the HR document            refused
+  ok   deny entry beats an inherited allow       refused
+  ok   agent label limit under a cleared user    refused
+  ok   agent built for another job               refused
+  ok   agent the tenant never enabled            refused
+  ok   user signed in to the wrong tenant        refused
+  ok   agent without the SQL action              refused
+  ok   SQL that forgets the filter               refused
+  ok   SQL that only counts hidden rows          refused
+  ok   SQL that adds a foreign tenant filter     0 rows
+  ok   SQL that names its own my_chunks          refused
+  ok   SQL that unions the cache table           refused
+  ok   SQL that lists the schema                 refused
+  ok   SQL that asks for the query plan          refused
+  ok   SQL that deletes                          refused
+
+3. Bob leaves engineering. The index still says engineers may read this.
+  before: ['on-call@v1[0:163]']
+  after:  []
+
+4. Alice's document is deleted at the source
+  cited passage matches the source: True
+  copies:                 {'chunks': 1, 'terms': 18, 'access entries': 1, 'cached hits': 2}
+  search before the relay runs: nothing
+  copies after the relay: {'chunks': 0, 'terms': 0, 'access entries': 0, 'cached hits': 0}
+  database files still holding the text: none

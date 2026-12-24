@@ -1,0 +1,55 @@
+1. Fields from a 78900-byte PDF: two typed pages and one scan with a scratch
+  field               value           how    sure  where
+  supplier            Hallam Parts    text   1.00  p1 [144,700,230,712]
+  order_number        HP-20418        text   1.00  p1 [122,682,180,694]
+  delivered_on        2026-03-14      text   1.00  p1 [151,664,223,676]
+  pallets             12              text   1.00  p1 [137,646,151,658]
+  inspector           Nadia Firth     text   1.00  p2 [152,700,231,712]
+  damaged_cartons     3               text   1.00  p2 [195,682,202,694]
+  report_net_weight   7240 kg         text   1.00  p2 [159,664,209,676]
+  ticket_number       W-5831          ocr    1.00  p3 [189,517,268,533]
+  gross_weight        18640 KG        ocr    1.00  p3 [176,492,281,508]
+  tare_weight         11400 KG        ocr    1.00  p3 [162,468,268,483]
+  ticket_net_weight   7240 KG         ocr    1.00  p3 [148,443,241,458]
+  seal_number         808316          ocr    0.57  p3 [162,418,241,434]  REVIEW: confidence 0.57 is below 0.60; value has the wrong shape
+
+2. Questions
+  When was the order delivered?
+    2026-03-14 (text, d316c6a2 p1 [151,664,223,676])
+  What is the net weight on the ticket?
+    7240 KG (ocr, d316c6a2 p3 [148,443,241,458])
+  What is the seal number?
+    Waiting for a person to check seal_number: confidence 0.57 is below 0.60; value has the wrong shape. See d316c6a2 p3 [162,418,241,434].
+  Who drove the truck?
+    The document has no field for that question.
+
+3. A person looks at the cited box and settles the seal number
+    80B316 (checked by reviewer-a, d316c6a2 p3 [162,418,241,434])
+    the machine had read 808316; box still checks out: True
+
+4. Simulated noise on the scan, 20 copies at each level
+  Accept a field when confidence is at least 0.6
+   noise  char errors  accepted  accepted wrong  caught later
+    0.10         0.0%       61%        0 of 100              0
+    0.20         0.1%        0%        0 of 100              0
+    0.30         2.6%        0%        0 of 100              0
+  Accept a field when confidence is at least 0.0
+   noise  char errors  accepted  accepted wrong  caught later
+    0.10         0.0%      100%        0 of 100              0
+    0.20         0.1%       99%        0 of 100              1
+    0.30         2.6%       81%        1 of 100             18
+
+5. Files that must be refused
+  a text file renamed to .pdf               this is not a PDF file
+  a download that stopped early             the end of the file is missing, so it may be cut short
+  an index that points to the wrong place   the cross-reference table is not where the file says it is
+  a file over the size limit                the file is larger than 2000000 bytes
+  a stream that expands 1000 times          a stream expands past 4000000 bytes
+  a picture that claims 8 billion pixels    the picture has more than 3000000 pixels
+  a picture with missing pixels             the picture data doesn't match its stated size
+  a page listed inside itself               the page tree is damaged or loops
+  sixty pages when fifty is the limit       more than 50 pages
+  values nested 200 deep                    values are nested too deeply
+  an encrypted file                         encrypted files are not supported
+  a font with unknown widths                only the Courier font is supported, other widths are unknown
+  damaged compression                       compressed data is damaged

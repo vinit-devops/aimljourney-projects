@@ -1,0 +1,32 @@
+{
+  "id": "week-08-rag-evaluation-lab",
+  "week": 8,
+  "order": 1,
+  "phase": "RAG & Knowledge",
+  "week_title": "RAG evaluation and multimodal introduction",
+  "title": "Find out whether graph retrieval really helped",
+  "summary": "Compare vector and graph retrieval on 56 labelled questions, name why each answer failed, test the grader against human labels, and fix the dataset without rewriting history.",
+  "difficulty": "intermediate",
+  "hours": [5, 8],
+  "package": "w08_rag_eval",
+  "concepts": ["Labelled evaluation datasets", "Retrieval metrics", "Groundedness grading", "Grader agreement and kappa", "Graph retrieval", "Human corrections", "Property-based tests"],
+  "objectives": [
+    {"topic": "Dataset versioning", "outcome": "Turn reviewers' corrections into a new dataset version that names its parent", "evidence": "tests/test_rag_eval.py::test_corrections_make_a_new_version_and_leave_the_old_one_alone"},
+    {"topic": "Retrieval metrics", "outcome": "Compute recall, reciprocal rank and nDCG, and pick the one that fits a chained question", "evidence": "tests/test_rag_eval.py::test_metrics_match_hand_calculation"},
+    {"topic": "Faithfulness and groundedness", "outcome": "Grade each claim against evidence and explain why grounded is not the same as correct", "evidence": "tests/test_rag_eval.py::test_grounded_is_not_the_same_as_correct"},
+    {"topic": "Checking the grader", "outcome": "Measure where an automatic grader disagrees with people before trusting its scores", "evidence": "tests/test_rag_eval.py::test_grader_disagrees_with_people_in_known_ways"},
+    {"topic": "GraphRAG", "outcome": "Show when following shared names beats vector search and when it makes answers worse", "evidence": "tests/test_rag_eval.py::test_graph_advantage_depends_on_how_many_passages_are_kept"},
+    {"topic": "Human feedback loops", "outcome": "Explain a score change that came from the labels and not from the system", "evidence": "tests/test_rag_eval.py::test_a_label_fix_changes_the_score_of_an_unchanged_system"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w08_rag_eval demo", "purpose": "Compare, diagnose, check the grader and apply corrections"},
+    {"run": "uv run python -m w08_rag_eval compare --k 2", "purpose": "Keep fewer passages and compare again"},
+    {"run": "uv run python -m w08_rag_eval compare --k 8 --writer careless", "purpose": "Keep more passages with a writer that changes numbers"},
+    {"run": "uv run python -m w08_rag_eval grade --threshold 0.8", "purpose": "Make the grader stricter"},
+    {"run": "uv run python -m w08_rag_eval explain q40", "purpose": "See one case under both configurations"}
+  ],
+  "optional_integrations": [
+    {"name": "A model as the grader", "cost": "Free with a local model, per token with a hosted one", "privacy": "A hosted model receives the claims and the passages"}
+  ],
+  "reading": ["w08-labeled-evaluation-datasets", "w08-evaluation-dataset-versioning", "w08-rag-evaluation-metrics", "w08-faithfulness-and-groundedness", "w08-graphrag", "w08-human-feedback-loops", "w08-llm-as-judge", "w08-property-based-testing-hypothesis"]
+}

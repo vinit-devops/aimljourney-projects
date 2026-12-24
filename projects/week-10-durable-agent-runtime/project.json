@@ -1,0 +1,32 @@
+{
+  "id": "week-10-durable-agent-runtime",
+  "week": 10,
+  "order": 1,
+  "phase": "Agents & Runtime",
+  "week_title": "Durable agent runtime basics",
+  "title": "Kill an agent mid-task and have it finish correctly",
+  "summary": "Build a small SQLite runtime with checkpoints, leases, retries and an outbox, then kill real worker processes at 32 points and check that nothing is ordered twice.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w10_durable_runtime",
+  "concepts": ["Durable execution", "Checkpoints and replay", "Leases and fencing tokens", "Idempotency keys", "Transactional outbox", "Cancellation", "Checkpoint versus memory"],
+  "objectives": [
+    {"topic": "Durable execution", "outcome": "Resume a killed agent from its last checkpoint without repeating outside effects", "evidence": "tests/test_durable_runtime.py::test_killed_process_recovers_without_duplicate_effects"},
+    {"topic": "Transactional outbox", "outcome": "Save progress and the messages it causes together, or not at all", "evidence": "tests/test_durable_runtime.py::test_nothing_is_saved_when_killed_inside_the_transaction"},
+    {"topic": "Idempotency", "outcome": "Explain why the receiver must recognise a repeated request", "evidence": "tests/test_durable_runtime.py::test_receiver_without_keys_acts_twice"},
+    {"topic": "Leases and fencing", "outcome": "Stop a worker that wakes up late from overwriting a finished run", "evidence": "tests/test_durable_runtime.py::test_stale_worker_is_refused_only_when_fenced"},
+    {"topic": "Retries and cancellation", "outcome": "Retry with limits, and undo work that was already sent when a run is cancelled", "evidence": "tests/test_durable_runtime.py::test_cancel_undoes_what_was_already_sent"},
+    {"topic": "Checkpoint versus memory", "outcome": "Keep one run's progress apart from facts that later runs may use", "evidence": "tests/test_durable_runtime.py::test_memory_outlives_checkpoints_and_saves_model_calls"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w10_durable_runtime demo", "purpose": "Crash, fence, cancel, retry and remember"},
+    {"run": "uv run python -m w10_durable_runtime sweep", "purpose": "Kill a worker at every possible point"},
+    {"run": "uv run python -m w10_durable_runtime sweep --receiver naive", "purpose": "Repeat it with a supplier that ignores keys", "exit_code": 1},
+    {"run": "uv run python -m w10_durable_runtime crash step_ran:4", "purpose": "Kill a worker at one point you choose"},
+    {"run": "uv run python -m w10_durable_runtime overhead --steps 200", "purpose": "Time checkpoints on your machine"}
+  ],
+  "optional_integrations": [
+    {"name": "LangGraph with a SQLite checkpointer", "cost": "Free locally", "privacy": "State stays on your machine unless you turn on hosted tracing"}
+  ],
+  "reading": ["w10-durable-execution", "w10-checkpoints-and-replay", "w10-idempotency", "w10-transactional-outbox", "w10-retries-leases-and-cancellation", "w10-checkpoint-vs-memory", "w10-langgraph-persistence", "w10-state-machines"]
+}

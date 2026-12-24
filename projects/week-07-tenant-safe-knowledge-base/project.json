@@ -1,0 +1,33 @@
+{
+  "id": "week-07-tenant-safe-knowledge-base",
+  "week": 7,
+  "order": 1,
+  "phase": "RAG & Knowledge",
+  "week_title": "Enterprise knowledge controls",
+  "title": "Build a knowledge base that can't leak across tenants",
+  "summary": "Search private documents through a boundary that forgotten filters can't bypass, push revocations and deletions to every copy, and catch hidden documents leaking through counts and scores.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w07_safe_knowledge",
+  "concepts": ["Tenant, user and agent authority", "Row-level access boundary", "ACL checks before ranking", "Outbox and tombstones", "Read-time staleness guard", "Retrieval provenance", "Side channels"],
+  "objectives": [
+    {"topic": "Tenant, user and agent authorization", "outcome": "Compute effective rights as an intersection, so no agent can lend a user more than they have", "evidence": "tests/test_safe_knowledge.py::test_authority_is_the_intersection_of_tenant_user_and_agent"},
+    {"topic": "Tenant-safe database access", "outcome": "Enforce the policy in the connection, so a query that forgets the filter is refused", "evidence": "tests/test_safe_knowledge.py::test_every_attack_is_refused_or_empty"},
+    {"topic": "Access control in RAG", "outcome": "Filter before ranking and show what counts and scores reveal when you don't", "evidence": "tests/test_safe_knowledge.py::test_scores_leak_hidden_documents_unless_statistics_are_scoped"},
+    {"topic": "Index refresh and deletion", "outcome": "Remove a document from the index and the cache, and prove that a late write can't restore it", "evidence": "tests/test_safe_knowledge.py::test_deletion_removes_every_copy_and_the_bytes"},
+    {"topic": "Freshness", "outcome": "Withhold results whose text or access changed after they were indexed", "evidence": "tests/test_safe_knowledge.py::test_narrowed_access_applies_before_the_index_catches_up"},
+    {"topic": "Retrieval provenance", "outcome": "Trace a passage to a version and character span, and check it against the source", "evidence": "tests/test_safe_knowledge.py::test_provenance_can_be_checked_and_goes_out_of_date"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w07_safe_knowledge demo", "purpose": "See access, attacks, revocation and deletion"},
+    {"run": "uv run python -m w07_safe_knowledge search \"travel approval\" --user bob", "purpose": "Search as any caller"},
+    {"run": "uv run python -m w07_safe_knowledge search \"travel approval\" --user bob --tenant brindle-bank", "purpose": "Repeat it as the Bob in the other tenant"},
+    {"run": "uv run python -m w07_safe_knowledge search \"transfers\" --user mallory", "purpose": "See an unknown user refused", "exit_code": 1},
+    {"run": "uv run python -m w07_safe_knowledge leak --foreign-docs 3", "purpose": "Infer hidden documents from counts and scores"},
+    {"run": "uv run python -m w07_safe_knowledge lag --changes 60 --batch 2", "purpose": "Search while the index falls behind"}
+  ],
+  "optional_integrations": [
+    {"name": "PostgreSQL row-level security", "cost": "Free locally", "privacy": "Data stays on your machine if you run the database there"}
+  ],
+  "reading": ["w07-access-control-in-rag", "w07-tenant-user-agent-authorization", "w07-tenant-safe-database-access", "w07-row-level-security", "w07-index-refresh-and-deletion", "w07-retrieval-provenance", "w07-tenant-isolation"]
+}

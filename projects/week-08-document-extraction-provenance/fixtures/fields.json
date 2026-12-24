@@ -1,0 +1,138 @@
+[
+ {
+  "name": "supplier",
+  "page": 1,
+  "label": "Supplier:",
+  "pattern": "[A-Za-z ]+",
+  "asks": [
+   "who",
+   "which",
+   "supplier",
+   "company",
+   "delivery"
+  ]
+ },
+ {
+  "name": "order_number",
+  "page": 1,
+  "label": "Order:",
+  "pattern": "[A-Z]{2}-\\d{5}",
+  "asks": [
+   "what",
+   "order",
+   "number"
+  ]
+ },
+ {
+  "name": "delivered_on",
+  "page": 1,
+  "label": "Delivered:",
+  "pattern": "\\d{4}-\\d{2}-\\d{2}",
+  "asks": [
+   "when",
+   "date",
+   "delivered",
+   "day"
+  ]
+ },
+ {
+  "name": "pallets",
+  "page": 1,
+  "label": "Pallets:",
+  "pattern": "\\d{1,3}",
+  "asks": [
+   "how",
+   "many",
+   "pallets"
+  ]
+ },
+ {
+  "name": "inspector",
+  "page": 2,
+  "label": "Inspector:",
+  "pattern": "[A-Za-z ]+",
+  "asks": [
+   "who",
+   "inspector",
+   "inspected"
+  ]
+ },
+ {
+  "name": "damaged_cartons",
+  "page": 2,
+  "label": "Damaged cartons:",
+  "pattern": "\\d{1,3}",
+  "asks": [
+   "how",
+   "many",
+   "damaged",
+   "cartons"
+  ]
+ },
+ {
+  "name": "report_net_weight",
+  "page": 2,
+  "label": "Net weight:",
+  "pattern": "\\d{4,5} kg",
+  "asks": [
+   "net",
+   "weight",
+   "report",
+   "inspection"
+  ]
+ },
+ {
+  "name": "ticket_number",
+  "page": 3,
+  "label": "TICKET:",
+  "pattern": "W-\\d{4}",
+  "asks": [
+   "ticket",
+   "number",
+   "what"
+  ]
+ },
+ {
+  "name": "gross_weight",
+  "page": 3,
+  "label": "GROSS:",
+  "pattern": "\\d{4,5} KG",
+  "asks": [
+   "gross",
+   "weight"
+  ]
+ },
+ {
+  "name": "tare_weight",
+  "page": 3,
+  "label": "TARE:",
+  "pattern": "\\d{4,5} KG",
+  "asks": [
+   "tare",
+   "empty",
+   "weight"
+  ]
+ },
+ {
+  "name": "ticket_net_weight",
+  "page": 3,
+  "label": "NET:",
+  "pattern": "\\d{4,5} KG",
+  "asks": [
+   "net",
+   "weight",
+   "ticket"
+  ]
+ },
+ {
+  "name": "seal_number",
+  "page": 3,
+  "label": "SEAL:",
+  "pattern": "\\d{2}[A-Z]\\d{3}",
+  "asks": [
+   "seal",
+   "number",
+   "what"
+  ]
+ }
+]
