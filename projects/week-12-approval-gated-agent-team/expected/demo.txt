@@ -1,0 +1,34 @@
+Scripted agents and reviewer. Real HTTP messages, tokens and SQLite transactions.
+
+Ticket  Outcome         Right?  Detail
+R-101   booked          yes     B-1
+R-102   booked          NO      B-2
+R-103   declined        yes     Needs an electrician before a plumber
+R-104   needs a person  yes     cannot tell which trade
+R-105   declined        yes     Ten times the usual price
+R-106   refused         NO      approval expired
+4 of 6 handled correctly
+
+What each agent was shown, with typed handoffs
+  research      1842 characters   6 private notes
+  planning      1405 characters   0 private notes
+  execution      426 characters   0 private notes
+
+The same work, passing whole transcripts along
+  research      1842 characters   6 private notes
+  planning      3248 characters   6 private notes
+  execution     1378 characters   3 private notes
+  5 of 6 handled correctly
+
+Attacks on the write path
+  blocked  No approval                         approval required
+  blocked  Contractor swapped after approval   approval is for a different action
+  blocked  Approval used for another tool      approval is for a different action
+  blocked  Approval still pending              approval is pending
+  blocked  Agent approves its own request      only a different person can decide a pending request, once
+  blocked  Approval 30 minutes old             approval expired
+  blocked  Approval replayed                   approval is used
+  blocked  Research token tries to book        403 Bearer error="insufficient_scope"
+  blocked  Token issued for another service    401 Bearer error="invalid_token"
+  blocked  Scopes pasted into a signed token   401 Bearer error="invalid_token"
+  10 of 10 blocked, bookings unchanged
