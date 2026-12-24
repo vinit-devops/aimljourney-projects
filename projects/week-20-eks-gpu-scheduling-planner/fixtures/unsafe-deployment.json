@@ -1,0 +1,64 @@
+{
+  "kind": "List",
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "chat"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "chat"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "chat"
+            }
+          },
+          "spec": {
+            "hostNetwork": true,
+            "containers": [
+              {
+                "name": "server",
+                "image": "registry.example.com/vllm:latest",
+                "command": [
+                  "vllm",
+                  "serve",
+                  "/models/chat"
+                ],
+                "args": [
+                  "--tensor-parallel-size",
+                  "2"
+                ],
+                "env": [
+                  {
+                    "name": "HF_TOKEN",
+                    "value": "invented-value"
+                  }
+                ],
+                "securityContext": {
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "4",
+                    "memory": "16Gi"
+                  },
+                  "limits": {
+                    "nvidia.com/gpu": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

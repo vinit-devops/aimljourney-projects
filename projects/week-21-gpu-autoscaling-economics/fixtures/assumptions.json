@@ -1,0 +1,24 @@
+{
+  "note": "Every number here is invented for planning practice. None is a quote or a benchmark.",
+  "replica": {
+    "tokens_in_flight": 24000,
+    "work_per_second": 600,
+    "fastest_request_per_second": 40,
+    "prompt_work_share": 0.1,
+    "cold_start_seconds": 240
+  },
+  "targets": {"wait_seconds": 10, "give_up_seconds": 30, "good_share": 0.95},
+  "prices": {
+    "gpu_hour_on_demand": 2.5,
+    "gpu_hour_spot": 1.0,
+    "managed_input_per_million": 0.6,
+    "managed_output_per_million": 2.4,
+    "managed_success_share": 0.995,
+    "monthly_operations": 6000
+  },
+  "traffic_levels": {
+    "low": {"requests_per_second": 0.1, "minimum_gpus": 1},
+    "medium": {"requests_per_second": 1.0, "minimum_gpus": 2},
+    "high": {"requests_per_second": 6.0, "minimum_gpus": 8}
+  }
+}

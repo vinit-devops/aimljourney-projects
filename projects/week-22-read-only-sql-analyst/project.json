@@ -1,0 +1,34 @@
+{
+  "id": "week-22-read-only-sql-analyst",
+  "week": 22,
+  "order": 1,
+  "phase": "Serving & Platform",
+  "week_title": "Structured-data agents and multimodal capabilities",
+  "title": "Let a model write SQL without trusting its SQL",
+  "summary": "Answer shop questions with generated SQL behind limits that SQLite enforces, attack them in 16 ways, require approval for private columns and score 24 questions.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w22_sql_analyst",
+  "concepts": ["Text-to-SQL", "Schema grounding", "Defense in depth", "Tenant isolation", "Human approval", "Execution accuracy", "Typed plugins"],
+  "objectives": [
+    {"topic": "Safe SQL execution", "outcome": "Enforce read-only access in the database, so that it holds when text checks are skipped", "evidence": "tests/test_sql_analyst.py::test_writes_are_refused_by_the_database_without_any_text_check"},
+    {"topic": "Tenant isolation", "outcome": "Give each tenant filtered views and prove that a query cannot impersonate them", "evidence": "tests/test_sql_analyst.py::test_a_cte_cannot_pose_as_the_trusted_view"},
+    {"topic": "Schema grounding", "outcome": "Measure how units, formats and allowed values in the prompt change accuracy", "evidence": "tests/test_sql_analyst.py::test_better_schema_descriptions_raise_accuracy_but_not_to_perfect"},
+    {"topic": "Evaluation", "outcome": "Compare query results instead of query text, on more than one database", "evidence": "tests/test_sql_analyst.py::test_second_database_exposes_a_lucky_match"},
+    {"topic": "Approvals", "outcome": "Bind a human approval to one statement, one person and one use", "evidence": "tests/test_sql_analyst.py::test_approval_is_for_one_statement_one_person_and_one_use"},
+    {"topic": "Typed plugins", "outcome": "Expose the analyst as a tool whose tenant the model cannot choose", "evidence": "tests/test_sql_analyst.py::test_plugin_takes_the_tenant_from_the_session_only"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w22_sql_analyst demo", "purpose": "Show tenants, attacks, approval and accuracy"},
+    {"run": "uv run python -m w22_sql_analyst ask \"How many customers are in each city?\" --tenant summit", "purpose": "Ask one benchmark question as a tenant"},
+    {"run": "uv run python -m w22_sql_analyst sql \"SELECT city, count(*) FROM customers GROUP BY city\"", "purpose": "Send your own SQL to the guard"},
+    {"run": "uv run python -m w22_sql_analyst sql \"SELECT email FROM customers\"", "purpose": "See a sensitive column held back, exit 1", "exit_code": 1},
+    {"run": "uv run python -m w22_sql_analyst attack", "purpose": "Run the attack list against the guard"},
+    {"run": "uv run python -m w22_sql_analyst benchmark --schema names", "purpose": "Score a prompt with less schema detail"},
+    {"run": "uv run python -m w22_sql_analyst plugins", "purpose": "Print the tool descriptions an agent would see"}
+  ],
+  "optional_integrations": [
+    {"name": "A real model as the generator", "cost": "Free for a local model, per token for a hosted one", "privacy": "The question and the schema go to the model. Query results do not, unless you add that step"}
+  ],
+  "reading": ["w22-text-to-sql", "w22-schema-grounding", "w22-safe-sql-execution", "w22-typed-plugins", "w22-sdk-developer-experience", "w22-layered-safety-controls"]
+}

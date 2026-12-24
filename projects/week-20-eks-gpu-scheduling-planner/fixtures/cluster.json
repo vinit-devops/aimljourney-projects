@@ -1,0 +1,61 @@
+[
+  {
+    "name": "cpu-a",
+    "zone": "a",
+    "cpu": 8,
+    "memory_gib": 32,
+    "gpus": 0,
+    "gpu_name": null,
+    "gpu_memory_gib": 0,
+    "devices": "plugin",
+    "taints": []
+  },
+  {
+    "name": "gpu-a",
+    "zone": "a",
+    "cpu": 46,
+    "memory_gib": 180,
+    "gpus": 4,
+    "gpu_name": "l4",
+    "gpu_memory_gib": 22,
+    "devices": "plugin",
+    "taints": [
+      {
+        "key": "nvidia.com/gpu",
+        "effect": "NoSchedule"
+      }
+    ]
+  },
+  {
+    "name": "gpu-b",
+    "zone": "b",
+    "cpu": 46,
+    "memory_gib": 180,
+    "gpus": 4,
+    "gpu_name": "l4",
+    "gpu_memory_gib": 22,
+    "devices": "plugin",
+    "taints": [
+      {
+        "key": "nvidia.com/gpu",
+        "effect": "NoSchedule"
+      }
+    ]
+  },
+  {
+    "name": "gpu-c",
+    "zone": "b",
+    "cpu": 7,
+    "memory_gib": 58,
+    "gpus": 1,
+    "gpu_name": "l40s",
+    "gpu_memory_gib": 44,
+    "devices": "dra",
+    "taints": [
+      {
+        "key": "nvidia.com/gpu",
+        "effect": "NoSchedule"
+      }
+    ]
+  }
+]

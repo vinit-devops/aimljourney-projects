@@ -1,0 +1,50 @@
+FAKE MODELS and example prices. The gateway, HTTP layer and SQLite ledger are real.
+
+no fault
+    200 from model (managed model), $0.000021
+    calls: managed 1, own 0
+1. managed path answers 503
+    200 from model (own model), $0.000014
+    calls: managed 1, own 1
+2. managed path accepts the call and says nothing
+    200 from model (own model), $0.000014
+    calls: managed 1, own 1
+3. managed path rejects the content
+    400 rejected: the provider refused this content
+    calls: managed 1, own 0
+4. connection lost after three words, client is streaming
+    200 stream: 3 pieces, then error
+    calls: managed 1, own 0
+5. the same loss, client waits for the full answer
+    200 from model (own model), $0.000021
+    calls: managed 1, own 1
+6. a third failure in a row opens the circuit
+    200 from model (own model), $0.000014
+    calls: managed 1, own 1
+   the next request does not call the managed path
+    200 from model (own model), $0.000014
+    calls: managed 0, own 1
+   31 seconds later, one request tests the managed path
+    200 from model (managed model), $0.000021
+    calls: managed 1, own 0
+7. both paths down
+    503 unavailable: no path could answer (managed: HTTP 503; self-hosted: HTTP 503)
+    calls: managed 1, own 1
+8. own path down for a tenant whose data must stay
+    503 unavailable: no path could answer (self-hosted: HTTP 503)
+    calls: managed 0, own 1
+9. client hangs up after two pieces
+    charged $0.000005 as an estimate
+    still held: 0
+
+Thirty requests at the same moment, budget for about nine
+  only check     30 accepted,  0 refused, spent $0.000636 of $0.000200: OVER BUDGET
+  reserve first   5 accepted, 25 refused, spent $0.000106 of $0.000200: within budget
+
+Cache and idempotency
+  northwind 200 from model (managed model), $0.000021
+  northwind 200 from cache (managed model), $0.000000
+  clinic    200 from model (own model), $0.000014
+  same key     200 from model (managed model), $0.000021
+  same key     200 from replay (managed model), $0.000000
+  changed body 422 key_reused: this key belongs to a different request

@@ -1,0 +1,54 @@
+OFFLINE PLAN: invented cluster and prices. Nothing here contacts Kubernetes or AWS.
+
+1. The same three pods, two ways of choosing a node
+ spread
+  embed-1 -> gpu-a
+  embed-2 -> gpu-b
+  reranker: 0/4 nodes are available: 2 Insufficient cpu, 2 Insufficient memory, 4 Insufficient nvidia.com/gpu
+ binpack
+  embed-1 -> gpu-a
+  embed-2 -> gpu-a
+  reranker -> gpu-b
+
+2. Why pods stay pending (each tried on the empty cluster)
+  forgot-toleration: 0/4 nodes are available: 1 Insufficient nvidia.com/gpu, 3 had untolerated taint nvidia.com/gpu
+  wrong-label: 0/4 nodes are available: 4 didn't match the node selector
+  chat-by-claim -> gpu-c
+  too-big-claim: 0/4 nodes are available: 3 no DRA driver publishes devices for the claim, 1 no device matches the claim's memory selector
+  memory-hog: 0/4 nodes are available: 4 Insufficient memory, 2 Insufficient nvidia.com/gpu
+
+3. A generated vLLM Deployment: 34 GiB per GPU, so l40s
+ auto + plugin: Deployment, PodDisruptionBudget
+  support-chat-1: 0/4 nodes are available: 4 didn't match the node selector
+  support-chat-2: 0/4 nodes are available: 4 didn't match the node selector
+  lint findings: 0
+  on new nodes
+  new-1: medium-l40s in zone a for support-chat-1
+  new-2: medium-l40s in zone b for support-chat-2
+  example price $4.40 per hour
+ auto + dra: DeviceClass, ResourceClaimTemplate, Deployment, PodDisruptionBudget
+  support-chat-1 -> gpu-c
+  support-chat-2: 0/4 nodes are available: 1 Insufficient cpu, 1 all matching devices are already allocated, 3 no DRA driver publishes devices for the claim
+  lint findings: 0
+  on new nodes
+  new-1: medium-l40s in zone a for support-chat-1
+  new-2: medium-l40s in zone b for support-chat-2
+  example price $4.40 per hour
+
+4. Lint of a careless Deployment
+  [security] chat: a Kubernetes API token is mounted, and a model server does not need one
+  [security] chat: hostNetwork shares the node's namespace with the pod
+  [operations] chat: has one replica, so every node update is an outage
+  [operations] chat: image registry.example.com/vllm:latest is not pinned by digest
+  [operations] chat: has no startup probe for a server that loads weights for minutes
+  [operations] chat: has no PodDisruptionBudget in this file
+  [security] chat/server: privileged gives the container the node's devices and kernel powers
+  [security] chat/server: may run as root
+  [security] chat/server: may gain more privileges than its parent process
+  [security] chat/server: can change its own files at run time
+  [security] chat/server: keeps Linux capabilities it does not need
+  [security] chat/server: has no seccomp profile, so every system call is allowed
+  [security] chat/server: HF_TOKEN is written into the manifest instead of a Secret
+  [gpu] chat/server: does not tolerate the nvidia.com/gpu taint, so tainted GPU nodes refuse it
+  [gpu] chat/server: vLLM expects 2 GPUs but the container gets 1
+  15 findings

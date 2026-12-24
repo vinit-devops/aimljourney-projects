@@ -1,0 +1,44 @@
+{
+  "note": "What each view offers the model. Base tables are never described.",
+  "views": {
+    "customers": {
+      "about": "one row per customer",
+      "columns": {
+        "id": "",
+        "name": "",
+        "city": "",
+        "segment": "values: 'business', 'private'",
+        "signed_up": "date as text, YYYY-MM-DD",
+        "email": "SENSITIVE, needs approval"
+      }
+    },
+    "orders": {
+      "about": "one row per order",
+      "columns": {
+        "id": "",
+        "customer_id": "customers.id",
+        "ordered_on": "date as text, YYYY-MM-DD",
+        "status": "values: 'paid', 'refunded', 'cancelled'",
+        "total_cents": "integer, in cents, includes shipping"
+      }
+    },
+    "order_items": {
+      "about": "one row per product in an order",
+      "columns": {
+        "id": "",
+        "order_id": "orders.id",
+        "product_id": "products.id",
+        "quantity": "",
+        "unit_cents": "integer, in cents"
+      }
+    },
+    "products": {
+      "about": "one row per product, shared by all tenants",
+      "columns": {
+        "id": "",
+        "name": "",
+        "category": "values: 'kitchen', 'garden', 'office'"
+      }
+    }
+  }
+}

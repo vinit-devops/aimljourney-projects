@@ -1,0 +1,33 @@
+{
+  "id": "week-20-llm-serving-simulator",
+  "week": 20,
+  "order": 1,
+  "phase": "Serving & Platform",
+  "week_title": "Inference architecture, serving and optimization",
+  "title": "See why a model server slows down under load",
+  "summary": "Simulate static and continuous batching over a paged KV cache, find where latency breaks, price each successful answer, then measure a real local stub server.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w20_serving_sim",
+  "concepts": ["Continuous batching", "Paged KV cache and preemption", "Chunked prefill", "TTFT, TPOT and tail latency", "Cost per successful request", "Concurrent benchmark clients"],
+  "objectives": [
+    {"topic": "Continuous batching", "outcome": "Explain why admitting work at every step beats fixed groups, and where it stops helping", "evidence": "tests/test_serving_sim.py::test_continuous_batching_beats_static_at_every_level"},
+    {"topic": "KV cache memory", "outcome": "Trace how a paged allocator grows, runs out and recovers by preempting the newest request", "evidence": "tests/test_serving_sim.py::test_preempted_requests_still_finish_with_every_token"},
+    {"topic": "Chunked prefill", "outcome": "Trade the wait for a first token against pauses in answers already running", "evidence": "tests/test_serving_sim.py::test_chunking_shortens_pauses_but_tiny_chunks_delay_first_tokens"},
+    {"topic": "Variance", "outcome": "Report a range over several seeds instead of one lucky run", "evidence": "tests/test_serving_sim.py::test_interval_is_wider_with_fewer_runs"},
+    {"topic": "Benchmark clients", "outcome": "Measure a streaming server concurrently without counting broken streams as fast answers", "evidence": "tests/test_serving_sim.py::test_truncated_stream_is_a_failure_not_a_fast_answer"},
+    {"topic": "Provider selection", "outcome": "Rule out options that break a hard requirement before comparing cost", "evidence": "tests/test_serving_sim.py::test_hard_requirement_beats_price"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w20_serving_sim demo", "purpose": "Run all five simulated comparisons"},
+    {"run": "uv run python -m w20_serving_sim load --clients 8,16,24,32", "purpose": "Find the load at which the targets break"},
+    {"run": "uv run python -m w20_serving_sim load --rate 4 --chunk 256 --blocks 2400", "purpose": "Try an open-loop arrival rate with your own chunk and memory size"},
+    {"run": "uv run python -m w20_serving_sim choose --volumes 100000,1000000 --data-must-stay", "purpose": "Price the options when data may not leave the account"},
+    {"run": "uv run python -m w20_serving_sim bench --clients 1,8,32", "purpose": "Measure a stub server over loopback, with real timings"},
+    {"run": "uv run python -m w20_serving_sim bench --clients 64 --server-limit 16", "purpose": "Overload the stub and count the refusals"}
+  ],
+  "optional_integrations": [
+    {"name": "A vLLM server you already run", "cost": "Free on your own GPU, otherwise the hourly price of a rented one", "privacy": "Prompts go to the machine that runs the server, so use invented ones"}
+  ],
+  "reading": ["w20-continuous-batching", "w20-paged-attention", "w20-vllm-serving", "w20-concurrent-benchmark-clients", "w20-serving-variance", "w20-gpu-economics", "w20-provider-selection"]
+}

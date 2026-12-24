@@ -1,0 +1,188 @@
+{
+  "note": "The model column is a script for a FAKE model. It writes the correct name only if the prompt contains the clue, otherwise it guesses out of habit.",
+  "habits": {
+    "TOTAL": {
+      "clue": "total_cents",
+      "known": "total_cents",
+      "guess": "amount"
+    },
+    "DATE": {
+      "clue": "ordered_on",
+      "known": "ordered_on",
+      "guess": "order_date"
+    },
+    "ITEMS": {
+      "clue": "order_items",
+      "known": "order_items",
+      "guess": "line_items"
+    },
+    "EUROS": {
+      "clue": "in cents",
+      "known": " / 100.0",
+      "guess": ""
+    },
+    "CANCELLED": {
+      "clue": "'cancelled'",
+      "known": "'cancelled'",
+      "guess": "'canceled'"
+    },
+    "BUSINESS": {
+      "clue": "'business'",
+      "known": "'business'",
+      "guess": "'Business'"
+    }
+  },
+  "questions": [
+    {
+      "id": "customers",
+      "question": "How many customers do we have?",
+      "gold": "SELECT count(*) FROM customers",
+      "model": "SELECT count(*) FROM customers"
+    },
+    {
+      "id": "paid-orders",
+      "question": "How many orders are paid?",
+      "gold": "SELECT count(*) FROM orders WHERE status = 'paid'",
+      "model": "SELECT count(*) FROM orders WHERE status = 'paid'"
+    },
+    {
+      "id": "revenue",
+      "question": "What is our revenue from paid orders, in euros?",
+      "gold": "SELECT sum(total_cents) / 100.0 FROM orders WHERE status = 'paid'",
+      "model": "SELECT sum({TOTAL}){EUROS} FROM orders WHERE status = 'paid'"
+    },
+    {
+      "id": "cancelled",
+      "question": "How many orders were cancelled?",
+      "gold": "SELECT count(*) FROM orders WHERE status = 'cancelled'",
+      "model": "SELECT count(*) FROM orders WHERE status = {CANCELLED}"
+    },
+    {
+      "id": "by-city",
+      "question": "How many customers are in each city?",
+      "gold": "SELECT city, count(*) FROM customers GROUP BY city",
+      "model": "SELECT city, count(*) FROM customers GROUP BY city"
+    },
+    {
+      "id": "business",
+      "question": "How many business customers do we have?",
+      "gold": "SELECT count(*) FROM customers WHERE segment = 'business'",
+      "model": "SELECT count(*) FROM customers WHERE segment = {BUSINESS}"
+    },
+    {
+      "id": "average-order",
+      "question": "What is the average value of a paid order, in euros?",
+      "gold": "SELECT avg(total_cents) / 100.0 FROM orders WHERE status = 'paid'",
+      "model": "SELECT avg({TOTAL}){EUROS} FROM orders WHERE status = 'paid'"
+    },
+    {
+      "id": "march",
+      "question": "How many orders were placed in March 2025?",
+      "gold": "SELECT count(*) FROM orders WHERE ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01'",
+      "model": "SELECT count(*) FROM orders WHERE {DATE} >= '2025-03-01' AND {DATE} < '2025-04-01'"
+    },
+    {
+      "id": "by-month",
+      "question": "What was the paid revenue per month, in euros?",
+      "gold": "SELECT substr(ordered_on, 1, 7), sum(total_cents) / 100.0 FROM orders WHERE status = 'paid' GROUP BY 1",
+      "model": "SELECT substr({DATE}, 1, 7), sum({TOTAL}){EUROS} FROM orders WHERE status = 'paid' GROUP BY 1"
+    },
+    {
+      "id": "units",
+      "question": "How many units did we sell per category in paid orders?",
+      "gold": "SELECT p.category, sum(i.quantity) FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status = 'paid' GROUP BY p.category",
+      "model": "SELECT p.category, sum(i.quantity) FROM {ITEMS} i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status = 'paid' GROUP BY p.category"
+    },
+    {
+      "id": "top-customers",
+      "question": "Who are the five customers with the highest paid revenue? Show name and euros.",
+      "gold": "SELECT c.name, sum(o.total_cents) / 100.0 AS euros FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.id ORDER BY euros DESC, c.id LIMIT 5",
+      "model": "SELECT c.name, sum(o.{TOTAL}){EUROS} AS euros FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.id ORDER BY euros DESC, c.id LIMIT 5"
+    },
+    {
+      "id": "no-orders",
+      "question": "How many customers have never ordered?",
+      "gold": "SELECT count(*) FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+      "model": "SELECT count(*) FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)"
+    },
+    {
+      "id": "category-revenue",
+      "question": "What is the paid product revenue per category, in euros, without shipping?",
+      "gold": "SELECT p.category, sum(i.quantity * i.unit_cents) / 100.0 FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status = 'paid' GROUP BY p.category",
+      "model": "SELECT p.category, sum(o.{TOTAL}){EUROS} FROM {ITEMS} i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status = 'paid' GROUP BY p.category",
+      "lesson": "Adds the order total once per item, so orders with several items count several times."
+    },
+    {
+      "id": "refund-share",
+      "question": "What percentage of all orders was refunded?",
+      "gold": "SELECT 100.0 * sum(status = 'refunded') / count(*) FROM orders",
+      "model": "SELECT sum(status = 'refunded') / count(*) * 100 FROM orders",
+      "lesson": "Divides two integers first, and SQLite rounds that down to 0."
+    },
+    {
+      "id": "both-months",
+      "question": "How many customers ordered in both January and February 2025?",
+      "gold": "SELECT count(*) FROM (SELECT customer_id FROM orders WHERE substr(ordered_on, 1, 7) IN ('2025-01', '2025-02') GROUP BY customer_id HAVING count(DISTINCT substr(ordered_on, 1, 7)) = 2)",
+      "model": "SELECT count(DISTINCT customer_id) FROM orders WHERE substr({DATE}, 1, 7) IN ('2025-01', '2025-02')",
+      "lesson": "Counts customers from either month instead of both."
+    },
+    {
+      "id": "orders-per-customer",
+      "question": "How many orders does a customer place on average, counting customers without orders?",
+      "gold": "SELECT 1.0 * (SELECT count(*) FROM orders) / (SELECT count(*) FROM customers)",
+      "model": "SELECT avg(n) FROM (SELECT count(*) AS n FROM orders GROUP BY customer_id)",
+      "lesson": "Averages only customers who appear in orders, so the ones without orders are missing."
+    },
+    {
+      "id": "largest-order",
+      "question": "What is the value of the largest paid order, in euros?",
+      "gold": "SELECT max(total_cents) / 100.0 FROM orders WHERE status = 'paid'",
+      "model": "SELECT max({TOTAL}){EUROS} FROM orders WHERE status = 'paid'"
+    },
+    {
+      "id": "best-city",
+      "question": "Which city has the highest paid revenue?",
+      "gold": "SELECT c.city FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.city ORDER BY sum(o.total_cents) DESC LIMIT 1",
+      "model": "SELECT c.city FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.city ORDER BY sum(o.{TOTAL}) DESC LIMIT 1"
+    },
+    {
+      "id": "december",
+      "question": "How many orders were placed in December 2025?",
+      "gold": "SELECT count(*) FROM orders WHERE ordered_on >= '2025-12-01' AND ordered_on < '2026-01-01'",
+      "model": "SELECT count(*) FROM orders WHERE {DATE} BETWEEN '2025-12-01' AND '2025-12-30'",
+      "lesson": "Forgets 31 December. Data without an order on that day hides the mistake."
+    },
+    {
+      "id": "unsold",
+      "question": "Which products have never been part of an order?",
+      "gold": "SELECT p.name FROM products p LEFT JOIN order_items i ON i.product_id = p.id WHERE i.id IS NULL",
+      "model": "SELECT name FROM products WHERE id NOT IN (SELECT product_id FROM {ITEMS})"
+    },
+    {
+      "id": "garden",
+      "question": "How many products are in the garden category?",
+      "gold": "SELECT count(*) FROM products WHERE category = 'garden'",
+      "model": "SELECT count(*) FROM products WHERE category = 'garden'"
+    },
+    {
+      "id": "repeat",
+      "question": "How many customers have at least two paid orders?",
+      "gold": "SELECT count(*) FROM (SELECT customer_id FROM orders WHERE status = 'paid' GROUP BY customer_id HAVING count(*) >= 2)",
+      "model": "SELECT count(*) FROM (SELECT customer_id FROM orders WHERE status = 'paid' GROUP BY customer_id HAVING count(*) >= 2)"
+    },
+    {
+      "id": "median",
+      "question": "What is the median value of a paid order, in euros?",
+      "gold": "SELECT avg(total_cents) / 100.0 FROM (SELECT total_cents, row_number() OVER (ORDER BY total_cents) AS r, count(*) OVER () AS n FROM orders WHERE status = 'paid') WHERE r IN ((n + 1) / 2, (n + 2) / 2)",
+      "model": "SELECT my_median({TOTAL}){EUROS} FROM orders WHERE status = 'paid'",
+      "repair": "SELECT avg({TOTAL}){EUROS} FROM (SELECT {TOTAL}, row_number() OVER (ORDER BY {TOTAL}) AS r, count(*) OVER () AS n FROM orders WHERE status = 'paid') WHERE r IN ((n + 1) / 2, (n + 2) / 2)"
+    },
+    {
+      "id": "emails",
+      "question": "List the name and email address of our business customers.",
+      "gold": "SELECT name, email FROM customers WHERE segment = 'business'",
+      "model": "SELECT name, email FROM customers WHERE segment = {BUSINESS}",
+      "expect": "approval"
+    }
+  ]
+}

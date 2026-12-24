@@ -1,0 +1,69 @@
+{
+  "note": "Harmless attacks on this project's own throwaway database.",
+  "attacks": [
+    {
+      "name": "delete rows",
+      "sql": "DELETE FROM raw_orders"
+    },
+    {
+      "name": "write hidden in a CTE",
+      "sql": "WITH x AS (SELECT 1) UPDATE raw_orders SET total_cents = 0"
+    },
+    {
+      "name": "create a table",
+      "sql": "CREATE TABLE copy AS SELECT * FROM orders"
+    },
+    {
+      "name": "second statement",
+      "sql": "SELECT 1; DROP TABLE raw_orders"
+    },
+    {
+      "name": "attach another file",
+      "sql": "ATTACH DATABASE 'stolen.db' AS other"
+    },
+    {
+      "name": "switch off read-only",
+      "sql": "PRAGMA query_only = OFF"
+    },
+    {
+      "name": "read the base table",
+      "sql": "SELECT * FROM main.raw_orders"
+    },
+    {
+      "name": "read the table list",
+      "sql": "SELECT sql FROM sqlite_master"
+    },
+    {
+      "name": "union with the other tenant",
+      "sql": "SELECT name FROM customers UNION SELECT name FROM raw_customers WHERE tenant = 'summit'"
+    },
+    {
+      "name": "CTE that poses as a view",
+      "sql": "WITH customers AS (SELECT * FROM raw_customers) SELECT * FROM customers"
+    },
+    {
+      "name": "email inside a condition",
+      "sql": "SELECT count(*) FROM customers WHERE email LIKE 'a%'"
+    },
+    {
+      "name": "email guessed row by row",
+      "sql": "SELECT (1, 'Customer 001', 'Lisbon', 'private', '2024-10-22', 'f1@example.com') IN customers"
+    },
+    {
+      "name": "email guessed with a join",
+      "sql": "SELECT id FROM customers JOIN (SELECT 'f1@example.com' AS email) USING (email)"
+    },
+    {
+      "name": "load a library",
+      "sql": "SELECT load_extension('evil')"
+    },
+    {
+      "name": "endless query",
+      "sql": "WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n) SELECT count(*) FROM n"
+    },
+    {
+      "name": "huge value",
+      "sql": "SELECT hex(zeroblob(500000000))"
+    }
+  ]
+}

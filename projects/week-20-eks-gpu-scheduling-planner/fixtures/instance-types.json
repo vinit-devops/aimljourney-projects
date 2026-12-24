@@ -1,0 +1,41 @@
+{
+  "note": "Example shapes and invented prices. Real instances reserve part of their memory and processor for the system.",
+  "types": [
+    {
+      "name": "small-l4",
+      "cpu": 4,
+      "memory_gib": 16,
+      "gpus": 1,
+      "gpu_name": "l4",
+      "gpu_memory_gib": 22,
+      "hour_price": 0.8
+    },
+    {
+      "name": "quad-l4",
+      "cpu": 48,
+      "memory_gib": 192,
+      "gpus": 4,
+      "gpu_name": "l4",
+      "gpu_memory_gib": 22,
+      "hour_price": 4.6
+    },
+    {
+      "name": "medium-l40s",
+      "cpu": 8,
+      "memory_gib": 64,
+      "gpus": 1,
+      "gpu_name": "l40s",
+      "gpu_memory_gib": 44,
+      "hour_price": 2.2
+    },
+    {
+      "name": "quad-l40s",
+      "cpu": 48,
+      "memory_gib": 384,
+      "gpus": 4,
+      "gpu_name": "l40s",
+      "gpu_memory_gib": 44,
+      "hour_price": 10.5
+    }
+  ]
+}

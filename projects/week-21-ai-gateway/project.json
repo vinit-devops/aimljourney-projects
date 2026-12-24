@@ -1,0 +1,31 @@
+{
+  "id": "week-21-ai-gateway",
+  "week": 21,
+  "order": 1,
+  "phase": "Serving & Platform",
+  "week_title": "AI gateway and enterprise platform design",
+  "title": "Build an AI gateway that keeps budgets and promises",
+  "summary": "Put one FastAPI door in front of two model paths, with fallback, circuit breakers, per-tenant limits, budget reservations, a private cache and nine injected failures.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w21_ai_gateway",
+  "concepts": ["AI gateway", "Fallback and circuit breakers", "Budget reservation and settlement", "Token buckets", "Idempotency", "Tenant-scoped caching", "Service catalog"],
+  "objectives": [
+    {"topic": "Fallback", "outcome": "Decide when a second path may answer, and why not after a client has seen output", "evidence": "tests/test_ai_gateway.py::test_no_fallback_after_the_client_has_seen_output"},
+    {"topic": "Circuit breakers", "outcome": "Stop calling a failing path and test it again with a single request", "evidence": "tests/test_ai_gateway.py::test_circuit_opens_skips_the_path_and_recovers_with_one_probe"},
+    {"topic": "Budgets", "outcome": "Reserve before the call and settle afterwards, so parallel requests cannot overspend", "evidence": "tests/test_ai_gateway.py::test_parallel_writers_never_reserve_more_than_the_budget"},
+    {"topic": "Caching and tenancy", "outcome": "Reuse answers without ever showing one tenant another tenant's text", "evidence": "tests/test_ai_gateway.py::test_cache_never_crosses_tenants"},
+    {"topic": "Idempotency", "outcome": "Make a repeated request safe, including when the first is still running", "evidence": "tests/test_ai_gateway.py::test_same_key_at_the_same_time_calls_the_model_once"},
+    {"topic": "Service catalog", "outcome": "Publish aliases, owners and limits without exposing providers", "evidence": "tests/test_ai_gateway.py::test_catalog_shows_allowed_services_without_provider_details"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w21_ai_gateway demo", "purpose": "Run the failures, the budget race and the cache checks"},
+    {"run": "uv run python -m w21_ai_gateway failures", "purpose": "Run only the nine failure injections"},
+    {"run": "uv run python -m w21_ai_gateway burst --requests 30 --budget 200000 --max-tokens 100", "purpose": "See how the output limit changes how many requests a budget admits"},
+    {"run": "uv run python -m w21_ai_gateway catalog --tenant clinic", "purpose": "Print the catalog as one tenant sees it"}
+  ],
+  "optional_integrations": [
+    {"name": "A model behind an OpenAI-compatible endpoint", "cost": "Free for a local model, per token for a hosted one", "privacy": "A local model keeps text on your machine, a hosted one receives every message you send"}
+  ],
+  "reading": ["w21-ai-gateway", "w21-fastapi-gateway-design", "w21-quotas-and-budgets", "w21-circuit-breakers", "w21-litellm-routing-and-failover", "w21-semantic-and-prompt-caching", "w21-ai-service-catalog"]
+}

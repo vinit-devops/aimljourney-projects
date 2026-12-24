@@ -1,0 +1,12 @@
+{
+  "note": "Synthetic mix: mostly short chat turns, with one document question in ten.",
+  "prompt_median": 250,
+  "prompt_sigma": 0.8,
+  "document_share": 0.1,
+  "document_tokens": [2000, 3500],
+  "output_median": 140,
+  "output_sigma": 0.7,
+  "max_prompt": 3500,
+  "max_output": 800,
+  "targets": {"ttft_s": 2.0, "tpot_ms": 50.0}
+}
