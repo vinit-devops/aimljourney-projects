@@ -1,0 +1,33 @@
+{
+  "id": "week-19-agent-observability-and-incidents",
+  "week": 19,
+  "phase": "AI Security & Ops",
+  "week_title": "Agent observability and AI reliability",
+  "title": "Trace an agent and explain its incidents",
+  "summary": "Follow one trace through async tasks, a real queue and worker processes, then detect, explain and fix four faults, one of which never raises an error.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w19_observability",
+  "concepts": ["Spans and traces", "Context propagation", "W3C Trace Context", "Outcome SLOs and burn rate", "Queue age", "Token cost attribution", "Incident timeline"],
+  "objectives": [
+    {"topic": "Context propagation", "outcome": "Carry a trace and a tenant through async tasks and a real process queue", "evidence": "tests/test_observability.py::test_trace_crosses_a_real_queue_into_other_processes"},
+    {"topic": "Safe telemetry", "outcome": "Remove personal data before a span leaves the process", "evidence": "tests/test_observability.py::test_sensitive_values_never_reach_the_exporter"},
+    {"topic": "Outcome SLOs", "outcome": "Notice a quality fault that produces no errors", "evidence": "tests/test_observability.py::test_bad_prompt_is_found_although_nothing_reports_an_error"},
+    {"topic": "Queue behaviour", "outcome": "Show how waiting grows long before the workers are full", "evidence": "tests/test_observability.py::test_waiting_explodes_before_the_workers_are_full"},
+    {"topic": "Token cost", "outcome": "Attribute cost by tenant and by run without losing any", "evidence": "tests/test_observability.py::test_costs_add_up_whichever_way_they_are_split"},
+    {"topic": "Incident response", "outcome": "Go from an alert to a cause, a fix and a recovery time", "evidence": "tests/test_observability.py::test_four_faults_are_detected_explained_and_recovered"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w19_observability demo", "purpose": "One trace across processes, then four incidents"},
+    {"run": "uv run python -m w19_observability trace --drop-headers", "purpose": "See a trace break when a message loses its context"},
+    {"run": "uv run python -m w19_observability queue --workers 5", "purpose": "Watch waiting time grow with load"},
+    {"run": "uv run python -m w19_observability incidents --burn 5", "purpose": "Use a stricter alert and measure the delay"},
+    {"run": "uv run python -m w19_observability incidents --burn 1 --seed 2", "purpose": "Use a nervous alert and count false alarms"},
+    {"run": "uv run python -m w19_observability incidents --no-response", "purpose": "See what happens when nobody acts"},
+    {"run": "uv run python -m w19_observability incidents --html .runs/dashboard.html", "purpose": "Write the static dashboard"}
+  ],
+  "optional_integrations": [
+    {"name": "OpenTelemetry SDK with a local collector or Jaeger", "cost": "Free when run on your machine", "privacy": "Spans stay local; a hosted backend receives every attribute you export"}
+  ],
+  "reading": ["w19-semantic-tracing", "w19-context-propagation-contextvars", "w19-distributed-python-workers", "w19-queue-behavior", "w19-outcome-slos", "w19-token-cost-attribution", "w19-ai-incident-response", "w19-production-feedback"]
+}
