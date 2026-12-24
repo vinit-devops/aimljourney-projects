@@ -1,0 +1,56 @@
+{
+  "aster": {
+    "tool_calls": {
+      "value": true,
+      "source": "docs/tools"
+    },
+    "strict_schema": {
+      "value": true,
+      "source": "docs/structured-output"
+    },
+    "streaming": {
+      "value": true,
+      "source": "docs/streaming"
+    },
+    "eu_region": {
+      "value": true,
+      "source": "contract, section 4"
+    }
+  },
+  "birch": {
+    "tool_calls": {
+      "value": true,
+      "source": "docs/tools"
+    },
+    "strict_schema": {
+      "value": true,
+      "source": "launch announcement"
+    },
+    "streaming": {
+      "value": true,
+      "source": "docs/streaming"
+    },
+    "eu_region": {
+      "value": null,
+      "source": "not documented"
+    }
+  },
+  "cedar": {
+    "tool_calls": {
+      "value": false,
+      "source": "docs/limits"
+    },
+    "strict_schema": {
+      "value": false,
+      "source": "docs/limits"
+    },
+    "streaming": {
+      "value": true,
+      "source": "docs/streaming"
+    },
+    "eu_region": {
+      "value": true,
+      "source": "self-hosted"
+    }
+  }
+}

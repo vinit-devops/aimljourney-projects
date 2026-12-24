@@ -1,0 +1,40 @@
+36 labelled tickets. Rule-based stand-ins, simulated time, example prices
+
+1. Capability claims, then a probe that tries to break the schema
+  aster  gaps on paper: none
+         probe: kept the schema
+  birch  gaps on paper: eu_region unverified (not documented)
+         probe: priority: Input should be 'low', 'normal' or 'high'
+  cedar  gaps on paper: strict_schema not supported
+         probe: order_id: Field required
+
+2. One stream, three wire formats, one result
+  aster  10 pieces  {"category": "other", "priority": "normal", "order_id": "PW1042"}
+  birch  10 pieces  {"category": "delivery", "priority": "normal", "order_id": "PW1042"}
+  cedar  10 pieces  {"category": "delivery", "priority": "low", "order_id": "PW1042"}
+
+3. Scores
+          correct  plain  tricky  rejected  repaired  no answer  median    p95  USD per 1,000
+aster       29/36   100%     61%         0         0          0   2.01s  2.58s          0.635
+birch       22/36    94%     28%         3         3          1   1.08s  1.69s          0.181
+cedar        9/36    39%     11%        17         8         10   0.73s  1.18s          0.028
+router      28/36    94%     61%         0         0          0   1.86s  3.12s          0.552
+
+4. Paired differences with 95% bootstrap intervals
+birch minus aster    correct -19% [-33%, -6%]   seconds -0.82 [-1.03, -0.60]   USD/1,000 -0.45
+cedar minus aster    correct -56% [-75%, -36%]   seconds -1.08 [-1.28, -0.87]   USD/1,000 -0.61
+router minus aster   correct -3% [-8%, +0%] unclear   seconds -0.03 [-0.27, +0.19]   USD/1,000 -0.08
+router minus birch   correct +17% [+0%, +33%] unclear   seconds +0.79 [+0.49, +1.08]   USD/1,000 +0.37
+
+5. What went wrong
+  aster T20  category: damage (expected delivery)
+  aster T22  category: other (expected damage); priority: normal (expected high)
+  aster T26  category: delivery (expected other)
+  aster T27  category: other (expected damage)
+  birch T11  priority: normal (expected high)
+  birch T20  category: damage (expected delivery)
+  birch T21  category: billing (expected account)
+  birch T22  category: delivery (expected damage); priority: normal (expected high)
+  cedar T05  invalid_output after 2 calls
+  cedar T07  invalid_output after 2 calls
+  cedar T12  invalid_output after 2 calls
