@@ -36,6 +36,177 @@
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-01-architecture-decision-kit/w01_decision_kit"
     },
     {
+      "id": "week-02-token-economics-lab",
+      "week": 2,
+      "order": 1,
+      "phase": "Foundation",
+      "week_title": "LLM internals and token economics",
+      "title": "Find out where the tokens, seconds and money go",
+      "summary": "Train a small tokenizer, prove what a KV cache saves, price six requests, then build a streaming client that never leaks a task when a reply stalls or a user leaves.",
+      "difficulty": "intermediate",
+      "hours": [
+        6,
+        8
+      ],
+      "concepts": [
+        "Tokenization",
+        "Attention and the KV cache",
+        "Temperature and top-p",
+        "Token cost and TTFT",
+        "Async cancellation",
+        "Backpressure"
+      ],
+      "reading": [
+        "w02-tokenization",
+        "w02-how-transformers-work",
+        "w02-kv-cache-and-ttft",
+        "w02-sampling-temperature-top-p",
+        "w02-token-economics",
+        "w02-async-python-model-client",
+        "w02-asyncio-task-cancellation",
+        "w02-async-backpressure"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-02-token-economics-lab/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-02-token-economics-lab/w02_token_lab"
+    },
+    {
+      "id": "week-03-model-comparison-harness",
+      "week": 3,
+      "order": 1,
+      "phase": "Foundation",
+      "week_title": "Model APIs, structured outputs and model evaluation",
+      "title": "Compare models on your own cases before you pick one",
+      "summary": "Put three model services with different wire formats behind one interface, reject bad output, repair it once, and compare quality, speed and cost on the same 36 support tickets.",
+      "difficulty": "intermediate",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Provider interfaces",
+        "Structured outputs",
+        "Capability matrix",
+        "Error taxonomy",
+        "Paired evaluation",
+        "Model routing"
+      ],
+      "reading": [
+        "w03-provider-capability-matrix",
+        "w03-structured-outputs",
+        "w03-error-taxonomy",
+        "w03-paired-quality-latency-trials",
+        "w03-model-routing",
+        "w03-python-protocols-and-generics",
+        "w03-function-calling",
+        "w03-streaming-responses"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-03-model-comparison-harness/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-03-model-comparison-harness/w03_model_harness"
+    },
+    {
+      "id": "week-04-open-weight-model-workbench",
+      "week": 4,
+      "order": 1,
+      "phase": "Foundation",
+      "week_title": "Open-weight models and fine-tuning choice",
+      "title": "Shrink, adapt and verify an open-weight model",
+      "summary": "Train a small text classifier, quantize it down to 2 bits, adapt it with LoRA, refuse tampered checkpoints, and find out when a lookup beats fine-tuning.",
+      "difficulty": "intermediate",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Quantization",
+        "LoRA adapters",
+        "Checkpoint provenance",
+        "Fine-tuning versus retrieval",
+        "Profiling",
+        "Command line packaging"
+      ],
+      "reading": [
+        "w04-quantization",
+        "w04-lora-and-peft",
+        "w04-model-checkpoint-provenance",
+        "w04-rag-vs-fine-tuning",
+        "w04-open-weight-models",
+        "w04-python-profiling-baseline",
+        "w04-python-packaging-and-cli"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-04-open-weight-model-workbench/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-04-open-weight-model-workbench/w04_open_weights"
+    },
+    {
+      "id": "week-05-tenant-document-search",
+      "week": 5,
+      "order": 1,
+      "phase": "RAG & Knowledge",
+      "week_title": "Vector retrieval and ingestion",
+      "title": "Build document search that survives a crash",
+      "summary": "Ingest 312 documents for three tenants into SQLite, kill the process halfway through a write, migrate the schema both ways, and compare a graph index with exact vector search.",
+      "difficulty": "intermediate",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "Typed ingestion",
+        "Async transactions",
+        "Chunking",
+        "Vector search",
+        "HNSW graph index",
+        "Metadata filters",
+        "Schema migration"
+      ],
+      "reading": [
+        "w05-typed-ingestion-service",
+        "w05-sqlalchemy-async-transactions",
+        "w05-chunking-strategies",
+        "w05-vector-search-basics",
+        "w05-hnsw-index",
+        "w05-retrieval-metadata-and-filters",
+        "w05-ingestion-contracts-and-validation",
+        "w05-pgvector-vs-qdrant"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-05-tenant-document-search/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-05-tenant-document-search/w05_doc_search"
+    },
+    {
+      "id": "week-06-hybrid-search-benchmark",
+      "week": 6,
+      "order": 1,
+      "phase": "RAG & Knowledge",
+      "week_title": "Hybrid retrieval and reranking",
+      "title": "Prove whether hybrid search helps your queries",
+      "summary": "Build BM25, learned vectors, rank fusion and a reranker, then run 36 labelled queries through each and find the ones that combining them makes worse.",
+      "difficulty": "intermediate",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "BM25",
+        "Hybrid search and rank fusion",
+        "Reranking",
+        "Contextual chunks",
+        "Context packing",
+        "Rate limiting",
+        "Paired comparison"
+      ],
+      "reading": [
+        "w06-bm25-keyword-search",
+        "w06-hybrid-search-and-rrf",
+        "w06-reranking",
+        "w06-contextual-retrieval",
+        "w06-context-packing",
+        "w06-comparing-retrieval-changes",
+        "w06-rate-limiting",
+        "w06-bounded-concurrency-semaphores"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-06-hybrid-search-benchmark/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-06-hybrid-search-benchmark/w06_hybrid_search"
+    },
+    {
       "id": "week-11-context-and-memory-lab",
       "week": 11,
       "order": 1,

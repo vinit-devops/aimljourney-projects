@@ -35,6 +35,11 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | Week | Project | Level | Hours |
 | --- | --- | --- | --- |
 | 1 | [Choose an AI architecture you can defend](projects/week-01-architecture-decision-kit/README.md)<br>AI architecture and requirements | beginner | 4 to 6 |
+| 2 | [Find out where the tokens, seconds and money go](projects/week-02-token-economics-lab/README.md)<br>LLM internals and token economics | intermediate | 6 to 8 |
+| 3 | [Compare models on your own cases before you pick one](projects/week-03-model-comparison-harness/README.md)<br>Model APIs, structured outputs and model evaluation | intermediate | 6 to 9 |
+| 4 | [Shrink, adapt and verify an open-weight model](projects/week-04-open-weight-model-workbench/README.md)<br>Open-weight models and fine-tuning choice | intermediate | 6 to 9 |
+| 5 | [Build document search that survives a crash](projects/week-05-tenant-document-search/README.md)<br>Vector retrieval and ingestion | intermediate | 7 to 10 |
+| 6 | [Prove whether hybrid search helps your queries](projects/week-06-hybrid-search-benchmark/README.md)<br>Hybrid retrieval and reranking | intermediate | 7 to 10 |
 | 11 | [Give an assistant the right past, not all of it](projects/week-11-context-and-memory-lab/README.md)<br>Context engineering and advanced memory | advanced | 6 to 9 |
 | 12 | [Run an agent team that can't approve itself](projects/week-12-approval-gated-agent-team/README.md)<br>Multi-agent planning and MCP | advanced | 7 to 10 |
 | 13 | [Package a skill once and share it across agents](projects/week-13-portable-skills-and-a2a/README.md)<br>Agent skills and protocol interoperability | intermediate | 5 to 8 |

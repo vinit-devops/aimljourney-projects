@@ -11,6 +11,11 @@
   "extraPaths": [
     "tools",
     "projects/week-01-architecture-decision-kit",
+    "projects/week-02-token-economics-lab",
+    "projects/week-03-model-comparison-harness",
+    "projects/week-04-open-weight-model-workbench",
+    "projects/week-05-tenant-document-search",
+    "projects/week-06-hybrid-search-benchmark",
     "projects/week-11-context-and-memory-lab",
     "projects/week-12-approval-gated-agent-team",
     "projects/week-13-portable-skills-and-a2a",

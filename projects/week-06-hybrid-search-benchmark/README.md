@@ -173,7 +173,7 @@ Swap `Embedder` for a trained embedding model, or the linear reranker for a cros
 
 - [Reciprocal Rank Fusion](https://dl.acm.org/doi/10.1145/1571941.1572114) by Cormack, Clarke and Büttcher, the paper that introduced the method
 - [Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval), which describes adding generated context to chunks
-- [Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/) for BM25, evaluation and latent semantic indexing
+- [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) and [latent semantic analysis](https://en.wikipedia.org/wiki/Latent_semantic_analysis), short introductions to the two retrieval methods
 - [Sentence Transformers: retrieve and re-rank](https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 - [Python synchronization primitives](https://docs.python.org/3/library/asyncio-sync.html) for `asyncio.Semaphore`
 - AIMLJourney: [hybrid search and rank fusion](https://aimljourney.com/read/w06-hybrid-search-and-rrf) and [comparing retrieval changes](https://aimljourney.com/read/w06-comparing-retrieval-changes)

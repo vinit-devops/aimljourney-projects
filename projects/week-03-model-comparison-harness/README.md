@@ -39,7 +39,7 @@ flowchart LR
   matrix[capabilities.json] --> gates[capabilities.py<br>gates and probes]
 ```
 
-**What's simulated:** Aster, Birch and Cedar are invented. Behind each is a set of keyword rules that reads the ticket and never sees the label, so it makes understandable mistakes. Aster's rules always produce valid output, which stands in for a service that enforces a schema while writing. Latency and token counts are generated and prices are examples. The adapters, validation, retries and statistics are real.
+**What's simulated:** Aster, Birch and Cedar are invented. Behind each is a set of keyword rules that reads the ticket and never sees the label, so it makes understandable mistakes. The same person wrote the rules and the tickets, so read the scores as practice data for the method, not as evidence about any model. Aster's rules always produce valid output, which stands in for a service that enforces a schema while writing. Latency and token counts are generated and prices are examples. The adapters, validation, retries and statistics are real.
 
 ## Design decisions and trade-offs
 
