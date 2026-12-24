@@ -1,0 +1,38 @@
+1. Ingestion
+  312 documents, first run: {'stored': 312}, second run: {'unchanged': 312}
+  same text, different case   duplicate  same text as parental-leave-aberdeen
+  one line added to a copy    stored     4 chunks
+  same text, other tenant     stored     4 chunks
+  year is missing             rejected   year: Field required
+  source changed              updated    4 chunks
+
+2. A failure halfway through a write
+  new document  failed at chunk 3 of 4 (disk full); documents and chunks unchanged
+  replacement   failed at chunk 3 of 4 (disk full); documents and chunks unchanged
+
+3. A schema migration, back and forward
+  version 2: vectors stored as blob, 1,286,144 bytes
+  migrated 2 to 1: vectors stored as text, 2,877,663 bytes
+  migrated 1 to 2: vectors stored as blob, 1,286,144 bytes
+  every chunk identical after going back and forth: yes
+
+4. Chunking: share of 24 questions answered inside the top 5 chunks
+                chunks  direct questions  paraphrases
+  fixed          1,248               92%          17%
+  sentences      1,242               96%          12%
+  sections       1,248               96%          12%
+
+5. Exact search against a navigable graph
+  1,256 chunks, 514 distinct vectors, 48 queries
+  top 10                                      recall  comparisons
+  exact, distinct vectors                     100.0%          514
+  graph, width 10                              82.3%           82
+  graph, width 20                              92.5%          126
+  graph, width 40                              98.1%          192
+  graph, width 80                              99.2%          294
+  graph, width 80, only nearest links          54.2%          155
+  graph, width 80, copies left in              64.4%          171
+
+6. Where the filter goes: one tenant, security documents, 2024 or later
+  search everyone, then filter: 0 of 10 results left
+  filter in SQL, then search:   10 of 10 results

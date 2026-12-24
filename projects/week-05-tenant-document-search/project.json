@@ -1,0 +1,33 @@
+{
+  "id": "week-05-tenant-document-search",
+  "week": 5,
+  "order": 1,
+  "phase": "RAG & Knowledge",
+  "week_title": "Vector retrieval and ingestion",
+  "title": "Build document search that survives a crash",
+  "summary": "Ingest 312 documents for three tenants into SQLite, kill the process halfway through a write, migrate the schema both ways, and compare a graph index with exact vector search.",
+  "difficulty": "intermediate",
+  "hours": [7, 10],
+  "package": "w05_doc_search",
+  "concepts": ["Typed ingestion", "Async transactions", "Chunking", "Vector search", "HNSW graph index", "Metadata filters", "Schema migration"],
+  "objectives": [
+    {"topic": "Async transactions", "outcome": "Store a document completely or not at all, even when the process dies", "evidence": "tests/test_doc_search.py::test_killed_process_leaves_no_half_document"},
+    {"topic": "Typed ingestion", "outcome": "Classify a repeated, changed, copied or invalid document correctly", "evidence": "tests/test_doc_search.py::test_second_ingest_is_classified"},
+    {"topic": "Schema migration", "outcome": "Change how vectors are stored and change it back without losing a bit", "evidence": "tests/test_doc_search.py::test_migration_goes_back_and_forward_without_losing_a_bit"},
+    {"topic": "Chunking and vector search", "outcome": "Measure chunking on labelled questions and see what hashed vectors cannot find", "evidence": "tests/test_doc_search.py::test_direct_questions_work_and_paraphrases_mostly_fail"},
+    {"topic": "Metadata filters", "outcome": "Filter by tenant and metadata before ranking", "evidence": "tests/test_doc_search.py::test_metadata_filters_are_applied_before_ranking"},
+    {"topic": "HNSW index", "outcome": "Trade recall for fewer comparisons and diagnose a graph that lost its connections", "evidence": "tests/test_doc_search.py::test_copies_and_nearest_only_links_break_the_graph"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w05_doc_search demo", "purpose": "Run all six parts"},
+    {"run": "uv run python -m w05_doc_search search \"report a stolen laptop in Ghent\" --tenant birchwood", "purpose": "Search one tenant's documents"},
+    {"run": "uv run python -m w05_doc_search recall --widths 10,20,40,80,160", "purpose": "Trade recall for work in the graph index"},
+    {"run": "uv run python -m w05_doc_search crash", "purpose": "Kill a process in the middle of a write, then reopen the database"},
+    {"run": "uv run python -m w05_doc_search timing --widths 10,40", "purpose": "Measure real times on your machine"}
+  ],
+  "optional_integrations": [
+    {"name": "PostgreSQL with pgvector in a local container", "cost": "Free to run locally. A managed database charges by the hour even when idle", "privacy": "Documents stay on your machine when the container is local"},
+    {"name": "A trained embedding model", "cost": "Free if you run it locally. Hosted models charge per token of every document you index", "privacy": "A hosted model receives the full text of every chunk and every query"}
+  ],
+  "reading": ["w05-typed-ingestion-service", "w05-sqlalchemy-async-transactions", "w05-chunking-strategies", "w05-vector-search-basics", "w05-hnsw-index", "w05-retrieval-metadata-and-filters", "w05-ingestion-contracts-and-validation", "w05-pgvector-vs-qdrant"]
+}

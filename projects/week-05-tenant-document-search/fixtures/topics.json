@@ -1,0 +1,112 @@
+{
+  "tenants": [
+    "acorn",
+    "birchwood",
+    "cobalt"
+  ],
+  "sites": [
+    "Aberdeen",
+    "Bergen",
+    "Cork",
+    "Dresden",
+    "Eindhoven",
+    "Florence",
+    "Ghent",
+    "Helsinki",
+    "Innsbruck",
+    "Krakow",
+    "Lyon",
+    "Malmo",
+    "Naples"
+  ],
+  "topics": [
+    {
+      "id": "parental-leave",
+      "title": "Parental leave",
+      "department": "people",
+      "answer": "{n} weeks of paid leave",
+      "rule": "Employees may take {n} weeks of paid leave after a birth or adoption.",
+      "process": "Apply through the people portal eight weeks before the start date.",
+      "detail": "Part-time staff receive the same number of weeks at their usual pay.",
+      "question": "How many weeks of paid leave after a birth in {site}?",
+      "paraphrase": "I am having a baby, how long can I be off work in {site}?"
+    },
+    {
+      "id": "travel-meals",
+      "title": "Travel meals",
+      "department": "finance",
+      "answer": "{n} euros per day",
+      "rule": "Meals on a work trip are repaid up to {n} euros per day with a receipt.",
+      "process": "Upload receipts to the expense tool within thirty days of the trip.",
+      "detail": "Alcohol is never repaid, and a meal paid by a supplier must be declared.",
+      "question": "What is the daily limit for meals on a work trip from {site}?",
+      "paraphrase": "How much can I spend on food while away for {site}?"
+    },
+    {
+      "id": "laptop-loss",
+      "title": "Lost laptops",
+      "department": "security",
+      "answer": "within {n} hours",
+      "rule": "Report a lost or stolen laptop to the security desk within {n} hours.",
+      "process": "Call the security desk first, then open a ticket with the serial number.",
+      "detail": "The disk is encrypted, and the desk will lock the device remotely.",
+      "question": "How quickly must I report a stolen laptop in {site}?",
+      "paraphrase": "My computer was taken on the train, what is the deadline to tell {site}?"
+    },
+    {
+      "id": "visitor-badges",
+      "title": "Visitor badges",
+      "department": "security",
+      "answer": "{n} visitors",
+      "rule": "Each host may bring at most {n} visitors a day into the building.",
+      "process": "Register visitors the day before and meet them at reception.",
+      "detail": "Visitors wear a red badge and stay with their host at all times.",
+      "question": "How many visitors may a host bring to {site} each day?",
+      "paraphrase": "Can I show a group of guests around {site}?"
+    },
+    {
+      "id": "meeting-rooms",
+      "title": "Meeting rooms",
+      "department": "facilities",
+      "answer": "{n} minutes late",
+      "rule": "A room is released when nobody has checked in {n} minutes late or more.",
+      "process": "Book rooms in the calendar and check in on the screen by the door.",
+      "detail": "Large rooms need approval from facilities when booked for a whole day.",
+      "question": "When is a booked room released in {site} if nobody checks in?",
+      "paraphrase": "We were stuck in traffic and lost our booking in {site}, why?"
+    },
+    {
+      "id": "training-budget",
+      "title": "Training budget",
+      "department": "people",
+      "answer": "{n} hundred euros",
+      "rule": "Every employee has {n} hundred euros a year for courses and books.",
+      "process": "Ask your manager for approval before paying for a course.",
+      "detail": "Unused money does not carry over to the next year.",
+      "question": "How much is the yearly budget for courses in {site}?",
+      "paraphrase": "Will {site} pay for my certificate?"
+    },
+    {
+      "id": "home-office",
+      "title": "Home office",
+      "department": "facilities",
+      "answer": "{n} days a week",
+      "rule": "Teams may work from home up to {n} days a week.",
+      "process": "Agree the days with your manager and record them in the calendar.",
+      "detail": "A chair and a screen can be borrowed for as long as you work here.",
+      "question": "How many days a week can teams work from home in {site}?",
+      "paraphrase": "Is remote working allowed at {site}?"
+    },
+    {
+      "id": "invoice-approval",
+      "title": "Invoice approval",
+      "department": "finance",
+      "answer": "{n} thousand euros",
+      "rule": "A manager can approve an invoice of up to {n} thousand euros.",
+      "process": "Attach the purchase order, then send the invoice to accounts payable.",
+      "detail": "Larger invoices need a second approval from the finance director.",
+      "question": "Up to what amount can a manager approve an invoice in {site}?",
+      "paraphrase": "Who signs off a big supplier bill in {site}?"
+    }
+  ]
+}
