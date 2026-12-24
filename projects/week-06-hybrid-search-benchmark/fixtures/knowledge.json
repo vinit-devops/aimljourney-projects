@@ -1,0 +1,236 @@
+{
+ "products": {
+  "atlas-100": {
+   "name": "Atlas 100",
+   "prefix": "A1",
+   "number": 10
+  },
+  "atlas-200": {
+   "name": "Atlas 200",
+   "prefix": "A2",
+   "number": 15
+  },
+  "breeze": {
+   "name": "Breeze",
+   "prefix": "BZ",
+   "number": 5
+  },
+  "cirrus": {
+   "name": "Cirrus",
+   "prefix": "CR",
+   "number": 20
+  }
+ },
+ "problems": [
+  {
+   "id": "restart-loop",
+   "title": "Restart loop",
+   "code": "4010",
+   "symptom": "The unit restarts every few minutes and the status light turns amber. Error {code} appears in the event log.",
+   "fix": "Install the latest firmware. If the cycle continues, hold the power button for {n} seconds and replace the power supply.",
+   "note": "A restart during a storm is usually a dip in mains voltage and needs no repair."
+  },
+  {
+   "id": "overheating",
+   "title": "Overheating",
+   "code": "4022",
+   "symptom": "The case reaches a high temperature and the unit lowers its speed. The log shows {code}.",
+   "fix": "Clear the vents and leave {n} centimetres of space on every side. Do not stack units.",
+   "note": "Temperatures up to forty degrees are normal in summer."
+  },
+  {
+   "id": "no-wireless",
+   "title": "No wireless signal",
+   "code": "5101",
+   "symptom": "Phones and laptops cannot see the wireless network. The log shows {code} after the radio stops.",
+   "fix": "Switch the radio off for {n} seconds and on again, then choose a fixed channel.",
+   "note": "Thick walls and microwave ovens weaken wireless coverage."
+  },
+  {
+   "id": "slow-speed",
+   "title": "Slow throughput",
+   "code": "5230",
+   "symptom": "Downloads run far below the contracted throughput. {code} is logged when the queue is full.",
+   "fix": "Turn off traffic inspection and test again with a cable for {n} minutes.",
+   "note": "Throughput over wireless is always lower than over a cable."
+  },
+  {
+   "id": "lost-password",
+   "title": "Lost administrator password",
+   "code": "6001",
+   "symptom": "The administrator password is rejected. After five attempts the account is locked with {code}.",
+   "fix": "Press the recessed reset pin for {n} seconds to restore the factory password. All settings are erased.",
+   "note": "Export the settings every month so a reset costs less time."
+  },
+  {
+   "id": "update-failed",
+   "title": "Failed firmware update",
+   "code": "6120",
+   "symptom": "The firmware update stops before it completes and the old version stays active. The log shows {code}.",
+   "fix": "Free {n} megabytes of storage, then upload the firmware file again over a cable.",
+   "note": "Never remove power during a firmware update."
+  },
+  {
+   "id": "dead-port",
+   "title": "Dead network port",
+   "code": "5310",
+   "symptom": "One network port shows no link light although the cable is good. The log shows {code}.",
+   "fix": "Disable energy saving on the port and wait {n} seconds. A port damaged by a surge must be repaired.",
+   "note": "Ports next to each other share one controller."
+  },
+  {
+   "id": "tunnel-drops",
+   "title": "Dropped tunnel",
+   "code": "7004",
+   "symptom": "The encrypted tunnel to the head office closes several times a day with {code}.",
+   "fix": "Set the keepalive interval to {n} seconds on both ends and use the same key lifetime.",
+   "note": "A tunnel also closes when the public address changes."
+  },
+  {
+   "id": "dns-errors",
+   "title": "Name lookup failure",
+   "code": "7150",
+   "symptom": "Web pages do not open by name although addresses respond. The log shows {code}.",
+   "fix": "Set two name servers and clear the lookup cache. New entries can take {n} minutes to appear.",
+   "note": "Some content filters block name lookup on purpose."
+  },
+  {
+   "id": "guest-access",
+   "title": "Guest network separation",
+   "code": "8040",
+   "symptom": "Visitors on the guest network can reach office printers. An audit reports {code}.",
+   "fix": "Enable client isolation on the guest network and set a session limit of {n} hours.",
+   "note": "Guest traffic is counted against the same contract."
+  },
+  {
+   "id": "clock-drift",
+   "title": "Clock drift",
+   "code": "8111",
+   "symptom": "Log entries carry the wrong time and certificates look expired. The log shows {code}.",
+   "fix": "Set a time server and allow {n} minutes for the clock to synchronise.",
+   "note": "The clock battery lasts about eight years."
+  },
+  {
+   "id": "fan-noise",
+   "title": "Loud fan",
+   "code": "4035",
+   "symptom": "The fan runs at full speed and makes a grinding noise. The log shows {code}.",
+   "fix": "Remove dust from the fan and replace it when the noise lasts longer than {n} minutes.",
+   "note": "A short burst at start-up is a normal self-test."
+  }
+ ],
+ "tickets": [
+  {
+   "customer": "the box keeps rebooting on its own",
+   "agent": "the unit restarts every few minutes, restart loop"
+  },
+  {
+   "customer": "my router reboots again and again",
+   "agent": "restarts, install firmware, restart loop"
+  },
+  {
+   "customer": "rebooting all night, amber light",
+   "agent": "the unit restarts, replace the power supply"
+  },
+  {
+   "customer": "it is burning hot to the touch",
+   "agent": "high temperature, overheating, clear the vents"
+  },
+  {
+   "customer": "the device is too hot and gets sluggish",
+   "agent": "temperature, overheating, lowers its speed"
+  },
+  {
+   "customer": "wifi has vanished from my phone",
+   "agent": "cannot see the wireless network, radio"
+  },
+  {
+   "customer": "no wifi anywhere in the office",
+   "agent": "no wireless signal, switch the radio off and on"
+  },
+  {
+   "customer": "the wifi disappeared after lunch",
+   "agent": "wireless network, radio, fixed channel"
+  },
+  {
+   "customer": "internet is sluggish, videos buffer",
+   "agent": "slow throughput, downloads, queue"
+  },
+  {
+   "customer": "downloads crawl, everything is sluggish",
+   "agent": "throughput far below contract, traffic inspection"
+  },
+  {
+   "customer": "buffering all day long",
+   "agent": "slow throughput, test with a cable"
+  },
+  {
+   "customer": "i am locked out and forgot the login",
+   "agent": "administrator password is rejected, reset pin"
+  },
+  {
+   "customer": "nobody knows the login any more",
+   "agent": "lost administrator password, factory password"
+  },
+  {
+   "customer": "forgot the admin login",
+   "agent": "administrator password, account is locked"
+  },
+  {
+   "customer": "the upgrade got stuck half way",
+   "agent": "firmware update stops before it completes"
+  },
+  {
+   "customer": "upgrade hangs at ninety percent",
+   "agent": "failed firmware update, free storage, upload again"
+  },
+  {
+   "customer": "socket three is dead, no green lamp",
+   "agent": "network port shows no link light"
+  },
+  {
+   "customer": "plugged in a cable and nothing lights up",
+   "agent": "dead network port, link light, energy saving"
+  },
+  {
+   "customer": "vpn disconnects during calls",
+   "agent": "encrypted tunnel closes, keepalive interval"
+  },
+  {
+   "customer": "our vpn keeps dropping",
+   "agent": "dropped tunnel, head office, key lifetime"
+  },
+  {
+   "customer": "sites will not load but ping works",
+   "agent": "web pages do not open by name, name lookup"
+  },
+  {
+   "customer": "browser says server not found",
+   "agent": "name lookup failure, name servers, clear the cache"
+  },
+  {
+   "customer": "strangers in the lobby can see our printer",
+   "agent": "visitors on the guest network, client isolation"
+  },
+  {
+   "customer": "the visitor hotspot reaches our files",
+   "agent": "guest network separation, isolation"
+  },
+  {
+   "customer": "timestamps are two hours off",
+   "agent": "wrong time, clock drift, time server"
+  },
+  {
+   "customer": "the logs show the wrong hour",
+   "agent": "clock drift, synchronise the clock"
+  },
+  {
+   "customer": "it sounds like a hairdryer",
+   "agent": "fan runs at full speed, loud fan"
+  },
+  {
+   "customer": "very noisy, a rattling sound",
+   "agent": "grinding noise, fan, remove dust"
+  }
+ ]
+}

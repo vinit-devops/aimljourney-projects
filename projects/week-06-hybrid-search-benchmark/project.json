@@ -1,0 +1,33 @@
+{
+  "id": "week-06-hybrid-search-benchmark",
+  "week": 6,
+  "order": 1,
+  "phase": "RAG & Knowledge",
+  "week_title": "Hybrid retrieval and reranking",
+  "title": "Prove whether hybrid search helps your queries",
+  "summary": "Build BM25, learned vectors, rank fusion and a reranker, then run 36 labelled queries through each and find the ones that combining them makes worse.",
+  "difficulty": "intermediate",
+  "hours": [7, 10],
+  "package": "w06_hybrid_search",
+  "concepts": ["BM25", "Hybrid search and rank fusion", "Reranking", "Contextual chunks", "Context packing", "Rate limiting", "Paired comparison"],
+  "objectives": [
+    {"topic": "BM25 keyword search", "outcome": "Compute BM25 by hand and know where it beats vectors", "evidence": "tests/test_hybrid_search.py::test_bm25_matches_a_hand_calculation"},
+    {"topic": "Hybrid search", "outcome": "Fuse two rankings and find the queries it makes worse", "evidence": "tests/test_hybrid_search.py::test_hybrid_can_be_worse_than_either_part"},
+    {"topic": "Contextual retrieval", "outcome": "Give each chunk the context it lost when the document was cut", "evidence": "tests/test_hybrid_search.py::test_context_separates_products_with_identical_paragraphs"},
+    {"topic": "Reranking", "outcome": "Explain why a reranker cannot rescue a chunk nobody retrieved", "evidence": "tests/test_hybrid_search.py::test_reranker_only_reorders_what_was_retrieved"},
+    {"topic": "Context packing", "outcome": "Fill a token budget without copies or overruns", "evidence": "tests/test_hybrid_search.py::test_packing_never_exceeds_the_budget"},
+    {"topic": "Bounded concurrency and rate limits", "outcome": "Embed a whole library without a single refused call", "evidence": "tests/test_hybrid_search.py::test_pipeline_respects_limits_and_keeps_order"},
+    {"topic": "Comparing retrieval changes", "outcome": "Tell a real gain from luck with a paired test", "evidence": "tests/test_hybrid_search.py::test_paired_test_separates_a_steady_gain_from_noise"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w06_hybrid_search demo", "purpose": "Run the whole benchmark"},
+    {"run": "uv run python -m w06_hybrid_search search \"Breeze energy saving on a port\" --method bm25 --bare", "purpose": "Search chunks that lost their context"},
+    {"run": "uv run python -m w06_hybrid_search compare dense hybrid --k 1", "purpose": "List every query whose rank changed, with your own fusion constant"},
+    {"run": "uv run python -m w06_hybrid_search pipeline --parallel 3 --per-second 10", "purpose": "Try client limits that are too generous"},
+    {"run": "uv run python -m w06_hybrid_search timing --repeats 20", "purpose": "Measure median and p95 search time on your machine"}
+  ],
+  "optional_integrations": [
+    {"name": "A trained embedding model and cross-encoder reranker", "cost": "Free if you run them locally after a download. Hosted ones charge for the text you send, and a reranker is called on every query", "privacy": "A hosted service receives your chunks and your users' questions"}
+  ],
+  "reading": ["w06-bm25-keyword-search", "w06-hybrid-search-and-rrf", "w06-reranking", "w06-contextual-retrieval", "w06-context-packing", "w06-comparing-retrieval-changes", "w06-rate-limiting", "w06-bounded-concurrency-semaphores"]
+}
