@@ -1,0 +1,36 @@
+{
+  "note": "Example prices and limits, not quotes. Look up current ones before deciding anything.",
+  "peak_factor": 4.0,
+  "options": [
+    {
+      "name": "hosted API",
+      "input_price_per_million": 0.4,
+      "output_price_per_million": 1.6,
+      "gpu_hour_price": 0.0,
+      "monthly_operations": 200,
+      "minimum_replicas": 0,
+      "data_stays_in_account": false,
+      "custom_weights": false
+    },
+    {
+      "name": "managed endpoint",
+      "input_price_per_million": 0.0,
+      "output_price_per_million": 0.0,
+      "gpu_hour_price": 4.0,
+      "monthly_operations": 1500,
+      "minimum_replicas": 1,
+      "data_stays_in_account": true,
+      "custom_weights": true
+    },
+    {
+      "name": "self-hosted",
+      "input_price_per_million": 0.0,
+      "output_price_per_million": 0.0,
+      "gpu_hour_price": 2.5,
+      "monthly_operations": 9000,
+      "minimum_replicas": 2,
+      "data_stays_in_account": true,
+      "custom_weights": true
+    }
+  ]
+}

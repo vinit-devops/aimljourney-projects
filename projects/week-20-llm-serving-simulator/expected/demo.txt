@@ -1,0 +1,36 @@
+SIMULATED: one imaginary GPU, invented speeds and prices, 240 synthetic requests
+good = TTFT within 2s and TPOT within 50ms
+
+1. Static batches of 4 against continuous batching, chunk 512
+                         TTFT p50 TTFT p95 TPOT p95  gap p95  tok/s      good  $/1k good
+ 4 clients  static          2.46s    6.32s     14ms     14ms    135    94/240       2.24
+ 4 clients  continuous      0.07s    0.57s     19ms    115ms    245   240/240       0.49
+16 clients  static         17.60s   26.07s     14ms     14ms    135     4/240      52.55
+16 clients  continuous      0.10s    0.81s     36ms    117ms    531   239/240       0.22
+48 clients  static         57.54s   70.24s     14ms     14ms    135     4/240      52.55
+48 clients  continuous      6.09s    9.00s     61ms    429ms    571     2/240      24.94
+
+2. How much prompt goes into one step, 16 clients
+                         TTFT p50 TTFT p95 TPOT p95  gap p95  tok/s      good  $/1k good
+whole prompts               0.08s    0.79s     38ms    726ms    517   240/240       0.23
+chunk 1024                  0.09s    0.76s     37ms    220ms    532   239/240       0.22
+chunk 256                   0.13s    0.92s     36ms     66ms    528   240/240       0.22
+chunk 64                    1.17s    2.59s     27ms     28ms    483   196/240       0.30
+
+3. Less KV cache memory, 48 clients, chunk 512
+  4800 blocks:    0 preemptions,  0 rejected, TTFT p95   3.4s,   712 tok/s
+  1200 blocks:   65 preemptions,  0 rejected, TTFT p95   9.0s,   571 tok/s
+   600 blocks:   77 preemptions,  0 rejected, TTFT p95  16.7s,   452 tok/s
+   200 blocks:   70 preemptions,  6 rejected, TTFT p95  39.6s,   241 tok/s
+
+4. Same settings, ten seeds, 16 clients
+TTFT p95 from 0.69s to 1.58s, mean 1.02s +/- 0.20s
+
+5. Which way to buy it? Example prices, monthly
+one GPU sustains 3.10 good requests per second in this simulation
+    5,000/day: hosted API $276, managed endpoint $4,420 (1 GPU), self-hosted $12,650 (2 GPU)
+               cheapest allowed: hosted API
+  100,000/day: hosted API $1,722, managed endpoint $7,340 (2 GPU), self-hosted $12,650 (2 GPU)
+               cheapest allowed: hosted API
+1,000,000/day: hosted API $15,417, managed endpoint $45,300 (15 GPU), self-hosted $36,375 (15 GPU)
+               cheapest allowed: hosted API

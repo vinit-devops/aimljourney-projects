@@ -1,0 +1,10 @@
+{
+  "note": "Invented planning numbers for one imaginary GPU. Replace them with your own measurements.",
+  "step_base_ms": 12.0,
+  "prefill_ms_per_token": 0.2,
+  "decode_ms_per_sequence": 0.4,
+  "kv_blocks": 1200,
+  "block_tokens": 16,
+  "max_sequences": 64,
+  "gpu_hour_price": 2.5
+}
