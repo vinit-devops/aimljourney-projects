@@ -1,0 +1,30 @@
+{
+  "id": "week-21-gpu-autoscaling-economics",
+  "week": 21,
+  "order": 2,
+  "phase": "Serving & Platform",
+  "week_title": "AI gateway and enterprise platform design",
+  "title": "Scale GPUs on the right signal and find the break-even",
+  "summary": "Simulate a rush on GPU replicas with slow starts, compare three scaling signals and three ways to buy capacity, and work out when hosting beats a managed API.",
+  "difficulty": "advanced",
+  "hours": [5, 8],
+  "package": "w21_autoscaling",
+  "concepts": ["Autoscaling signals", "Cold starts", "Spot interruptions", "Shared GPUs", "Cost per successful request", "Break-even analysis"],
+  "objectives": [
+    {"topic": "Scaling signals", "outcome": "Explain why processor load misses a full GPU and what to measure instead", "evidence": "tests/test_autoscaling.py::test_token_signal_reacts_where_the_processor_signal_sleeps"},
+    {"topic": "Autoscaler behavior", "outcome": "Apply the Kubernetes formula, its tolerance and its hold time by hand", "evidence": "tests/test_autoscaling.py::test_scaler_follows_the_kubernetes_formula"},
+    {"topic": "Cold starts", "outcome": "Put a number on what each minute of starting time costs in lost users", "evidence": "tests/test_autoscaling.py::test_longer_cold_start_loses_more_users"},
+    {"topic": "Buying capacity", "outcome": "Compare on-demand, mixed spot and shared GPUs by price and reliability", "evidence": "tests/test_autoscaling.py::test_spot_is_cheaper_and_frequent_interruptions_hurt"},
+    {"topic": "Break-even", "outcome": "Find the volume at which self-hosting pays, including the people who run it", "evidence": "tests/test_autoscaling.py::test_bills_cross_at_the_break_even_volume"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w21_autoscaling demo", "purpose": "Run all four comparisons"},
+    {"run": "uv run python -m w21_autoscaling signals --signal cpu --target 0.3", "purpose": "Try your own target for one signal"},
+    {"run": "uv run python -m w21_autoscaling signals --minimum 4", "purpose": "Keep more GPUs in reserve"},
+    {"run": "uv run python -m w21_autoscaling coldstart --seconds 0,60,300,900", "purpose": "Vary the starting time"},
+    {"run": "uv run python -m w21_autoscaling strategies --level high --interruptions 6", "purpose": "Interrupt spot machines more often"},
+    {"run": "uv run python -m w21_autoscaling breakeven --operations 2000", "purpose": "Change the cost of running the service"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w21-eks-inference-autoscaling", "w20-gpu-economics", "w20-provider-selection", "w20-eks-gpu-foundations", "w21-enterprise-integration-readiness"]
+}
