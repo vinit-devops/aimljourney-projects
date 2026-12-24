@@ -1,0 +1,33 @@
+{
+  "id": "week-02-token-economics-lab",
+  "week": 2,
+  "order": 1,
+  "phase": "Foundation",
+  "week_title": "LLM internals and token economics",
+  "title": "Find out where the tokens, seconds and money go",
+  "summary": "Train a small tokenizer, prove what a KV cache saves, price six requests, then build a streaming client that never leaks a task when a reply stalls or a user leaves.",
+  "difficulty": "intermediate",
+  "hours": [6, 8],
+  "package": "w02_token_lab",
+  "concepts": ["Tokenization", "Attention and the KV cache", "Temperature and top-p", "Token cost and TTFT", "Async cancellation", "Backpressure"],
+  "objectives": [
+    {"topic": "Tokenization", "outcome": "Explain why two texts of the same length can cost very different amounts", "evidence": "tests/test_token_lab.py::test_familiar_text_needs_fewer_tokens_than_unfamiliar_text"},
+    {"topic": "Attention and the KV cache", "outcome": "Show that a KV cache removes repeated work without changing the answer", "evidence": "tests/test_token_lab.py::test_cache_changes_the_work_but_not_the_answer"},
+    {"topic": "Sampling", "outcome": "Predict which tokens temperature and top-p leave in play", "evidence": "tests/test_token_lab.py::test_top_p_keeps_the_smallest_group_that_reaches_the_mass"},
+    {"topic": "Token economics", "outcome": "Estimate cost and time to first token from fresh, cached and output tokens", "evidence": "tests/test_token_lab.py::test_ttft_follows_uncached_input_while_streaming_speed_does_not"},
+    {"topic": "Async cancellation", "outcome": "Stop a streaming request so that neither side keeps working", "evidence": "tests/test_token_lab.py::test_cancelling_the_caller_closes_the_stream_and_is_not_swallowed"},
+    {"topic": "Backpressure", "outcome": "Bound buffers so a slow reader slows the sender instead of filling memory", "evidence": "tests/test_token_lab.py::test_backpressure_reaches_the_server"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w02_token_lab demo", "purpose": "Run all five parts"},
+    {"run": "uv run python -m w02_token_lab tokens --text \"Track PW7709\"", "purpose": "See how one text is split"},
+    {"run": "uv run python -m w02_token_lab cache --prompt 256 --new 64", "purpose": "Count arithmetic with and without the KV cache"},
+    {"run": "uv run python -m w02_token_lab sample --temperature 1.5 --top-p 0.9", "purpose": "Try sampling settings on seeded draws"},
+    {"run": "uv run python -m w02_token_lab cost --output 600 --turns 20", "purpose": "Change the reply length and the conversation length"},
+    {"run": "uv run python -m w02_token_lab backpressure --buffer 4 --reader-ms 5", "purpose": "Measure a slow reader against a fast sender"}
+  ],
+  "optional_integrations": [
+    {"name": "A hosted or local model that reports token usage", "cost": "Hosted models charge per input and output token. A local model costs only your hardware and electricity", "privacy": "A hosted provider receives the full prompt. A local model keeps it on your machine"}
+  ],
+  "reading": ["w02-tokenization", "w02-how-transformers-work", "w02-kv-cache-and-ttft", "w02-sampling-temperature-top-p", "w02-token-economics", "w02-async-python-model-client", "w02-asyncio-task-cancellation", "w02-async-backpressure"]
+}

@@ -1,0 +1,17 @@
+{
+  "system": "You are the support assistant for Parcelwell, an invented delivery company. Answer in at most three short sentences. Quote the policy you used. If the policy does not cover the question, say so and offer to pass the customer to a person. Never promise a refund.",
+  "question": "My parcel has shown the same tracking status since Monday. Can I still change the address, and will you refund the express fee?",
+  "answer": "Your parcel is still at the sorting centre, so you can change the address today. A refund of the express fee depends on whether the delay was our fault. I can pass this to a person who will check.",
+  "documents": [
+    "Policy 4.2, address changes. A customer may correct the destination while a shipment is waiting at a depot. Once it has been scanned onto a vehicle the correction is refused and the customer is offered a redirect to a collection shop instead.",
+    "Policy 7.1, service credits. Express charges are credited when a shipment misses its promised day because of a depot or vehicle problem. Bad weather, customs checks and incorrect postcodes are excluded. Credits are reviewed by the billing team within five working days.",
+    "Policy 9.3, silent shipments. When a shipment has not been scanned for seventy-two hours, open an investigation, tell the customer when to expect an update, and do not guess where the shipment is."
+  ],
+  "samples": {
+    "English": "The driver left the parcel with a neighbour.",
+    "German": "Der Fahrer hat das Paket beim Nachbarn abgegeben.",
+    "Hindi": "ड्राइवर ने पार्सल पड़ोसी को दे दिया।",
+    "Tracking code": "PW7709-QX14/83-ZZKD",
+    "JSON": "{\"parcel_id\": 881, \"status\": \"held\"}"
+  }
+}
