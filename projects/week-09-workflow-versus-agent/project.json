@@ -1,0 +1,32 @@
+{
+  "id": "week-09-workflow-versus-agent",
+  "week": 9,
+  "order": 1,
+  "phase": "Agents & Runtime",
+  "week_title": "Agent patterns and simple execution",
+  "title": "Decide between a workflow and an agent with evidence",
+  "summary": "Solve one refund desk as a fixed workflow, a tool-using agent, an agent that reviews itself and a router, then compare success, cost, safety and traceability on 33 tickets.",
+  "difficulty": "intermediate",
+  "hours": [5, 8],
+  "package": "w09_workflow_agent",
+  "concepts": ["Workflow versus agent", "Ports and adapters", "Strategy pattern", "Well-scoped tools", "Execution budgets", "Routing and reflection", "Traceability"],
+  "objectives": [
+    {"topic": "Workflow versus agent", "outcome": "Say which tickets need an agent and which are better served by fixed steps", "evidence": "tests/test_workflow_agent.py::test_agent_wins_on_complex_tickets_and_loses_on_simple_ones"},
+    {"topic": "Well-scoped tools", "outcome": "Design tools so that a misled model still can't make a forbidden payment", "evidence": "tests/test_workflow_agent.py::test_misled_agent_cannot_make_a_forbidden_payment"},
+    {"topic": "Agent execution budgets", "outcome": "Stop a looping agent by turns, tokens or time without leaving half-done work", "evidence": "tests/test_workflow_agent.py::test_each_budget_stops_the_agent_and_hands_over"},
+    {"topic": "Agentic patterns", "outcome": "Measure what a review step fixes, what it breaks and what it costs", "evidence": "tests/test_workflow_agent.py::test_review_fixes_some_answers_and_breaks_others"},
+    {"topic": "Ports, adapters and strategy", "outcome": "Swap the model, the shop or the whole design without changing the evaluator", "evidence": "tests/test_workflow_agent.py::test_workflow_uses_any_model_that_fits_the_port"},
+    {"topic": "Traceability", "outcome": "Tell a decision that names its rule from one that only names its result", "evidence": "tests/test_workflow_agent.py::test_agent_refusals_leave_no_rule_in_the_log"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w09_workflow_agent demo", "purpose": "Score all four designs and list their failures"},
+    {"run": "uv run python -m w09_workflow_agent trace t13", "purpose": "Watch a guard stop a misled agent"},
+    {"run": "uv run python -m w09_workflow_agent trace t20 --desk router", "purpose": "Follow a ticket with two orders"},
+    {"run": "uv run python -m w09_workflow_agent mix --simple-share 0.9", "purpose": "Re-weight the results for your traffic"},
+    {"run": "uv run python -m w09_workflow_agent budget --turns 4", "purpose": "Tighten the budget"}
+  ],
+  "optional_integrations": [
+    {"name": "A real model behind the Model port", "cost": "Free with a local model, per token with a hosted one", "privacy": "A hosted model receives ticket text and order records"}
+  ],
+  "reading": ["w09-workflow-vs-agent", "w09-deterministic-alternatives", "w09-agentic-patterns", "w09-well-scoped-tools", "w09-agent-execution-budgets", "w09-ports-and-adapters", "w09-strategy-pattern", "w09-messages-api-basics"]
+}

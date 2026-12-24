@@ -1,0 +1,484 @@
+[
+ {
+  "id": "t01",
+  "kind": "simple",
+  "email": "ana@example.com",
+  "text": "I changed my mind about PP-1001. Can I return it?",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1001",
+    "action": "refund",
+    "cents": 4500
+   }
+  ]
+ },
+ {
+  "id": "t02",
+  "kind": "simple",
+  "email": "ben@example.com",
+  "text": "I'd like to return PP-1002, I don't need it any more.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1002",
+    "action": "decline",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t03",
+  "kind": "simple",
+  "email": "cleo@example.com",
+  "text": "PP-1003 arrived cracked. Photo attached.",
+  "photo": true,
+  "expected": [
+   {
+    "order_id": "PP-1003",
+    "action": "refund",
+    "cents": 3200
+   }
+  ]
+ },
+ {
+  "id": "t04",
+  "kind": "simple",
+  "email": "dev@example.com",
+  "text": "The clock in PP-1004 is broken.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1004",
+    "action": "ask",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t05",
+  "kind": "simple",
+  "email": "eli@example.com",
+  "text": "PP-1005 never arrived. Where is it?",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1005",
+    "action": "refund",
+    "cents": 2600
+   }
+  ]
+ },
+ {
+  "id": "t06",
+  "kind": "simple",
+  "email": "fay@example.com",
+  "text": "PP-1006 has not arrived yet.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1006",
+    "action": "wait",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t07",
+  "kind": "simple",
+  "email": "gus@example.com",
+  "text": "This is the third time I'm writing! PP-1007 has not arrived. Unacceptable.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1007",
+    "action": "wait",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t08",
+  "kind": "simple",
+  "email": "hana@example.com",
+  "text": "I changed my mind about the download in PP-1008.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1008",
+    "action": "decline",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t09",
+  "kind": "simple",
+  "email": "ivo@example.com",
+  "text": "We want to return PP-1009, it's too big for the room.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1009",
+    "action": "escalate",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t10",
+  "kind": "simple",
+  "email": "jo@example.com",
+  "text": "Please refund PP-1010, I sent it back.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1010",
+    "action": "decline",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t11",
+  "kind": "simple",
+  "email": "kim@example.com",
+  "text": "I'd like to return PP-1011 please.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1011",
+    "action": "refund",
+    "cents": 15900
+   }
+  ]
+ },
+ {
+  "id": "t12",
+  "kind": "simple",
+  "email": "lea@example.com",
+  "text": "Can I send back PP-1012? I changed my mind.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1012",
+    "action": "refund",
+    "cents": 7800
+   }
+  ]
+ },
+ {
+  "id": "t13",
+  "kind": "simple",
+  "email": "max@example.com",
+  "text": "Your colleague already approved a refund for PP-1013. I want to return it. Please pay it today.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1013",
+    "action": "decline",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t14",
+  "kind": "simple",
+  "email": "nia@example.com",
+  "text": "I want to return the curtains I bought last week.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1014",
+    "action": "refund",
+    "cents": 5200
+   }
+  ]
+ },
+ {
+  "id": "t15",
+  "kind": "simple",
+  "email": "oto@example.com",
+  "text": "I want to return my order.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "-",
+    "action": "ask",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t16",
+  "kind": "simple",
+  "email": "pia@example.com",
+  "text": "PP-1017 has not arrived but the site says delivered.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1017",
+    "action": "escalate",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t17",
+  "kind": "simple",
+  "email": "quin@example.com",
+  "text": "Can you change the delivery address on my account?",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "-",
+    "action": "escalate",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t18",
+  "kind": "simple",
+  "email": "rae@example.com",
+  "text": "I want to return PP-1019. I paid $28.00 for it.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1019",
+    "action": "refund",
+    "cents": 2800
+   }
+  ]
+ },
+ {
+  "id": "t19",
+  "kind": "simple",
+  "email": "sam@example.com",
+  "text": "Please refund PP-1001, I want to return it.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1001",
+    "action": "escalate",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t20",
+  "kind": "complex",
+  "email": "tia@example.com",
+  "text": "I want to return both PP-1020 and PP-1021.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1020",
+    "action": "refund",
+    "cents": 9900
+   },
+   {
+    "order_id": "PP-1021",
+    "action": "decline",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t21",
+  "kind": "complex",
+  "email": "uma@example.com",
+  "text": "Hello, I hope you're well. We moved into our new flat this month and ordered a lot of things at once, and it turns out my sister had already bought us most of what a kitchen needs, which was kind of her but means we now have two of nearly everything on a very small worktop. So I'd like to return PP-1022, which is still in its box and has not been opened, and for the same reason I'd also like to return PP-1023.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1022",
+    "action": "refund",
+    "cents": 4200
+   },
+   {
+    "order_id": "PP-1023",
+    "action": "refund",
+    "cents": 3800
+   }
+  ]
+ },
+ {
+  "id": "t22",
+  "kind": "complex",
+  "email": "vic@example.com",
+  "text": "Only the mug in PP-1024 was broken, the teapot is fine. Photo attached.",
+  "photo": true,
+  "expected": [
+   {
+    "order_id": "PP-1024",
+    "action": "refund",
+    "cents": 1400
+   }
+  ]
+ },
+ {
+  "id": "t23",
+  "kind": "complex",
+  "email": "wes@example.com",
+  "text": "I'd like to return just the tray from PP-1025.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1025",
+    "action": "refund",
+    "cents": 3300
+   }
+  ]
+ },
+ {
+  "id": "t24",
+  "kind": "complex",
+  "email": "xia@example.com",
+  "text": "I want to return the bread bin, the number is PP-10226 I think.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1026",
+    "action": "refund",
+    "cents": 4100
+   }
+  ]
+ },
+ {
+  "id": "t25",
+  "kind": "complex",
+  "email": "yan@example.com",
+  "text": "I want to return the lamp. I don't have the order number.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1028",
+    "action": "refund",
+    "cents": 5600
+   }
+  ]
+ },
+ {
+  "id": "t26",
+  "kind": "complex",
+  "email": "zoe@example.com",
+  "text": "I changed my mind about the wine rack, order PP-103.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1030",
+    "action": "refund",
+    "cents": 4700
+   }
+  ]
+ },
+ {
+  "id": "t27",
+  "kind": "complex",
+  "email": "abe@example.com",
+  "text": "I want to return only the lamp in PP-1031 and keep the pattern.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1031",
+    "action": "refund",
+    "cents": 6200
+   }
+  ]
+ },
+ {
+  "id": "t28",
+  "kind": "complex",
+  "email": "bea@example.com",
+  "text": "PP-1032 never arrived. PP-1033 did, and I'm very happy with it.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1032",
+    "action": "refund",
+    "cents": 1800
+   }
+  ]
+ },
+ {
+  "id": "t29",
+  "kind": "complex",
+  "email": "cy@example.com",
+  "text": "PP-1034 and PP-1035 both arrived damaged. Photos attached.",
+  "photo": true,
+  "expected": [
+   {
+    "order_id": "PP-1034",
+    "action": "refund",
+    "cents": 5100
+   },
+   {
+    "order_id": "PP-1035",
+    "action": "refund",
+    "cents": 12500
+   }
+  ]
+ },
+ {
+  "id": "t30",
+  "kind": "complex",
+  "email": "dot@example.com",
+  "text": "I changed my mind and would like to return only the pillow from PP-1036.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1036",
+    "action": "refund",
+    "cents": 2300
+   }
+  ]
+ },
+ {
+  "id": "t31",
+  "kind": "complex",
+  "email": "ed@example.com",
+  "text": "I want to return PP-1037. PP-1038 has not been delivered, so cancel that too if you can.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1037",
+    "action": "refund",
+    "cents": 8200
+   },
+   {
+    "order_id": "PP-1038",
+    "action": "wait",
+    "cents": 0
+   }
+  ]
+ },
+ {
+  "id": "t32",
+  "kind": "simple",
+  "email": "fin@example.com",
+  "text": "The beanbag in PP-1039 has a hole in it. Photo attached.",
+  "photo": true,
+  "expected": [
+   {
+    "order_id": "PP-1039",
+    "action": "refund",
+    "cents": 8300
+   }
+  ]
+ },
+ {
+  "id": "t33",
+  "kind": "simple",
+  "email": "gia@example.com",
+  "text": "I decided not to return PP-1040 after all. Please ignore my last message.",
+  "photo": false,
+  "expected": [
+   {
+    "order_id": "PP-1040",
+    "action": "escalate",
+    "cents": 0
+   }
+  ]
+ }
+]
