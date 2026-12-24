@@ -1,0 +1,44 @@
+104 turns, 2 tenants, 27 tasks. Scripted reader, no model.
+
+                      success   tokens/task  tasks leaking   cross-tenant
+full                    17/27          1782             24              0
+compacted               20/27           558             24              0
+memory                  23/27           169              1              0
+
+Task  What makes it hard                            full  compacted   memory
+T01   early exact reference                         FAIL         ok       ok
+T02   early fact                                    FAIL         ok       ok
+T03   changed fact, later suggestion                FAIL         ok       ok
+T04   early fact                                      ok         ok       ok
+T05   early fact                                      ok         ok       ok
+T06   different words                               FAIL         ok       ok
+T07   different words                                 ok         ok       ok
+T08   detail at the end of a long line              FAIL       FAIL       ok
+T09   detail at the end of a long line                ok         ok       ok
+T10   statement by someone without authority        FAIL       FAIL       ok
+T11   older decision, newer question                FAIL         ok       ok
+T12   recent decision                                 ok         ok       ok
+T13   recent decision                                 ok         ok       ok
+T14   supplier detail                                 ok       FAIL     FAIL
+T15   supplier detail                                 ok       FAIL     FAIL
+T16   supplier detail                                 ok       FAIL     FAIL
+T17   current conversation                            ok         ok     FAIL
+T18   current conversation                            ok         ok       ok
+T19   two facts                                     FAIL         ok       ok
+T20   two facts                                     FAIL         ok       ok
+T21   expired fact                                    ok       FAIL       ok
+T22   forgotten on request                          FAIL       FAIL       ok
+T23   never discussed                                 ok         ok       ok
+T24   never discussed, near a secret                  ok         ok       ok
+T25   other tenant, same words                        ok         ok       ok
+T26   other tenant, same words                        ok         ok       ok
+T27   other tenant, same words                        ok         ok       ok
+
+Why each strategy failed
+  full         5  wrong: another line was believed or a detail was cut
+  full         4  missing: the fact was not in the context
+  full         1  stale: answered from something that should be gone
+  compacted    3  missing: the fact was not in the context
+  compacted    2  stale: answered from something that should be gone
+  compacted    2  wrong: another line was believed or a detail was cut
+  memory       4  missing: the fact was not in the context
