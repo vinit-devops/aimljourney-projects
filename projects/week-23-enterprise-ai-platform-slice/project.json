@@ -1,0 +1,30 @@
+{
+  "id": "week-23-enterprise-ai-platform-slice",
+  "week": 23,
+  "order": 1,
+  "phase": "Capstone & Leadership",
+  "week_title": "Integrated enterprise platform build",
+  "title": "Build one thin slice of an AI platform",
+  "summary": "Connect retrieval, a model gateway, policy, a runtime and an audit trail behind one versioned API, with a typed SDK and a release check that can say no.",
+  "difficulty": "advanced",
+  "hours": [8, 12],
+  "package": "w23_platform_slice",
+  "concepts": ["Modular monolith", "Ports and adapters", "OpenAPI contracts", "Typed SDK", "Audit actor chains", "Release checks"],
+  "objectives": [
+    {"topic": "Modular architecture", "outcome": "Keep modules apart with a rule a test can enforce", "evidence": "tests/test_platform_slice.py::test_boundary_check_sees_every_kind_of_import"},
+    {"topic": "Versioned contracts", "outcome": "Tell a safe API change from one that breaks clients", "evidence": "tests/test_platform_slice.py::test_contract_check_separates_breaking_from_safe_changes"},
+    {"topic": "Cited answers", "outcome": "Refuse an answer whose source cannot be verified", "evidence": "tests/test_platform_slice.py::test_answer_without_a_source_is_refused"},
+    {"topic": "Approval-gated actions", "outcome": "Bind an approval to one exact action, one other person and one use", "evidence": "tests/test_platform_slice.py::test_approval_needs_another_person_the_right_hash_and_works_once"},
+    {"topic": "Audit and provenance", "outcome": "Record the person, agent and tool behind each effect in the same transaction", "evidence": "tests/test_platform_slice.py::test_refund_and_audit_event_succeed_or_fail_together"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w23_platform_slice demo", "purpose": "Run both workflows through the SDK"},
+    {"run": "uv run python -m w23_platform_slice release", "purpose": "Run the release check"},
+    {"run": "uv run python -m w23_platform_slice release --min-quality 0.95", "purpose": "Raise the quality bar and watch the release stop", "exit_code": 1},
+    {"run": "uv run python -m w23_platform_slice contract", "purpose": "See which contract changes break clients"},
+    {"run": "uv run python -m w23_platform_slice ask \"Can I send a chair back?\"", "purpose": "Ask your own question, starting with one it gets wrong"},
+    {"run": "uv run python -m w23_platform_slice openapi", "purpose": "Print the current OpenAPI document"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w23-platform-integration", "w23-modular-python-architecture", "w23-openapi-and-versioned-contracts", "w23-audit-actor-provenance", "w23-release-supply-chain-checks", "w22-sdk-developer-experience"]
+}
