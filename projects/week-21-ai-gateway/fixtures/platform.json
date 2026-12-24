@@ -1,0 +1,57 @@
+{
+  "note": "Invented tenants, example prices. The keys are for this demo only and protect nothing.",
+  "paths": [
+    {
+      "name": "managed",
+      "model": "example-large",
+      "input_nanodollars": 400,
+      "output_nanodollars": 1600,
+      "leaves_account": true
+    },
+    {
+      "name": "self-hosted",
+      "model": "example-open-weights",
+      "input_nanodollars": 300,
+      "output_nanodollars": 900,
+      "leaves_account": false
+    }
+  ],
+  "services": [
+    {
+      "alias": "support-chat",
+      "description": "Short answers for support staff",
+      "owner": "team-assist@example.com",
+      "status": "live",
+      "max_output_tokens": 400,
+      "paths": ["managed", "self-hosted"]
+    },
+    {
+      "alias": "contract-summary",
+      "description": "Summaries of supplier contracts",
+      "owner": "team-legal@example.com",
+      "status": "pilot",
+      "max_output_tokens": 800,
+      "paths": ["self-hosted"]
+    }
+  ],
+  "tenants": [
+    {
+      "name": "northwind",
+      "api_key": "demo-key-northwind",
+      "aliases": ["support-chat", "contract-summary"],
+      "budget_nanodollars": 6000000,
+      "bucket_size": 40,
+      "refill_per_second": 5,
+      "data_must_stay": false
+    },
+    {
+      "name": "clinic",
+      "api_key": "demo-key-clinic",
+      "aliases": ["support-chat"],
+      "budget_nanodollars": 6000000,
+      "bucket_size": 5,
+      "refill_per_second": 1,
+      "data_must_stay": true
+    }
+  ]
+}
