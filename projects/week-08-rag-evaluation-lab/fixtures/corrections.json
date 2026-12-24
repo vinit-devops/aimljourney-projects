@@ -1,0 +1,63 @@
+[
+ {
+  "case": "q26",
+  "digest": "876a380862c6",
+  "reviewer": "reviewer-a",
+  "action": "fix",
+  "reason": "The approval rule is in the leave policy, not the freeze policy.",
+  "changes": {
+   "evidence": [
+    "leave-policy"
+   ]
+  }
+ },
+ {
+  "case": "q40",
+  "digest": "bfefcac74f9e",
+  "reviewer": "reviewer-b",
+  "action": "fix",
+  "reason": "The label describes Hallam Parts. Orrin Tools supplies the G7 and does not accept returns.",
+  "changes": {
+   "answer": "not accepted",
+   "evidence": [
+    "gripper-g7",
+    "orrin-tools"
+   ]
+  }
+ },
+ {
+  "case": "q28",
+  "digest": "7edd7dd09689",
+  "reviewer": "reviewer-a",
+  "action": "retire",
+  "reason": "Nobody asks it this way. It repeats q27."
+ },
+ {
+  "case": "q15",
+  "digest": "a32abfa21384",
+  "reviewer": "reviewer-b",
+  "action": "fix",
+  "reason": "A yes or no question needs the whole phrase, not one word.",
+  "changes": {
+   "answer": "needs a permit"
+  }
+ },
+ {
+  "case": null,
+  "digest": null,
+  "reviewer": "reviewer-a",
+  "action": "add",
+  "reason": "A user asked this and got the wrong office.",
+  "changes": {
+   "id": "q61",
+   "family": "kestrel-visitors",
+   "kind": "multi_hop",
+   "question": "Who signs in visitors at the office where the Kestrel team sits?",
+   "answer": "Oona Kallio",
+   "evidence": [
+    "kestrel-team",
+    "tampere-office"
+   ]
+  }
+ }
+]

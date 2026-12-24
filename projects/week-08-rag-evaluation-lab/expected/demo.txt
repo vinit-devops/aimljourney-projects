@@ -1,0 +1,42 @@
+Dataset v1 (5767beefab85, parent none)
+  26 single, 21 multi_hop, 9 unanswerable; 26 dev, 30 test
+
+Test split                                vector  vector+graph
+  settings chosen on dev               g0.0 r0.0     g0.4 r0.0
+  recall@4                                  0.92          0.98
+  every needed passage in top 4             0.84          0.96
+  mean reciprocal rank                      0.96          0.91
+  nDCG@4                                    0.91          0.92
+  answer correct                            0.70          0.80
+  claims graded as grounded                 1.00          1.00
+  answered an unanswerable one              1.00          1.00
+  single answers correct                    1.00          1.00
+  multi_hop answers correct                 0.60          0.90
+  graph fixed 4: q30 q32 q33 q39
+  graph broke 1: q40
+
+Why answers were wrong
+  vector          4  evidence not retrieved
+  vector          5  should have declined
+  vector+graph    1  evidence not retrieved
+  vector+graph    5  should have declined
+
+Same retrieval, but the writer changes some numbers
+  vector         answer correct 0.63, claims grounded 0.93
+  vector+graph   answer correct 0.73, claims grounded 0.96
+
+Grader against 36 human labels, threshold 0.6
+  agrees 0.50, kappa 0.00, unsupported claims it accepted 0.50
+  plain         0 of 8 wrong
+  invented      0 of 4 wrong
+  number        1 of 5 wrong  e.g. "The Gripper G4 lifts up to 22 kilograms."
+  paraphrase    6 of 6 wrong  e.g. "You have a month to hand in receipts."
+  negation      4 of 5 wrong  e.g. "The Dray robot must carry open liquids."
+  swap          4 of 4 wrong  e.g. "The Basalt cluster is hosted by Calder Cloud."
+  two_sentences 3 of 4 wrong  e.g. "The Dray robot uses the Gripper G4 and its battery lasts 11 hours."
+
+Dataset v2 (eadae13b6c47, parent 5767beefab85)
+  26 single, 21 multi_hop, 9 unanswerable; 26 dev, 30 test
+  Same system, same settings, scored on both versions (test split):
+  vector         answer correct 0.700 on v1, 0.667 on v2
+  vector+graph   answer correct 0.800 on v1, 0.833 on v2

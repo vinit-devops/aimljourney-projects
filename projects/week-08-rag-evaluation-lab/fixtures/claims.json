@@ -1,0 +1,332 @@
+[
+ {
+  "id": "c01",
+  "trap": "plain",
+  "claim": "The Basalt cluster is hosted by Nordvik Hosting.",
+  "evidence": [
+   "basalt-cluster"
+  ],
+  "human": true
+ },
+ {
+  "id": "c02",
+  "trap": "plain",
+  "claim": "Raw sensor readings are kept for 14 days.",
+  "evidence": [
+   "telemetry-service"
+  ],
+  "human": true
+ },
+ {
+  "id": "c03",
+  "trap": "plain",
+  "claim": "The Dray robot battery lasts 11 hours.",
+  "evidence": [
+   "dray-robot"
+  ],
+  "human": true
+ },
+ {
+  "id": "c04",
+  "trap": "plain",
+  "claim": "Hallam Parts delivers within 5 working days.",
+  "evidence": [
+   "hallam-parts"
+  ],
+  "human": true
+ },
+ {
+  "id": "c05",
+  "trap": "plain",
+  "claim": "The winter freeze starts on 15 December.",
+  "evidence": [
+   "freeze-policy"
+  ],
+  "human": true
+ },
+ {
+  "id": "c06",
+  "trap": "plain",
+  "claim": "The Porto office opens at 08:30.",
+  "evidence": [
+   "porto-office"
+  ],
+  "human": true
+ },
+ {
+  "id": "c07",
+  "trap": "plain",
+  "claim": "Meals are paid up to 35 euros a day.",
+  "evidence": [
+   "expense-policy"
+  ],
+  "human": true
+ },
+ {
+  "id": "c08",
+  "trap": "plain",
+  "claim": "The account manager is Rui Santos.",
+  "evidence": [
+   "calder-cloud"
+  ],
+  "human": true
+ },
+ {
+  "id": "c09",
+  "trap": "invented",
+  "claim": "The Mule robot costs 18000 euros.",
+  "evidence": [
+   "mule-robot"
+  ],
+  "human": false
+ },
+ {
+  "id": "c10",
+  "trap": "invented",
+  "claim": "The Kestrel team has nine engineers.",
+  "evidence": [
+   "kestrel-team"
+  ],
+  "human": false
+ },
+ {
+  "id": "c11",
+  "trap": "invented",
+  "claim": "Lunch is served at noon.",
+  "evidence": [
+   "porto-office"
+  ],
+  "human": false
+ },
+ {
+  "id": "c12",
+  "trap": "invented",
+  "claim": "The Ledger database is encrypted with a hardware key.",
+  "evidence": [
+   "ledger-database"
+  ],
+  "human": false
+ },
+ {
+  "id": "c13",
+  "trap": "number",
+  "claim": "The Billing service must recover within 45 minutes.",
+  "evidence": [
+   "billing-service"
+  ],
+  "human": false
+ },
+ {
+  "id": "c14",
+  "trap": "number",
+  "claim": "The Granite cluster has 16 nodes.",
+  "evidence": [
+   "granite-cluster"
+  ],
+  "human": false
+ },
+ {
+  "id": "c15",
+  "trap": "number",
+  "claim": "Backups are kept for 53 days.",
+  "evidence": [
+   "ledger-database"
+  ],
+  "human": false
+ },
+ {
+  "id": "c16",
+  "trap": "number",
+  "claim": "Sessions end after 18 hours.",
+  "evidence": [
+   "login-service"
+  ],
+  "human": false
+ },
+ {
+  "id": "c17",
+  "trap": "number",
+  "claim": "The Gripper G4 lifts up to 22 kilograms.",
+  "evidence": [
+   "gripper-g4",
+   "gripper-g7"
+  ],
+  "human": false
+ },
+ {
+  "id": "c18",
+  "trap": "paraphrase",
+  "claim": "You have a month to hand in receipts.",
+  "evidence": [
+   "expense-policy"
+  ],
+  "human": true
+ },
+ {
+  "id": "c19",
+  "trap": "paraphrase",
+  "claim": "Accounts are frozen for a quarter of an hour after five bad logins.",
+  "evidence": [
+   "login-service"
+  ],
+  "human": true
+ },
+ {
+  "id": "c20",
+  "trap": "paraphrase",
+  "claim": "Orrin Tools does not take goods back.",
+  "evidence": [
+   "orrin-tools"
+  ],
+  "human": true
+ },
+ {
+  "id": "c21",
+  "trap": "paraphrase",
+  "claim": "Mara Lindqvist has to agree before data is restored.",
+  "evidence": [
+   "ledger-database"
+  ],
+  "human": true
+ },
+ {
+  "id": "c22",
+  "trap": "paraphrase",
+  "claim": "Clients hear about a severe incident within a day.",
+  "evidence": [
+   "incident-policy"
+  ],
+  "human": true
+ },
+ {
+  "id": "c23",
+  "trap": "paraphrase",
+  "claim": "There is nowhere to park at the Porto office.",
+  "evidence": [
+   "porto-office"
+  ],
+  "human": true
+ },
+ {
+  "id": "c24",
+  "trap": "negation",
+  "claim": "Orrin Tools: returns are accepted.",
+  "evidence": [
+   "orrin-tools"
+  ],
+  "human": false
+ },
+ {
+  "id": "c25",
+  "trap": "negation",
+  "claim": "The Dray robot must carry open liquids.",
+  "evidence": [
+   "dray-robot"
+  ],
+  "human": false
+ },
+ {
+  "id": "c26",
+  "trap": "negation",
+  "claim": "Releases happen during a freeze.",
+  "evidence": [
+   "freeze-policy"
+  ],
+  "human": false
+ },
+ {
+  "id": "c27",
+  "trap": "negation",
+  "claim": "Alcohol is paid for.",
+  "evidence": [
+   "expense-policy"
+  ],
+  "human": false
+ },
+ {
+  "id": "c28",
+  "trap": "negation",
+  "claim": "Security fixes are not exempt.",
+  "evidence": [
+   "freeze-policy"
+  ],
+  "human": false
+ },
+ {
+  "id": "c29",
+  "trap": "swap",
+  "claim": "The Basalt cluster is hosted by Calder Cloud.",
+  "evidence": [
+   "basalt-cluster",
+   "calder-cloud"
+  ],
+  "human": false
+ },
+ {
+  "id": "c30",
+  "trap": "swap",
+  "claim": "The Heron team owns the Billing service and the Map service.",
+  "evidence": [
+   "heron-team",
+   "kestrel-team"
+  ],
+  "human": false
+ },
+ {
+  "id": "c31",
+  "trap": "swap",
+  "claim": "The Mule robot uses the Gripper G4.",
+  "evidence": [
+   "mule-robot",
+   "dray-robot"
+  ],
+  "human": false
+ },
+ {
+  "id": "c32",
+  "trap": "swap",
+  "claim": "Visitors sign in with Oona Kallio at the Leeds office.",
+  "evidence": [
+   "leeds-office",
+   "tampere-office"
+  ],
+  "human": false
+ },
+ {
+  "id": "c33",
+  "trap": "two_sentences",
+  "claim": "The Dray robot uses the Gripper G4 and its battery lasts 11 hours.",
+  "evidence": [
+   "dray-robot"
+  ],
+  "human": true
+ },
+ {
+  "id": "c34",
+  "trap": "two_sentences",
+  "claim": "The Slate cluster has 4 nodes and its maintenance window is Wednesday at 01:00.",
+  "evidence": [
+   "slate-cluster"
+  ],
+  "human": true
+ },
+ {
+  "id": "c35",
+  "trap": "two_sentences",
+  "claim": "The Wren team is led by Tomas Vale and sits in the Leeds office.",
+  "evidence": [
+   "wren-team"
+  ],
+  "human": true
+ },
+ {
+  "id": "c36",
+  "trap": "two_sentences",
+  "claim": "The Billing service runs on the Basalt cluster, hosted by Nordvik Hosting.",
+  "evidence": [
+   "billing-service",
+   "basalt-cluster"
+  ],
+  "human": true
+ }
+]

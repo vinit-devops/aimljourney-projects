@@ -1,0 +1,572 @@
+{
+ "version": 1,
+ "parent": null,
+ "note": "First labelled set. Labels written by one person.",
+ "cases": [
+  {
+   "id": "q01",
+   "family": "billing-recovery",
+   "kind": "single",
+   "question": "How quickly must the Billing service recover?",
+   "answer": "30 minutes",
+   "evidence": [
+    "billing-service"
+   ]
+  },
+  {
+   "id": "q02",
+   "family": "billing-recovery",
+   "kind": "single",
+   "question": "What is the recovery target for billing?",
+   "answer": "30 minutes",
+   "evidence": [
+    "billing-service"
+   ]
+  },
+  {
+   "id": "q03",
+   "family": "telemetry-retention",
+   "kind": "single",
+   "question": "How long does the Telemetry service keep raw sensor readings?",
+   "answer": "14 days",
+   "evidence": [
+    "telemetry-service"
+   ]
+  },
+  {
+   "id": "q04",
+   "family": "telemetry-retention",
+   "kind": "single",
+   "question": "For how many days can I still see unaveraged sensor data?",
+   "answer": "14 days",
+   "evidence": [
+    "telemetry-service"
+   ]
+  },
+  {
+   "id": "q05",
+   "family": "assignment",
+   "kind": "single",
+   "question": "How often does the Fleet scheduler assign robots to aisles?",
+   "answer": "20 seconds",
+   "evidence": [
+    "fleet-scheduler"
+   ]
+  },
+  {
+   "id": "q06",
+   "family": "floor-plans",
+   "kind": "single",
+   "question": "When does the Map service reload floor plans?",
+   "answer": "04:00",
+   "evidence": [
+    "map-service"
+   ]
+  },
+  {
+   "id": "q07",
+   "family": "sessions",
+   "kind": "single",
+   "question": "After how long do login sessions end?",
+   "answer": "8 hours",
+   "evidence": [
+    "login-service"
+   ]
+  },
+  {
+   "id": "q08",
+   "family": "lockout",
+   "kind": "single",
+   "question": "How long is an account locked after wrong passwords?",
+   "answer": "15 minutes",
+   "evidence": [
+    "login-service"
+   ]
+  },
+  {
+   "id": "q09",
+   "family": "lockout",
+   "kind": "single",
+   "question": "I mistyped my password too many times, when can I get back in?",
+   "answer": "15 minutes",
+   "evidence": [
+    "login-service"
+   ]
+  },
+  {
+   "id": "q10",
+   "family": "basalt-window",
+   "kind": "single",
+   "question": "When is the Basalt cluster maintenance window?",
+   "answer": "Sunday at 02:00",
+   "evidence": [
+    "basalt-cluster"
+   ]
+  },
+  {
+   "id": "q11",
+   "family": "granite-nodes",
+   "kind": "single",
+   "question": "How many nodes does the Granite cluster have?",
+   "answer": "12 nodes",
+   "evidence": [
+    "granite-cluster"
+   ]
+  },
+  {
+   "id": "q12",
+   "family": "nordvik-contract",
+   "kind": "single",
+   "question": "When does the Nordvik Hosting contract end?",
+   "answer": "March",
+   "evidence": [
+    "nordvik-hosting"
+   ]
+  },
+  {
+   "id": "q13",
+   "family": "calder-manager",
+   "kind": "single",
+   "question": "Who is the account manager at Calder Cloud?",
+   "answer": "Rui Santos",
+   "evidence": [
+    "calder-cloud"
+   ]
+  },
+  {
+   "id": "q14",
+   "family": "tampere-opening",
+   "kind": "single",
+   "question": "What time does the Tampere office open?",
+   "answer": "07:30",
+   "evidence": [
+    "tampere-office"
+   ]
+  },
+  {
+   "id": "q15",
+   "family": "leeds-parking",
+   "kind": "single",
+   "question": "Do I need a permit to park at the Leeds office?",
+   "answer": "permit",
+   "evidence": [
+    "leeds-office"
+   ]
+  },
+  {
+   "id": "q16",
+   "family": "backups",
+   "kind": "single",
+   "question": "How long are Ledger database backups kept?",
+   "answer": "35 days",
+   "evidence": [
+    "ledger-database"
+   ]
+  },
+  {
+   "id": "q17",
+   "family": "dray-battery",
+   "kind": "single",
+   "question": "How long does the Dray robot battery last?",
+   "answer": "11 hours",
+   "evidence": [
+    "dray-robot"
+   ]
+  },
+  {
+   "id": "q18",
+   "family": "dray-liquids",
+   "kind": "single",
+   "question": "Which robot must not carry open liquids?",
+   "answer": "Dray",
+   "evidence": [
+    "dray-robot"
+   ]
+  },
+  {
+   "id": "q19",
+   "family": "g7-lift",
+   "kind": "single",
+   "question": "How much can the Gripper G7 lift?",
+   "answer": "22 kilograms",
+   "evidence": [
+    "gripper-g7"
+   ]
+  },
+  {
+   "id": "q20",
+   "family": "hallam-order",
+   "kind": "single",
+   "question": "What is the smallest order from Hallam Parts?",
+   "answer": "40 pieces",
+   "evidence": [
+    "hallam-parts"
+   ]
+  },
+  {
+   "id": "q21",
+   "family": "incident-review",
+   "kind": "single",
+   "question": "How soon is a severe incident reviewed?",
+   "answer": "3 working days",
+   "evidence": [
+    "incident-policy"
+   ]
+  },
+  {
+   "id": "q22",
+   "family": "carry-over",
+   "kind": "single",
+   "question": "How many unused holiday days can staff carry over?",
+   "answer": "5 days",
+   "evidence": [
+    "leave-policy"
+   ]
+  },
+  {
+   "id": "q23",
+   "family": "meals",
+   "kind": "single",
+   "question": "What is the daily limit for meals?",
+   "answer": "35 euros",
+   "evidence": [
+    "expense-policy"
+   ]
+  },
+  {
+   "id": "q24",
+   "family": "freeze-start",
+   "kind": "single",
+   "question": "When does the winter freeze start?",
+   "answer": "15 December",
+   "evidence": [
+    "freeze-policy"
+   ]
+  },
+  {
+   "id": "q25",
+   "family": "freeze-start",
+   "kind": "single",
+   "question": "From what date are releases stopped for winter?",
+   "answer": "15 December",
+   "evidence": [
+    "freeze-policy"
+   ]
+  },
+  {
+   "id": "q26",
+   "family": "freeze-leave",
+   "kind": "single",
+   "question": "Who approves leave during a freeze?",
+   "answer": "director",
+   "evidence": [
+    "freeze-policy"
+   ]
+  },
+  {
+   "id": "q27",
+   "family": "billing-host",
+   "kind": "multi_hop",
+   "question": "Which company hosts the cluster behind the Billing service?",
+   "answer": "Nordvik Hosting",
+   "evidence": [
+    "billing-service",
+    "basalt-cluster"
+   ]
+  },
+  {
+   "id": "q28",
+   "family": "billing-host",
+   "kind": "multi_hop",
+   "question": "Who hosts what the Billing service runs on?",
+   "answer": "Nordvik Hosting",
+   "evidence": [
+    "billing-service",
+    "basalt-cluster"
+   ]
+  },
+  {
+   "id": "q29",
+   "family": "telemetry-window",
+   "kind": "multi_hop",
+   "question": "When is maintenance on the cluster that runs the Telemetry service?",
+   "answer": "Tuesday at 23:00",
+   "evidence": [
+    "telemetry-service",
+    "granite-cluster"
+   ]
+  },
+  {
+   "id": "q30",
+   "family": "login-nodes",
+   "kind": "multi_hop",
+   "question": "How many nodes are in the cluster the Login service runs on?",
+   "answer": "4 nodes",
+   "evidence": [
+    "login-service",
+    "slate-cluster"
+   ]
+  },
+  {
+   "id": "q31",
+   "family": "map-host",
+   "kind": "multi_hop",
+   "question": "Which company hosts the cluster behind the Map service?",
+   "answer": "Nordvik Hosting",
+   "evidence": [
+    "map-service",
+    "slate-cluster"
+   ]
+  },
+  {
+   "id": "q32",
+   "family": "scheduler-host",
+   "kind": "multi_hop",
+   "question": "Which company hosts the cluster behind the Fleet scheduler?",
+   "answer": "Calder Cloud",
+   "evidence": [
+    "fleet-scheduler",
+    "granite-cluster"
+   ]
+  },
+  {
+   "id": "q33",
+   "family": "osprey-opening",
+   "kind": "multi_hop",
+   "question": "What time does the office of the Osprey team open?",
+   "answer": "08:30",
+   "evidence": [
+    "osprey-team",
+    "porto-office"
+   ]
+  },
+  {
+   "id": "q34",
+   "family": "wren-visitors",
+   "kind": "multi_hop",
+   "question": "Who signs in visitors at the office where the Wren team sits?",
+   "answer": "Nadia Firth",
+   "evidence": [
+    "wren-team",
+    "leeds-office"
+   ]
+  },
+  {
+   "id": "q35",
+   "family": "heron-parking",
+   "kind": "multi_hop",
+   "question": "When does the car park close at the Heron team's office?",
+   "answer": "21:00",
+   "evidence": [
+    "heron-team",
+    "tampere-office"
+   ]
+  },
+  {
+   "id": "q36",
+   "family": "dray-lift",
+   "kind": "multi_hop",
+   "question": "How many kilograms can the Dray robot lift?",
+   "answer": "9 kilograms",
+   "evidence": [
+    "dray-robot",
+    "gripper-g4"
+   ]
+  },
+  {
+   "id": "q37",
+   "family": "mule-lift",
+   "kind": "multi_hop",
+   "question": "How many kilograms can the Mule robot lift?",
+   "answer": "22 kilograms",
+   "evidence": [
+    "mule-robot",
+    "gripper-g7"
+   ]
+  },
+  {
+   "id": "q38",
+   "family": "mule-pads",
+   "kind": "multi_hop",
+   "question": "After how many hours are pads replaced on the Mule robot?",
+   "answer": "250 hours",
+   "evidence": [
+    "mule-robot",
+    "gripper-g7"
+   ]
+  },
+  {
+   "id": "q39",
+   "family": "dray-delivery",
+   "kind": "multi_hop",
+   "question": "How fast does the supplier of the Gripper G4 deliver?",
+   "answer": "5 working days",
+   "evidence": [
+    "gripper-g4",
+    "hallam-parts"
+   ]
+  },
+  {
+   "id": "q40",
+   "family": "mule-returns",
+   "kind": "multi_hop",
+   "question": "Can I return parts to the supplier of the Gripper G7?",
+   "answer": "60 days",
+   "evidence": [
+    "gripper-g7",
+    "hallam-parts"
+   ]
+  },
+  {
+   "id": "q41",
+   "family": "basalt-tickets",
+   "kind": "multi_hop",
+   "question": "How fast does the host of the Basalt cluster answer urgent tickets?",
+   "answer": "1 hour",
+   "evidence": [
+    "basalt-cluster",
+    "nordvik-hosting"
+   ]
+  },
+  {
+   "id": "q42",
+   "family": "granite-contract",
+   "kind": "multi_hop",
+   "question": "When does the contract with the host of the Granite cluster end?",
+   "answer": "October",
+   "evidence": [
+    "granite-cluster",
+    "calder-cloud"
+   ]
+  },
+  {
+   "id": "q43",
+   "family": "slate-manager",
+   "kind": "multi_hop",
+   "question": "Who is the account manager at the host of the Slate cluster?",
+   "answer": "Elin Berg",
+   "evidence": [
+    "slate-cluster",
+    "nordvik-hosting"
+   ]
+  },
+  {
+   "id": "q44",
+   "family": "invoice-backup",
+   "kind": "multi_hop",
+   "question": "How often is the database behind the Billing service backed up?",
+   "answer": "6 hours",
+   "evidence": [
+    "billing-service",
+    "ledger-database"
+   ]
+  },
+  {
+   "id": "q45",
+   "family": "billing-manager",
+   "kind": "multi_hop",
+   "question": "Who is the account manager at the company hosting the Billing service?",
+   "answer": "Elin Berg",
+   "evidence": [
+    "billing-service",
+    "basalt-cluster",
+    "nordvik-hosting"
+   ]
+  },
+  {
+   "id": "q46",
+   "family": "dray-returns",
+   "kind": "multi_hop",
+   "question": "For how many days can Dray robot gripper parts be returned?",
+   "answer": "60 days",
+   "evidence": [
+    "dray-robot",
+    "gripper-g4",
+    "hallam-parts"
+   ]
+  },
+  {
+   "id": "q47",
+   "family": "scheduler-dependency",
+   "kind": "multi_hop",
+   "question": "Which cluster must be up for the Fleet scheduler to get its maps?",
+   "answer": "Slate",
+   "evidence": [
+    "fleet-scheduler",
+    "map-service"
+   ]
+  },
+  {
+   "id": "q48",
+   "family": "mule-price",
+   "kind": "unanswerable",
+   "question": "What does the Mule robot cost?",
+   "answer": null,
+   "evidence": []
+  },
+  {
+   "id": "q49",
+   "family": "porto-lunch",
+   "kind": "unanswerable",
+   "question": "Is there a canteen in the Porto office?",
+   "answer": null,
+   "evidence": []
+  },
+  {
+   "id": "q50",
+   "family": "kestrel-size",
+   "kind": "unanswerable",
+   "question": "How many people are in the Kestrel team?",
+   "answer": null,
+   "evidence": []
+  },
+  {
+   "id": "q51",
+   "family": "backup-key",
+   "kind": "unanswerable",
+   "question": "Which key encrypts the Ledger database?",
+   "answer": null,
+   "evidence": []
+  },
+  {
+   "id": "q52",
+   "family": "sick-pay",
+   "kind": "unanswerable",
+   "question": "How many days of sick pay do staff get?",
+   "answer": null,
+   "evidence": []
+  },
+  {
+   "id": "q53",
+   "family": "heron-pager",
+   "kind": "unanswerable",
+   "question": "What is the phone number of the Heron team?",
+   "answer": null,
+   "evidence": []
+  },
+  {
+   "id": "q54",
+   "family": "dress-code",
+   "kind": "unanswerable",
+   "question": "What is the dress code?",
+   "answer": null,
+   "evidence": []
+  },
+  {
+   "id": "q55",
+   "family": "calder-price",
+   "kind": "unanswerable",
+   "question": "What does Calder Cloud charge each month?",
+   "answer": null,
+   "evidence": []
+  },
+  {
+   "id": "q56",
+   "family": "train",
+   "kind": "unanswerable",
+   "question": "Which train goes to the airport?",
+   "answer": null,
+   "evidence": []
+  }
+ ]
+}
