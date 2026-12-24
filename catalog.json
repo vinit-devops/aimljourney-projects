@@ -34,6 +34,165 @@
       ],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-01-architecture-decision-kit/README.md",
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-01-architecture-decision-kit/w01_decision_kit"
+    },
+    {
+      "id": "week-11-context-and-memory-lab",
+      "week": 11,
+      "order": 1,
+      "phase": "Agents & Runtime",
+      "week_title": "Context engineering and advanced memory",
+      "title": "Give an assistant the right past, not all of it",
+      "summary": "Assemble model context under an enforced token budget, then score full history, compaction and retrieved memory on success, tokens and leakage across 27 tasks.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Context budgets",
+        "Context managers",
+        "Compaction",
+        "Long-term memory",
+        "Write and retention policies",
+        "Provenance and tenant scope"
+      ],
+      "reading": [
+        "w11-context-engineering",
+        "w11-context-budgeting",
+        "w11-context-compaction",
+        "w11-agent-memory-short-and-long-term",
+        "w11-memory-write-and-read-policies",
+        "w11-context-managers"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-11-context-and-memory-lab/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-11-context-and-memory-lab/w11_context_lab"
+    },
+    {
+      "id": "week-12-approval-gated-agent-team",
+      "week": 12,
+      "order": 1,
+      "phase": "Agents & Runtime",
+      "week_title": "Multi-agent planning and MCP",
+      "title": "Run an agent team that can't approve itself",
+      "summary": "Coordinate research, planning and execution agents through typed handoffs, an MCP-style tool server with scoped tokens, and approvals tied to one exact action.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "Supervisor pattern",
+        "Typed handoffs",
+        "MCP messages",
+        "Token audience and scope",
+        "Human approval",
+        "Context isolation"
+      ],
+      "reading": [
+        "w12-multi-agent-systems",
+        "w12-agent-handoffs",
+        "w12-isolated-handoff-contexts",
+        "w12-model-context-protocol",
+        "w12-mcp-authorization-and-approvals",
+        "w12-human-in-the-loop",
+        "w12-secure-tool-contracts"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-12-approval-gated-agent-team/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-12-approval-gated-agent-team/w12_agent_team"
+    },
+    {
+      "id": "week-13-portable-skills-and-a2a",
+      "week": 13,
+      "order": 1,
+      "phase": "Agents & Runtime",
+      "week_title": "Agent skills and protocol interoperability",
+      "title": "Package a skill once and share it across agents",
+      "summary": "Load two useful agent skills layer by layer, test when they get picked wrongly, and offer the same check as an MCP-style tool and an A2A agent that can ask questions.",
+      "difficulty": "intermediate",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Agent skills",
+        "Progressive disclosure",
+        "Skill selection",
+        "A2A tasks",
+        "MCP tool calls",
+        "Failure taxonomy"
+      ],
+      "reading": [
+        "w13-agent-skills",
+        "w13-a2a-protocol",
+        "w13-agent-failure-taxonomy",
+        "w13-trajectory-evaluation",
+        "w13-agent-tool-schemas"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-13-portable-skills-and-a2a/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-13-portable-skills-and-a2a/w13_skills_a2a"
+    },
+    {
+      "id": "week-13-agent-graph-toolkit",
+      "week": 13,
+      "order": 2,
+      "phase": "Agents & Runtime",
+      "week_title": "Agent skills and protocol interoperability",
+      "title": "Answer hard questions about an agent's plan",
+      "summary": "Use graph algorithms to order an agent's tasks, explain cycles, schedule limited workers, trace failures and pick routes, then check each one against brute force.",
+      "difficulty": "intermediate",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Topological order",
+        "Critical path",
+        "Scheduling",
+        "Reachability",
+        "Constrained shortest path",
+        "Complexity",
+        "Design patterns"
+      ],
+      "reading": [
+        "w13-graph-data-structures",
+        "w13-design-patterns-for-agents",
+        "w13-trajectory-evaluation"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-13-agent-graph-toolkit/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-13-agent-graph-toolkit/w13_graph_toolkit"
+    },
+    {
+      "id": "week-14-coding-agent-harness",
+      "week": 14,
+      "order": 1,
+      "phase": "Harness & Evals",
+      "week_title": "Harness foundations and repository engineering",
+      "title": "Build the harness around a coding agent",
+      "summary": "Wrap a scripted coding agent in a tool policy, architecture rules, a test loop and a hidden evaluation, then measure ten tasks with and without the harness.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Agent harness",
+        "Tool policy",
+        "Architecture rules",
+        "Code and test loop",
+        "AGENTS.md",
+        "Harness evaluation"
+      ],
+      "reading": [
+        "w14-harness-architecture",
+        "w14-tool-policies-and-verification",
+        "w14-architectural-invariants-ruff-pyright",
+        "w14-coding-agent-code-test-loop",
+        "w14-coding-sandbox-constraints",
+        "w14-measuring-harness-success",
+        "w14-repository-legibility-agents-md"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-14-coding-agent-harness/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-14-coding-agent-harness/w14_coding_harness"
     }
   ]
 }

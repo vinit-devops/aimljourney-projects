@@ -179,6 +179,9 @@ def check_links(projects: list[Project]) -> list[str]:
                 ) as response:
                     if response.status_code < 400:
                         return None
+                    if response.status_code == 403:  # publishers often refuse scripts
+                        print(f"check by hand, refuses automated requests: {url}")
+                        return None
                     problem = str(response.status_code)
             except httpx.HTTPError as exc:
                 problem = type(exc).__name__

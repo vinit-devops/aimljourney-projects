@@ -35,6 +35,11 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | Week | Project | Level | Hours |
 | --- | --- | --- | --- |
 | 1 | [Choose an AI architecture you can defend](projects/week-01-architecture-decision-kit/README.md)<br>AI architecture and requirements | beginner | 4 to 6 |
+| 11 | [Give an assistant the right past, not all of it](projects/week-11-context-and-memory-lab/README.md)<br>Context engineering and advanced memory | advanced | 6 to 9 |
+| 12 | [Run an agent team that can't approve itself](projects/week-12-approval-gated-agent-team/README.md)<br>Multi-agent planning and MCP | advanced | 7 to 10 |
+| 13 | [Package a skill once and share it across agents](projects/week-13-portable-skills-and-a2a/README.md)<br>Agent skills and protocol interoperability | intermediate | 5 to 8 |
+| 13 | [Answer hard questions about an agent's plan](projects/week-13-agent-graph-toolkit/README.md)<br>Agent skills and protocol interoperability | intermediate | 5 to 8 |
+| 14 | [Build the harness around a coding agent](projects/week-14-coding-agent-harness/README.md)<br>Harness foundations and repository engineering | advanced | 6 to 9 |
 
 <!-- index:end -->
 

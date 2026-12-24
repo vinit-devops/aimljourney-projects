@@ -10,6 +10,11 @@
   "venv": ".venv",
   "extraPaths": [
     "tools",
-    "projects/week-01-architecture-decision-kit"
+    "projects/week-01-architecture-decision-kit",
+    "projects/week-11-context-and-memory-lab",
+    "projects/week-12-approval-gated-agent-team",
+    "projects/week-13-portable-skills-and-a2a",
+    "projects/week-13-agent-graph-toolkit",
+    "projects/week-14-coding-agent-harness"
   ]
 }
