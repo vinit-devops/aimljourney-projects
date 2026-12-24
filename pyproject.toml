@@ -1,0 +1,42 @@
+[project]
+name = "aimljourney-projects"
+version = "1.0.0"
+description = "Runnable Python projects for a 40-week AI engineering and architecture course."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "aiosqlite>=0.20",
+  "fastapi>=0.115",
+  "httpx>=0.27",
+  "numpy>=2.1",
+  "pydantic>=2.9",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "uvicorn>=0.32",
+]
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.115",
+  "pyright>=1.1.390",
+  "pytest>=8.3",
+  "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib -q"
+testpaths = ["projects", "tools"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ANN", "ASYNC", "S", "RUF"]
+ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["ANN", "S"]
+"tools/*" = ["S603", "S607"]

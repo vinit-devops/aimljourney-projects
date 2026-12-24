@@ -1,0 +1,15 @@
+{
+  "product": "Returns desk assistant",
+  "business_goal": "Answer returns questions at first contact without adding support staff",
+  "monthly_questions": 60000,
+  "constraints": {
+    "min_success_rate": 0.8,
+    "min_weakest_need_rate": 0.75,
+    "min_grounded_rate": 0.95,
+    "max_median_seconds": 6.0,
+    "max_p95_seconds": 12.0,
+    "max_cost_per_question_usd": 0.02,
+    "max_monthly_cost_usd": 900.0,
+    "max_components": 8
+  }
+}

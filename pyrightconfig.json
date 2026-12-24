@@ -1,0 +1,15 @@
+{
+  "include": [
+    "projects",
+    "tools",
+    "conftest.py"
+  ],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "standard",
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": [
+    "tools",
+    "projects/week-01-architecture-decision-kit"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "note": "Invented planning numbers. Replace them with measurements before making a real decision.",
+  "input_usd_per_million_tokens": 1.0,
+  "output_usd_per_million_tokens": 5.0,
+  "first_token_seconds": 0.6,
+  "output_tokens_per_second": 80.0,
+  "latency_spread": 0.35,
+  "retrieval_seconds": 0.15,
+  "tool_seconds": 0.4,
+  "success_by_need": {
+    "direct": {"general": 0.95, "policy": 0.35, "account": 0.05, "multi_step": 0.02},
+    "rag": {"general": 0.95, "policy": 0.92, "account": 0.1, "multi_step": 0.08},
+    "agent": {"general": 0.94, "policy": 0.9, "account": 0.9, "multi_step": 0.82}
+  }
+}

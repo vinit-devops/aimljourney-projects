@@ -1,0 +1,1 @@
+{"version": 1, "repositories": {"aimljourney-projects": {"path": "aimljourney-projects", "checks": [["sh", "tools/check.sh"]], "notes": "Public teaching repository. Offline checks; no deployment."}}, "deployment_groups": {}}

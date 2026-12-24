@@ -1,0 +1,20 @@
+Returns desk assistant: 90 questions, simulated from planning assumptions
+
+Requirement                   Target        direct           rag         agent
+Success rate                  >= 80%        38% NO        65% NO        90% ok
+Weakest question type         >= 75%         2% NO         8% NO        82% ok
+Answers with a source         >= 95%        22% NO       100% ok       100% ok
+Median latency              <= 6.0 s      2.9 s ok      3.0 s ok      5.2 s ok
+p95 latency                <= 12.0 s      5.1 s ok      5.2 s ok     10.7 s ok
+Cost per question         <= $0.0200    $0.0013 ok    $0.0031 ok    $0.0050 ok
+Monthly model cost           <= $900        $78 ok       $186 ok       $297 ok
+Components to run               <= 8          3 ok          5 ok          8 ok
+
+Chosen: agent. Fewest components among 1 pattern(s) that meet every requirement.
+
+Does the choice survive a change?
+  Baseline                                agent
+  Drop account and multi-step questions   rag
+  Require p95 under 6 s                   none
+  Model tokens cost twice as much         agent
+  Tools take four times longer            none

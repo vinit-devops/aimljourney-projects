@@ -1,0 +1,51 @@
+# AIMLJourney projects
+
+Hands-on Python projects for every week of the [AIMLJourney](https://aimljourney.com) AI engineering and architecture course. Each one starts from a realistic problem and gives you working code, tests, experiments to run and tasks to complete.
+
+Everything runs on a laptop, offline, without API keys. Where a project imitates something you cannot run at home, such as a GPU cluster, it says so and explains what to measure on the real thing.
+
+## Start here
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git, then:
+
+```bash
+git clone https://github.com/vinit-devops/aimljourney-projects.git
+cd aimljourney-projects
+uv sync
+cd projects/week-01-architecture-decision-kit
+uv run python -m w01_decision_kit demo
+uv run pytest tests
+```
+
+uv downloads Python 3.12 if you need it. The first sync uses the network. After that you can work offline.
+
+## How to work through a project
+
+1. Read **The problem** and **Architecture** in the project's README, then run the demo.
+2. Compare what you see with the explanation. Read the code in the order the README suggests.
+3. Do **Your tasks** on your own branch. Predict each result before you run it, and write down what surprised you.
+4. Break it using **Failure modes**, then try a stretch challenge.
+
+Tasks usually change the code, so some tests or the saved demo output may stop matching. That is part of the exercise: decide whether the test or your change is wrong.
+
+## Projects
+
+<!-- index:start -->
+
+| Week | Project | Level | Hours |
+| --- | --- | --- | --- |
+| 1 | [Choose an AI architecture you can defend](projects/week-01-architecture-decision-kit/README.md)<br>AI architecture and requirements | beginner | 4 to 6 |
+
+<!-- index:end -->
+
+## Check everything
+
+```bash
+sh tools/check.sh
+```
+
+This runs formatting, linting, type checks, every documented command, the saved demo outputs and all tests. [CONTRIBUTING.md](CONTRIBUTING.md) describes what each project must contain.
+
+## Data, cost and safety
+
+All data here is invented. The projects do not create cloud resources. Some describe an optional model or cloud integration, with its cost and what data it would send. Read that section before you try one. Security projects teach defensive testing against the code in this repository only.

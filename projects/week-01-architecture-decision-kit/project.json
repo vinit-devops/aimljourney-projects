@@ -1,0 +1,29 @@
+{
+  "id": "week-01-architecture-decision-kit",
+  "week": 1,
+  "order": 1,
+  "phase": "Foundation",
+  "week_title": "AI architecture and requirements",
+  "title": "Choose an AI architecture you can defend",
+  "summary": "Compare a plain model call, retrieval and an agent against eight measurable requirements, then generate the decision record and C4 diagram that explain your choice.",
+  "difficulty": "beginner",
+  "hours": [4, 6],
+  "package": "w01_decision_kit",
+  "concepts": ["Architecture patterns", "Quality, latency and cost trade-offs", "Measurable NFRs", "C4 diagrams and ADRs", "Typed API contracts"],
+  "objectives": [
+    {"topic": "Architecture patterns", "outcome": "Explain when a plain model call, retrieval or an agent is the simplest design that works", "evidence": "tests/test_decision_kit.py::test_simpler_pattern_wins_when_scope_shrinks"},
+    {"topic": "Quality, latency and cost trade-offs", "outcome": "Estimate cost and tail latency from tokens, tool calls and model turns", "evidence": "tests/test_decision_kit.py::test_cost_is_tokens_times_price"},
+    {"topic": "Non-functional requirements", "outcome": "Write requirements a program can check, including one an average would hide", "evidence": "tests/test_decision_kit.py::test_average_can_hide_a_failing_question_type"},
+    {"topic": "C4 and ADRs", "outcome": "Produce a container diagram and a decision record that keeps rejected options", "evidence": "tests/test_decision_kit.py::test_adr_records_rejected_options_and_reasons"},
+    {"topic": "Strict typing and API contracts", "outcome": "Reject malformed input at the boundary and keep a versioned report contract", "evidence": "tests/test_decision_kit.py::test_misspelled_constraint_is_rejected"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w01_decision_kit demo", "purpose": "Compare the patterns and test the decision"},
+    {"run": "uv run python -m w01_decision_kit demo --needs general,policy", "purpose": "Shrink the scope and decide again"},
+    {"run": "uv run python -m w01_decision_kit adr", "purpose": "Print the decision record"},
+    {"run": "uv run python -m w01_decision_kit diagram", "purpose": "Print the C4 container diagram"},
+    {"run": "uv run python -m w01_decision_kit schema", "purpose": "Print the report contract"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w01-ai-architecture-patterns", "w01-non-functional-requirements-for-ai", "w01-quality-latency-cost-tradeoffs", "w01-c4-model-and-adrs", "w01-api-contracts-with-pydantic", "w01-strict-typing-pyright", "w01-python-project-scaffolding-uv", "w01-definition-of-done-and-coding-policies"]
+}

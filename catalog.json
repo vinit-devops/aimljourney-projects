@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "repository": "https://github.com/vinit-devops/aimljourney-projects",
+  "projects": [
+    {
+      "id": "week-01-architecture-decision-kit",
+      "week": 1,
+      "order": 1,
+      "phase": "Foundation",
+      "week_title": "AI architecture and requirements",
+      "title": "Choose an AI architecture you can defend",
+      "summary": "Compare a plain model call, retrieval and an agent against eight measurable requirements, then generate the decision record and C4 diagram that explain your choice.",
+      "difficulty": "beginner",
+      "hours": [
+        4,
+        6
+      ],
+      "concepts": [
+        "Architecture patterns",
+        "Quality, latency and cost trade-offs",
+        "Measurable NFRs",
+        "C4 diagrams and ADRs",
+        "Typed API contracts"
+      ],
+      "reading": [
+        "w01-ai-architecture-patterns",
+        "w01-non-functional-requirements-for-ai",
+        "w01-quality-latency-cost-tradeoffs",
+        "w01-c4-model-and-adrs",
+        "w01-api-contracts-with-pydantic",
+        "w01-strict-typing-pyright",
+        "w01-python-project-scaffolding-uv",
+        "w01-definition-of-done-and-coding-policies"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-01-architecture-decision-kit/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-01-architecture-decision-kit/w01_decision_kit"
+    }
+  ]
+}
