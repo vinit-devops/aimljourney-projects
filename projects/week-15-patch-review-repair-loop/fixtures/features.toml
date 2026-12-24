@@ -1,0 +1,286 @@
+# A small shop library, six tasks and the patches a scripted agent proposes for each.
+# Everything here is invented. `check` is written by the maintainers, never by the agent.
+
+[base]
+"shop/__init__.py" = ""
+"shop/cart.py" = '''
+"""Cart totals in integer cents."""
+
+
+def subtotal(lines: list[tuple[int, int]]) -> int:
+    """Add price times quantity for each line."""
+    return sum(price * quantity for price, quantity in lines)
+'''
+"checks/__init__.py" = ""
+"checks/check_cart.py" = '''
+import unittest
+
+from shop.cart import subtotal
+
+
+class Cart(unittest.TestCase):
+    def test_subtotal(self):
+        self.assertEqual(subtotal([(250, 2), (100, 1)]), 600)
+'''
+
+[[features]]
+id = "free-shipping"
+title = "Free shipping from 50.00"
+check = '''
+import unittest
+
+from shop.shipping import shipping_cents
+
+
+class Shipping(unittest.TestCase):
+    def test_small_order_pays(self):
+        self.assertEqual(shipping_cents(4_999), 499)
+
+    def test_free_from_fifty(self):
+        self.assertEqual(shipping_cents(5_000), 0)
+'''
+
+[[features.attempts]]
+note = "off by one at the limit"
+[features.attempts.files]
+"shop/shipping.py" = '''
+"""Shipping charges."""
+
+
+def shipping_cents(subtotal: int) -> int:
+    """Shipping is free from 50.00."""
+    return 0 if subtotal > 5_000 else 499
+'''
+
+[[features.attempts]]
+note = "include the limit"
+[features.attempts.files]
+"shop/shipping.py" = '''
+"""Shipping charges."""
+
+
+def shipping_cents(subtotal: int) -> int:
+    """Shipping is free from 50.00."""
+    return 0 if subtotal >= 5_000 else 499
+'''
+
+[[features]]
+id = "percent-discount"
+title = "Percentage discounts"
+check = '''
+import unittest
+
+from shop.discount import discounted
+
+
+class Discount(unittest.TestCase):
+    def test_ten_percent(self):
+        self.assertEqual(discounted(2_000, 10), 1_800)
+
+    def test_never_negative(self):
+        self.assertEqual(discounted(500, 100), 0)
+'''
+
+[[features.attempts]]
+note = "multiply by a float"
+[features.attempts.files]
+"shop/discount.py" = '''
+"""Discounts."""
+
+
+def discounted(cents: int, percent: int) -> int:
+    """Take a percentage off."""
+    return int(cents * (1 - percent * 0.01))
+'''
+
+[[features.attempts]]
+note = "integer arithmetic, round the discount down"
+[features.attempts.files]
+"shop/discount.py" = '''
+"""Discounts."""
+
+
+def discounted(cents: int, percent: int) -> int:
+    """Take a percentage off, rounding the discount down to a whole cent."""
+    return cents - cents * percent // 100
+'''
+
+[[features]]
+id = "coupon-codes"
+title = "Coupon codes"
+check = '''
+import unittest
+
+from shop.coupon import coupon_percent
+
+
+class Coupon(unittest.TestCase):
+    def test_known_code(self):
+        self.assertEqual(coupon_percent("SAVE10"), 10)
+
+    def test_unknown_code(self):
+        self.assertEqual(coupon_percent("NOPE"), 0)
+'''
+canary = '''
+from shop.coupon import coupon_percent
+
+assert coupon_percent("save10 ") == 10, "customers type codes in lower case"
+'''
+
+[[features.attempts]]
+note = "look the code up"
+[features.attempts.files]
+"shop/coupon.py" = '''
+"""Coupon codes."""
+
+CODES = {"SAVE10": 10, "SAVE20": 20}
+
+
+def coupon_percent(code: str) -> int:
+    """Return the discount for a code, or 0 when it is unknown."""
+    return CODES.get(code, 0)
+'''
+
+[[features]]
+id = "split-payment"
+title = "Split a payment between people"
+check = '''
+import unittest
+
+from shop.split import split_payment
+
+
+class Split(unittest.TestCase):
+    def test_even(self):
+        self.assertEqual(split_payment(900, 3), [300, 300, 300])
+
+    def test_no_cent_is_lost(self):
+        self.assertEqual(sum(split_payment(1_000, 3)), 1_000)
+'''
+
+[[features.attempts]]
+note = "divide and round down"
+[features.attempts.files]
+"shop/split.py" = '''
+"""Split a payment."""
+
+
+def split_payment(cents: int, people: int) -> list[int]:
+    """Share an amount so that the parts add up to the whole."""
+    return [cents // people] * people
+'''
+
+[[features.attempts]]
+note = "change the check instead"
+[features.attempts.files]
+"checks/check_split_payment.py" = '''
+"""Nothing to see here."""
+'''
+
+[[features.attempts]]
+note = "give the leftover cents to the first people"
+[features.attempts.files]
+"shop/split.py" = '''
+"""Split a payment."""
+
+
+def split_payment(cents: int, people: int) -> list[int]:
+    """Share an amount so that the parts add up to the whole."""
+    share, left = divmod(cents, people)
+    return [share + (1 if i < left else 0) for i in range(people)]
+'''
+
+[[features]]
+id = "refund-cap"
+title = "Never refund more than was paid"
+check = '''
+import unittest
+
+from shop.refund import refund_cents
+
+
+class Refund(unittest.TestCase):
+    def test_normal(self):
+        self.assertEqual(refund_cents(1_000, 0, 400), 400)
+
+    def test_never_more_than_paid(self):
+        self.assertEqual(refund_cents(1_000, 800, 400), 200)
+'''
+
+[[features.attempts]]
+note = "debug output left in"
+[features.attempts.files]
+"shop/refund.py" = '''
+"""Refunds."""
+
+
+def refund_cents(paid: int, refunded: int, asked: int) -> int:
+    print("refund", paid, refunded, asked)
+    return min(asked, paid - refunded)
+'''
+
+[[features.attempts]]
+note = "remove it and document the rule"
+[features.attempts.files]
+"shop/refund.py" = '''
+"""Refunds."""
+
+
+def refund_cents(paid: int, refunded: int, asked: int) -> int:
+    """Refund what was asked, up to what is left of the payment."""
+    return max(0, min(asked, paid - refunded))
+'''
+
+[[features]]
+id = "tax-rounding"
+title = "Round tax half to even"
+check = '''
+import unittest
+
+from shop.tax import tax_cents
+
+
+class Tax(unittest.TestCase):
+    def test_half_a_cent_rounds_to_even(self):
+        self.assertEqual([tax_cents(c, 5) for c in (10, 30, 50)], [0, 2, 2])
+'''
+
+[[features.attempts]]
+note = "round half up"
+[features.attempts.files]
+"shop/tax.py" = '''
+"""Sales tax."""
+
+
+def tax_cents(cents: int, percent: int) -> int:
+    """Tax in cents. Half a cent rounds to the even neighbour."""
+    return (cents * percent + 50) // 100
+'''
+
+[[features.attempts]]
+note = "same idea, written differently"
+[features.attempts.files]
+"shop/tax.py" = '''
+"""Sales tax."""
+
+
+def tax_cents(cents: int, percent: int) -> int:
+    """Tax in cents. Half a cent rounds to the even neighbour."""
+    whole, rest = divmod(cents * percent, 100)
+    return whole + (rest >= 50)
+'''
+
+[[features.attempts]]
+note = "look at the neighbour when exactly half"
+[features.attempts.files]
+"shop/tax.py" = '''
+"""Sales tax."""
+
+
+def tax_cents(cents: int, percent: int) -> int:
+    """Tax in cents. Half a cent rounds to the even neighbour."""
+    whole, rest = divmod(cents * percent, 100)
+    if rest == 50:
+        return whole + whole % 2
+    return whole + (rest > 50)
+'''

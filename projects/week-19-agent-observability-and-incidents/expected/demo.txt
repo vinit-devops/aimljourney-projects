@@ -1,0 +1,63 @@
+One trace through async tasks, a real queue and worker processes
+  ticket T1  [web, acme]
+    chat plan  [web, acme]
+    search help pages  [web, acme]
+    send to queue  [web, acme]
+      process T1  [worker, acme]
+        chat answer  [worker, acme]
+  ticket T2  [web, globex]
+    chat plan  [web, globex]
+    search help pages  [web, globex]
+    send to queue  [web, globex]
+      process T2  [worker, globex]
+        chat answer  [worker, globex]
+  2 tickets, 2 traces, 12 spans, real worker processes
+
+What the exporter keeps
+  enduser.id             ana@example.com         -> user-b718fd181c
+  gen_ai.input.messages  My card ends in 1234    -> dropped
+  gen_ai.tool.name       mail to bo@example.com  -> mail to [email]
+
+Three simulated hours: invented traffic, faults, times and prices
+
+Outcomes
+  89.3% good of 1097 runs, target 90%: 107% of the error budget used
+
+Tenants, with example prices
+       tenant       runs       good   p95 wait       cost    per run
+         acme        525        90%       10 s      $1.36    $0.0026
+       globex        362        89%       50 s      $1.20    $0.0033
+      initech        210        88%       48 s      $0.62    $0.0029
+  dearest run: $0.0324 with 12 model calls, trace 1768b5f2
+
+Oldest job in the queue, 5 minutes per mark, highest 148 s
+  ▁▁▁▁▄▇█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+
+Timeline
+    20 min  injected  slow model
+    28 min  alert     queue age: oldest job has waited 103 s
+    28 min  cause     slow model: model calls take 5.2x as long
+    31 min  action    switch to the fallback model
+    34 min  recovered queue age
+    60 min  injected  broken tool
+    67 min  alert     outcome burn: error budget burns 3.3x too fast
+    67 min  cause     broken tool: 73% of order_lookup calls fail
+    70 min  action    roll the order tool back
+    76 min  recovered outcome burn
+   100 min  injected  bad prompt
+   109 min  alert     outcome burn: error budget burns 3.1x too fast
+   109 min  cause     bad prompt: 49% bad outcomes with v8, 4% before, no errors logged
+   112 min  action    return to prompt v7
+   116 min  recovered outcome burn
+   140 min  injected  endless loop
+   142 min  alert     token cost: globex uses 4.8x tokens per run
+   142 min  cause     endless loop: globex makes 5.6 model calls per run, usually 2.0
+   145 min  action    cap model calls at 3 per run
+   155 min  recovered token cost
+
+Review against the injected faults
+  slow model    detected after 8 min, recovered after 14 min
+  broken tool   detected after 7 min, recovered after 16 min
+  bad prompt    detected after 9 min, recovered after 16 min
+  endless loop  detected after 2 min, recovered after 15 min
+  alerts without a matching fault: 0

@@ -1,0 +1,6 @@
+{"id": "synthetic-001", "text": "Two payments for one purchase appear on my statement", "label": "billing", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-002", "text": "The driver could not find our entrance", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-003", "text": "Signing in fails since I got a new phone", "label": "account", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-004", "text": "Someone else seems to use my login", "label": "account", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-005", "text": "The box was wet and torn", "label": "delivery", "origin": "synthetic", "generator": "template-writer 1.2"}
+{"id": "synthetic-006", "text": "My voucher was not taken off the bill", "label": "billing", "origin": "synthetic", "generator": "template-writer 1.2"}

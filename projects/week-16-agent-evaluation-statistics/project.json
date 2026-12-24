@@ -1,0 +1,33 @@
+{
+  "id": "week-16-agent-evaluation-statistics",
+  "week": 16,
+  "phase": "Harness & Evals",
+  "week_title": "Advanced agent evaluations and statistical rigor",
+  "title": "Build an evaluation gate you can trust",
+  "summary": "Grade 120 agent cases by what they did, calibrate a flawed judge on 20 human labels, and block a hidden regression without blocking ordinary noise.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w16_eval_stats",
+  "concepts": ["Trajectory grading", "Judge calibration and kappa", "Wilson intervals", "Paired bootstrap", "Strata", "CI gates", "Failure backlog"],
+  "objectives": [
+    {"topic": "Deterministic graders", "outcome": "Grade an agent by the state it left behind, not by its answer", "evidence": "tests/test_eval_stats.py::test_graders_read_the_state_not_the_answer"},
+    {"topic": "Judge calibration", "outcome": "Measure a judge with a confusion matrix and kappa, then correct its pass rate", "evidence": "tests/test_eval_stats.py::test_correction_recovers_the_true_rate"},
+    {"topic": "Confidence intervals", "outcome": "Implement Wilson and paired bootstrap intervals and check them against known values", "evidence": "tests/test_eval_stats.py::test_wilson_matches_published_values"},
+    {"topic": "Strata", "outcome": "Find a regression that the average hides", "evidence": "tests/test_eval_stats.py::test_stratum_check_catches_what_the_average_hides"},
+    {"topic": "CI gates", "outcome": "Block real regressions and measure how often noise is blocked", "evidence": "tests/test_eval_stats.py::test_gate_blocks_regressions_and_rarely_blocks_noise"},
+    {"topic": "Improvement backlog", "outcome": "Group failures by cause and rank them by harm", "evidence": "tests/test_eval_stats.py::test_backlog_counts_each_failed_run_once_and_ranks_by_harm"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w16_eval_stats demo", "purpose": "Scores, judge calibration, gate decisions and backlog"},
+    {"run": "uv run python -m w16_eval_stats judge", "purpose": "Read the answers the judge got wrong"},
+    {"run": "uv run python -m w16_eval_stats gate --candidate regressed", "purpose": "Block a regression, with exit code 1 for CI", "exit_code": 1},
+    {"run": "uv run python -m w16_eval_stats gate --candidate same --margin 0.01", "purpose": "Ask for more certainty than the data can give", "exit_code": 3},
+    {"run": "uv run python -m w16_eval_stats trials --candidate same --repeats 1", "purpose": "Count false alarms when nothing changed"},
+    {"run": "uv run python -m w16_eval_stats trials --candidate regressed --repeats 1", "purpose": "Count how often a real regression is caught"},
+    {"run": "uv run python -m w16_eval_stats backlog --candidate unsafe", "purpose": "Turn failures into ranked work"}
+  ],
+  "optional_integrations": [
+    {"name": "A real model as the judge", "cost": "Free with a local model; per token with a hosted one", "privacy": "A hosted model receives every answer that you ask it to grade"}
+  ],
+  "reading": ["w16-confidence-intervals-for-evals", "w16-judge-calibration", "w16-eval-ci-gates", "w16-eval-to-improvement-backlog", "w16-reproducible-evals", "w16-task-environment-fixtures", "w16-pytest-parametrize"]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "week-15-patch-review-repair-loop",
+  "week": 15,
+  "phase": "Harness & Evals",
+  "week_title": "Coding agent SDLC and long-running tasks",
+  "title": "Run a coding agent behind a protected branch",
+  "summary": "Drive six tasks from patch to tests, review, repair and approval in real git worktrees, survive a killed process, and prove that no unapproved commit reached main.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w15_patch_loop",
+  "concepts": ["Repair loops with a stop rule", "Git worktrees for agents", "Protected branches and approval", "Session recovery from a journal", "Commit provenance", "Rollback"],
+  "objectives": [
+    {"topic": "Repair loops", "outcome": "Stop a loop when the same failure repeats or the attempt limit is reached", "evidence": "tests/test_patch_loop.py::test_attempt_limit_and_patience_change_the_outcome"},
+    {"topic": "Human approval and branch policy", "outcome": "Enforce approval on the server, where the agent's side can't skip it", "evidence": "tests/test_patch_loop.py::test_protected_branch_refuses_every_bypass"},
+    {"topic": "Session recovery", "outcome": "Continue a killed run from its journal without repeating a merge", "evidence": "tests/test_patch_loop.py::test_a_really_killed_process_can_be_continued"},
+    {"topic": "Provenance", "outcome": "Tie each commit to its run, author, reviewer evidence and approver", "evidence": "tests/test_patch_loop.py::test_every_commit_on_main_has_provenance"},
+    {"topic": "Rollback", "outcome": "Undo a released change through the same gate it came in by", "evidence": "tests/test_patch_loop.py::test_rollback_goes_through_the_same_gate"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w15_patch_loop demo", "purpose": "Run six tasks, attack the gate and roll back a bad release"},
+    {"run": "uv run python -m w15_patch_loop demo --max-attempts 2", "purpose": "See what a tighter attempt limit costs"},
+    {"run": "uv run python -m w15_patch_loop demo --patience 3", "purpose": "Allow one more identical failure before stopping"},
+    {"run": "uv run python -m w15_patch_loop demo --approver absent", "purpose": "Run with nobody available to approve"},
+    {"run": "uv run python -m w15_patch_loop crash --feature free-shipping --at merged", "purpose": "Kill a process between the push and its journal entry, then continue"},
+    {"run": "uv run python -m w15_patch_loop replay", "purpose": "Run the same inputs twice and compare the journals"},
+    {"run": "uv run python -m w15_patch_loop provenance", "purpose": "Print the approval record of each commit on main"}
+  ],
+  "optional_integrations": [
+    {"name": "A real coding agent in place of propose()", "cost": "Free with a local model; per token with a hosted one", "privacy": "A hosted model receives the task text, the sample shop code and the failure messages"}
+  ],
+  "reading": ["w15-agent-driven-coding", "w15-repair-loops-and-rollback", "w15-session-recovery", "w15-git-worktrees-for-agents", "w15-pr-review-with-agents", "w15-ci-policy-and-human-approval", "w15-artifact-provenance", "w15-code-review-standards"]
+}

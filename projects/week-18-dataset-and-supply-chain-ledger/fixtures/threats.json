@@ -1,0 +1,58 @@
+[
+  {
+    "id": "T1",
+    "threat": "Training data is changed after review",
+    "govern": "data lead",
+    "map": "tickets dataset and its source files",
+    "measure": "reproducible-data",
+    "manage": "Stop the release and compare the digests with the ledger"
+  },
+  {
+    "id": "T2",
+    "threat": "Invented rows distort quality or copy real people",
+    "govern": "data lead",
+    "map": "synthetic batches",
+    "measure": "synthetic-policy",
+    "manage": "Remove the batch and build a new version"
+  },
+  {
+    "id": "T3",
+    "threat": "Nobody knows what is inside a release",
+    "govern": "product owner",
+    "map": "application, model, data and libraries",
+    "measure": "bom-complete",
+    "manage": "Add the missing entry before release"
+  },
+  {
+    "id": "T4",
+    "threat": "A library with a known flaw is shipped",
+    "govern": "platform lead",
+    "map": "libraries, including indirect ones",
+    "measure": "advisories",
+    "manage": "Update it, or write a waiver with an end date"
+  },
+  {
+    "id": "T5",
+    "threat": "The released file isn't the one we built",
+    "govern": "platform lead",
+    "map": "archive between build and deployment",
+    "measure": "provenance",
+    "manage": "Refuse to deploy and rebuild from the ledger"
+  },
+  {
+    "id": "T6",
+    "threat": "A hidden change enters during the build",
+    "govern": "platform lead",
+    "map": "build machine",
+    "measure": "reproducible-archive",
+    "manage": "Rebuild on a second machine and compare"
+  },
+  {
+    "id": "T7",
+    "threat": "Labels are wrong in good faith",
+    "govern": "data lead",
+    "map": "labels in the raw files",
+    "measure": "",
+    "manage": "Accepted until the next audit. A sample of 50 labels is read by hand each quarter"
+  }
+]

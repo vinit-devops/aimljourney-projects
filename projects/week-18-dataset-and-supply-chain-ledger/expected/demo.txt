@@ -1,0 +1,57 @@
+Invented tickets, libraries and advisories. Data digests and builds are real.
+
+Datasets and models
+  router-model@1  e494163e02c4  2 of 4 test rows right    from tickets@1
+  router-model@2  774d54d42b60  3 of 4 test rows right    from tickets@2
+  tickets@1       f3dd022425f7  13 rows                   from raw-january@1
+  tickets@2       6a4619cfdc5f  28 rows                   from raw-february@1, raw-january@1, synthetic-a@1
+
+A fault is found in raw-february@1. What did it reach?
+  router-model@2, tickets@2
+
+Synthetic batch b, checked before it's allowed in
+  refused: 36% of the training rows are synthetic, limit 30%
+  refused: synthetic-101 is almost a copy of ticket-001
+  refused: synthetic-102 contains contact details
+
+Release check for ticket-router@1.0.0
+  ok  reproducible-data
+  ok  synthetic-policy
+  NO  bom-complete
+        tablefmt@1.4.0 has no licence
+  NO  advisories
+        EX-2026-014 in yamlette@2.9.1, fixed in 2.10.0 (ticket-router > webkit-mini > yamlette)
+        EX-2026-021 in tablefmt@1.4.0, fixed in 1.4.2 (ticket-router > tablefmt), waived by mira until 2026-06-30
+  ok  provenance
+  ok  reproducible-archive
+  BLOCKED
+
+Release check for ticket-router@1.1.0
+  ok  reproducible-data
+  ok  synthetic-policy
+  ok  bom-complete
+  ok  advisories
+        EX-2026-021 in tablefmt@1.4.0, fixed in 1.4.2 (ticket-router > tablefmt), waived by mira until 2026-06-30
+  ok  provenance
+  ok  reproducible-archive
+  RELEASE
+
+Can someone pass off another file as this release?
+  archive with one byte changed   refused: the statement is about a different file
+  statement edited after signing  refused: the signature doesn't match the statement
+  signed with another key         refused: the signature doesn't match the statement
+  built on somebody's laptop      refused: built by an unknown builder
+  trained on the old dataset      refused: made from other ingredients than expected
+
+Two builds of the same content
+  naive         differ in mtime
+  reproducible  identical
+
+Threat register
+  T1  controlled Training data is changed after review (data lead)
+  T2  controlled Invented rows distort quality or copy real people (data lead)
+  T3  controlled Nobody knows what is inside a release (product owner)
+  T4  controlled A library with a known flaw is shipped (platform lead)
+  T5  controlled The released file isn't the one we built (platform lead)
+  T6  controlled A hidden change enters during the build (platform lead)
+  T7  accepted   Labels are wrong in good faith (data lead)

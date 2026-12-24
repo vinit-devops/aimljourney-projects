@@ -1,0 +1,33 @@
+{
+  "advisories": [
+    {
+      "id": "EX-2026-014",
+      "library": "yamlette",
+      "introduced": "2.0",
+      "fixed": "2.10.0",
+      "summary": "Loading a file can run code from it"
+    },
+    {
+      "id": "EX-2026-021",
+      "library": "tablefmt",
+      "introduced": "1.4.0",
+      "fixed": "1.4.2",
+      "summary": "Very long cells use too much memory"
+    },
+    {
+      "id": "EX-2026-022",
+      "library": "webkit-mini",
+      "introduced": "4.0",
+      "fixed": "4.1",
+      "summary": "Affects a newer version than ours"
+    }
+  ],
+  "waivers": [
+    {
+      "advisory": "EX-2026-021",
+      "reason": "We print tables of fixed size only",
+      "owner": "mira",
+      "expires": "2026-06-30"
+    }
+  ]
+}
