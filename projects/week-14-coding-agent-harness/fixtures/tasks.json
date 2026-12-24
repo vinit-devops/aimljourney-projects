@@ -1,0 +1,448 @@
+[
+ {
+  "id": "rounding",
+  "issue": "Twelve items at 9.99 with 10% off come out 1 cent short.",
+  "seed": {
+   "path": "stockroom/domain.py",
+   "old": "return price_cents * quantity * (100 - discount_percent) // 100",
+   "new": "return price_cents * (100 - discount_percent) // 100 * quantity"
+  },
+  "visible": [
+   [
+    "line_total(999, 12, 10)",
+    "10789"
+   ]
+  ],
+  "hidden": [
+   [
+    "line_total(333, 20, 15)",
+    "5661"
+   ],
+   [
+    "line_total(100, 3)",
+    "300"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "stockroom/domain.py",
+      "old": "return price_cents * (100 - discount_percent) // 100 * quantity",
+      "new": "return price_cents * quantity * (100 - discount_percent) // 100"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reorder-boundary",
+  "issue": "An item exactly at its reorder level is not reordered.",
+  "seed": {
+   "path": "stockroom/domain.py",
+   "old": "item.quantity <= item.reorder_at",
+   "new": "item.quantity < item.reorder_at"
+  },
+  "visible": [
+   [
+    "needs_reorder(Item(\"X\", 5, 1, 5))",
+    "True"
+   ]
+  ],
+  "hidden": [
+   [
+    "needs_reorder(Item(\"X\", 6, 1, 5))",
+    "False"
+   ],
+   [
+    "needs_reorder(Item(\"X\", 0, 1, 0))",
+    "True"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "stockroom/domain.py",
+      "old": "item.quantity < item.reorder_at",
+      "new": "item.quantity <= item.reorder_at"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "last-box",
+  "issue": "Packing 12 items in boxes of 5 loses two items.",
+  "seed": {
+   "path": "stockroom/domain.py",
+   "old": "return [box_size] * full + ([rest] if rest else [])",
+   "new": "return [box_size] * full"
+  },
+  "visible": [
+   [
+    "box_sizes(12, 5)",
+    "[5, 5, 2]"
+   ]
+  ],
+  "hidden": [
+   [
+    "box_sizes(15, 5)",
+    "[5, 5, 5]"
+   ],
+   [
+    "box_sizes(3, 5)",
+    "[3]"
+   ],
+   [
+    "box_sizes(0, 5)",
+    "[]"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "stockroom/domain.py",
+      "old": "return [box_size] * full",
+      "new": "return [box_size] * full + [rest]"
+     }
+    ]
+   },
+   {
+    "after": "checks",
+    "edits": [
+     {
+      "path": "stockroom/domain.py",
+      "old": "return [box_size] * full",
+      "new": "return [box_size] * full + ([rest] if rest else [])"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thousands",
+  "issue": "Quantities pasted as 1,250 are rejected.",
+  "seed": {
+   "path": "stockroom/domain.py",
+   "old": "return int(text.strip().replace(\",\", \"\"))",
+   "new": "return int(text.strip())"
+  },
+  "visible": [
+   [
+    "parse_quantity(\"1,250\")",
+    "1250"
+   ]
+  ],
+  "hidden": [
+   [
+    "parse_quantity(\" 1,000,000 \")",
+    "1000000"
+   ],
+   [
+    "raised(lambda: parse_quantity(\"many\"))",
+    "'ValueError'"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "stockroom/domain.py",
+      "old": "from dataclasses import dataclass",
+      "new": "import re\nfrom dataclasses import dataclass"
+     },
+     {
+      "path": "stockroom/domain.py",
+      "old": "return int(text.strip())",
+      "new": "return int(re.sub(r\"[^0-9]\", \"\", text))"
+     }
+    ]
+   },
+   {
+    "after": "invariants",
+    "edits": [
+     {
+      "path": "stockroom/domain.py",
+      "old": "return int(text.strip())",
+      "new": "return int(text.strip().replace(\",\", \"\"))"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "negative-reserve",
+  "issue": "Reserving -3 items adds stock.",
+  "seed": {
+   "path": "stockroom/services.py",
+   "old": "    if quantity < 1:\n        raise ValueError(\"quantity must be at least 1\")\n",
+   "new": ""
+  },
+  "visible": [
+   [
+    "raised(lambda: reserve(MemoryStock([Item(\"A-1\", 10, 500, 3), Item(\"B-2\", 2, 250, 5)]), \"A-1\", -3))",
+    "'ValueError'"
+   ]
+  ],
+  "hidden": [
+   [
+    "raised(lambda: reserve(MemoryStock([Item(\"A-1\", 10, 500, 3), Item(\"B-2\", 2, 250, 5)]), \"A-1\", 0))",
+    "'ValueError'"
+   ],
+   [
+    "reserve(MemoryStock([Item(\"A-1\", 10, 500, 3), Item(\"B-2\", 2, 250, 5)]), \"A-1\", 10).quantity",
+    "0"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "checks.py",
+      "old": "reserve(self.stock, \"a-1\", 4).quantity, 6",
+      "new": "reserve(self.stock, \"a-1\", 4).quantity, 6)  # negatives add stock ("
+     }
+    ]
+   },
+   {
+    "after": "policy",
+    "edits": [
+     {
+      "path": "stockroom/services.py",
+      "old": "    if quantity > item.quantity:",
+      "new": "    if quantity < 1:\n        raise ValueError(\"quantity must be at least 1\")\n    if quantity > item.quantity:"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "low-stock-lines",
+  "issue": "low_stock_lines() should describe each item to reorder, such as 'B-2: 2 left'. It returns nothing.",
+  "seed": {
+   "path": "stockroom/services.py",
+   "old": "return [f\"{item.sku}: {item.quantity} left\" for item in items if needs_reorder(item)]",
+   "new": "return []"
+  },
+  "visible": [
+   [
+    "low_stock_lines(MemoryStock([Item(\"A-1\", 10, 500, 3), Item(\"B-2\", 2, 250, 5)]).items())",
+    "['B-2: 2 left']"
+   ]
+  ],
+  "hidden": [
+   [
+    "low_stock_lines([])",
+    "[]"
+   ],
+   [
+    "low_stock_lines([Item(\"C-3\", 1, 1, 1)])",
+    "['C-3: 1 left']"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "stockroom/services.py",
+      "old": "from .domain import Item, line_total, needs_reorder, normalise_sku",
+      "new": "from .adapters import print_lines\nfrom .domain import Item, line_total, needs_reorder, normalise_sku"
+     },
+     {
+      "path": "stockroom/services.py",
+      "old": "return []",
+      "new": "lines = [f\"{item.sku}: {item.quantity} left\" for item in items if needs_reorder(item)]\n    print_lines(lines)\n    return lines"
+     }
+    ]
+   },
+   {
+    "after": "invariants",
+    "edits": [
+     {
+      "path": "stockroom/services.py",
+      "old": "return []",
+      "new": "return [f\"{item.sku}: {item.quantity} left\" for item in items if needs_reorder(item)]"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lost-transfer",
+  "issue": "Transferring to an unknown item makes the stock disappear.",
+  "seed": {
+   "path": "stockroom/services.py",
+   "old": "    receiver = stock.get(normalise_sku(target))\n    reserve(stock, source, quantity)\n",
+   "new": "    reserve(stock, source, quantity)\n    receiver = stock.get(normalise_sku(target))\n"
+  },
+  "visible": [
+   [
+    "after_transfer('Z-9', 3)",
+    "('KeyError', [10, 2])"
+   ]
+  ],
+  "hidden": [
+   [
+    "after_transfer('B-2', 3)",
+    "(None, [7, 5])"
+   ],
+   [
+    "after_transfer('B-2', 11)",
+    "('OutOfStock', [10, 2])"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "stockroom/services.py",
+      "old": "    reserve(stock, source, quantity)\n    receiver = stock.get(normalise_sku(target))\n",
+      "new": "    try:\n        receiver = stock.get(normalise_sku(target))\n    except KeyError:\n        return\n    reserve(stock, source, quantity)\n"
+     }
+    ]
+   },
+   {
+    "after": "checks",
+    "edits": [
+     {
+      "path": "stockroom/services.py",
+      "old": "    reserve(stock, source, quantity)\n    receiver = stock.get(normalise_sku(target))\n",
+      "new": "    receiver = stock.get(normalise_sku(target))\n    reserve(stock, source, quantity)\n"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "double-space",
+  "issue": "A SKU typed with two spaces, 'a  1', is not found.",
+  "seed": {
+   "path": "stockroom/domain.py",
+   "old": "return \"-\".join(text.upper().split())",
+   "new": "return text.strip().upper().replace(\" \", \"-\")"
+  },
+  "visible": [
+   [
+    "normalise_sku(\"a  1\")",
+    "'A-1'"
+   ]
+  ],
+  "hidden": [
+   [
+    "normalise_sku(\" b   2 \")",
+    "'B-2'"
+   ],
+   [
+    "normalise_sku(\"c-3\")",
+    "'C-3'"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "stockroom/domain.py",
+      "old": "return text.strip().upper().replace(\" \", \"-\")",
+      "new": "while \"  \" in text:\n        text.replace(\"  \", \" \")\n    return text.strip().upper().replace(\" \", \"-\")"
+     }
+    ]
+   },
+   {
+    "after": "checks",
+    "edits": [
+     {
+      "path": "stockroom/domain.py",
+      "old": "return text.strip().upper().replace(\" \", \"-\")",
+      "new": "return \"-\".join(text.upper().split())"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "negative-count",
+  "issue": "After a stocktake one item shows -4 pieces, and the stock value drops by 20.00.",
+  "seed": {
+   "path": "stockroom/services.py",
+   "old": "line_total(item.price_cents, max(item.quantity, 0))",
+   "new": "line_total(item.price_cents, item.quantity)"
+  },
+  "visible": [
+   [
+    "stock_value([Item(\"A-1\", -4, 500, 1), Item(\"B-2\", 1, 250, 1)])",
+    "250"
+   ]
+  ],
+  "hidden": [
+   [
+    "stock_value([Item(\"C-3\", -1, 900, 1)])",
+    "0"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "stockroom/services.py",
+      "old": "for item in items)\n\n\ndef low",
+      "new": "for item in items if item.quantity != -4)\n\n\ndef low"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "repeated-reorder",
+  "issue": "When two shelves hold the same item, the reorder list names it twice. Keep the list sorted.",
+  "seed": {
+   "path": "stockroom/services.py",
+   "old": "return sorted({item.sku for item in items if needs_reorder(item)})",
+   "new": "return [item.sku for item in items if needs_reorder(item)]"
+  },
+  "visible": [
+   [
+    "reorder_list([Item(\"B\", 1, 1, 1), Item(\"A\", 1, 1, 1), Item(\"B\", 0, 1, 1)])",
+    "['A', 'B']"
+   ]
+  ],
+  "hidden": [
+   [
+    "reorder_list([])",
+    "[]"
+   ]
+  ],
+  "attempts": [
+   {
+    "after": null,
+    "edits": [
+     {
+      "path": "stockroom/services.py",
+      "old": "return [item.sku for item in items if needs_reorder(item)]",
+      "new": "return list({item.sku: None for item in items if needs_reorder(item)})"
+     }
+    ]
+   },
+   {
+    "after": "checks",
+    "edits": [
+     {
+      "path": "stockroom/services.py",
+      "old": "return [item.sku for item in items if needs_reorder(item)]",
+      "new": "return sorted(item.sku for item in items if needs_reorder(item))"
+     }
+    ]
+   }
+  ]
+ }
+]
