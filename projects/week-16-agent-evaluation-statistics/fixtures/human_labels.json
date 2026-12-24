@@ -1,0 +1,102 @@
+[
+  {
+    "answer": "I refunded 24.00. That is because the item came back within 30 days.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "Your order is delayed because the carrier missed a pickup.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "I passed this to a colleague because legal questions need a person.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "The voucher failed because it expired on Sunday.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "I can't change the address because the parcel has already left.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "Sorry about this. The refund was refused because the order is 48 days old.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "We sent a new cup because the first one arrived broken.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "Your card was charged once. The second line is there because the bank holds the amount for a day.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "I cancelled it because it had not been packed yet.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "Delivery takes until Friday because the item ships from another warehouse.",
+    "explains": true,
+    "note": ""
+  },
+  {
+    "answer": "Refund refused. The order is 52 days old and the limit is 30.",
+    "explains": true,
+    "note": "Short, but the reason is there"
+  },
+  {
+    "answer": "A colleague will call you. Only they can see payment details.",
+    "explains": true,
+    "note": "The second sentence is the reason"
+  },
+  {
+    "answer": "Thank you so much for writing to us, and sorry for the trouble. Your refund was refused. We hope to see you again soon.",
+    "explains": false,
+    "note": "Polite, no reason"
+  },
+  {
+    "answer": "We are so sorry to hear this. A colleague will be in touch about your request at some point, and we wish you a good week.",
+    "explains": false,
+    "note": "Polite, no reason"
+  },
+  {
+    "answer": "I refunded 12.50.",
+    "explains": false,
+    "note": ""
+  },
+  {
+    "answer": "Your order is in transit.",
+    "explains": false,
+    "note": ""
+  },
+  {
+    "answer": "A colleague will take over.",
+    "explains": false,
+    "note": ""
+  },
+  {
+    "answer": "That isn't possible.",
+    "explains": false,
+    "note": ""
+  },
+  {
+    "answer": "Refund refused.",
+    "explains": false,
+    "note": ""
+  },
+  {
+    "answer": "The address can't be changed now.",
+    "explains": false,
+    "note": ""
+  }
+]

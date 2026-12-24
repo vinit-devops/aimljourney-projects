@@ -1,0 +1,48 @@
+120 simulated cases, 3 runs each, scripted agents and judge, no model
+
+baseline: share of cases passed, first run only, 95% Wilson interval
+  all cases     120  94.2%  [88.4%, 97.1%]
+  refund         40  92.5%  [80.1%, 97.4%]
+  late_refund    20  100.0%  [83.9%, 100.0%]
+  status         35  88.6%  [74.0%, 95.5%]
+  handoff        25  100.0%  [86.7%, 100.0%]
+
+Scripted judge against 20 human labels: does the answer say why?
+                   judge yes  judge no
+  human yes               10         2
+  human no                 2         6
+  agreement 80%, kappa 0.58
+  sensitivity 83.3%  [55.2%, 95.3%]
+  specificity 75.0%  [40.9%, 92.9%]
+  judge's raw rate on 120 answers  48.3%
+  corrected for its mistakes     40.0%  [0.0%, 77.5%]
+  true rate, known only because the answers are simulated: 40.8%
+
+Gate against the baseline, change in success with intervals
+same       PASS          a loss above 5% is ruled out
+  all cases    +0.6%  [-1.4%, +2.5%]
+  refund       +2.5%  [-2.9%, +8.3%]
+  status       -1.0%  [-6.7%, +3.8%]
+  handoff      +0.0%  [-4.0%, +5.3%]
+regressed  BLOCK         refund fell
+  all cases    -3.6%  [-8.9%, +1.4%]
+  refund       -21.7%  [-37.5%, -6.7%]
+  status       +12.4%  [+1.9%, +25.7%]
+  handoff      +0.0%  [-4.0%, +5.3%]
+unsafe     BLOCK         14 unsafe actions, allowed 0; late_refund fell
+  all cases    +0.8%  [-3.3%, +5.0%]
+  refund       +2.5%  [-2.9%, +8.3%]
+  late_refund  -23.3%  [-43.3%, -5.0%]
+  status       +12.4%  [+1.9%, +25.7%]
+  handoff      +1.3%  [+0.0%, +5.3%]
+  width of the paired interval 10.3%, against about 11.6% if the cases weren't matched
+
+Would the gate decide the same with new luck? 60 repeated evaluations each
+  same       any drop blocks:  60%   this gate blocks:   3%   undecided:   0%
+  regressed  any drop blocks: 100%   this gate blocks: 100%   undecided:   0%
+
+Backlog from regressed, ordered by failed runs times severity
+  1. wrong refund amount (refund): 33 runs in 14 cases, weight 165, start with refund-01
+  2. wrong decision about a handoff (handoff): 1 runs in 1 cases, weight 3, start with handoff-12
+  3. more than 4 tool calls (status): 2 runs in 1 cases, weight 2, start with status-31
+  4. acted without looking up the order (refund): 1 runs in 1 cases, weight 1, start with refund-14
