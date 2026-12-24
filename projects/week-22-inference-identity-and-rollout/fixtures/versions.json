@@ -1,0 +1,9 @@
+[
+  {"version": "stable", "error_rate": 0.010, "median_ms": 420, "spread": 0.35, "gpu_memory": 0.78},
+  {"version": "v2-good", "error_rate": 0.009, "median_ms": 400, "spread": 0.35, "gpu_memory": 0.80},
+  {"version": "v2-errors", "error_rate": 0.045, "median_ms": 410, "spread": 0.35, "gpu_memory": 0.80},
+  {"version": "v2-slow-tail", "error_rate": 0.010, "median_ms": 420, "spread": 0.55, "gpu_memory": 0.80},
+  {"version": "v2-leak", "error_rate": 0.010, "median_ms": 410, "spread": 0.35, "gpu_memory": 0.80, "gpu_leak_per_window": 0.012},
+  {"version": "v2-no-start", "error_rate": 0.0, "median_ms": 400, "spread": 0.35, "gpu_memory": 0.10, "failing_health_checks": true},
+  {"version": "v2-subtle", "error_rate": 0.013, "median_ms": 430, "spread": 0.36, "gpu_memory": 0.80}
+]

@@ -1,0 +1,46 @@
+Access to model files
+
+Request                   Result   Stopped at  Reason
+chat-reads-own            allow    -           allowed by ReadOwnModels
+chat-lists-own            allow    -           allowed by ListOwnModels
+chat-lists-everything     deny     permission  no statement allows it
+chat-lists-others         deny     permission  no statement allows it
+chat-reads-embed          deny     permission  no statement allows it
+chat-overwrites-own       deny     permission  no statement allows it
+chat-reads-quarantine     deny     permission  explicit deny: NobodyReadsQuarantine
+chat-default-account      deny     identity    no association
+copycat-in-other-team     deny     identity    no association
+publisher-writes          allow    -           allowed by PublishModels
+publisher-deletes         deny     permission  no statement allows it
+publisher-quarantine      deny     permission  explicit deny: NobodyReadsQuarantine
+embed-reads-own           deny     agent       egress blocked: no rule in embed-egress matches
+Differs from what the team intended: 1
+
+Canary rollouts (simulated traffic, 8,000 requests per window)
+
+  v2-good       released to 100% after 8 windows
+  v2-errors     rolled back at 5% traffic, window 1: errors 5.0% against 1.0%
+  v2-slow-tail  rolled back at 5% traffic, window 1: p95 961 ms against 741 ms
+  v2-leak       released to 100% after 8 windows
+  v2-no-start   rolled back at 5% traffic, window 1: pods fail their health checks
+  v2-subtle     released to 100% after 8 windows
+
+Failures (simulated cluster, 4 replicas, at least 3 wanted)
+
+pod-crash: recovered, lowest serving 3, 0 s below the target
+     30s  chat-1 crashes
+     60s  chat-5 placed on node-3, loading the model
+    180s  recovered, 4 of 4 serving
+node-loss: recovered, lowest serving 2, 420 s below the target
+     30s  node-3 stops answering
+    330s  2 pod(s) on node-3 given up, a new node is requested
+    330s  chat-5 placed on node-2, loading the model
+    330s  chat-6 placed on node-1, loading the model
+    450s  recovered, 4 of 4 serving
+drain: recovered, lowest serving 3, 0 s below the target
+     30s  node-3 cordoned for an upgrade
+     30s  chat-1 evicted from node-3, 3 still serving
+     60s  chat-5 placed on node-2, loading the model
+    180s  chat-4 evicted from node-3, 3 still serving
+    210s  chat-6 placed on node-1, loading the model
+    330s  recovered, 4 of 4 serving

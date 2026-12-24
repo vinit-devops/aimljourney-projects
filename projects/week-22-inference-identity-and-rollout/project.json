@@ -1,0 +1,29 @@
+{
+  "id": "week-22-inference-identity-and-rollout",
+  "week": 22,
+  "order": 3,
+  "phase": "Serving & Platform",
+  "week_title": "Structured-data agents and multimodal capabilities",
+  "title": "Operate a model server you can trust",
+  "summary": "Evaluate who may load a model file, whether the network lets them, when a canary must be rolled back and how a fleet recovers from a lost node.",
+  "difficulty": "advanced",
+  "hours": [5, 8],
+  "package": "w22_eks_operations",
+  "concepts": ["Workload identity", "IAM policy evaluation", "Network policies", "Canary rollouts", "Disruption budgets"],
+  "objectives": [
+    {"topic": "Workload identity", "outcome": "Give one role to several teams while each reads only its own models", "evidence": "tests/test_eks_operations.py::test_same_role_reads_only_its_own_namespace"},
+    {"topic": "IAM policy evaluation", "outcome": "Predict a decision from denies, allows, wildcards and conditions", "evidence": "tests/test_eks_operations.py::test_explicit_deny_wins_in_any_order"},
+    {"topic": "Network policies", "outcome": "Close the node metadata address without cutting off the identity agent", "evidence": "tests/test_eks_operations.py::test_node_metadata_address_is_blocked_while_the_agent_is_open"},
+    {"topic": "Canary rollouts", "outcome": "Stop a bad version on health, errors, tail latency or GPU memory", "evidence": "tests/test_eks_operations.py::test_bad_versions_are_rolled_back_at_the_first_step"},
+    {"topic": "Failure recovery", "outcome": "Explain what a disruption budget protects and what it cannot", "evidence": "tests/test_eks_operations.py::test_budget_limits_a_drain_but_not_a_lost_node"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w22_eks_operations demo", "purpose": "Check access, rollouts and recovery"},
+    {"run": "uv run python -m w22_eks_operations access", "purpose": "Show every step of every access decision; fails while one differs from the intent", "exit_code": 1},
+    {"run": "uv run python -m w22_eks_operations rollout v2-leak --bake 4", "purpose": "Vary how long each traffic step must stay healthy"},
+    {"run": "uv run python -m w22_eks_operations incident node-loss --eviction-seconds 60", "purpose": "Vary how fast a lost node is given up"},
+    {"run": "uv run python -m w22_eks_operations incident drain --min-available 4", "purpose": "See a disruption budget that blocks every upgrade"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w22-eks-pod-identity-and-day2", "w24-failure-recovery", "w24-release-gates", "w24-slos-and-error-budgets"]
+}

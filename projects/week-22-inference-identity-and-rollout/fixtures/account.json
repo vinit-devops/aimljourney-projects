@@ -1,0 +1,97 @@
+{
+  "cluster": "serving-dev",
+  "associations": [
+    {"namespace": "chat", "service_account": "chat-server", "role": "model-reader"},
+    {"namespace": "embed", "service_account": "embed-server", "role": "model-reader"},
+    {"namespace": "batch", "service_account": "publisher", "role": "model-publisher"}
+  ],
+  "role_policies": {
+    "model-reader": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "ReadOwnModels",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::example-models/${aws:PrincipalTag/kubernetes-namespace}/*"
+        },
+        {
+          "Sid": "ListOwnModels",
+          "Effect": "Allow",
+          "Action": "s3:ListBucket",
+          "Resource": "arn:aws:s3:::example-models",
+          "Condition": {"StringLike": {"s3:prefix": "${aws:PrincipalTag/kubernetes-namespace}/*"}}
+        }
+      ]
+    },
+    "model-publisher": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "PublishModels",
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject"],
+          "Resource": "arn:aws:s3:::example-models/*"
+        }
+      ]
+    }
+  },
+  "bucket_policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "NobodyReadsQuarantine",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:*",
+        "Resource": "arn:aws:s3:::example-models/*/quarantine/*"
+      },
+      {
+        "Sid": "OnlyThisCluster",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:*",
+        "Resource": "arn:aws:s3:::example-models/*",
+        "Condition": {"StringNotEquals": {"aws:PrincipalTag/eks-cluster-name": "serving-dev"}}
+      }
+    ]
+  },
+  "network_policies": [
+    {
+      "name": "model-server-egress",
+      "namespace": "chat",
+      "podSelector": {"matchLabels": {"app": "chat-server"}},
+      "policyTypes": ["Egress"],
+      "egress": [
+        {"peers": [{"ipBlock": {"cidr": "169.254.170.23/32"}}], "ports": [{"port": 80}]},
+        {"peers": [{"ipBlock": {"cidr": "10.0.5.0/24"}}], "ports": [{"port": 443}]}
+      ]
+    },
+    {
+      "name": "embed-egress",
+      "namespace": "embed",
+      "podSelector": {},
+      "policyTypes": ["Egress"],
+      "egress": [
+        {"peers": [{"ipBlock": {"cidr": "10.0.5.0/24"}}], "ports": [{"port": 443}]}
+      ]
+    },
+    {
+      "name": "chat-ingress",
+      "namespace": "chat",
+      "podSelector": {"matchLabels": {"app": "chat-server"}},
+      "policyTypes": ["Ingress"],
+      "ingress": [
+        {
+          "peers": [
+            {
+              "namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "gateway"}},
+              "podSelector": {"matchLabels": {"app": "gateway"}}
+            }
+          ],
+          "ports": [{"port": 8000}]
+        }
+      ]
+    }
+  ]
+}
