@@ -1,0 +1,9 @@
+[
+  {"id": "N1", "who": "Head of support", "text": "The ticket system counted 7,200 tickets last month.", "measured": true},
+  {"id": "N2", "who": "Support agent", "text": "I timed fifty replies. Eight minutes each, more or less.", "measured": true},
+  {"id": "N3", "who": "Head of support", "text": "About a third of the time goes into looking things up.", "measured": false},
+  {"id": "N4", "who": "Finance", "text": "We approve 300 credit notes a month. Each takes 20 minutes.", "measured": true},
+  {"id": "N5", "who": "Sales", "text": "Quotes take forever. An hour, probably. We write maybe 200.", "measured": false},
+  {"id": "N6", "who": "Warehouse", "text": "Somebody should predict the stock. I don't know who'd run that.", "measured": false},
+  {"id": "N7", "who": "Finance", "text": "A credit note that has gone out can't be taken back.", "measured": true}
+]

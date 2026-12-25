@@ -1,0 +1,6 @@
+{
+  "as-planned": {"about": "people try it and mostly like it", "first_trust": 0.4, "trust_gain": 0.01, "trust_loss": 0.02, "season": 1.0, "running_cost": 3500},
+  "wary-team": {"about": "one bad draft costs a lot of trust", "first_trust": 0.4, "trust_gain": 0.01, "trust_loss": 0.06, "season": 1.0, "running_cost": 3500},
+  "quiet-season": {"about": "tickets get easier for everybody", "first_trust": 0.4, "trust_gain": 0.01, "trust_loss": 0.06, "season": 0.8, "running_cost": 3500},
+  "dear-model": {"about": "same use, but a price five times as high", "first_trust": 0.4, "trust_gain": 0.01, "trust_loss": 0.02, "season": 1.0, "running_cost": 17500}
+}
