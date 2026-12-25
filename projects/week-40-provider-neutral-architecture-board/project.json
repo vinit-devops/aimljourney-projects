@@ -1,0 +1,35 @@
+{
+  "id": "week-40-provider-neutral-architecture-board",
+  "week": 40,
+  "order": 1,
+  "phase": "Architect + FDE Integration",
+  "week_title": "Provider-neutral architecture defense and customer delivery",
+  "title": "Defend an architecture with evidence, not opinions",
+  "summary": "Bring three hosting options to a review board that rejects unsupported claims, attack the shared sign-in, rehearse outages, compare costs and answer questions written from the gaps in your own evidence.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w40_architecture_board",
+  "concepts": ["Architecture review boards", "Must-pass controls", "OpenID Connect and PKCE", "RTO and RPO", "Owner matrix", "Cost break-even", "Decision records"],
+  "objectives": [
+    {"topic": "Evidence", "outcome": "Tell a claim that is unsupported from one that is honest and not good enough", "evidence": "tests/test_architecture_board.py::test_unsupported_claims_are_rejected_with_a_reason"},
+    {"topic": "Provider-neutral choice", "outcome": "Choose among options that pass every control, and attach conditions with a name and a date", "evidence": "tests/test_architecture_board.py::test_second_hearing_approves_with_a_named_condition"},
+    {"topic": "Single sign-on", "outcome": "Show which attack each check in an OpenID Connect sign-in stops", "evidence": "tests/test_architecture_board.py::test_skipping_a_check_lets_its_attack_in"},
+    {"topic": "Disaster exercises", "outcome": "Measure RTO and RPO for the worst starting minute, not a lucky one", "evidence": "tests/test_architecture_board.py::test_one_drill_can_flatter_the_backup"},
+    {"topic": "Ownership", "outcome": "Give every control and the emergency stop exactly one accountable person", "evidence": "tests/test_architecture_board.py::test_two_accountable_people_block_the_approval"},
+    {"topic": "Challenge questions", "outcome": "Prepare for the questions your own evidence invites", "evidence": "tests/test_architecture_board.py::test_questions_come_from_actual_gaps"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w40_architecture_board demo", "purpose": "Go through both hearings"},
+    {"run": "uv run python -m w40_architecture_board hearing --number 1", "purpose": "See every question from the first hearing", "exit_code": 1},
+    {"run": "uv run python -m w40_architecture_board identity", "purpose": "Attack the sign-in and the tool rules"},
+    {"run": "uv run python -m w40_architecture_board identity --skip nonce", "purpose": "Leave out one check and see what gets in", "exit_code": 1},
+    {"run": "uv run python -m w40_architecture_board drill --option own-hardware --backup-every 30", "purpose": "Rehearse a region outage with your own settings"},
+    {"run": "uv run python -m w40_architecture_board drill --failure provider --second-route 0.5", "purpose": "Rehearse a provider outage with half the quota"},
+    {"run": "uv run python -m w40_architecture_board cost --requests 3500000", "purpose": "Compare costs at your own volume"},
+    {"run": "uv run python -m w40_architecture_board adr", "purpose": "Print the decision record"}
+  ],
+  "optional_integrations": [
+    {"name": "Keycloak", "cost": "Free and open source to run locally.", "privacy": "Accounts and tokens stay on your machine. Use invented users."}
+  ],
+  "reading": ["w40-architecture-review-board", "w40-cross-cloud-solution-design", "w40-sso-oauth-for-ai-platforms", "w40-eval-acceptance-gates"]
+}

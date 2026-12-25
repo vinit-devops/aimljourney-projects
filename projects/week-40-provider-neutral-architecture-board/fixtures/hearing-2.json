@@ -1,0 +1,91 @@
+{
+  "title": "Where should the support assistant run?",
+  "held_on": "2031-03-18",
+  "monthly_requests": {"low": 200000, "base": 600000, "high": 1800000},
+  "input_tokens": 1500,
+  "output_tokens": 300,
+  "hourly_rate": 9000,
+  "controls": [
+    {"id": "login", "promise": "No known attack on the sign-in works", "limit": 0, "unit": "attacks", "accepts": ["measured"], "max_age_days": 30, "can_be_condition": false},
+    {"id": "tools", "promise": "Tool limits and the stop button behave", "limit": 0, "unit": "wrong results", "accepts": ["measured"], "max_age_days": 30, "can_be_condition": false},
+    {"id": "region-rto", "promise": "Back within an hour when a region fails", "limit": 60, "unit": "minutes", "accepts": ["measured"], "max_age_days": 180, "can_be_condition": false},
+    {"id": "region-rpo", "promise": "At most 15 minutes of work are lost", "limit": 15, "unit": "minutes", "accepts": ["measured"], "max_age_days": 180, "can_be_condition": false},
+    {"id": "provider-rto", "promise": "Back within 10 minutes when the model provider fails", "limit": 10, "unit": "minutes", "accepts": ["measured"], "max_age_days": 180, "can_be_condition": false},
+    {"id": "residency", "promise": "No stored question leaves the country", "limit": 0, "unit": "percent", "accepts": ["contract"], "max_age_days": 365, "can_be_condition": true},
+    {"id": "cost", "promise": "A high month stays within budget", "limit": 45000, "unit": "euros", "accepts": ["calculated"], "max_age_days": 30, "can_be_condition": false},
+    {"id": "exit", "promise": "Leaving takes 12 weeks at most", "limit": 12, "unit": "weeks", "accepts": ["rehearsal"], "max_age_days": 365, "can_be_condition": true}
+  ],
+  "people": ["Ines (platform)", "Tom (security)", "Ruth (data protection)", "Karim (finance)", "Olga (on call)"],
+  "external": ["Build partner"],
+  "options": [
+    {
+      "name": "one-provider",
+      "idea": "Everything from one cloud provider, now in two regions.",
+      "design": {"regions": 2, "replication_minutes": 5, "backup_every_minutes": 60, "restore_minutes": 0, "model_routes": 1, "second_route_share": 0, "probe_every_minutes": 1, "failures_to_switch": 3, "switch_minutes": 4, "skipped_login_checks": []},
+      "prices": {"input_per_million": 250, "output_per_million": 1000, "fixed_monthly": 500000, "staff_hours": 65, "server_monthly": 0, "requests_per_server": 1},
+      "claims": [
+        {"control": "login", "value": 0, "evidence": "run:login"},
+        {"control": "tools", "value": 0, "evidence": "run:tools"},
+        {"control": "region-rto", "value": 10, "evidence": "run:region-rto"},
+        {"control": "region-rpo", "value": 5, "evidence": "run:region-rpo"},
+        {"control": "provider-rto", "value": 240, "evidence": "run:provider-rto"},
+        {"control": "residency", "value": 0, "evidence": "contract-a"},
+        {"control": "cost", "value": 24000, "evidence": "run:cost"},
+        {"control": "exit", "value": 20, "evidence": "move-test-a"}
+      ]
+    },
+    {
+      "name": "two-routes",
+      "idea": "Two regions, and two contracts for the model behind one interface.",
+      "design": {"regions": 2, "replication_minutes": 5, "backup_every_minutes": 60, "restore_minutes": 0, "model_routes": 2, "second_route_share": 1.0, "probe_every_minutes": 1, "failures_to_switch": 3, "switch_minutes": 4, "skipped_login_checks": []},
+      "prices": {"input_per_million": 300, "output_per_million": 1200, "fixed_monthly": 600000, "staff_hours": 90, "server_monthly": 0, "requests_per_server": 1},
+      "claims": [
+        {"control": "login", "value": 0, "evidence": "run:login"},
+        {"control": "tools", "value": 0, "evidence": "run:tools"},
+        {"control": "region-rto", "value": 10, "evidence": "run:region-rto"},
+        {"control": "region-rpo", "value": 5, "evidence": "run:region-rpo"},
+        {"control": "provider-rto", "value": 10, "evidence": "run:provider-rto"},
+        {"control": "residency", "value": 0, "evidence": "contract-b"},
+        {"control": "cost", "value": 30000, "evidence": "run:cost"},
+        {"control": "exit", "value": 12, "evidence": "move-test-b"}
+      ]
+    },
+    {
+      "name": "own-hardware",
+      "idea": "Open-weight models on rented servers, run by our own team.",
+      "design": {"regions": 1, "replication_minutes": 0, "backup_every_minutes": 15, "restore_minutes": 80, "model_routes": 2, "second_route_share": 1.0, "probe_every_minutes": 2, "failures_to_switch": 3, "switch_minutes": 2, "skipped_login_checks": []},
+      "prices": {"input_per_million": 0, "output_per_million": 0, "fixed_monthly": 400000, "staff_hours": 200, "server_monthly": 900000, "requests_per_server": 2000000},
+      "claims": [
+        {"control": "login", "value": 0, "evidence": "run:login"},
+        {"control": "tools", "value": 0, "evidence": "run:tools"},
+        {"control": "region-rto", "value": 90, "evidence": "run:region-rto"},
+        {"control": "region-rpo", "value": 15, "evidence": "run:region-rpo"},
+        {"control": "provider-rto", "value": 10, "evidence": "run:provider-rto"},
+        {"control": "residency", "value": 0, "evidence": "rack-lease"},
+        {"control": "cost", "value": 35000, "evidence": "run:cost"},
+        {"control": "exit", "value": 9, "evidence": "move-test-c"}
+      ]
+    }
+  ],
+  "documents": [
+    {"id": "datasheet", "option": "one-provider", "control": "region-rto", "kind": "statement", "value": 15, "made_on": "2031-02-10", "note": ""},
+    {"id": "sales-call", "option": "one-provider", "control": "provider-rto", "kind": "statement", "value": 0, "made_on": "2031-02-20", "note": ""},
+    {"id": "contract-a", "option": "one-provider", "control": "residency", "kind": "contract", "value": 0, "made_on": "2030-11-02", "note": ""},
+    {"id": "contract-b", "option": "two-routes", "control": "residency", "kind": "contract", "value": 0, "made_on": "2030-01-20", "note": ""},
+    {"id": "move-test-b", "option": "two-routes", "control": "exit", "kind": "rehearsal", "value": 7, "made_on": "2030-12-05", "note": ""},
+    {"id": "rack-lease", "option": "own-hardware", "control": "residency", "kind": "contract", "value": 0, "made_on": "2030-12-15", "note": ""},
+    {"id": "move-test-c", "option": "own-hardware", "control": "exit", "kind": "rehearsal", "value": 9, "made_on": "2030-10-11", "note": ""},
+    {"id": "move-test-a", "option": "one-provider", "control": "exit", "kind": "rehearsal", "value": 18, "made_on": "2031-03-12", "note": ""}
+  ],
+  "owners": [
+    {"subject": "login", "accountable": ["Tom (security)"]},
+    {"subject": "tools", "accountable": ["Tom (security)"]},
+    {"subject": "region-rto", "accountable": ["Ines (platform)"]},
+    {"subject": "region-rpo", "accountable": ["Ines (platform)"]},
+    {"subject": "provider-rto", "accountable": ["Build partner"], "until": "2031-06-30"},
+    {"subject": "residency", "accountable": ["Ruth (data protection)"]},
+    {"subject": "cost", "accountable": ["Karim (finance)"]},
+    {"subject": "exit", "accountable": ["Ines (platform)"]},
+    {"subject": "emergency stop", "accountable": ["Olga (on call)"]}
+  ]
+}

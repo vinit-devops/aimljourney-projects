@@ -1,0 +1,53 @@
+Sign-in and tool checks run over HTTP in this process. Outages run on a simulated
+clock. Prices and documents are invented.
+
+FIRST HEARING: the teams bring what they have
+              one-provider  two-routes    own-hardware
+login         met           met           rejected
+tools         met           met           rejected
+region-rto    rejected      met           rejected
+region-rpo    rejected      met           MISSED
+provider-rto  rejected      rejected      met
+residency     met           rejected      met
+cost          met           met           met
+exit          rejected      met           rejected
+base month    12,450 euros  18,960 euros  31,000 euros  
+Outcome: not approved. Nothing chosen: no option proved every control.
+
+Why claims were rejected
+  one-provider  region-rto    cites a statement, the board needs measured
+  one-provider  region-rpo    claims 15, its own evidence says 1439 minutes
+  one-provider  provider-rto  cites a statement, the board needs measured
+  two-routes    provider-rto  claims 10, its own evidence says 240 minutes
+  two-routes    residency     evidence is 408 days old, at most 365 allowed
+  own-hardware  login         claims 0, its own evidence says 2 attacks
+  own-hardware  tools         claims 0 wrong results, cites nothing
+  own-hardware  region-rto    claims 60 minutes, cites nothing
+
+13 questions from the board, for example
+  one-provider, region-rto: cites a statement, the board needs measured. We got 119 minutes. Which do we plan for?
+  one-provider, provider-rto: cites a statement, the board needs measured. We got 240 minutes. Which do we plan for?
+  Owners, provider-rto: Build partner is external, with no end date. Who gets the call at 3 a.m.?
+  Owners, emergency stop: 2 people are accountable, so nobody is. Who gets the call at 3 a.m.?
+
+SECOND HEARING: measured evidence, a raised quota, one owner each
+              one-provider  two-routes    own-hardware
+login         met           met           met
+tools         met           met           met
+region-rto    met           met           MISSED
+region-rpo    met           met           met
+provider-rto  MISSED        met           met
+residency     met           rejected      met
+cost          met           met           met
+exit          MISSED        met           met
+base month    14,900 euros  18,960 euros  31,000 euros  
+Outcome: approved with conditions. two-routes: it proved the most, and costs 18,960 euros in a base month.
+  one-provider  provider-rto  240 minutes, limit 10
+  one-provider  exit          18 weeks, limit 12
+  own-hardware  region-rto    87 minutes, limit 60
+  Condition: new evidence for residency (evidence is 422 days old, at most 365 allowed)
+    Ruth (data protection), by 2031-04-17
+
+Outage of the model provider, option two-routes, before and after
+  hearing 1, worst start (minute 0): +0 provider fails; +2 3 failed checks, switch over; +6 second route carries only 25%; +240 service is back
+  hearing 2, worst start (minute 0): +0 provider fails; +2 3 failed checks, switch over; +6 service is back
