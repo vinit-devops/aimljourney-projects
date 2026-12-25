@@ -1,0 +1,28 @@
+{
+  "id": "week-37-tamper-evident-change-approvals",
+  "week": 37,
+  "order": 1,
+  "phase": "System Case Studies",
+  "week_title": "Payments, auditability, change management",
+  "title": "Pay once, approve changes, and notice an edited log",
+  "summary": "Build payouts that survive lost answers and crashes, a change process nobody can approve alone, and a hash-chained audit log. Then attack the log and see what the chain misses.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w37_change_approvals",
+  "concepts": ["Idempotency keys", "Double-entry ledger", "Unknown outcomes and reconciliation", "Separation of duties", "Policy checks", "Hash-chained audit log", "Crash recovery"],
+  "objectives": [
+    {"topic": "Payments system design", "outcome": "Replay a request without paying twice, and refuse a key used for something else", "evidence": "tests/test_change_approvals.py::test_replay_returns_the_result_without_paying_again"},
+    {"topic": "Failure recovery testing", "outcome": "Kill the process at each critical point and recover from disk", "evidence": "tests/test_change_approvals.py::test_killed_process_recovers_from_disk"},
+    {"topic": "Transactional ownership", "outcome": "Commit an action and its audit entry together, with one owner for each transaction", "evidence": "tests/test_change_approvals.py::test_audit_entry_disappears_with_a_failed_action"},
+    {"topic": "Change management", "outcome": "Block a change that breaks policy or was edited after approval", "evidence": "tests/test_change_approvals.py::test_edit_after_approval_makes_the_approval_worthless"},
+    {"topic": "Tamper-evident audit logs", "outcome": "Explain which attacks a hash chain misses without an outside checkpoint", "evidence": "tests/test_change_approvals.py::test_checkpoint_catches_what_the_chain_alone_misses"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w37_change_approvals demo", "purpose": "Approve a change, pay, crash and attack the log"},
+    {"run": "uv run python -m w37_change_approvals storm --payouts 200 --trouble 0.6", "purpose": "Pay over a very bad connection"},
+    {"run": "uv run python -m w37_change_approvals change --value 200000 --log", "purpose": "Take a new limit through the rules and print the audit log"},
+    {"run": "uv run python -m w37_change_approvals crash", "purpose": "Stop at three points and recover"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w37-payments-system-design", "w37-audit-logs-tamper-evident", "w37-transactional-ownership", "w37-failure-recovery-testing", "w37-reproducible-patch-test-loop"]
+}
