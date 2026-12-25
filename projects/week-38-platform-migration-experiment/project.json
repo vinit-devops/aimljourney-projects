@@ -1,0 +1,31 @@
+{
+  "id": "week-38-platform-migration-experiment",
+  "week": 38,
+  "order": 1,
+  "phase": "Principal Review",
+  "week_title": "Migration and continual improvement strategy",
+  "title": "Migrate a platform and let evidence decide",
+  "summary": "Move callers from version 1 to version 2 with a compatibility checker, a shim, shadow traffic and a canary that rolls back a harmful release by itself. Then write the RFC and decision records.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w38_migration",
+  "concepts": ["Semantic versioning", "Deprecation and migration tests", "Shadow and canary", "Sequential testing", "Guardrails and rollback", "Policy updates from feedback", "ROI, RFC and ADRs"],
+  "objectives": [
+    {"topic": "Semantic versioning", "outcome": "Derive the required version bump from two interfaces", "evidence": "tests/test_migration.py::test_checker_finds_the_required_bump"},
+    {"topic": "Migration tests", "outcome": "Keep old callers working and write down each changed behaviour", "evidence": "tests/test_migration.py::test_known_behaviour_change_is_written_down"},
+    {"topic": "Platform evolution", "outcome": "Roll back a version that looks better on average and harms a small group", "evidence": "tests/test_migration.py::test_harmful_version_is_rolled_back_for_its_safety_tickets"},
+    {"topic": "Regression feedback", "outcome": "Show why repeated looks break an ordinary interval, and use one that survives them", "evidence": "tests/test_migration.py::test_peeking_inflates_ordinary_intervals_only"},
+    {"topic": "Data-driven policy updates", "outcome": "Refuse a policy that improves only the tickets it was built from", "evidence": "tests/test_migration.py::test_policy_that_only_memorizes_is_refused"},
+    {"topic": "Change management", "outcome": "Write an RFC and three ADRs with evidence, owners and conditions for reopening", "evidence": "tests/test_migration.py::test_documents_carry_the_evidence_and_owners"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w38_migration demo", "purpose": "Walk through the whole migration"},
+    {"run": "uv run python -m w38_migration canary --variant harmful --tickets 20000 --seed 1 --repeat 5", "purpose": "Roll out a harmful version five times"},
+    {"run": "uv run python -m w38_migration canary --variant good --tickets 30000 --seed 29 --repeat 10", "purpose": "See how often limited traffic is enough"},
+    {"run": "uv run python -m w38_migration peek --looks 1,10,100", "purpose": "Count false alarms for several numbers of looks"},
+    {"run": "uv run python -m w38_migration rfc", "purpose": "Print the migration RFC"},
+    {"run": "uv run python -m w38_migration adrs", "purpose": "Print three decision records"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w38-semantic-versioning", "w38-migration-tests", "w38-data-driven-policy-updates", "w38-platform-evolution", "w38-automated-regression-feedback", "w38-champions-and-change-management"]
+}

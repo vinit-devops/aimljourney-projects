@@ -1,0 +1,10 @@
+{
+  "note": "Example numbers for an invented company. Replace every one of them.",
+  "tickets_per_month": 40000,
+  "misroute_cost": 1.5,
+  "triage_cost": 0.6,
+  "engineer_day_cost": 600,
+  "migration_days": 45,
+  "monthly_running_cost": 700,
+  "months": 12
+}
