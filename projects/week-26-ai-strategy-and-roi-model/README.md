@@ -76,7 +76,7 @@ voice-notes                   183        -54     88% to 30%  stop
 
 The agreed limit is 40%, so voice notes stop in month 9. Dispatch by voice depended on them and leaves the plan before anyone starts building it. That frees three people, and quote drafting, which had no room before, takes the slot.
 
-Everything here is simulated from ranges I invented, and I chose the evidence so that one initiative crosses the line. The project shows how the loop works. It says nothing about how often real driver apps fail.
+Everything here is simulated from ranges I invented, and I chose the evidence so that one initiative crosses the line. I also settled on the 40% limit after seeing what that evidence gave, which is exactly what a real team must not do. The project shows how the loop works. It says nothing about how often real driver apps fail.
 
 Try your own measurement, another team size, and the documents:
 

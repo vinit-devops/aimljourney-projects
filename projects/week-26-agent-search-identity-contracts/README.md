@@ -143,7 +143,7 @@ From the repository root, `uv run python tools/validate.py week-26-agent-search`
 
 ## Optional integrations
 
-**Azure AI Search.** The body printed by `request` uses documented field names, but I only tested it against the local service. For a real index you need a filterable `group_ids` collection field, a vector field with the dimensions of your embedding model, and a role such as Search Index Data Reader for the caller. A paid search service costs money for every hour it exists, even idle. Your documents, questions and group ids go to your Azure tenant, so start with invented ones and delete the service afterwards.
+**Azure AI Search.** The body printed by `request` uses documented field names, but I only tested it against the local service. The local path follows Microsoft's guides. The 2024-07-01 reference page writes it as `/indexes('name')/docs/search.post.search`. Check the token scope for search in your own tenant, because I didn't confirm it. For a real index you need a filterable `group_ids` collection field, a vector field with the dimensions of your embedding model, and a role such as Search Index Data Reader for the caller. A paid search service costs money for every hour it exists, even idle. Your documents, questions and group ids go to your Azure tenant, so start with invented ones and delete the service afterwards.
 
 ## References
 
