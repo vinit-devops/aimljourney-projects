@@ -164,7 +164,7 @@ None needed. If you replace LSA with a local embedding model, your text stays on
 
 ## References
 
-- [Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/) by Manning, Raghavan and Schütze, free online, for BM25, LSA and NDCG
+- [Introduction to Information Retrieval](https://www.cambridge.org/highereducation/books/introduction-to-information-retrieval/669D108D20F556C5C30957D63B5AB65C) by Manning, Raghavan and Schütze, for BM25, LSA and NDCG
 - [Google's Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml), especially the parts on training-serving skew
 - [Google's recommendation systems course](https://developers.google.com/machine-learning/recommendation)
 - [Faiss index documentation](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes) for IVF and its relatives

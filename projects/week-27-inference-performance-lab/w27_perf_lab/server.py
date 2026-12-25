@@ -8,6 +8,7 @@ import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import replace
+from pathlib import Path
 from typing import Annotated
 
 import uvicorn
@@ -16,6 +17,7 @@ from fastapi.responses import StreamingResponse
 
 from .engine import Engine, Settings
 
+ROOT = Path(__file__).resolve().parent.parent
 FAULTS = {
     "none": Settings(),
     "blocking": replace(Settings(), blocking=True),
@@ -65,7 +67,8 @@ def serve(fault: str) -> None:
 def running(fault: str) -> Iterator[str]:
     """Start the server in another process, so the load generator can't share its core or lock."""
     command = [sys.executable, "-m", "w27_perf_lab", "serve", "--fault", fault]
-    process = subprocess.Popen(command, stdout=subprocess.PIPE, text=True)  # noqa: S603  own code
+    # ROOT makes this work from any folder.
+    process = subprocess.Popen(command, stdout=subprocess.PIPE, text=True, cwd=ROOT)  # noqa: S603  own code
     try:
         if process.stdout is None or not (line := process.stdout.readline()):
             raise RuntimeError("the server did not start")
