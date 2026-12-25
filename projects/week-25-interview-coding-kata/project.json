@@ -1,0 +1,29 @@
+{
+  "id": "week-25-interview-coding-kata",
+  "week": 25,
+  "order": 2,
+  "phase": "Capstone & Leadership",
+  "week_title": "Principal-level system design and interviews",
+  "title": "Coding kata with AI-system themes",
+  "summary": "Practise nine timed problems on graphs, heaps, dynamic programming, windows and thread-safe design, checked against slow oracles that show the input you got wrong.",
+  "difficulty": "advanced",
+  "hours": [8, 14],
+  "package": "w25_coding_kata",
+  "concepts": ["Graphs and cycles", "Heaps", "Dynamic programming", "Sliding window", "Low-level design", "Thread safety", "Property tests"],
+  "objectives": [
+    {"topic": "Graphs and heaps", "outcome": "Solve ordering, cycle, merge and scheduling problems within the expected cost", "evidence": "tests/test_coding_kata.py::test_reference_answers_pass"},
+    {"topic": "Dynamic programming", "outcome": "Explain why greedy packing fails and prove the table right against brute force", "evidence": "tests/test_coding_kata.py::test_knapsack_matches_brute_force"},
+    {"topic": "Sliding window", "outcome": "Write a linear window and handle a total that lands exactly on the limit", "evidence": "tests/test_coding_kata.py::test_window_matches_brute_force"},
+    {"topic": "Low-level design", "outcome": "Build a cache and a rate limiter whose promises hold under several threads", "evidence": "tests/test_coding_kata.py::test_unlocked_code_passes_alone_and_fails_only_in_threads"},
+    {"topic": "Tests that can fail", "outcome": "Show that a test suite catches realistic wrong answers", "evidence": "tests/test_coding_kata.py::test_wrong_answers_are_caught_with_an_input"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w25_coding_kata demo", "purpose": "Judge every starter, reference and wrong answer"},
+    {"run": "uv run python -m w25_coding_kata start longest_window", "purpose": "Copy a starter into .runs/practice and start the clock"},
+    {"run": "uv run python -m w25_coding_kata check --problem longest_window", "purpose": "Check your answer, which fails until you write it", "exit_code": 1},
+    {"run": "uv run python -m w25_coding_kata check --folder w25_coding_kata/solutions --seconds 60", "purpose": "Check all the reference answers in separate processes"},
+    {"run": "uv run python -m w25_coding_kata check --folder starter --seconds 60", "purpose": "See what an untouched folder looks like", "exit_code": 1}
+  ],
+  "optional_integrations": [],
+  "reading": ["w25-dsa-for-interviews", "w25-low-level-design", "w25-system-design-interviews"]
+}
