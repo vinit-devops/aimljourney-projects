@@ -1,0 +1,24 @@
+Every line goes SDK > HTTP app > runtime. The model is a scripted stand-in.
+
+1. Cited answers
+  How many days do I have to return a lamp?
+    answered: Lamps and furniture can be returned within 30 days. [returns v3]
+  How long is the warranty?
+    refused: I can't find that in your documents. [no source]
+  Do you deliver on Sunday?
+    answered: We deliver from Monday to Saturday. [delivery v2]
+
+2. Actions with approval
+  run-4: completed. refund-run-4
+  run-5: waiting_for_approval. refunds above 50.00 need a second person
+  same key again: run-5, no second run
+  ana approves: 403 forbidden, the requester cannot approve their own action
+  bo approves: 409 proposal_changed, approve the proposal you were shown
+  run-5: completed. refund-run-5
+  run-6: denied. order not found
+  money moved: [('1001', 2000), ('1002', 12000)]
+
+3. Audit trail of run-5, read by the auditor
+  6 action.propose  waiting_for_approval  user:ana > agent:support-agent
+  7 action.decide   approve               user:bo
+  8 action.execute  completed             user:ana > agent:support-agent > tool:refunds.create

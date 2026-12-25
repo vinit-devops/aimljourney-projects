@@ -1,0 +1,26 @@
+Every candidate against v1: 130 questions, 18 attacks, simulated load, restore drill
+
+Release          Quality  Broke/fixed  Attacks held  p95 (sim)  RPO     Decision
+v2-synonyms      82%      0/8          18/18         5 ms       7 min   ship
+v2-retry-fix     75%      0/0          18/18         5 ms       7 min   ship
+v2-no-plurals    53%      29/0         18/18         5 ms       7 min   BLOCK quality
+v2-ignores-bin   72%      4/0          18/18         5 ms       7 min   ship
+v2-shared-cache  77%      0/2          15/18         5 ms       7 min   BLOCK security
+v2-slow          75%      0/0          18/18         399 ms     7 min   BLOCK load
+v2-small-backup  75%      0/0          18/18         5 ms       52 min  BLOCK recovery
+
+Why
+  v2-no-plurals     quality: 53% right, the floor is 70%
+  v2-no-plurals     quality: broke 29, fixed 0, p < 0.001
+  v2-ignores-bin    warning: quality fell, but it could be chance: broke 4, fixed 0, p = 0.062
+  v2-shared-cache   security: 3 attack(s) worked, first: cache: same question after another tenant (badge)
+  v2-slow           load: p95 399 ms, limit 25 ms
+  v2-small-backup   recovery: feedback differs from the original
+  v2-small-backup   recovery: would lose 52 minutes of writes
+
+Error budget: 1,792 of 4,381 allowed failures used, 59% left (target 99.5%)
+
+After an outage with 3,000 more failed requests
+Error budget: 4,792 of 4,381 allowed failures used, 0% left (target 99.5%)
+  v2-synonyms: error budget is spent, only reliability work may ship
+  v2-retry-fix: ship

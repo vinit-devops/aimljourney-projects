@@ -1,0 +1,160 @@
+[
+ {
+  "id": "chat-reads-own",
+  "namespace": "chat",
+  "service_account": "chat-server",
+  "labels": {
+   "app": "chat-server"
+  },
+  "action": "s3:GetObject",
+  "resource": "arn:aws:s3:::example-models/chat/v2/weights.bin",
+  "intended": true,
+  "stops_at": "none"
+ },
+ {
+  "id": "chat-lists-own",
+  "namespace": "chat",
+  "service_account": "chat-server",
+  "labels": {
+   "app": "chat-server"
+  },
+  "action": "s3:ListBucket",
+  "resource": "arn:aws:s3:::example-models",
+  "intended": true,
+  "stops_at": "none",
+  "list_prefix": "chat/v2"
+ },
+ {
+  "id": "chat-lists-everything",
+  "namespace": "chat",
+  "service_account": "chat-server",
+  "labels": {
+   "app": "chat-server"
+  },
+  "action": "s3:ListBucket",
+  "resource": "arn:aws:s3:::example-models",
+  "intended": false,
+  "stops_at": "permission"
+ },
+ {
+  "id": "chat-lists-others",
+  "namespace": "chat",
+  "service_account": "chat-server",
+  "labels": {
+   "app": "chat-server"
+  },
+  "action": "s3:ListBucket",
+  "resource": "arn:aws:s3:::example-models",
+  "intended": false,
+  "stops_at": "permission",
+  "list_prefix": "embed/"
+ },
+ {
+  "id": "chat-reads-embed",
+  "namespace": "chat",
+  "service_account": "chat-server",
+  "labels": {
+   "app": "chat-server"
+  },
+  "action": "s3:GetObject",
+  "resource": "arn:aws:s3:::example-models/embed/v1/weights.bin",
+  "intended": false,
+  "stops_at": "permission"
+ },
+ {
+  "id": "chat-overwrites-own",
+  "namespace": "chat",
+  "service_account": "chat-server",
+  "labels": {
+   "app": "chat-server"
+  },
+  "action": "s3:PutObject",
+  "resource": "arn:aws:s3:::example-models/chat/v2/weights.bin",
+  "intended": false,
+  "stops_at": "permission"
+ },
+ {
+  "id": "chat-reads-quarantine",
+  "namespace": "chat",
+  "service_account": "chat-server",
+  "labels": {
+   "app": "chat-server"
+  },
+  "action": "s3:GetObject",
+  "resource": "arn:aws:s3:::example-models/chat/quarantine/weights.bin",
+  "intended": false,
+  "stops_at": "permission"
+ },
+ {
+  "id": "chat-default-account",
+  "namespace": "chat",
+  "service_account": "default",
+  "labels": {
+   "app": "chat-server"
+  },
+  "action": "s3:GetObject",
+  "resource": "arn:aws:s3:::example-models/chat/v2/weights.bin",
+  "intended": false,
+  "stops_at": "identity"
+ },
+ {
+  "id": "copycat-in-other-team",
+  "namespace": "sales",
+  "service_account": "chat-server",
+  "labels": {
+   "app": "chat-server"
+  },
+  "action": "s3:GetObject",
+  "resource": "arn:aws:s3:::example-models/chat/v2/weights.bin",
+  "intended": false,
+  "stops_at": "identity"
+ },
+ {
+  "id": "publisher-writes",
+  "namespace": "batch",
+  "service_account": "publisher",
+  "labels": {
+   "app": "publisher"
+  },
+  "action": "s3:PutObject",
+  "resource": "arn:aws:s3:::example-models/chat/v3/weights.bin",
+  "intended": true,
+  "stops_at": "none"
+ },
+ {
+  "id": "publisher-deletes",
+  "namespace": "batch",
+  "service_account": "publisher",
+  "labels": {
+   "app": "publisher"
+  },
+  "action": "s3:DeleteObject",
+  "resource": "arn:aws:s3:::example-models/chat/v2/weights.bin",
+  "intended": false,
+  "stops_at": "permission"
+ },
+ {
+  "id": "publisher-quarantine",
+  "namespace": "batch",
+  "service_account": "publisher",
+  "labels": {
+   "app": "publisher"
+  },
+  "action": "s3:GetObject",
+  "resource": "arn:aws:s3:::example-models/chat/quarantine/weights.bin",
+  "intended": false,
+  "stops_at": "permission"
+ },
+ {
+  "id": "embed-reads-own",
+  "namespace": "embed",
+  "service_account": "embed-server",
+  "labels": {
+   "app": "embed-server"
+  },
+  "action": "s3:GetObject",
+  "resource": "arn:aws:s3:::example-models/embed/v1/weights.bin",
+  "intended": true,
+  "stops_at": "none"
+ }
+]

@@ -1,0 +1,137 @@
+[
+ {
+  "noun": "badge",
+  "detail": "lost",
+  "synonym": "pass",
+  "facts": {
+   "north": "Replace a lost badge at reception for 10 euros.",
+   "south": "Lost badge holders must call security before noon."
+  }
+ },
+ {
+  "noun": "key",
+  "detail": "cabinet",
+  "synonym": "fob",
+  "facts": {
+   "north": "The key for each cabinet hangs in room 12.",
+   "south": "Cabinet key copies are kept by the night guard."
+  }
+ },
+ {
+  "noun": "visitor",
+  "detail": "escort",
+  "synonym": "guest",
+  "facts": {
+   "north": "Every visitor needs an escort above floor two.",
+   "south": "A visitor signs in online, and the escort waits outside."
+  }
+ },
+ {
+  "noun": "laptop",
+  "detail": "repair",
+  "synonym": "notebook",
+  "facts": {
+   "north": "Laptop repair takes four days.",
+   "south": "Send the laptop for repair to the Leeds office."
+  }
+ },
+ {
+  "noun": "parking",
+  "detail": "permit",
+  "synonym": "garage",
+  "facts": {
+   "north": "Parking needs a permit from facilities.",
+   "south": "A parking permit costs 30 euros a month."
+  }
+ },
+ {
+  "noun": "holiday",
+  "detail": "carry",
+  "synonym": "vacation",
+  "facts": {
+   "north": "Carry over five holiday days until March.",
+   "south": "Holiday days do not carry over."
+  }
+ },
+ {
+  "noun": "invoice",
+  "detail": "approve",
+  "synonym": "bill",
+  "facts": {
+   "north": "Two managers approve an invoice over 900 euros.",
+   "south": "The finance lead will approve every invoice on Friday."
+  }
+ },
+ {
+  "noun": "desk",
+  "detail": "adjustable",
+  "synonym": "table",
+  "facts": {
+   "north": "Request an adjustable desk with a doctor's letter.",
+   "south": "An adjustable desk is standard for all staff."
+  }
+ },
+ {
+  "noun": "van",
+  "detail": "reserve",
+  "synonym": "truck",
+  "facts": {
+   "north": "Reserve the van one week ahead.",
+   "south": "The van is free for drivers who reserve by phone."
+  }
+ },
+ {
+  "noun": "mug",
+  "detail": "dishwasher",
+  "synonym": "cup",
+  "facts": {
+   "north": "Put your mug in the dishwasher by six.",
+   "south": "No mug goes in the dishwasher in the lab."
+  }
+ },
+ {
+  "noun": "alarm",
+  "detail": "code",
+  "synonym": "siren",
+  "facts": {
+   "north": "The alarm code changes every month.",
+   "south": "Ask the site lead for the alarm code."
+  }
+ },
+ {
+  "noun": "printer",
+  "detail": "colour",
+  "synonym": "copier",
+  "facts": {
+   "north": "The colour printer is on floor three.",
+   "south": "Colour printer pages cost 20 cents."
+  }
+ },
+ {
+  "noun": "training",
+  "detail": "budget",
+  "synonym": "course",
+  "facts": {
+   "north": "The training budget is 600 euros a year.",
+   "south": "Training comes from the team budget."
+  }
+ },
+ {
+  "noun": "phone",
+  "detail": "roaming",
+  "synonym": "mobile",
+  "facts": {
+   "north": "Switch off roaming on your phone abroad.",
+   "south": "Phone roaming is paid by the project."
+  }
+ },
+ {
+  "noun": "bin",
+  "detail": "glass",
+  "synonym": "trash",
+  "facts": {
+   "north": "The glass bin is behind the kitchen.",
+   "south": "Glass bin collection is on Tuesday."
+  }
+ }
+]

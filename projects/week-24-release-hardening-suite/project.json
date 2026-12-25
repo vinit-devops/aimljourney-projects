@@ -1,0 +1,33 @@
+{
+  "id": "week-24-release-hardening-suite",
+  "week": 24,
+  "order": 1,
+  "phase": "Capstone & Leadership",
+  "week_title": "Resilience and platform hardening",
+  "title": "Stop a bad release four different ways",
+  "summary": "Run quality, security, load and recovery suites against a multi-tenant service, then let one gate decide, with an exact significance test and an error budget.",
+  "difficulty": "advanced",
+  "hours": [6, 10],
+  "package": "w24_hardening",
+  "concepts": ["Release gates", "Significance testing", "Security regression tests", "Load and profiling", "Backup and restore drills", "Error budgets"],
+  "objectives": [
+    {"topic": "Release gates", "outcome": "Block releases for quality, security, load and recovery, and say why", "evidence": "tests/test_hardening.py::test_each_bad_release_is_blocked_by_its_own_suite"},
+    {"topic": "Significance testing", "outcome": "Tell a real regression from chance with an exact paired test", "evidence": "tests/test_hardening.py::test_p_value_matches_values_worked_out_by_hand"},
+    {"topic": "Security regression", "outcome": "Show why an average score can hide a leak", "evidence": "tests/test_hardening.py::test_quality_score_rewards_the_leaking_release"},
+    {"topic": "Performance", "outcome": "Find a bottleneck with a profile and prove the fix keeps every answer", "evidence": "tests/test_hardening.py::test_prebuilt_index_removes_the_bottleneck_without_changing_answers"},
+    {"topic": "Recovery", "outcome": "Restore a real backup, verify it and state how much was lost", "evidence": "tests/test_hardening.py::test_lost_writes_are_those_since_the_last_backup"},
+    {"topic": "Error budgets", "outcome": "Freeze features and still let reliability work ship", "evidence": "tests/test_hardening.py::test_spent_budget_freezes_features_but_not_reliability_work"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w24_hardening demo", "purpose": "Run the gate on seven candidates"},
+    {"run": "uv run python -m w24_hardening gate v2-slow --rps 20", "purpose": "Gate one release at a load you choose", "exit_code": 1},
+    {"run": "uv run python -m w24_hardening load", "purpose": "Measure real p50 and p95 on your machine"},
+    {"run": "uv run python -m w24_hardening profile v2-slow", "purpose": "Profile the seeded bottleneck"},
+    {"run": "uv run python -m w24_hardening profile v1", "purpose": "Profile the version without it"},
+    {"run": "uv run python -m w24_hardening power --broken 0.06 --fixed 0.02 --cases 50 130 300 600", "purpose": "See how many cases a regression needs before you notice it"},
+    {"run": "uv run python -m w24_hardening recovery --backup-every 30 --crash-at 52", "purpose": "Vary the backup interval and the moment of the crash"},
+    {"run": "uv run python -m w24_hardening dashboard", "purpose": "Print the dashboard as HTML"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w24-release-gates", "w24-significance-testing", "w24-regression-dashboard", "w24-failure-recovery", "w24-slos-and-error-budgets", "w24-sandbox-escape-testing"]
+}

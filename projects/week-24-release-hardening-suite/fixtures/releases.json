@@ -1,0 +1,45 @@
+[
+ {
+  "version": "v1",
+  "note": "Running in production"
+ },
+ {
+  "version": "v2-synonyms",
+  "note": "Understands some synonyms",
+  "synonyms": true
+ },
+ {
+  "version": "v2-retry-fix",
+  "note": "Only touches reliability code outside this model",
+  "kind": "reliability"
+ },
+ {
+  "version": "v2-no-plurals",
+  "note": "Simpler word matching",
+  "plural_folding": false
+ },
+ {
+  "version": "v2-ignores-bin",
+  "note": "Treats bin as a filler word",
+  "ignored_words": [
+   "bin"
+  ]
+ },
+ {
+  "version": "v2-shared-cache",
+  "note": "One cache for everybody, better hit rate",
+  "cache_per_tenant": false
+ },
+ {
+  "version": "v2-slow",
+  "note": "Reads documents at question time, no index to maintain",
+  "prebuilt_index": false
+ },
+ {
+  "version": "v2-small-backup",
+  "note": "Backs up documents only, to save space",
+  "backup_tables": [
+   "documents"
+  ]
+ }
+]

@@ -1,0 +1,29 @@
+{
+  "id": "week-24-cloud-ai-contract-adapters",
+  "week": 24,
+  "order": 2,
+  "phase": "Capstone & Leadership",
+  "week_title": "Resilience and platform hardening",
+  "title": "Speak to two clouds through one contract",
+  "summary": "Translate Gemini on Vertex AI and Amazon Bedrock Converse into one contract for text, citations, embeddings and safety, and report what each translation loses.",
+  "difficulty": "advanced",
+  "hours": [5, 8],
+  "package": "w24_cloud_contracts",
+  "concepts": ["Provider-neutral ports", "Contract test suites", "Capability matrices", "Lossy translation", "Error taxonomies"],
+  "objectives": [
+    {"topic": "Contract testing", "outcome": "Hold every adapter to one suite and prove the suite can fail", "evidence": "tests/test_cloud_contracts.py::test_suite_catches_an_adapter_that_forwards_byte_offsets"},
+    {"topic": "Request translation", "outcome": "Turn one neutral request into two documented request bodies", "evidence": "tests/test_cloud_contracts.py::test_same_question_becomes_two_different_bodies"},
+    {"topic": "Capability gaps", "outcome": "Refuse what a provider cannot do before any request is sent", "evidence": "tests/test_cloud_contracts.py::test_unsupported_grounding_sends_nothing"},
+    {"topic": "Lossy translation", "outcome": "Report each detail the neutral contract drops", "evidence": "tests/test_cloud_contracts.py::test_every_dropped_detail_is_reported"},
+    {"topic": "Embeddings", "outcome": "Compare batching, task types and vector length across providers", "evidence": "tests/test_cloud_contracts.py::test_batches_reduce_calls_only_where_the_provider_allows_it"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w24_cloud_contracts demo", "purpose": "Run every scenario through both adapters"},
+    {"run": "uv run python -m w24_cloud_contracts suite", "purpose": "Show each contract check"},
+    {"run": "uv run python -m w24_cloud_contracts translate vertex --scenario grounded", "purpose": "Compare the request, the reply and the neutral result"},
+    {"run": "uv run python -m w24_cloud_contracts translate bedrock --scenario blocked_answer", "purpose": "See where a guardrail's message goes"},
+    {"run": "uv run python -m w24_cloud_contracts embed --texts 100 --batch 1 5", "purpose": "Vary the batch size and count the calls"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w24-hyperscaler-ai-on-google-cloud", "w23-openapi-and-versioned-contracts", "w22-layered-safety-controls", "w22-typed-plugins"]
+}

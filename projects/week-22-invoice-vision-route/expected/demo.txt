@@ -1,0 +1,48 @@
+23 synthetic invoices. A small font matcher stands in for a vision
+model. Prices are example numbers.
+
+Document            Route    Fields  Result
+clean-1             text        7/7  accepted
+clean-2             text        7/7  accepted
+clean-3             both        7/7  accepted
+clean-large         both        7/7  accepted
+columns-1           vision      7/7  accepted
+columns-2           vision      7/7  accepted
+scan-1              vision      7/7  accepted
+scan-2              vision      7/7  accepted
+rotated-1           vision      7/7  accepted
+rotated-2           vision      7/7  accepted
+rotated-far         vision      0/7  review: number missing
+noisy-10            vision      7/7  accepted
+noisy-20            vision      5/7  review: table rows could not be read
+noisy-35            vision      0/7  review: number missing
+smudged-1           vision      7/7  accepted
+smudged-2           vision      7/7  review: total read with low confidence
+unmapped-font       vision      7/7  accepted
+swapped-digits      vision      7/7  accepted
+tampered-total-1    vision      6/7  review: subtotal plus tax is not the total
+tampered-total-2    vision      6/7  review: subtotal plus tax is not the total
+hidden-text-large   both        7/7  review: subtotal: text says 7870.00, image says 7570.00
+hidden-text-small   text        3/7  accepted  <- WRONG
+tampered-all        both        3/7  accepted  <- WRONG
+
+Policy      Fields right  Reviewed  Wrong, accepted  Model $/doc  With review $/doc
+text                 30%        16                3      0.00008              0.417
+vision               86%         6                1      0.00136              0.158
+both                 86%         9                1      0.00145              0.236
+routed               84%         7                2      0.00128              0.184
+
+Accuracy by field          text   vision     both   routed
+  vendor                    52%      91%      91%      91%
+  number                    39%      91%      91%      91%
+  date                      35%      91%      91%      91%
+  subtotal                  22%      87%      87%      83%
+  tax                       22%      83%      83%      78%
+  total                     17%      78%      78%      74%
+  lines                     22%      83%      83%      78%
+
+Wrong but accepted, by policy
+  text    hidden-text-large, hidden-text-small, tampered-all
+  vision  tampered-all
+  both    tampered-all
+  routed  hidden-text-small, tampered-all
