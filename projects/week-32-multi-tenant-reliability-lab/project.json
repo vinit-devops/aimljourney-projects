@@ -1,0 +1,30 @@
+{
+  "id": "week-32-multi-tenant-reliability-lab",
+  "week": 32,
+  "order": 1,
+  "phase": "Principal System Design",
+  "week_title": "Reliability at multi-tenant scale",
+  "title": "Break a shared assistant and see which protections hold",
+  "summary": "Inject faults into a shared AI assistant on a virtual clock, watch a retry storm outlive its cause, then measure what budgets, breakers, bulkheads, fair queues and fallbacks are each worth.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w32_reliability",
+  "concepts": ["Fault injection", "Retry budgets", "Deadline propagation", "Circuit breakers and bulkheads", "Weighted fair queueing", "Graceful degradation", "Task-success SLOs"],
+  "objectives": [
+    {"topic": "Retry budgets", "outcome": "Explain how retries keep an outage alive after its cause is gone", "evidence": "tests/test_reliability.py::test_retry_storm_outlives_its_cause_without_protection"},
+    {"topic": "Chaos testing", "outcome": "Write an experiment with a hypothesis, one fault and a recovery time", "evidence": "tests/test_reliability.py::test_protected_assistant_recovers_soon_after_each_fault"},
+    {"topic": "Failure containment", "outcome": "Stop spending capacity on callers who have left", "evidence": "tests/test_reliability.py::test_expired_work_is_skipped_only_when_the_deadline_travels"},
+    {"topic": "Noisy neighbours", "outcome": "Keep small tenants served while a large one floods the service", "evidence": "tests/test_reliability.py::test_quiet_tenants_keep_their_service_during_a_neighbours_burst"},
+    {"topic": "Graceful degradation", "outcome": "Give a lesser but honest answer without leaking another tenant's data", "evidence": "tests/test_reliability.py::test_no_answer_ever_contains_another_tenants_data"},
+    {"topic": "Task-success SLOs", "outcome": "Judge an answer by what the user got, including when it arrived", "evidence": "tests/test_reliability.py::test_judge_counts_a_late_correct_answer_as_a_failure"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w32_reliability demo", "purpose": "Run seven experiments with and without protection"},
+    {"run": "uv run python -m w32_reliability experiment --name index-mixup --seed 7", "purpose": "Look closely at one experiment"},
+    {"run": "uv run python -m w32_reliability ablate --name slow-model", "purpose": "Measure each protection alone and by its absence"},
+    {"run": "uv run python -m w32_reliability ablate --name tenant-burst", "purpose": "Do the same for a noisy neighbour"},
+    {"run": "uv run python -m w32_reliability storm --factor 3 --seconds 20", "purpose": "Search for the slowdown that tips the system over"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w32-retry-budgets", "w32-chaos-testing", "w32-failure-containment", "w32-noisy-neighbor-isolation", "w32-graceful-degradation", "w32-task-success-slo"]
+}
