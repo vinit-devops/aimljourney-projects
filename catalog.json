@@ -1531,6 +1531,101 @@
       ],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-38-platform-migration-experiment/README.md",
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-38-platform-migration-experiment/w38_migration"
+    },
+    {
+      "id": "week-39-capstone-release-review",
+      "week": 39,
+      "order": 1,
+      "phase": "Capstone & Interviews",
+      "week_title": "Principal engineer capstone defense",
+      "title": "Decide whether an agent platform may be released",
+      "summary": "Put a small agent platform in front of an independent verifier that attacks it, kills its workers and hunts for deleted text, then test the verifier itself against builds that were broken on purpose.",
+      "difficulty": "advanced",
+      "hours": [
+        8,
+        12
+      ],
+      "concepts": [
+        "Full-system verification",
+        "Confidence intervals in release gates",
+        "Crash recovery",
+        "Deletion proof",
+        "Evidence bundles",
+        "Design interviews",
+        "Mentoring through code review"
+      ],
+      "reading": [
+        "w39-capstone-system-walkthrough",
+        "w39-full-system-verification",
+        "w39-memory-retention-policies",
+        "w39-delivery-strategy",
+        "w39-mock-interviews",
+        "w39-mentorship-artifacts"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-39-capstone-release-review/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-39-capstone-release-review/w39_capstone_review"
+    },
+    {
+      "id": "week-40-provider-neutral-architecture-board",
+      "week": 40,
+      "order": 1,
+      "phase": "Architect + FDE Integration",
+      "week_title": "Provider-neutral architecture defense and customer delivery",
+      "title": "Defend an architecture with evidence, not opinions",
+      "summary": "Bring three hosting options to a review board that rejects unsupported claims, attack the shared sign-in, rehearse outages, compare costs and answer questions written from the gaps in your own evidence.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "Architecture review boards",
+        "Must-pass controls",
+        "OpenID Connect and PKCE",
+        "RTO and RPO",
+        "Owner matrix",
+        "Cost break-even",
+        "Decision records"
+      ],
+      "reading": [
+        "w40-architecture-review-board",
+        "w40-cross-cloud-solution-design",
+        "w40-sso-oauth-for-ai-platforms",
+        "w40-eval-acceptance-gates"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-40-provider-neutral-architecture-board/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-40-provider-neutral-architecture-board/w40_architecture_board"
+    },
+    {
+      "id": "week-40-customer-pilot-delivery",
+      "week": 40,
+      "order": 2,
+      "phase": "Architect + FDE Integration",
+      "week_title": "Provider-neutral architecture defense and customer delivery",
+      "title": "Deliver a customer pilot and hand it over",
+      "summary": "Go from interview notes to a scoped use case, tame a messy customer system, agree gates upfront, simulate a 30-day pilot with a control group, decide with a range and let somebody else follow your runbook.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "Discovery and scoping",
+        "Integration readiness",
+        "Governed tool servers",
+        "Acceptance gates",
+        "Control groups",
+        "ROI ranges",
+        "Handover drills"
+      ],
+      "reading": [
+        "w40-eval-acceptance-gates",
+        "w40-customer-handover",
+        "w40-architecture-review-board",
+        "w39-delivery-strategy"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-40-customer-pilot-delivery/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-40-customer-pilot-delivery/w40_pilot_delivery"
     }
   ]
 }

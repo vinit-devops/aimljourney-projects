@@ -81,6 +81,9 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | 36 | [Merge edits, read images and tones, and delete for good](projects/week-36-collaborative-content-pipeline/README.md)<br>Collaboration and multimedia product systems | advanced | 7 to 10 |
 | 37 | [Pay once, approve changes, and notice an edited log](projects/week-37-tamper-evident-change-approvals/README.md)<br>Payments, auditability, change management | advanced | 6 to 9 |
 | 38 | [Migrate a platform and let evidence decide](projects/week-38-platform-migration-experiment/README.md)<br>Migration and continual improvement strategy | advanced | 7 to 10 |
+| 39 | [Decide whether an agent platform may be released](projects/week-39-capstone-release-review/README.md)<br>Principal engineer capstone defense | advanced | 8 to 12 |
+| 40 | [Defend an architecture with evidence, not opinions](projects/week-40-provider-neutral-architecture-board/README.md)<br>Provider-neutral architecture defense and customer delivery | advanced | 7 to 10 |
+| 40 | [Deliver a customer pilot and hand it over](projects/week-40-customer-pilot-delivery/README.md)<br>Provider-neutral architecture defense and customer delivery | advanced | 7 to 10 |
 
 <!-- index:end -->
 
