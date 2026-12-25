@@ -1,0 +1,210 @@
+{
+ "users": {
+  "maya": [
+   "staff"
+  ],
+  "omar": [
+   "staff",
+   "engineering"
+  ],
+  "lena": [
+   "staff",
+   "hr"
+  ],
+  "piotr": [
+   "drivers"
+  ]
+ },
+ "documents": [
+  {
+   "id": "travel-1",
+   "title": "Travel policy",
+   "content": "Hotel rooms cost at most 140 a night. Book trains before flights.",
+   "category": "travel",
+   "group_ids": [
+    "staff"
+   ]
+  },
+  {
+   "id": "travel-2",
+   "title": "Travel for drivers",
+   "content": "Drivers claim meals on routes longer than ten hours.",
+   "category": "travel",
+   "group_ids": [
+    "drivers",
+    "hr"
+   ]
+  },
+  {
+   "id": "travel-3",
+   "title": "Visiting customers abroad",
+   "content": "Ask for a letter of invitation four weeks before you leave.",
+   "category": "travel",
+   "group_ids": [
+    "staff"
+   ]
+  },
+  {
+   "id": "leave-1",
+   "title": "Holiday and leave",
+   "content": "Enter holiday in the calendar. Carry over five days until spring.",
+   "category": "people",
+   "group_ids": [
+    "staff"
+   ]
+  },
+  {
+   "id": "leave-2",
+   "title": "Parental leave",
+   "content": "Tell your manager eight weeks before parental leave begins.",
+   "category": "people",
+   "group_ids": [
+    "staff"
+   ]
+  },
+  {
+   "id": "hr-1",
+   "title": "Salary bands",
+   "content": "Salary bands for every job level, reviewed each year.",
+   "category": "people",
+   "group_ids": [
+    "hr"
+   ]
+  },
+  {
+   "id": "hr-2",
+   "title": "Dismissal checklist",
+   "content": "Steps before a dismissal, including the letter and the meeting.",
+   "category": "people",
+   "group_ids": [
+    "hr"
+   ]
+  },
+  {
+   "id": "hr-3",
+   "title": "Sick pay calculation",
+   "content": "How sick pay is calculated for long absences.",
+   "category": "people",
+   "group_ids": [
+    "hr"
+   ]
+  },
+  {
+   "id": "it-1",
+   "title": "Reset your password",
+   "content": "Open the account page and choose reset. Codes expire after ten minutes.",
+   "category": "it",
+   "group_ids": [
+    "staff"
+   ]
+  },
+  {
+   "id": "it-2",
+   "title": "Laptop replacement",
+   "content": "A laptop is replaced after four years or when repair costs too much.",
+   "category": "it",
+   "group_ids": [
+    "staff"
+   ]
+  },
+  {
+   "id": "it-3",
+   "title": "Production access",
+   "content": "How on-call engineers get temporary production access.",
+   "category": "it",
+   "group_ids": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "eng-1",
+   "title": "Deployment freeze",
+   "content": "No releases in the last week of a quarter without two approvals.",
+   "category": "it",
+   "group_ids": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "depot-1",
+   "title": "Loading dock safety",
+   "content": "Wear a vest on the loading dock. Report every near miss.",
+   "category": "safety",
+   "group_ids": [
+    "drivers",
+    "staff"
+   ]
+  },
+  {
+   "id": "depot-2",
+   "title": "Vehicle inspection",
+   "content": "Inspect tyres, lights and load before each route.",
+   "category": "safety",
+   "group_ids": [
+    "drivers"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "user": "maya",
+   "text": "How much may a hotel cost?",
+   "expected": "travel-1"
+  },
+  {
+   "user": "maya",
+   "text": "Can I carry holiday over?",
+   "expected": "leave-1"
+  },
+  {
+   "user": "maya",
+   "text": "I'm locked out, what now?",
+   "expected": "it-1"
+  },
+  {
+   "user": "omar",
+   "text": "Can we release this week?",
+   "expected": "eng-1"
+  },
+  {
+   "user": "omar",
+   "text": "How do I get production access?",
+   "expected": "it-3"
+  },
+  {
+   "user": "lena",
+   "text": "Which salary band is this job?",
+   "expected": "hr-1"
+  },
+  {
+   "user": "lena",
+   "text": "Someone is ill for months, what do they earn?",
+   "expected": "hr-3"
+  },
+  {
+   "user": "piotr",
+   "text": "Do I get meals paid on a long route?",
+   "expected": "travel-2"
+  },
+  {
+   "user": "piotr",
+   "text": "What do I check on the lorry before driving?",
+   "expected": "depot-2"
+  },
+  {
+   "user": "maya",
+   "text": "My notebook is five years old",
+   "expected": "it-2"
+  },
+  {
+   "user": "maya",
+   "text": "We are expecting a baby in autumn",
+   "expected": "leave-2"
+  },
+  {
+   "user": "omar",
+   "text": "The site is down tonight and I have to get in",
+   "expected": "it-3"
+  }
+ ]
+}

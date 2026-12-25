@@ -1,0 +1,40 @@
+Who may call the agent? Test tokens, signed locally
+
+  maya, signed in                             allowed: travel-1, leave-1, it-1
+  token issued for the search service         rejected: wrong audience https://search.azure.com
+  token from another tenant                   rejected: wrong issuer or tenant
+  expired token                               rejected: expired
+  signed in, scope not granted                rejected: needs delegated scope Docs.Ask
+  nightly job asks a question                 rejected: needs delegated scope Docs.Ask
+  nightly job rebuilds the index              allowed: rebuild queued
+  user with a scope of the same name          rejected: needs app role Index.Rebuild
+
+Can a user widen the filter? maya is not in the HR group
+Category from the user: travel' or category ne 'x
+  pasted text   3 hits, 3 not allowed ['hr-1', 'hr-2', 'depot-2']
+  built filter  0 hits, 0 not allowed
+
+Sharing a document needs a second person
+  run before approval                         rejected: not approved
+  asker approves herself                      rejected: you can't approve your own request
+  colleague without the role                  rejected: needs app role Share.Approve
+  recipient changed after approval            rejected: arguments changed after approval
+  run a second time                           rejected: already done
+  documents shared: 1
+
+Retrieval, 12 questions, top 3, toy vectors
+  preFilter   found 11 of 12, 36 results, 0 leaked
+    missed  maya: We are expecting a baby in autumn
+  postFilter  found 10 of 12, 33 results, 0 leaked
+    missed  maya: I'm locked out, what now?
+    missed  maya: We are expecting a baby in autumn
+
+What would you rewrite for another provider?
+  Checking issuer, audience, expiry   portable         any OpenID Connect provider
+  Scope and app role claim names      Entra            scp, roles, tid, oid
+  On-behalf-of request                Entra            RFC 7523 grant type, plus requested_token_use
+  Group ids decide what you see       portable         any store with a filter
+  Filter language                     Azure AI Search  OData with search.in
+  Hybrid request and @search.score    Azure AI Search  field names, api-version
+  Reciprocal rank fusion              portable         a formula
+  Approval bound to exact arguments   portable         your own code
