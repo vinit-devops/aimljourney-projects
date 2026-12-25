@@ -76,6 +76,11 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | 31 | [Process orders once when messages arrive twice, late or never](projects/week-31-event-driven-order-processor/README.md)<br>Messaging and workflow correctness | advanced | 7 to 10 |
 | 32 | [Break a shared assistant and see which protections hold](projects/week-32-multi-tenant-reliability-lab/README.md)<br>Reliability at multi-tenant scale | advanced | 6 to 9 |
 | 33 | [Attack your own agent platform until the threat model is true](projects/week-33-trusted-control-plane/README.md)<br>Threat modeling and trusted control plane | advanced | 7 to 10 |
+| 34 | [Stream agent events that survive a lost connection](projects/week-34-replayable-agent-event-stream/README.md)<br>Real-time agent events and observability | advanced | 6 to 9 |
+| 35 | [Improve search ranking and prove it on new queries](projects/week-35-ranking-and-recommendation-lab/README.md)<br>Search/recommendation design interviews | intermediate | 6 to 9 |
+| 36 | [Merge edits, read images and tones, and delete for good](projects/week-36-collaborative-content-pipeline/README.md)<br>Collaboration and multimedia product systems | advanced | 7 to 10 |
+| 37 | [Pay once, approve changes, and notice an edited log](projects/week-37-tamper-evident-change-approvals/README.md)<br>Payments, auditability, change management | advanced | 6 to 9 |
+| 38 | [Migrate a platform and let evidence decide](projects/week-38-platform-migration-experiment/README.md)<br>Migration and continual improvement strategy | advanced | 7 to 10 |
 
 <!-- index:end -->
 

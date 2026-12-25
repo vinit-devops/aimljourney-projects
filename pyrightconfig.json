@@ -51,6 +51,11 @@
     "projects/week-30-enterprise-data-architecture",
     "projects/week-31-event-driven-order-processor",
     "projects/week-32-multi-tenant-reliability-lab",
-    "projects/week-33-trusted-control-plane"
+    "projects/week-33-trusted-control-plane",
+    "projects/week-34-replayable-agent-event-stream",
+    "projects/week-35-ranking-and-recommendation-lab",
+    "projects/week-36-collaborative-content-pipeline",
+    "projects/week-37-tamper-evident-change-approvals",
+    "projects/week-38-platform-migration-experiment"
   ]
 }

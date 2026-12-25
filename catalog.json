@@ -1370,6 +1370,167 @@
       ],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-33-trusted-control-plane/README.md",
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-33-trusted-control-plane/w33_control_plane"
+    },
+    {
+      "id": "week-34-replayable-agent-event-stream",
+      "week": 34,
+      "order": 1,
+      "phase": "System Case Studies",
+      "week_title": "Real-time agent events and observability",
+      "title": "Stream agent events that survive a lost connection",
+      "summary": "Build a server-sent events API over a durable log, then cut connections, stall readers and trim the log while proving that nobody loses or repeats an event.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Server-sent events",
+        "Reconnect and replay",
+        "Backpressure",
+        "Audit events",
+        "Event versioning",
+        "Per-run authorization"
+      ],
+      "reading": [
+        "w34-reconnect-and-replay",
+        "w34-server-sent-events-and-websockets",
+        "w34-backward-compatible-events",
+        "w34-audit-events",
+        "w34-browser-notifications",
+        "w34-contract-testing"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-34-replayable-agent-event-stream/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-34-replayable-agent-event-stream/w34_event_stream"
+    },
+    {
+      "id": "week-35-ranking-and-recommendation-lab",
+      "week": 35,
+      "order": 1,
+      "phase": "System Case Studies",
+      "week_title": "Search/recommendation design interviews",
+      "title": "Improve search ranking and prove it on new queries",
+      "summary": "Build two-stage search and a recommender in numpy, train a small ranker, measure it on held-out queries, then see how leaked and biased clicks produce convincing but wrong results.",
+      "difficulty": "intermediate",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Candidate generation",
+        "Learning to rank",
+        "Ranking plugins",
+        "Recall@10 and NDCG",
+        "Position bias and leakage",
+        "Approximate vector search",
+        "Recommendation"
+      ],
+      "reading": [
+        "w35-ranking-and-recommendation",
+        "w35-ranking-plugins",
+        "w35-retrieval-outcome-metrics",
+        "w35-scaling-vector-retrieval",
+        "w35-search-architecture"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-35-ranking-and-recommendation-lab/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-35-ranking-and-recommendation-lab/w35_ranking"
+    },
+    {
+      "id": "week-36-collaborative-content-pipeline",
+      "week": 36,
+      "order": 1,
+      "phase": "System Case Studies",
+      "week_title": "Collaboration and multimedia product systems",
+      "title": "Merge edits, read images and tones, and delete for good",
+      "summary": "Write a sequence CRDT that converges in any delivery order, read text from bitmaps and tone recordings, and build a versioned pipeline in which a deleted document can't come back.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "Sequence CRDT",
+        "Document versions",
+        "Image and audio ingestion",
+        "Character and word error rate",
+        "Storage interfaces",
+        "Leased job queue",
+        "Deletion tombstones"
+      ],
+      "reading": [
+        "w36-document-sync-and-collaboration",
+        "w36-document-versioning",
+        "w36-multimodal-data-pipelines",
+        "w36-ocr-and-audio-ingestion",
+        "w36-storage-interfaces"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-36-collaborative-content-pipeline/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-36-collaborative-content-pipeline/w36_content_pipeline"
+    },
+    {
+      "id": "week-37-tamper-evident-change-approvals",
+      "week": 37,
+      "order": 1,
+      "phase": "System Case Studies",
+      "week_title": "Payments, auditability, change management",
+      "title": "Pay once, approve changes, and notice an edited log",
+      "summary": "Build payouts that survive lost answers and crashes, a change process nobody can approve alone, and a hash-chained audit log. Then attack the log and see what the chain misses.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Idempotency keys",
+        "Double-entry ledger",
+        "Unknown outcomes and reconciliation",
+        "Separation of duties",
+        "Policy checks",
+        "Hash-chained audit log",
+        "Crash recovery"
+      ],
+      "reading": [
+        "w37-payments-system-design",
+        "w37-audit-logs-tamper-evident",
+        "w37-transactional-ownership",
+        "w37-failure-recovery-testing",
+        "w37-reproducible-patch-test-loop"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-37-tamper-evident-change-approvals/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-37-tamper-evident-change-approvals/w37_change_approvals"
+    },
+    {
+      "id": "week-38-platform-migration-experiment",
+      "week": 38,
+      "order": 1,
+      "phase": "Principal Review",
+      "week_title": "Migration and continual improvement strategy",
+      "title": "Migrate a platform and let evidence decide",
+      "summary": "Move callers from version 1 to version 2 with a compatibility checker, a shim, shadow traffic and a canary that rolls back a harmful release by itself. Then write the RFC and decision records.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "Semantic versioning",
+        "Deprecation and migration tests",
+        "Shadow and canary",
+        "Sequential testing",
+        "Guardrails and rollback",
+        "Policy updates from feedback",
+        "ROI, RFC and ADRs"
+      ],
+      "reading": [
+        "w38-semantic-versioning",
+        "w38-migration-tests",
+        "w38-data-driven-policy-updates",
+        "w38-platform-evolution",
+        "w38-automated-regression-feedback",
+        "w38-champions-and-change-management"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-38-platform-migration-experiment/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-38-platform-migration-experiment/w38_migration"
     }
   ]
 }
