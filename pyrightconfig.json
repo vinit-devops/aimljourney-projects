@@ -40,6 +40,11 @@
     "projects/week-22-inference-identity-and-rollout",
     "projects/week-23-enterprise-ai-platform-slice",
     "projects/week-24-release-hardening-suite",
-    "projects/week-24-cloud-ai-contract-adapters"
+    "projects/week-24-cloud-ai-contract-adapters",
+    "projects/week-29-capacity-and-job-api",
+    "projects/week-30-enterprise-data-architecture",
+    "projects/week-31-event-driven-order-processor",
+    "projects/week-32-multi-tenant-reliability-lab",
+    "projects/week-33-trusted-control-plane"
   ]
 }

@@ -1018,6 +1018,169 @@
       ],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-24-cloud-ai-contract-adapters/README.md",
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-24-cloud-ai-contract-adapters/w24_cloud_contracts"
+    },
+    {
+      "id": "week-29-capacity-and-job-api",
+      "week": 29,
+      "order": 1,
+      "phase": "Principal System Design",
+      "week_title": "Capacity and API design",
+      "title": "Build a job API and predict when it will fill up",
+      "summary": "Build a versioned job API with safe retries, signed cursors, leases and honest refusals, then predict the load at which it slows down and the load at which it fills, and check both.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Typed async API contracts",
+        "Keyset pagination",
+        "Idempotency and leases",
+        "Backpressure",
+        "Little's law and queueing",
+        "Open-loop load testing"
+      ],
+      "reading": [
+        "w29-async-api-contracts",
+        "w29-safe-pagination",
+        "w29-job-backpressure-and-leases",
+        "w29-capacity-planning",
+        "w29-load-testing-k6",
+        "w29-scale-out-design",
+        "w29-api-boundaries"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-29-capacity-and-job-api/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-29-capacity-and-job-api/w29_job_api"
+    },
+    {
+      "id": "week-30-enterprise-data-architecture",
+      "week": 30,
+      "order": 1,
+      "phase": "Principal System Design",
+      "week_title": "Data architecture and enterprise retrieval",
+      "title": "Keep search, vectors and the database telling the same story",
+      "summary": "Run one source of truth with search and vector stores you can rebuild, fix a slow page, replace a column without downtime, erase a customer from every store and guard text-to-SQL.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "Source of truth and projections",
+        "Lineage and rebuilds",
+        "Tenant partitioning",
+        "N+1 queries and indexes",
+        "Expand and contract migrations",
+        "Retention and erasure",
+        "Read-only query guards"
+      ],
+      "reading": [
+        "w30-search-oltp-vector-design",
+        "w30-data-lifecycle",
+        "w30-database-indexes",
+        "w30-orm-optimization",
+        "w30-database-migrations-alembic",
+        "w30-read-only-query-guards"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-30-enterprise-data-architecture/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-30-enterprise-data-architecture/w30_data_architecture"
+    },
+    {
+      "id": "week-31-event-driven-order-processor",
+      "week": 31,
+      "order": 1,
+      "phase": "Principal System Design",
+      "week_title": "Messaging and workflow correctness",
+      "title": "Process orders once when messages arrive twice, late or never",
+      "summary": "Run an order saga across four services and a small partitioned broker, then repeat, shuffle, poison and crash it, and prove that nobody is charged twice and no stock goes missing.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "Partitions and offsets",
+        "Event ordering",
+        "Inbox and outbox",
+        "Saga compensation",
+        "Dead letters",
+        "Eventual consistency",
+        "Fair scheduling"
+      ],
+      "reading": [
+        "w31-message-brokers-kafka",
+        "w31-event-ordering",
+        "w31-saga-pattern",
+        "w31-eventual-consistency",
+        "w31-worker-scheduling",
+        "w31-protocol-contracts"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-31-event-driven-order-processor/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-31-event-driven-order-processor/w31_event_processor"
+    },
+    {
+      "id": "week-32-multi-tenant-reliability-lab",
+      "week": 32,
+      "order": 1,
+      "phase": "Principal System Design",
+      "week_title": "Reliability at multi-tenant scale",
+      "title": "Break a shared assistant and see which protections hold",
+      "summary": "Inject faults into a shared AI assistant on a virtual clock, watch a retry storm outlive its cause, then measure what budgets, breakers, bulkheads, fair queues and fallbacks are each worth.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Fault injection",
+        "Retry budgets",
+        "Deadline propagation",
+        "Circuit breakers and bulkheads",
+        "Weighted fair queueing",
+        "Graceful degradation",
+        "Task-success SLOs"
+      ],
+      "reading": [
+        "w32-retry-budgets",
+        "w32-chaos-testing",
+        "w32-failure-containment",
+        "w32-noisy-neighbor-isolation",
+        "w32-graceful-degradation",
+        "w32-task-success-slo"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-32-multi-tenant-reliability-lab/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-32-multi-tenant-reliability-lab/w32_reliability"
+    },
+    {
+      "id": "week-33-trusted-control-plane",
+      "week": 33,
+      "order": 1,
+      "phase": "Principal System Design",
+      "week_title": "Threat modeling and trusted control plane",
+      "title": "Attack your own agent platform until the threat model is true",
+      "summary": "Write a threat model as data, build a control plane that hands agents short, narrow passes, and run an attack for every high-risk threat against the tool server, the client and the build.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "STRIDE and trust boundaries",
+        "Token exchange",
+        "Scope attenuation",
+        "Token audience and replay",
+        "MCP authorization",
+        "Secure SDK design",
+        "SBOM policy"
+      ],
+      "reading": [
+        "w33-threat-modeling",
+        "w33-trusted-control-plane",
+        "w33-oauth-scopes-and-token-audience",
+        "w33-secure-python-sdk"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-33-trusted-control-plane/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-33-trusted-control-plane/w33_control_plane"
     }
   ]
 }

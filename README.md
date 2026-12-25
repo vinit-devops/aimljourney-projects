@@ -65,6 +65,11 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | 23 | [Build one thin slice of an AI platform](projects/week-23-enterprise-ai-platform-slice/README.md)<br>Integrated enterprise platform build | advanced | 8 to 12 |
 | 24 | [Stop a bad release four different ways](projects/week-24-release-hardening-suite/README.md)<br>Resilience and platform hardening | advanced | 6 to 10 |
 | 24 | [Speak to two clouds through one contract](projects/week-24-cloud-ai-contract-adapters/README.md)<br>Resilience and platform hardening | advanced | 5 to 8 |
+| 29 | [Build a job API and predict when it will fill up](projects/week-29-capacity-and-job-api/README.md)<br>Capacity and API design | advanced | 6 to 9 |
+| 30 | [Keep search, vectors and the database telling the same story](projects/week-30-enterprise-data-architecture/README.md)<br>Data architecture and enterprise retrieval | advanced | 7 to 10 |
+| 31 | [Process orders once when messages arrive twice, late or never](projects/week-31-event-driven-order-processor/README.md)<br>Messaging and workflow correctness | advanced | 7 to 10 |
+| 32 | [Break a shared assistant and see which protections hold](projects/week-32-multi-tenant-reliability-lab/README.md)<br>Reliability at multi-tenant scale | advanced | 6 to 9 |
+| 33 | [Attack your own agent platform until the threat model is true](projects/week-33-trusted-control-plane/README.md)<br>Threat modeling and trusted control plane | advanced | 7 to 10 |
 
 <!-- index:end -->
 
