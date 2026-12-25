@@ -1,0 +1,36 @@
+A shared support assistant with three tenants, simulated on a virtual clock.
+120 virtual seconds per run. Services, traffic and model are stand-ins.
+
+1. Seven experiments, each without and with protection
+                               good  handoff  wrong  failed  leaks  recovers after
+  calm            bare          99%       0%     1%      0%      0               -
+                  protected     96%       3%     1%      0%      0               -
+  slow-model      bare          26%       0%     0%     73%      0           never
+                  protected     90%       9%     1%      0%      0             5 s
+  search-down     bare          91%       0%     1%      8%      0             0 s
+                  protected     96%       3%     1%      0%      0             0 s
+  broken-tool     bare          92%       0%     8%      0%      0             0 s
+                  protected     90%       9%     1%      0%      0             0 s
+  poisoned-index  bare          90%       0%    10%      0%      0             0 s
+                  protected     96%       3%     1%      0%      0             0 s
+  index-mixup     bare          90%       0%    10%      0%     66             0 s
+                  protected     96%       3%     1%      0%      0             0 s
+  tenant-burst    bare          21%       0%     0%     79%      0           never
+                  protected     81%      18%     1%      0%      0             0 s
+
+2. The retry storm: the model is 6 times slower from second 30 to 50
+  good answers in % for each 10 seconds of arrivals
+  bare        99  98  95   0   0   0   0   0   0   0   0   0
+  protected   96  98  94  48  63  90  97  98  96  98 100  94
+  bare       2401 model calls for 751 tasks, 980 answers nobody was waiting for
+  protected  621 model calls for 751 tasks, 22 answers nobody was waiting for
+
+3. One tenant sends 5 times its traffic from second 30 to 60
+  good during the burst      big   quiet-a   quiet-b
+  bare                        9%        4%       12%
+  protected                  65%       96%      100%
+
+4. Error budget (target 95% good tasks)
+  calm            burn rate  0.7 during seconds 30 to 50,  0.7 over the whole run
+  slow-model      burn rate  8.8 during seconds 30 to 50,  2.1 over the whole run
+  broken-tool     burn rate  9.0 during seconds 30 to 50,  2.0 over the whole run

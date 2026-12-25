@@ -1,0 +1,33 @@
+{
+  "id": "week-29-capacity-and-job-api",
+  "week": 29,
+  "order": 1,
+  "phase": "Principal System Design",
+  "week_title": "Capacity and API design",
+  "title": "Build a job API and predict when it will fill up",
+  "summary": "Build a versioned job API with safe retries, signed cursors, leases and honest refusals, then predict the load at which it slows down and the load at which it fills, and check both.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w29_job_api",
+  "concepts": ["Typed async API contracts", "Keyset pagination", "Idempotency and leases", "Backpressure", "Little's law and queueing", "Open-loop load testing"],
+  "objectives": [
+    {"topic": "Async API contracts", "outcome": "Let clients retry a submit without creating a second job", "evidence": "tests/test_job_api.py::test_retrying_a_submit_creates_one_job"},
+    {"topic": "Safe pagination", "outcome": "Page through a list that is growing without gaps or repeats", "evidence": "tests/test_job_api.py::test_cursor_pages_have_no_gaps_or_repeats_while_jobs_arrive"},
+    {"topic": "Backpressure", "outcome": "Tell a greedy tenant (429) apart from a full service (503) and give a useful retry hint", "evidence": "tests/test_job_api.py::test_tenant_limit_is_429_and_service_limit_is_503"},
+    {"topic": "Leases", "outcome": "Recover work from a frozen worker without letting it overwrite the new result", "evidence": "tests/test_job_api.py::test_frozen_worker_cannot_overwrite_the_new_lease_holder"},
+    {"topic": "Capacity planning", "outcome": "Predict refusals under overload and compare the prediction with the real queue code", "evidence": "tests/test_job_api.py::test_simulation_agrees_with_the_overload_prediction"},
+    {"topic": "Load testing", "outcome": "Explain why a closed-loop test hides a stall", "evidence": "tests/test_job_api.py::test_open_loop_sees_a_stall_that_a_closed_loop_hides"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w29_job_api demo", "purpose": "Exercise the API and compare the capacity model with a simulation"},
+    {"run": "uv run python -m w29_job_api capacity --rate 3.6 --workers 8", "purpose": "Predict and simulate one load"},
+    {"run": "uv run python -m w29_job_api capacity --rate 24 --workers 74", "purpose": "Plan for ten times the load"},
+    {"run": "uv run python -m w29_job_api load --rate 60 --workers 4", "purpose": "Time real requests against the in-process app"},
+    {"run": "uv run python -m w29_job_api load --rate 130 --workers 4", "purpose": "Push the app past its limit"},
+    {"run": "uv run python -m w29_job_api load --users 8 --workers 4", "purpose": "Repeat the test with a closed loop"}
+  ],
+  "optional_integrations": [
+    {"name": "k6 load generator", "cost": "Free to run locally. Hosted k6 plans are paid.", "privacy": "Requests go only to the address you choose, which defaults to your own machine."}
+  ],
+  "reading": ["w29-async-api-contracts", "w29-safe-pagination", "w29-job-backpressure-and-leases", "w29-capacity-planning", "w29-load-testing-k6", "w29-scale-out-design", "w29-api-boundaries"]
+}

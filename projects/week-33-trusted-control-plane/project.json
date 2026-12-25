@@ -1,0 +1,32 @@
+{
+  "id": "week-33-trusted-control-plane",
+  "week": 33,
+  "order": 1,
+  "phase": "Principal System Design",
+  "week_title": "Threat modeling and trusted control plane",
+  "title": "Attack your own agent platform until the threat model is true",
+  "summary": "Write a threat model as data, build a control plane that hands agents short, narrow passes, and run an attack for every high-risk threat against the tool server, the client and the build.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w33_control_plane",
+  "concepts": ["STRIDE and trust boundaries", "Token exchange", "Scope attenuation", "Token audience and replay", "MCP authorization", "Secure SDK design", "SBOM policy"],
+  "objectives": [
+    {"topic": "Threat modeling", "outcome": "Link every high-risk threat to an attack that runs", "evidence": "tests/test_control_plane.py::test_every_high_risk_threat_is_stopped"},
+    {"topic": "Security testing", "outcome": "Prove that each attack would work if its defence were missing", "evidence": "tests/test_control_plane.py::test_each_attack_works_once_its_defence_is_removed"},
+    {"topic": "Trusted control plane", "outcome": "Decide outside the agent and pass on identity without passing on the token", "evidence": "tests/test_control_plane.py::test_allowed_refund_reaches_payments_with_a_new_pass"},
+    {"topic": "OAuth scopes", "outcome": "Make sure exchanged rights can only shrink", "evidence": "tests/test_control_plane.py::test_exchange_never_widens_a_scope"},
+    {"topic": "Key rotation", "outcome": "Change a signing key without breaking valid sessions", "evidence": "tests/test_control_plane.py::test_rotation_keeps_old_tokens_until_the_overlap_ends"},
+    {"topic": "Secure SDKs", "outcome": "Retry only what is safe to repeat", "evidence": "tests/test_control_plane.py::test_busy_server_is_retried_only_when_safe"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w33_control_plane demo", "purpose": "Walk through all five parts"},
+    {"run": "uv run python -m w33_control_plane threats", "purpose": "Run every attack and check the model for gaps"},
+    {"run": "uv run python -m w33_control_plane threats --id T09", "purpose": "Look at one threat"},
+    {"run": "uv run python -m w33_control_plane refund --cents 4001", "purpose": "Send your own amount through the chain"},
+    {"run": "uv run python -m w33_control_plane sbom --package fastapi", "purpose": "Describe a real installed package and its needs"}
+  ],
+  "optional_integrations": [
+    {"name": "Keycloak", "cost": "Free and open source to run locally.", "privacy": "Accounts and tokens stay on your machine. Use invented users."}
+  ],
+  "reading": ["w33-threat-modeling", "w33-trusted-control-plane", "w33-oauth-scopes-and-token-audience", "w33-secure-python-sdk"]
+}

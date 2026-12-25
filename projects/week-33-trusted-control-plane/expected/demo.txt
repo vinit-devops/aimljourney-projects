@@ -1,0 +1,45 @@
+An agent works for Ana at Acme. Invented companies, real signatures and checks.
+
+1. A refund of 1,000 cents, from the agent through the tool server to payments
+  refunded 1000 cents as acme/case-7
+  payments saw a pass for ana at acme, scope refunds:write, through support-tools <- helper-agent
+  log: allow refund_order  refunds:write
+  log: allow refund        refunds:write
+
+2. The same agent asks for 50,000 cents
+  no pass was issued: approval_required: a person has to approve this amount
+  log: DENY  refund_order  approval_required: a person has to approve this amount
+
+3. Rotating the signing key
+  before          old pass accepted
+  right after     old pass accepted
+  a minute later  old pass refused, invalid_token: expired
+
+4. The threat model, with every attack run against the real code
+       risk  threat                                                             result
+  T01   9 high A forged pass claims to be signed with no algorithm                401 invalid_token
+  T06   9 high A read-only user's agent asks for refund rights                    invalid_scope
+  T08   9 high An agent asks for another tenant's order by number                 404 not_found
+  T11   9 high A timeout makes the client refund twice                            SDK stops: ReadTimeout
+  T19   9 high Text in an email talks the agent into a refund                     approval_required
+  T02   6 high A pass for another service is presented here                       401 invalid_token
+  T03   6 high The agent changes the amount after the decision                    401 invalid_token
+  T04   6 high A captured refund pass is sent a second time                       401 invalid_token
+  T05   6 high A pass from an old log is used the next day                        401 invalid_token
+  T07   6 high A read-only agent borrows the rights of a powerful user            invalid_scope
+  T09   6 high The tool server forwards the caller's pass to payments             401 invalid_token
+  T10   6 high The client is configured with plain http                           refused by the SDK
+  T12   6 high A hijacked agent keeps working after it is noticed                 access_denied
+  T13   6 high A look-alike package enters the build                              build blocked
+  T14   6 high A pass ends up in an error message or a log                        only a code is shown
+  T16   4      Nobody can say which agent made a refund                           ana, helper-agent, support-tools
+  T18   4      An agent asks for passes in an endless loop                        accepted: platform team, until the public launch
+  T15   3      Someone signs with a key that leaked last year                     401 invalid_token
+  T17   3      A redirect sends the request to another host                       SDK stops: 307
+  5 flows cross a trust boundary, gaps in the model: 0
+
+5. Checking a bill of materials (invented packages)
+  BLOCK  larch-htpp 0.0.3  no hash, so a swapped file goes unnoticed
+  review larch-htpp 0.0.3  licence needs a look: unknown
+  BLOCK  maple-json 1.1.0  invented advisory EX-2026-07: crashes on nested input
+  review maple-xml 3.0.0   licence needs a look: AGPL-3.0-only

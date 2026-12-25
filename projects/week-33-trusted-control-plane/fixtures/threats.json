@@ -1,0 +1,243 @@
+{
+  "note": "Invented system. Likelihood and impact are the author's judgement from 1 to 3. Multiply them for the risk. 6 and above is high.",
+  "zones": {
+    "user": "outside",
+    "agent": "agent runtime",
+    "control-plane": "trusted core",
+    "support-tools": "services",
+    "payments": "money",
+    "audit-log": "trusted core",
+    "package-index": "outside",
+    "build": "trusted core"
+  },
+  "flows": [
+    {
+      "id": "F1",
+      "source": "agent",
+      "target": "control-plane",
+      "carries": "the user's session, the agent's identity, the wanted action"
+    },
+    {
+      "id": "F2",
+      "source": "agent",
+      "target": "support-tools",
+      "carries": "a pass and the tool call"
+    },
+    {
+      "id": "F3",
+      "source": "support-tools",
+      "target": "payments",
+      "carries": "a new pass and the refund"
+    },
+    {
+      "id": "F4",
+      "source": "control-plane",
+      "target": "audit-log",
+      "carries": "every decision"
+    },
+    {
+      "id": "F5",
+      "source": "package-index",
+      "target": "build",
+      "carries": "third-party packages"
+    },
+    {
+      "id": "F6",
+      "source": "user",
+      "target": "agent",
+      "carries": "questions in plain language"
+    }
+  ],
+  "threats": [
+    {
+      "id": "T01",
+      "flow": "F2",
+      "stride": "spoofing",
+      "story": "A forged pass claims to be signed with no algorithm",
+      "likelihood": 3,
+      "impact": 3,
+      "answer": "The verifier fixes the algorithm and looks up the key",
+      "attack": "forged_pass"
+    },
+    {
+      "id": "T02",
+      "flow": "F2",
+      "stride": "spoofing",
+      "story": "A pass for another service is presented here",
+      "likelihood": 2,
+      "impact": 3,
+      "answer": "Every service checks that it is the audience",
+      "attack": "wrong_audience"
+    },
+    {
+      "id": "T03",
+      "flow": "F2",
+      "stride": "tampering",
+      "story": "The agent changes the amount after the decision",
+      "likelihood": 2,
+      "impact": 3,
+      "answer": "The pass holds a fingerprint of the exact request",
+      "attack": "changed_arguments"
+    },
+    {
+      "id": "T04",
+      "flow": "F2",
+      "stride": "spoofing",
+      "story": "A captured refund pass is sent a second time",
+      "likelihood": 2,
+      "impact": 3,
+      "answer": "A pass that changes something works once",
+      "attack": "replayed_pass"
+    },
+    {
+      "id": "T05",
+      "flow": "F2",
+      "stride": "spoofing",
+      "story": "A pass from an old log is used the next day",
+      "likelihood": 3,
+      "impact": 2,
+      "answer": "Passes live for 60 seconds",
+      "attack": "expired_pass"
+    },
+    {
+      "id": "T06",
+      "flow": "F1",
+      "stride": "elevation of privilege",
+      "story": "A read-only user's agent asks for refund rights",
+      "likelihood": 3,
+      "impact": 3,
+      "answer": "Scope can only shrink on exchange",
+      "attack": "extra_scope"
+    },
+    {
+      "id": "T07",
+      "flow": "F1",
+      "stride": "elevation of privilege",
+      "story": "A read-only agent borrows the rights of a powerful user",
+      "likelihood": 2,
+      "impact": 3,
+      "answer": "The agent's own limits apply too",
+      "attack": "agent_beyond_policy"
+    },
+    {
+      "id": "T08",
+      "flow": "F2",
+      "stride": "information disclosure",
+      "story": "An agent asks for another tenant's order by number",
+      "likelihood": 3,
+      "impact": 3,
+      "answer": "The tenant comes from the pass, never from an argument",
+      "attack": "other_tenant"
+    },
+    {
+      "id": "T09",
+      "flow": "F3",
+      "stride": "elevation of privilege",
+      "story": "The tool server forwards the caller's pass to payments",
+      "likelihood": 2,
+      "impact": 3,
+      "answer": "Payments refuses it, and the server exchanges it instead",
+      "attack": "passthrough"
+    },
+    {
+      "id": "T10",
+      "flow": "F2",
+      "stride": "information disclosure",
+      "story": "The client is configured with plain http",
+      "likelihood": 2,
+      "impact": 3,
+      "answer": "The SDK refuses any address that isn't https or loopback",
+      "attack": "plain_http"
+    },
+    {
+      "id": "T11",
+      "flow": "F2",
+      "stride": "tampering",
+      "story": "A timeout makes the client refund twice",
+      "likelihood": 3,
+      "impact": 3,
+      "answer": "No blind retry without an idempotency key",
+      "attack": "double_refund"
+    },
+    {
+      "id": "T12",
+      "flow": "F1",
+      "stride": "elevation of privilege",
+      "story": "A hijacked agent keeps working after it is noticed",
+      "likelihood": 2,
+      "impact": 3,
+      "answer": "A switch stops new passes at once",
+      "attack": "switched_off_agent"
+    },
+    {
+      "id": "T13",
+      "flow": "F5",
+      "stride": "tampering",
+      "story": "A look-alike package enters the build",
+      "likelihood": 2,
+      "impact": 3,
+      "answer": "The SBOM policy blocks parts without a hash",
+      "attack": "lookalike_package"
+    },
+    {
+      "id": "T14",
+      "flow": "F2",
+      "stride": "information disclosure",
+      "story": "A pass ends up in an error message or a log",
+      "likelihood": 3,
+      "impact": 2,
+      "answer": "Secrets don't print, and errors carry only a code",
+      "attack": "secret_in_error"
+    },
+    {
+      "id": "T15",
+      "flow": "F1",
+      "stride": "spoofing",
+      "story": "Someone signs with a key that leaked last year",
+      "likelihood": 1,
+      "impact": 3,
+      "answer": "Retired and revoked keys no longer verify",
+      "attack": "revoked_key"
+    },
+    {
+      "id": "T16",
+      "flow": "F4",
+      "stride": "repudiation",
+      "story": "Nobody can say which agent made a refund",
+      "likelihood": 2,
+      "impact": 2,
+      "answer": "Every decision is logged with the person and the chain of agents",
+      "attack": "untraceable_action"
+    },
+    {
+      "id": "T17",
+      "flow": "F2",
+      "stride": "information disclosure",
+      "story": "A redirect sends the request to another host",
+      "likelihood": 1,
+      "impact": 3,
+      "answer": "The SDK doesn't follow redirects",
+      "attack": "redirect"
+    },
+    {
+      "id": "T18",
+      "flow": "F1",
+      "stride": "denial of service",
+      "story": "An agent asks for passes in an endless loop",
+      "likelihood": 2,
+      "impact": 2,
+      "answer": "Not limited yet. See week 32 for ways to do it",
+      "accepted_by": "platform team, until the public launch"
+    },
+    {
+      "id": "T19",
+      "flow": "F6",
+      "stride": "tampering",
+      "story": "Text in an email talks the agent into a refund",
+      "likelihood": 3,
+      "impact": 3,
+      "answer": "The agent can be fooled. The amount limit holds, because it is checked outside the agent",
+      "attack": "persuaded_agent"
+    }
+  ]
+}
