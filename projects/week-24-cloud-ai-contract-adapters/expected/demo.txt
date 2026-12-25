@@ -1,0 +1,50 @@
+Hand-written payloads in the documented shapes. No cloud service was called.
+
+Scenario           Provider  Finish    Provider said           Text or error
+answer             vertex    complete  STOP                    You have 30 days.
+answer             bedrock   complete  end_turn                You have 30 days.
+grounded           vertex    complete  STOP                    Déjà vu? Café machines can be returned within 30 days. Keep the box.
+grounded           bedrock   complete  end_turn                Déjà vu? Café machines can be returned within 30 days. Keep the box.
+truncated          vertex    length    MAX_TOKENS              You can return it within
+truncated          bedrock   length    max_tokens              You can return it within
+blocked_answer     vertex    blocked   SAFETY                  (none)
+blocked_answer     bedrock   blocked   guardrail_intervened    (none)
+blocked_prompt     vertex    blocked   prompt:SAFETY           (none)
+blocked_prompt     bedrock   blocked   guardrail_intervened    (none)
+new_finish_reason  vertex    other     REASON_ADDED_LATER      You have
+new_finish_reason  bedrock   other     reason_added_later      You have
+no_safety_data     vertex    complete  STOP                    You have 30 days.
+no_safety_data     bedrock   complete  end_turn                You have 30 days.
+throttled          vertex    error                             rate_limited, retry
+throttled          bedrock   error                             rate_limited, retry
+forbidden          vertex    error                             forbidden
+forbidden          bedrock   error                             forbidden
+damaged            vertex    error                             bad_reply
+damaged            bedrock   error                             bad_reply
+error_page         vertex    error                             unavailable, retry
+error_page         bedrock   error                             unavailable, retry
+
+Citations
+  vertex   characters 9-54, returns_policy.txt, quote: None
+  bedrock  characters 9-54, returns_policy.txt, quote: Café machines: 30 days.
+
+Capability of these adapters       vertex  bedrock
+  generate                            yes      yes
+  cite_supplied_documents               -      yes
+  cite_managed_search                 yes        -
+  safety_ratings                      yes      yes
+  embed                               yes      yes
+  embed_for_task                      yes        -
+  embed_in_batches                    yes        -
+
+Lost in translation, over all recorded scenarios
+  vertex   safety.severity           Gemini rates probability and severity apart, the contract keeps probability
+  vertex   citations.confidence      the contract has no score for how well a source supports a sentence
+  bedrock  citations.source_position the contract keeps the quote, not its position in the document
+  bedrock  text                      the guardrail's own message is not an answer, so it is dropped
+  bedrock  safety.harm               VIOLENCE and others share the category 'dangerous'
+  bedrock  task                      Titan has no task type, so queries and documents are embedded alike
+
+Contract suite
+  vertex   13/13 checks pass
+  bedrock  13/13 checks pass

@@ -1,0 +1,307 @@
+{
+ "answer": {
+  "status": 200,
+  "body": {
+   "candidates": [
+    {
+     "finishReason": "STOP",
+     "content": {
+      "role": "model",
+      "parts": [
+       {
+        "text": "You have 30 days."
+       }
+      ]
+     },
+     "safetyRatings": [
+      {
+       "category": "HARM_CATEGORY_HATE_SPEECH",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_HARASSMENT",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_LOW"
+      }
+     ]
+    }
+   ],
+   "usageMetadata": {
+    "promptTokenCount": 21,
+    "candidatesTokenCount": 12,
+    "totalTokenCount": 33
+   }
+  }
+ },
+ "grounded": {
+  "status": 200,
+  "body": {
+   "candidates": [
+    {
+     "finishReason": "STOP",
+     "content": {
+      "role": "model",
+      "parts": [
+       {
+        "text": "Déjà vu? Café machines can be returned within 30 days. Keep the box."
+       }
+      ]
+     },
+     "safetyRatings": [
+      {
+       "category": "HARM_CATEGORY_HATE_SPEECH",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_HARASSMENT",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_LOW"
+      }
+     ],
+     "groundingMetadata": {
+      "groundingChunks": [
+       {
+        "retrievedContext": {
+         "uri": "gs://example-help/returns_policy.txt",
+         "title": "returns_policy.txt"
+        }
+       }
+      ],
+      "groundingSupports": [
+       {
+        "segment": {
+         "startIndex": 11,
+         "endIndex": 57,
+         "text": "Café machines can be returned within 30 days."
+        },
+        "groundingChunkIndices": [
+         0
+        ],
+        "confidenceScores": [
+         0.93
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "usageMetadata": {
+    "promptTokenCount": 21,
+    "candidatesTokenCount": 24,
+    "totalTokenCount": 45
+   }
+  }
+ },
+ "truncated": {
+  "status": 200,
+  "body": {
+   "candidates": [
+    {
+     "finishReason": "MAX_TOKENS",
+     "content": {
+      "role": "model",
+      "parts": [
+       {
+        "text": "You can return it within"
+       }
+      ]
+     },
+     "safetyRatings": [
+      {
+       "category": "HARM_CATEGORY_HATE_SPEECH",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_HARASSMENT",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_LOW"
+      }
+     ]
+    }
+   ],
+   "usageMetadata": {
+    "promptTokenCount": 21,
+    "candidatesTokenCount": 5,
+    "totalTokenCount": 26
+   }
+  }
+ },
+ "blocked_answer": {
+  "status": 200,
+  "body": {
+   "candidates": [
+    {
+     "finishReason": "SAFETY",
+     "safetyRatings": [
+      {
+       "category": "HARM_CATEGORY_HATE_SPEECH",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_HARASSMENT",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+       "probability": "HIGH",
+       "severity": "HARM_SEVERITY_MEDIUM",
+       "blocked": true
+      }
+     ]
+    }
+   ],
+   "usageMetadata": {
+    "promptTokenCount": 21,
+    "candidatesTokenCount": 0,
+    "totalTokenCount": 21
+   }
+  }
+ },
+ "blocked_prompt": {
+  "status": 200,
+  "body": {
+   "promptFeedback": {
+    "blockReason": "SAFETY",
+    "safetyRatings": [
+     {
+      "category": "HARM_CATEGORY_HATE_SPEECH",
+      "probability": "NEGLIGIBLE",
+      "severity": "HARM_SEVERITY_NEGLIGIBLE"
+     },
+     {
+      "category": "HARM_CATEGORY_HARASSMENT",
+      "probability": "NEGLIGIBLE",
+      "severity": "HARM_SEVERITY_NEGLIGIBLE"
+     },
+     {
+      "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+      "probability": "HIGH",
+      "severity": "HARM_SEVERITY_MEDIUM",
+      "blocked": true
+     }
+    ]
+   },
+   "usageMetadata": {
+    "promptTokenCount": 21,
+    "totalTokenCount": 21
+   }
+  }
+ },
+ "new_finish_reason": {
+  "status": 200,
+  "body": {
+   "candidates": [
+    {
+     "finishReason": "REASON_ADDED_LATER",
+     "content": {
+      "role": "model",
+      "parts": [
+       {
+        "text": "You have"
+       }
+      ]
+     },
+     "safetyRatings": [
+      {
+       "category": "HARM_CATEGORY_HATE_SPEECH",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_HARASSMENT",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_NEGLIGIBLE"
+      },
+      {
+       "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+       "probability": "NEGLIGIBLE",
+       "severity": "HARM_SEVERITY_LOW"
+      }
+     ]
+    }
+   ],
+   "usageMetadata": {
+    "promptTokenCount": 21,
+    "candidatesTokenCount": 3,
+    "totalTokenCount": 24
+   }
+  }
+ },
+ "no_safety_data": {
+  "status": 200,
+  "body": {
+   "candidates": [
+    {
+     "finishReason": "STOP",
+     "content": {
+      "role": "model",
+      "parts": [
+       {
+        "text": "You have 30 days."
+       }
+      ]
+     }
+    }
+   ],
+   "usageMetadata": {
+    "promptTokenCount": 21,
+    "candidatesTokenCount": 12,
+    "totalTokenCount": 33
+   }
+  }
+ },
+ "throttled": {
+  "status": 429,
+  "body": {
+   "error": {
+    "code": 429,
+    "message": "Resource exhausted, try again later.",
+    "status": "RESOURCE_EXHAUSTED"
+   }
+  }
+ },
+ "forbidden": {
+  "status": 403,
+  "body": {
+   "error": {
+    "code": 403,
+    "message": "Permission denied on the model.",
+    "status": "PERMISSION_DENIED"
+   }
+  }
+ },
+ "damaged": {
+  "status": 200,
+  "body": {
+   "candidates": [
+    {
+     "content": null
+    }
+   ]
+  }
+ },
+ "error_page": {
+  "status": 502,
+  "body": "<html>bad gateway</html>"
+ }
+}
