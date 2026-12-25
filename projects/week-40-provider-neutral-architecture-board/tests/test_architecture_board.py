@@ -2,6 +2,7 @@ import asyncio
 
 import httpx
 import pytest
+from fastapi import HTTPException
 from hypothesis import given
 from hypothesis import strategies as st
 from pydantic import ValidationError
@@ -10,6 +11,7 @@ from w40_architecture_board.board import adr, assess, decide, judge, measure, ow
 from w40_architecture_board.contracts import Claim, Design, Hearing, load_hearing
 from w40_architecture_board.disaster import run_drill, worst_drill, worst_loss
 from w40_architecture_board.economics import break_even, monthly_cents
+from w40_architecture_board.issuer import CLIENT_ID, ISSUER, sign
 from w40_architecture_board.probes import LOGIN_ATTACKS, World, probe_login, probe_tools
 
 FIRST = load_hearing(1)
@@ -198,3 +200,21 @@ def test_command_line_exit_codes(capsys):
     assert "GOT IN   token for another app" in capsys.readouterr().out
     assert main(["drill", "--second-route", "0.5", "--failure", "provider"]) == 0
     assert "carries only 50%" in capsys.readouterr().out
+
+
+def test_another_spelling_of_the_same_signature_is_refused():
+    world = World(())
+    claims = {"iss": ISSUER, "aud": CLIENT_ID, "exp": world.now + 60, "nonce": "n"}
+    refused = 0
+    for number in range(50):  # Some of these signatures contain "-" or "_".
+        token = sign(claims | {"sub": str(number)}, world.issuer.secret)
+        assert world.portal.check(token, "n")["sub"] == str(number)
+        with pytest.raises(HTTPException, match="signature"):
+            world.portal.check(token + "!", "n")
+        head, body, signature = token.split(".")
+        other = signature.replace("-", "+").replace("_", "/")
+        if other != signature:
+            refused += 1
+            with pytest.raises(HTTPException, match="signature"):
+                world.portal.check(f"{head}.{body}.{other}", "n")
+    assert refused

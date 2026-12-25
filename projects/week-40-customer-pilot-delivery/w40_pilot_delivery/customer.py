@@ -66,8 +66,9 @@ def parse_cents(value: object) -> int:
     """Accept 1249.5, "1.249,50", "1,249.50" and "80 EUR". The last separator is the decimal one."""
     if isinstance(value, int | float):
         return round(value * 100)
-    text = re.sub(r"[^\d.,]", "", str(value))
-    match = re.fullmatch(r"(\d[\d.,]*?)(?:[.,](\d{2}))?", text)
+    text = re.sub(r"[^\d.,-]", "", str(value))
+    # Whole thousands and two decimals, or nothing. "80.5" could be a typing mistake.
+    match = re.fullmatch(r"(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,](\d{2}))?", text)
     if not match:
         raise ValueError(f"no amount in {value!r}")
     return int(re.sub(r"[.,]", "", match[1])) * 100 + int(match[2] or 0)

@@ -13,7 +13,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel
 
-from .issuer import CLIENT_ID, ISSUER, REDIRECT, challenge, unb64
+from .issuer import CLIENT_ID, ISSUER, REDIRECT, b64, challenge, unb64
 
 # What each group may do. Money tools carry a limit in cents.
 TOOLS: dict[str, dict[str, int | None]] = {
@@ -84,7 +84,9 @@ class Portal:
             head, body, signature = token.split(".")
             algorithm = json.loads(unb64(head))["alg"]
             mac = hmac.new(self.secret.encode(), f"{head}.{body}".encode(), sha256).digest()
-            genuine = algorithm == "HS256" and hmac.compare_digest(mac, unb64(signature))
+            # Compare text, not decoded bytes: Base64 can spell the same bytes in several ways.
+            genuine = hmac.compare_digest(b64(mac).encode(), signature.encode())
+            genuine = genuine and algorithm == "HS256"
             claims = json.loads(unb64(body))
         except (ValueError, KeyError) as exc:
             raise HTTPException(400, "not a token") from exc

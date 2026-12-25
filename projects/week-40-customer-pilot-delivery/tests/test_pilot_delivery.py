@@ -79,8 +79,9 @@ def test_day_comes_first_and_nonsense_is_refused():
     assert parse_day("03/02/2031").month == 2
     with pytest.raises(ValueError, match="month"):
         parse_day("02/13/2031")
-    with pytest.raises(ValueError, match="no amount"):
-        parse_cents("see invoice")
+    for unclear in ("see invoice", "80.5", "1,24,50", "-80.00", "12.3456"):
+        with pytest.raises(ValueError, match="no amount"):
+            parse_cents(unclear)
     assert clean(
         {"OrderNo": " a-7", "cust": "C-1", "ordered": "2031-01-02", "total": 1, "status": " Sent"}
     ).id == "A-7"  # fmt: skip
