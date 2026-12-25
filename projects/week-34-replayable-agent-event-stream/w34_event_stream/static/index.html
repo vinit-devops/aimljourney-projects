@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent run</title>
+<style>
+  body { font: 1rem/1.5 system-ui; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  li { margin: .25rem 0; }
+</style>
+<h1>Agent run</h1>
+<p>This page signs you in as the demo user Amina. The agent is a script.</p>
+<button id="start">Start a run</button>
+<button id="notify">Tell me when it finishes</button>
+<p id="state" role="status">Not started</p>
+<ol id="log"></ol>
+<script>
+  const state = document.querySelector("#state");
+  const log = document.querySelector("#log");
+  const post = (url, body) => fetch(url, {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body),
+  });
+
+  // Browsers want a click before a permission prompt, and people want to know why it appears.
+  document.querySelector("#notify").onclick = async () => {
+    if (!("Notification" in window)) return void (state.textContent = "Not supported here");
+    state.textContent = `Notifications: ${await Notification.requestPermission()}`;
+  };
+
+  function tell(text) {
+    // Someone looking at the page doesn't need a notification as well.
+    if (document.hidden && "Notification" in window && Notification.permission === "granted") {
+      new Notification("Agent run", {body: text, tag: "agent-run"});
+    }
+  }
+
+  document.querySelector("#start").onclick = async () => {
+    await post("/session", {token: "demo-amina"});
+    const {id} = await (await post("/runs", {goal: "Refund order A-1042"})).json();
+    log.replaceChildren();
+    // EventSource reconnects by itself and sends Last-Event-ID for us.
+    const source = new EventSource(`/runs/${id}/events`);
+    source.onopen = () => { state.textContent = "Connected"; };
+    source.onerror = () => { state.textContent = "Connection lost, trying again"; };
+    const add = (event) => {
+      const {data} = JSON.parse(event.data);
+      const item = document.createElement("li");
+      item.textContent = `${event.type}: ${data.summary ?? data.name ?? data.goal ?? data.reason}`;
+      log.append(item);  // textContent, so model output can never become markup.
+    };
+    for (const kind of ["run.started", "step.started", "step.finished"]) {
+      source.addEventListener(kind, add);
+    }
+    for (const kind of ["run.finished", "run.failed"]) {
+      source.addEventListener(kind, (event) => {
+        add(event);
+        source.close();  // Without this the browser would reconnect once more.
+        state.textContent = kind === "run.finished" ? "Finished" : "Failed";
+        tell(state.textContent);
+      });
+    }
+    source.addEventListener("stream.reset", (event) => {
+      const snapshot = JSON.parse(event.data);
+      log.replaceChildren();
+      state.textContent = `Rejoined: ${snapshot.status}, ${snapshot.steps_done} steps done`;
+      if (snapshot.status !== "running") source.close();
+    });
+    source.addEventListener("stream.closed", () => {
+      source.close();
+      state.textContent = "Access was removed";
+    });
+  };
+</script>
+</html>

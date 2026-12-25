@@ -1,0 +1,30 @@
+{
+  "id": "week-34-replayable-agent-event-stream",
+  "week": 34,
+  "order": 1,
+  "phase": "System Case Studies",
+  "week_title": "Real-time agent events and observability",
+  "title": "Stream agent events that survive a lost connection",
+  "summary": "Build a server-sent events API over a durable log, then cut connections, stall readers and trim the log while proving that nobody loses or repeats an event.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w34_event_stream",
+  "concepts": ["Server-sent events", "Reconnect and replay", "Backpressure", "Audit events", "Event versioning", "Per-run authorization"],
+  "objectives": [
+    {"topic": "Reconnect and replay", "outcome": "Join a stored log to live events with no gap and no duplicate", "evidence": "tests/test_event_stream.py::test_reconnecting_reader_gets_every_event_once"},
+    {"topic": "Slow consumers", "outcome": "Bound the memory a stalled reader can use without losing its events", "evidence": "tests/test_event_stream.py::test_slow_reader_is_cut_loose_and_recovers"},
+    {"topic": "Audit events", "outcome": "Keep audit detail apart from what clients see, and commit both together", "evidence": "tests/test_event_stream.py::test_audit_detail_never_reaches_the_client"},
+    {"topic": "Backward-compatible events", "outcome": "Read old rows with new code and serve old clients from new rows", "evidence": "tests/test_event_stream.py::test_old_rows_read_as_current_and_old_clients_keep_working"},
+    {"topic": "Contract testing", "outcome": "Tell a breaking schema change from an additive one", "evidence": "tests/test_event_stream.py::test_schema_check_separates_breaking_from_additive"},
+    {"topic": "Authorization on long-lived streams", "outcome": "End an open stream when its reader loses access", "evidence": "tests/test_event_stream.py::test_revoking_access_closes_an_open_stream"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w34_event_stream demo", "purpose": "Walk through reconnects, lag, versions and access"},
+    {"run": "uv run python -m w34_event_stream seam --burst 20", "purpose": "Join a run while events are arriving"},
+    {"run": "uv run python -m w34_event_stream flaky --events 200 --drop-every 7", "purpose": "Cut the connection again and again"},
+    {"run": "uv run python -m w34_event_stream slow --queue 8 --burst 40", "purpose": "Stall one reader during a burst"},
+    {"run": "uv run python -m w34_event_stream schema", "purpose": "Print the current event schemas"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w34-reconnect-and-replay", "w34-server-sent-events-and-websockets", "w34-backward-compatible-events", "w34-audit-events", "w34-browser-notifications", "w34-contract-testing"]
+}
