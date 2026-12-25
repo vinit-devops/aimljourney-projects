@@ -1,0 +1,29 @@
+{
+  "id": "week-26-ai-strategy-and-roi-model",
+  "week": 26,
+  "order": 1,
+  "phase": "Capstone & Leadership",
+  "week_title": "Leadership, portfolio and roadmap defence",
+  "title": "An AI roadmap that changes when evidence arrives",
+  "summary": "Forecast an AI portfolio with ranges and adoption curves, check it against a risk appetite, schedule it for a small team, then let measured outcomes stop work and replan.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w26_strategy_model",
+  "concepts": ["Portfolio strategy", "Adoption curves", "Monte Carlo forecasts", "Risk appetite and controls", "Feedback loops", "Ownership and runbooks"],
+  "objectives": [
+    {"topic": "Architecture strategy", "outcome": "Justify a shared foundation that doesn't pay for itself alone", "evidence": "tests/test_strategy_model.py::test_shared_foundation_is_built_despite_its_own_weak_forecast"},
+    {"topic": "Enterprise adoption", "outcome": "Forecast value with an S-shaped adoption curve instead of assuming full use", "evidence": "tests/test_strategy_model.py::test_adoption_is_half_way_at_the_half_way_month"},
+    {"topic": "Risk committee review", "outcome": "Find the cheapest controls that meet an agreed appetite, and refuse what none can fix", "evidence": "tests/test_strategy_model.py::test_best_forecast_is_refused_when_no_control_is_enough"},
+    {"topic": "Continuous feedback loops", "outcome": "Update a forecast from measurements, stop an initiative and move the plan", "evidence": "tests/test_strategy_model.py::test_evidence_stops_one_initiative_and_changes_the_plan"},
+    {"topic": "Roadmap and ownership", "outcome": "Produce an RFC, a roadmap and a runbook index that names its own gaps", "evidence": "tests/test_strategy_model.py::test_documents_name_owners_reasons_and_gaps"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w26_strategy_model demo", "purpose": "Forecast, plan, review evidence and plan again"},
+    {"run": "uv run python -m w26_strategy_model what-if --initiative voice-notes --adoption 0.1 --months-live 4", "purpose": "See what one measurement would change"},
+    {"run": "uv run python -m w26_strategy_model demo --capacity 7", "purpose": "Give the team one more person"},
+    {"run": "uv run python -m w26_strategy_model rfc", "purpose": "Write the strategy RFC with the roadmap"},
+    {"run": "uv run python -m w26_strategy_model runbooks", "purpose": "List who gets called, and what is missing"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w26-architecture-strategy", "w26-platform-roadmap-and-cost-ownership", "w26-risk-committee-review", "w26-enterprise-adoption-stages", "w26-continuous-feedback-loops", "w26-agent-sdlc-rfc", "w26-cross-team-ai-policy", "w25-roi-baseline-measurement"]
+}

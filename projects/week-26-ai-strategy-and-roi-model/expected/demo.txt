@@ -1,0 +1,43 @@
+Linden Freight: simulated from invented ranges, thousands, over 24 months
+
+                    p10    p50    p90  chance  risk committee
+gateway             -94     -9     86     45%  approved
+depot-search         50    220    441     97%  conditions
+                                               needs filter in the database
+quote-drafts         -1    101    230     90%  approved
+voice-notes        -110    132    417     75%  approved
+voice-dispatch       16    260    582     92%  approved
+claims-triage       145    333    578    100%  approved
+auto-credit       1,021  1,456  1,927    100%  refused
+                                               A group of customers is treated unfairly: 19% a year of a severe event with every control
+
+Plan at the start (# build, = live, x stopped)
+                 1  2  3  4  5  6  7  8  9 10 11 12
+gateway          #  #  =  =  =  =  =  =  =  =  =  =
+depot-search     .  .  #  #  #  =  =  =  =  =  =  =
+voice-notes      .  .  #  #  =  =  =  =  =  =  =  =
+claims-triage    .  .  .  .  .  #  #  #  =  =  =  =
+voice-dispatch   .  .  .  .  .  .  .  .  #  #  #  =
+people           2  2  6  6  5  5  5  5  5  5  5  3   of 6
+  left out: auto-credit, refused by the risk committee
+  left out: quote-drafts, no room for the team in these 12 months
+
+Evidence reviewed at the start of month 9
+  gateway: 83% using it after 6 months
+  voice-notes: 5% using it after 2 months
+  voice-notes: 7% using it after 4 months, value at full use 45
+worth of carrying on   before p50  after p50         chance  decision
+gateway                        40         41     77% to 78%  continue
+voice-notes                   183        -54     88% to 30%  stop
+
+Plan after the evidence
+                 1  2  3  4  5  6  7  8  9 10 11 12
+gateway          #  #  =  =  =  =  =  =  =  =  =  =
+depot-search     .  .  #  #  #  =  =  =  =  =  =  =
+voice-notes      .  .  #  #  =  =  =  =  x  x  x  x
+claims-triage    .  .  .  .  .  #  #  #  =  =  =  =
+quote-drafts     .  .  .  .  .  .  .  .  #  #  #  =
+people           2  2  6  6  5  5  5  5  3  3  3  1   of 6
+  left out: auto-credit, refused by the risk committee
+  left out: voice-dispatch, needs voice-notes, which is not running
+  gap: claims-triage goes live in month 9 without a runbook
