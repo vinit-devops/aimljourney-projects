@@ -1,0 +1,6 @@
+{
+  "company": "Harbourline Parcels (invented)",
+  "cash_cents": 5000000,
+  "payout_limit_cents": 100000,
+  "people": {"nadia": "engineer", "omar": "engineer", "lena": "finance", "release-bot": "bot"}
+}

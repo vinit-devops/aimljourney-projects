@@ -1,0 +1,35 @@
+1. Two people edit 'PUMP' while offline
+  by position, Ana sees: OLD  LEAKSPUMP
+  by position, Ben sees: OLD PUMP LEAKS
+  with a CRDT: OLD PUMP LEAKS and OLD PUMP LEAKS
+
+2. 4 people, 200 offline edits, delivered shuffled and 25% twice
+  different texts before syncing: 4, after: 1
+  edits still waiting: 0
+  characters shown 96, tombstones kept 50
+
+3. How well can the readers read? Everything here is generated, including the noise
+image: 6 notes, 10 noisy copies each
+  noise   characters wrong  words wrong  numbers wrong  confidence
+    0.1               0.0%         0.0%           0.0%        0.80
+    0.3               2.4%        12.6%           3.3%        0.35
+    0.4              10.1%        42.1%          21.7%        0.22
+    0.5              22.3%        74.2%          55.0%        0.14
+    0.6              35.9%        87.9%          76.7%        0.10
+audio: 6 notes, 10 noisy copies each
+  noise   characters wrong  words wrong  numbers wrong  confidence
+    0.5               0.0%         0.0%           0.0%        0.99
+      2               0.0%         0.0%           0.0%        0.87
+      3               5.0%        22.7%          16.7%        0.70
+      4              25.0%        75.0%          60.0%        0.55
+      5              48.8%       101.8%          91.7%        0.45
+
+4. Files become searchable, and a deleted document stays gone
+  photo        v1 'PUMP P-18 LEAKS', confidence 0.31
+  recording    v1 'PUMP P-18 REPAIRED', confidence 0.85
+  shared-note  v1 'OLD PUMP LEAKS', confidence 1.00
+  broken-scan: failed after 3 attempts, image is cut off or has the wrong size
+  late result for the deleted photo accepted: False
+  'pump' now finds: ['recording', 'shared-note']
+  uploading it again: refused, photo was deleted
+  file contents purged: 3

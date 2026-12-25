@@ -1,0 +1,39 @@
+The bank is a stand-in with its own database. No money moves.
+
+1. Raise the payout limit
+  pay 2800.00: blocked, 280000 is over the limit of 100000
+  Nadia approves her own change: blocked, authors can't approve their own change
+  the release bot approves: blocked, release-bot has no right to approve
+  Omar approves: ok
+  Nadia then edits the value to 300000
+  the bot applies it: blocked, 0 of 2 approvals (1 for an older text); a risky change needs someone from finance; no passing check for this text
+  Omar approves again: ok
+  the bot applies it: blocked, 1 of 2 approvals; a risky change needs someone from finance
+  Lena from finance approves: ok
+  the bot applies it: ok
+  applying it again has an effect: False
+
+2. Pay, and ask again
+  three identical requests: paid, bank transfers 1
+  same key, other amount: blocked, key was used for a different payment
+  cash 47200.00, courier 2800.00, sum of all entries 0
+
+3. 200 payouts, 30% of bank calls lose the request or the answer
+  retry without a reference  233 transfers, 33 too many, overpaid 1558.73
+  one key per payout         200 transfers, 0 too many, overpaid 0.00
+
+4. Stop the program at three points, restart, reconcile, and let the client retry
+  after 'intent saved': sending -> paid, bank transfers 1
+  after 'bank answered': sending -> paid, bank transfers 1
+  after 'result saved': paid -> paid, bank transfers 1
+
+5. Someone with full database access edits a copy of the log
+  attack                             chain alone                           with outside checkpoint
+  nothing                            looks fine                            looks fine
+  change an amount                   entry 15 was changed                  entry 15 was changed
+  delete entry 2                     entry 2 is missing                    entry 2 is missing
+  delete entry 2, renumber the rest  entry 2 doesn't follow entry 1        entry 2 doesn't follow entry 1
+  cut off the last two entries       looks fine                            only 15 entries left, the checkpoint saw 17
+  change an amount, recompute all    looks fine                            history up to entry 17 differs from the checkpoint
+
+The untouched log has 17 entries, problems: None

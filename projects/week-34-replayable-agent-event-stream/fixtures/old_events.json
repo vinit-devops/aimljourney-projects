@@ -1,0 +1,6 @@
+[
+  {"kind": "run.started", "version": 1, "payload": {"goal": "Refund order A-0907"}},
+  {"kind": "step.finished", "version": 1, "payload": {"step": 1, "text": "Order found, delivered 9 days ago"}},
+  {"kind": "step.finished", "version": 2, "payload": {"step": 2, "name": "policy", "summary": "Inside the 30-day window", "tokens": 412}},
+  {"kind": "run.finished", "version": 1, "payload": {"summary": "Refund drafted for review"}}
+]

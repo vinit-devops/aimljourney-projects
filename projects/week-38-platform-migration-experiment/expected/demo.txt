@@ -1,0 +1,37 @@
+Tickets are invented and their right answers come from the generator.
+
+1. What does the interface change require?
+  1.4.0 to router_v2 2.0.0: needs major, number is honest
+    major: queues() was removed
+    major: route() gained parameter 'ticket'
+    major: route() lost parameter 'text'
+    major: route() returns another type
+    minor: route() gained parameter 'policy'
+  1.4.0 to compat 1.5.0: needs patch, number is honest
+
+2. Shadow: both versions answer, only version 1 is used
+  good     crashes 0, answers that differ: account 0%, billing 15%, delivery 5%, safety 0%
+  harmful  crashes 0, answers that differ: account 0%, billing 15%, delivery 5%, safety 27%
+
+3. Two identical versions. How often does someone who keeps looking see a difference?
+    1 looks: ordinary interval   6%, sequential interval   0%
+    5 looks: ordinary interval  17%, sequential interval   1%
+   40 looks: ordinary interval  28%, sequential interval   1%
+
+4. Canary
+  harmful: rollback after 8750 tickets, 2308 on the new version
+    because more safety tickets go to the wrong queue
+    wrong queue, all      -5.3%  [-9.2%, -1.3%]
+    wrong queue, safety  +20.9%  [+0.1%, +41.6%]
+  good: promote after 72750 tickets, 34280 on the new version
+    because both upper limits are inside the margins
+    wrong queue, all      -5.4%  [-6.4%, -4.4%]
+    wrong queue, safety   +1.5%  [-2.1%, +5.0%]
+
+5. Policy ideas from feedback, saving for each ticket
+                               seen tickets  held out  lower limit
+  memorize past tickets               0.172     0.000        0.000  refuse
+  ask a person below 0.05             0.018     0.013        0.005  accept
+  learn 7 new words                   0.113     0.113        0.096  accept
+
+6. Example business case: costs 27,000, gains 2,521 a month

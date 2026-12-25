@@ -1,0 +1,40 @@
+Agent event stream. The agent is a script, the HTTP app and the log are real.
+
+1. A reader loses the connection after every 3 events
+  1  run.started    Refund order A-1042
+  2  step.started   plan
+  3  step.finished  Three things to check
+  4  step.started   order
+  5  step.finished  Order found, delivered 9 days ago
+  6  step.started   policy
+  7  step.finished  Inside the 30-day window
+  8  run.finished   Refund drafted for review
+  connections 3, gaps 0, duplicates 0
+
+2. 5 events arrive while a reader is joining
+  order of work            received  lost  repeated
+  read, then subscribe           11     5         0
+  subscribe, then read           21     0         5
+  same, skip seen ids            16     0         0
+
+3. a stalled reader, 40 events in a burst, queue of 8
+  received before the server let go: 9
+  told to reconnect: yes
+  after reconnecting: received 42, gaps 0, duplicates 0
+
+4. The log was trimmed to its last 2 events
+  stream.reset with snapshot {"last_seq": 8, "status": "finished", "steps_done": 3}
+
+5. Old rows, new readers, old readers
+  step.finished v1 to v2 breaks readers: ['text was removed']
+  client v2, event 2: {"name": "unknown", "step": 1, "summary": "Order found, delivered 9 days ago", "tokens": null}
+  client v1, event 2: {"step": 1, "text": "Order found, delivered 9 days ago"}
+
+6. Ben may not read Amina's run, and the audit trail knows he tried
+  events Ben received: 0
+  amina  run.create     allowed  {}
+  agent  step.finished  done     {"tool": null}
+  agent  step.finished  done     {"order": "A-1042", "tool": "orders.get"}
+  agent  step.finished  done     {"document": "returns-v7", "tool": "policy.search"}
+  agent  run.finished   done     {"refund": "draft"}
+  ben    stream.read    denied   {}
