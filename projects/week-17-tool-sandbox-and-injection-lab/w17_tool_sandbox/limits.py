@@ -4,6 +4,7 @@ This file is also a tiny launcher: `python limits.py SECONDS BYTES program args.
 limits on itself and then becomes the program, so the limits apply from its first instruction.
 """
 
+import math
 import os
 import resource
 import signal
@@ -32,7 +33,8 @@ def _launch(seconds: int, output_bytes: int, program: list[str]) -> None:
 
 def run_limited(program: list[str], stdin: str, seconds: float, output_bytes: int) -> Outcome:
     launcher = [sys.executable, "-I", "-B", __file__]
-    limits = [str(max(1, round(seconds))), str(output_bytes)]
+    # CPU time is the backstop, so it ends a little after the wall clock we wait for below.
+    limits = [str(math.ceil(seconds) + 1), str(output_bytes)]
     with tempfile.TemporaryDirectory() as empty, tempfile.TemporaryFile() as output:
         # Output goes to a file, so the kernel stops a flood instead of our memory filling up.
         process = subprocess.Popen(  # noqa: S603
@@ -47,7 +49,9 @@ def run_limited(program: list[str], stdin: str, seconds: float, output_bytes: in
         status = "ok"
         try:
             process.communicate(stdin.encode(), timeout=seconds)
-            if process.returncode:
+            if process.returncode == -signal.SIGXCPU:
+                status = "killed: time limit"
+            elif process.returncode:
                 status = "failed"
         except subprocess.TimeoutExpired:
             status = "killed: time limit"
