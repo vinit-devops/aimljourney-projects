@@ -59,7 +59,8 @@ def verify(key: bytes, token: str, audience: str, now: int) -> Claims:
     signed, _, signature = token.rpartition(".")
     try:
         # Compare the signature first. Nothing inside the token means anything before that.
-        if not hmac.compare_digest(_sign(key, signed), _decode(signature)):
+        # Compare text, not decoded bytes: Base64 can spell the same bytes in several ways.
+        if not hmac.compare_digest(_encode(_sign(key, signed)).encode(), signature.encode()):
             raise InvalidToken("bad signature")
         header, payload = (json.loads(_decode(part)) for part in signed.split("."))
         claims = Claims.model_validate(payload)

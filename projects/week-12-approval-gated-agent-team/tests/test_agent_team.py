@@ -169,10 +169,18 @@ def test_changing_any_character_of_a_token_breaks_it(position, character):
     if token[position] == character:
         return
     changed = token[:position] + character + token[position + 1 :]
-    # The last base64 character carries two spare bits, so skip that one position.
-    if position != len(token) - 1:
-        with pytest.raises(InvalidToken):
-            verify(b"k" * 32, changed, AUDIENCE, 1)
+    with pytest.raises(InvalidToken):
+        verify(b"k" * 32, changed, AUDIENCE, 1)
+
+
+def test_another_spelling_of_the_same_signature_is_refused():
+    for number in range(200):  # some of these signatures contain "-" or "_"
+        token = issue(b"k" * 32, f"agent:{number}", AUDIENCE, READ, 0)
+        signed, _, signature = token.rpartition(".")
+        other = signature.replace("-", "+").replace("_", "/")
+        if other != signature:
+            with pytest.raises(InvalidToken):
+                verify(b"k" * 32, f"{signed}.{other}", AUDIENCE, 1)
 
 
 def test_token_expires():

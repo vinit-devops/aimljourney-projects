@@ -154,7 +154,16 @@ In the shadow step, both versions show many different answers, and the harmful o
 uv run pytest tests
 ```
 
-From the repository root, `uv run python tools/validate.py week-38` also runs every command and compares the saved output. The interval relies on a large-sample approximation. In a check with 150 comparisons of version 1 against itself, 10,000 tickets each, there were no wrong rollbacks. That is reassuring and not a proof.
+From the repository root, `uv run python tools/validate.py week-38` also runs every command and compares the saved output. The interval relies on a large-sample approximation. I also compared version 1 with itself 150 times, with 10,000 tickets each. One comparison ended in a wrong rollback, which is inside the 5% the interval allows. To repeat it, run this in the project folder, which takes about half a minute:
+
+```bash
+uv run python -c "
+from collections import Counter
+from w38_migration.rollout import canary
+from w38_migration.traffic import control, tickets
+runs = (canary(control, control, tickets(10_000, seed)) for seed in range(1000, 1150))
+print(Counter(run.decision for run in runs))"
+```
 
 ## Stretch challenges
 

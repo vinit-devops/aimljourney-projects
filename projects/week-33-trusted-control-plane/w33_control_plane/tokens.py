@@ -82,7 +82,7 @@ class KeyRing:
     def verify(self, token: str, audience: str, now: float) -> Claims:
         try:
             head, payload, signature = token.split(".")
-            header, mac = json.loads(_decode(head)), _decode(signature)
+            header, given = json.loads(_decode(head)), signature.encode()
             # The header picks a key by name, never the algorithm. Letting the token choose how
             # it is checked is how "alg: none" attacks work.
             key = self.keys[header["kid"]]
@@ -90,7 +90,8 @@ class KeyRing:
         except (ValueError, KeyError, TypeError) as exc:
             raise Denied("invalid_token", "malformed or unknown key") from exc
         expected = hmac.new(key, f"{head}.{payload}".encode(), hashlib.sha256).digest()
-        if wrong_algorithm or not hmac.compare_digest(mac, expected):
+        # Compare text, not decoded bytes: Base64 can spell the same bytes in several ways.
+        if wrong_algorithm or not hmac.compare_digest(given, _encode(expected).encode()):
             raise Denied("invalid_token", "bad signature")
         if now >= self.retired_at.get(header["kid"], float("inf")):
             raise Denied("invalid_token", "retired key")

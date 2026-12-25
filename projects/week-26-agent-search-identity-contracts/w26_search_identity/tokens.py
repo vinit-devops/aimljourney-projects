@@ -49,14 +49,14 @@ def validate(token: str, expected: Expected, now: float) -> dict[str, object]:
     try:
         head, body, signature = token.split(".")
         header = json.loads(_decode(head))
-        given = _decode(signature)
+        given = signature.encode()
     except ValueError as exc:
         raise Rejected("malformed token") from exc
     if not isinstance(header, dict) or header.get("alg") != "HS256":
         raise Rejected("algorithm not allowed")  # the token doesn't get to choose
-    if not hmac.compare_digest(
-        given, hmac.digest(expected.secret, f"{head}.{body}".encode(), hashlib.sha256)
-    ):
+    # Compare text, not decoded bytes: Base64 can spell the same bytes in several ways.
+    real = hmac.digest(expected.secret, f"{head}.{body}".encode(), hashlib.sha256)
+    if not hmac.compare_digest(given, _encode(real).encode()):
         raise Rejected("bad signature")
     claims: dict[str, object] = json.loads(_decode(body))
     if claims.get("iss") != expected.issuer or claims.get("tid") != expected.tenant:
