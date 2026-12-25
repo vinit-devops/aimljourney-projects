@@ -1,0 +1,33 @@
+{
+  "id": "week-27-inference-performance-lab",
+  "week": 27,
+  "order": 1,
+  "phase": "Inference Deep Dive",
+  "week_title": "Inference integration & Python performance",
+  "title": "Find out why a streaming AI server is slow",
+  "summary": "Load a small streaming server on your laptop, measure first-token and per-token latency, prove two bottlenecks with counts, and make cancelled work really stop.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w27_perf_lab",
+  "concepts": ["TTFT and TPOT", "Open-loop load", "Event loop blocking", "Quadratic copying", "Worker cancellation", "Latency budgets", "Managed versus self-hosted"],
+  "objectives": [
+    {"topic": "Inference benchmarking", "outcome": "Measure time to first token and time per token under open-loop load", "evidence": "tests/test_perf_lab.py::test_real_server_measures_load_and_notices_a_hang_up"},
+    {"topic": "Python performance", "outcome": "Prove an event loop is blocked, and that it's fixed, without relying on a stopwatch", "evidence": "tests/test_perf_lab.py::test_blocking_work_moves_off_the_event_loop"},
+    {"topic": "Profiling growth", "outcome": "Recognise quadratic copying from how a count grows when the input doubles", "evidence": "tests/test_perf_lab.py::test_repeating_the_text_grows_four_times_per_doubling"},
+    {"topic": "Worker cancellation", "outcome": "Stop the work itself, not only the task that was waiting for it", "evidence": "tests/test_perf_lab.py::test_cancelled_task_does_not_mean_stopped_thread"},
+    {"topic": "Latency budgets", "outcome": "Split a target over stages and decide what to skip when time is short", "evidence": "tests/test_perf_lab.py::test_skipping_optional_work_helps_only_the_tail"},
+    {"topic": "Managed versus self-hosted inference", "outcome": "Find the volume where owning GPUs costs less, spare capacity included", "evidence": "tests/test_perf_lab.py::test_break_even_is_the_first_volume_where_owning_wins"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w27_perf_lab demo", "purpose": "Prove the bottlenecks with counts and model the budget"},
+    {"run": "uv run python -m w27_perf_lab measure --rates 5,15,40", "purpose": "Measure real latency, CPU and memory at three loads"},
+    {"run": "uv run python -m w27_perf_lab measure --fault blocking --rates 5,15,40", "purpose": "Measure again with the event loop blocked"},
+    {"run": "uv run python -m w27_perf_lab cancel", "purpose": "Hang up early and count tokens made for nobody"},
+    {"run": "uv run python -m w27_perf_lab memory --tokens 1000", "purpose": "Measure peak memory of both event formats"},
+    {"run": "uv run python -m w27_perf_lab hosting --per-day 500000 --gpu-hour 2", "purpose": "Compare hosting costs with your own numbers"}
+  ],
+  "optional_integrations": [
+    {"name": "py-spy", "cost": "Free, open source", "privacy": "Runs on your machine. A dump can show function names and file paths, so read it before sharing"}
+  ],
+  "reading": ["w27-inference-benchmarking", "w27-latency-budgets", "w27-worker-cancellation", "w27-py-spy-sampling-profiler", "w27-managed-vs-self-hosted-inference"]
+}

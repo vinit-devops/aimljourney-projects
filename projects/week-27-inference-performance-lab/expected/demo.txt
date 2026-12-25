@@ -1,0 +1,32 @@
+Counts and models only. Run `measure` for real timings.
+
+1. Work on the event loop, 6 requests arriving together
+  before   240 units on the loop,    0 on worker threads
+  after      0 units on the loop,  240 on worker threads
+
+2. Bytes written to stream one answer
+  tokens         100       200       400       800   per doubling
+  before      35,787   146,687   608,487 2,492,087   x4.1
+  after        1,992     4,092     8,292    16,692   x2.0
+
+3. A 200-step job cancelled at step 5
+  before  task says cancelled: True, steps really done: 200
+  after   task says cancelled: True, steps really done: 5
+
+4. Time to first token, target 840 ms at p95 (simulated from assumptions)
+  network and TLS        25 ms  ##
+  check the caller        8 ms    #
+  document search        70 ms    #####
+  customer profile       30 ms    ##
+  rerank passages        90 ms         ######
+  wait for the engine    40 ms                ###
+  read the prompt       180 ms                   #############
+  Adding up every stage's p95 gives 1310 ms, which is too gloomy
+  always rerank   p50  486  p95  856 over  skipped 0%
+  skip when late  p50  486  p95  827 ok    skipped 5%
+
+5. Managed or self-hosted, per month (example prices)
+     20,000 a day  managed      648  own   10,320  (2 GPUs, 4% used)
+    200,000 a day  managed    6,480  own   14,640  (4 GPUs, 19% used)
+  1,000,000 a day  managed   32,400  own   34,080  (13 GPUs, 30% used)
+  Own GPUs first cost less at 1,119,000 a day
