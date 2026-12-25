@@ -1,0 +1,11 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "components": [
+    {"name": "larch-http", "version": "2.4.1", "purl": "pkg:pypi/larch-http@2.4.1", "hashes": [{"alg": "SHA-256", "content": "5d2c7a0e91b4f6338c1de0a7b95f24c68e03d7f1a2b6c98450e7d3f1b8a6c290"}], "licenses": [{"license": {"id": "MIT"}}]},
+    {"name": "larch-htpp", "version": "0.0.3", "purl": "pkg:pypi/larch-htpp@0.0.3", "licenses": [{"license": {"id": "unknown"}}]},
+    {"name": "maple-json", "version": "1.1.0", "purl": "pkg:pypi/maple-json@1.1.0", "hashes": [{"alg": "SHA-256", "content": "a81f5b3c07de924416c0fe72d95ab38e60c1f47d2b953e8a7f04c6d1e2b8935a"}], "licenses": [{"license": {"id": "BSD-3-Clause"}}]},
+    {"name": "maple-xml", "version": "3.0.0", "purl": "pkg:pypi/maple-xml@3.0.0", "hashes": [{"alg": "SHA-256", "content": "0c94e7d2a15b683f7e20d9c4b8a1f653e7029bd4c6f1a8350d7e92b4c5f1a68d"}], "licenses": [{"license": {"id": "AGPL-3.0-only"}}]}
+  ]
+}

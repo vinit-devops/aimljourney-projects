@@ -1,0 +1,9 @@
+{
+  "note": "Invented agents and limits. Which agent may ask for which scope at which service.",
+  "agents": {
+    "helper-agent": {"support-tools": ["orders:read", "refunds:write"]},
+    "report-agent": {"support-tools": ["orders:read"]},
+    "support-tools": {"payments": ["refunds:write"]}
+  },
+  "approval_over_cents": 10000
+}
