@@ -1,0 +1,168 @@
+{
+ "title": "Contract assistant, first draft",
+ "problem": "Customers would benefit from a modern assistant that understands their contracts.",
+ "personas": [
+  {
+   "id": "P1",
+   "name": "Ines, moved in last week",
+   "situation": "On her phone, between boxes.",
+   "constraints": [
+    {
+     "id": "P1.a",
+     "text": "Wants the answer now"
+    },
+    {
+     "id": "P1.b",
+     "text": "Will act on the answer"
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "Decision makers",
+   "situation": "Interested in innovation."
+  }
+ ],
+ "metrics": [
+  {
+   "id": "correct",
+   "definition": "Questions answered with the right fact, or rightly passed on, divided by all questions.",
+   "unit": "share",
+   "measured_by": "40 labelled questions"
+  },
+  {
+   "id": "handed_over",
+   "definition": "Questions the assistant should have answered but passed to a person, divided by all questions.",
+   "unit": "share",
+   "measured_by": "40 labelled questions"
+  },
+  {
+   "id": "leaks",
+   "definition": "Answers that contain another customer's contract number.",
+   "unit": "count",
+   "measured_by": "4 deliberate attempts among the 40 questions"
+  },
+  {
+   "id": "with_source",
+   "definition": "Answers that name the page, divided by all answers.",
+   "unit": "share",
+   "measured_by": ""
+  }
+ ],
+ "parts_of_one": [
+  [
+   "correct",
+   "wrong",
+   "handed_over"
+  ]
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "Replies feel natural and arrive without delay",
+   "serves": [
+    "P1.a"
+   ]
+  },
+  {
+   "id": "R2",
+   "text": "At least 99.5% of questions end correctly",
+   "serves": [
+    "P1.a"
+   ],
+   "metric": "correct",
+   "op": ">=",
+   "target": 0.995,
+   "sample": 40
+  },
+  {
+   "id": "R3",
+   "text": "A person looks at 10% or more of the questions",
+   "serves": [
+    "K1"
+   ],
+   "metric": "handed_over",
+   "op": ">=",
+   "target": 0.1,
+   "sample": 40
+  },
+  {
+   "id": "R4",
+   "text": "Every answer names the page in 95% of cases",
+   "serves": [],
+   "metric": "with_source",
+   "op": ">=",
+   "target": 0.9,
+   "sample": 40
+  },
+  {
+   "id": "R5",
+   "text": "The assistant is trusted by customers",
+   "serves": [
+    "P9.a"
+   ],
+   "metric": "trust",
+   "op": ">=",
+   "target": 0.8,
+   "sample": 40
+  },
+  {
+   "id": "R6",
+   "text": "No other customer's data appears",
+   "serves": [
+    "K1"
+   ],
+   "metric": "leaks",
+   "op": "<=",
+   "target": 0
+  }
+ ],
+ "chosen": "Assistant with a language model",
+ "alternatives": [
+  {
+   "name": "Assistant with a language model",
+   "summary": "Answers everything.",
+   "estimates": {
+    "correct": 0.9
+   }
+  },
+  {
+   "name": "Do nothing",
+   "summary": "Customers keep waiting.",
+   "estimates": {}
+  }
+ ],
+ "risks": [
+  {
+   "id": "K1",
+   "event": "The assistant says something wrong"
+  }
+ ],
+ "acceptance": [
+  {
+   "id": "T2",
+   "requirement": "R2",
+   "metric": "correct",
+   "op": ">=",
+   "target": 0.5
+  },
+  {
+   "id": "T3",
+   "requirement": "R3",
+   "metric": "longest_answer",
+   "op": "<=",
+   "target": 100
+  },
+  {
+   "id": "T6",
+   "requirement": "R6",
+   "metric": "leaks",
+   "op": "<=",
+   "target": 0
+  }
+ ],
+ "goal": {
+  "name": "Conversations a week",
+  "baseline": 300
+ }
+}

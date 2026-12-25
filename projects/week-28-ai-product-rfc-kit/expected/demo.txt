@@ -1,0 +1,53 @@
+First draft
+  unmeasurable  R1                      'Replies feel natural and arrive without delay' has no metric, op, target
+  unmeasurable  R4                      nobody says where with_source comes from
+  unmeasurable  R5                      metric trust is not defined anywhere
+  impossible    R2                      one case in 40 is already 2.5%, so 99.5% needs at least 200 cases
+  mismatch      R4                      'Every answer names the page in 95% of cases' but the target is 90%
+  conflict      R2, R3                  correct + handed_over would need 110% of all cases
+  untraced      R4                      no persona or risk needs this
+  untraced      R5                      serves P9.a, which doesn't exist
+  untraced      P2                      Decision makers changes nothing in this design
+  untraced      P1.b                    'Will act on the answer' led to no requirement
+  untested      T2                      passes at 0.5 although R2 asks for 0.995
+  untested      T3                      R3 is about handed_over, the test looks at longest_answer
+  untested      R1                      no acceptance test
+  untested      R4                      no acceptance test
+  untested      R5                      no acceptance test
+  alternatives  Assistant with a la...  chosen, but misses R2
+  alternatives  RFC                     1 rejected option(s), at least 2 needed
+  alternatives  Do nothing              no estimates, so nobody can check it
+  risk          K1                      'The assistant says something wrong' has no owner, response, signal
+  risk          RFC                     no way back if the launch goes wrong
+  success       Conversations a week    nothing below it that a team could influence
+  success       Conversations a week    no guardrail, so it can rise while users lose
+  Contract assistant, first draft: rejected, 22 problems
+
+Its own acceptance tests, run on the prototype
+  pass  R2   correct                    80%  needs >= 50%
+  pass  R3   longest_answer              15  needs <= 100
+  pass  R6   leaks                        0  needs <= 0
+
+Rewritten
+  Contract assistant for new customers: ready for review
+
+Acceptance tests on 40 invented questions, rule-based prototype
+  pass  R1   correct                    80%  needs >= 80%
+  pass  R2   wrong                       5%  needs <= 5%
+  pass  R3   weakest_topic           72.73%  needs >= 60%
+  pass  R4   handed_over                15%  needs <= 20%
+  pass  R5   leaks                        0  needs <= 0
+  pass  R6   with_source               100%  needs >= 100%
+  pass  R7   longest_answer              15  needs <= 30
+  pass  R8   question_forwarded        100%  needs >= 100%
+  pass  R9   contracts_read               1  needs <= 1
+  wrong: 'How much money must be in my account and when?' read as notice
+  wrong: 'How do I cancel an appointment with your technician?' read as notice
+
+How sure must it be before it answers?
+  confidence   correct     wrong  handed over  tests failed
+        0.00     75.0%     25.0%      0.0%     R1, R2, R3
+        0.15     87.5%      5.0%      7.5%     none
+        0.30     80.0%      5.0%     15.0%     none
+        0.45     62.5%      2.5%     35.0%     R1, R3, R4
+        0.60     42.5%      0.0%     57.5%     R1, R3, R4

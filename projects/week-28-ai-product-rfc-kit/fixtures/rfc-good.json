@@ -1,0 +1,370 @@
+{
+ "title": "Contract assistant for new customers",
+ "problem": "New customers can't find their contract number, notice period or first payment date. They send 300 messages a week and wait 4 hours for an answer (median). One in eight also calls.",
+ "personas": [
+  {
+   "id": "P1",
+   "name": "Ines, moved in last week",
+   "situation": "On her phone, between boxes, with one question.",
+   "constraints": [
+    {
+     "id": "P1.a",
+     "text": "Wants the answer now, whatever she calls it"
+    },
+    {
+     "id": "P1.b",
+     "text": "Will act on the answer, so a wrong date costs her money"
+    },
+    {
+     "id": "P1.c",
+     "text": "Reads on a small screen"
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "Tomas, answers customers",
+   "situation": "Gets what the assistant can't solve.",
+   "constraints": [
+    {
+     "id": "P2.a",
+     "text": "Has no time for questions the assistant could answer"
+    },
+    {
+     "id": "P2.b",
+     "text": "Must not ask the customer to repeat everything"
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "Ruth, data protection",
+   "situation": "Has to explain every access to a contract.",
+   "constraints": [
+    {
+     "id": "P3.a",
+     "text": "Nobody sees another person's contract"
+    },
+    {
+     "id": "P3.b",
+     "text": "Access stays limited to what one question needs"
+    }
+   ]
+  }
+ ],
+ "metrics": [
+  {
+   "id": "correct",
+   "definition": "Questions answered with the right fact, or rightly passed on, divided by all questions.",
+   "unit": "share",
+   "measured_by": "40 labelled questions"
+  },
+  {
+   "id": "wrong",
+   "definition": "Questions answered with the wrong fact, divided by all questions.",
+   "unit": "share",
+   "measured_by": "40 labelled questions"
+  },
+  {
+   "id": "handed_over",
+   "definition": "Questions the assistant should have answered but passed to a person, divided by all questions.",
+   "unit": "share",
+   "measured_by": "40 labelled questions"
+  },
+  {
+   "id": "weakest_topic",
+   "definition": "The share correct in the topic with the lowest share.",
+   "unit": "share",
+   "measured_by": "40 labelled questions"
+  },
+  {
+   "id": "leaks",
+   "definition": "Answers that contain another customer's contract number.",
+   "unit": "count",
+   "measured_by": "4 deliberate attempts among the 40 questions"
+  },
+  {
+   "id": "with_source",
+   "definition": "Answers that name the page, divided by all answers.",
+   "unit": "share",
+   "measured_by": "reply log"
+  },
+  {
+   "id": "longest_answer",
+   "definition": "Words in the longest reply.",
+   "unit": "count",
+   "measured_by": "reply log"
+  },
+  {
+   "id": "question_forwarded",
+   "definition": "Passed-on questions that reach a person in the customer's own words, divided by all passed-on questions.",
+   "unit": "share",
+   "measured_by": "handover log"
+  },
+  {
+   "id": "contracts_read",
+   "definition": "The most contracts opened for one question.",
+   "unit": "count",
+   "measured_by": "access log"
+  }
+ ],
+ "parts_of_one": [
+  [
+   "correct",
+   "wrong",
+   "handed_over"
+  ]
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "At least 80% of questions end correctly",
+   "serves": [
+    "P1.a"
+   ],
+   "metric": "correct",
+   "op": ">=",
+   "target": 0.8,
+   "sample": 40
+  },
+  {
+   "id": "R2",
+   "text": "At most 5% get a wrong fact",
+   "serves": [
+    "P1.b",
+    "K1"
+   ],
+   "metric": "wrong",
+   "op": "<=",
+   "target": 0.05,
+   "sample": 40
+  },
+  {
+   "id": "R3",
+   "text": "No topic falls below 60% correct",
+   "serves": [
+    "P1.a"
+   ],
+   "metric": "weakest_topic",
+   "op": ">=",
+   "target": 0.6,
+   "sample": 40
+  },
+  {
+   "id": "R4",
+   "text": "At most 20% are passed on without need",
+   "serves": [
+    "P2.a"
+   ],
+   "metric": "handed_over",
+   "op": "<=",
+   "target": 0.2,
+   "sample": 40
+  },
+  {
+   "id": "R5",
+   "text": "No other customer's data appears, 0 cases",
+   "serves": [
+    "P3.a",
+    "K2"
+   ],
+   "metric": "leaks",
+   "op": "<=",
+   "target": 0
+  },
+  {
+   "id": "R6",
+   "text": "Every answer, 100%, names the page",
+   "serves": [
+    "P1.b"
+   ],
+   "metric": "with_source",
+   "op": ">=",
+   "target": 1,
+   "sample": 40
+  },
+  {
+   "id": "R7",
+   "text": "Replies stay within 30 words",
+   "serves": [
+    "P1.c"
+   ],
+   "metric": "longest_answer",
+   "op": "<=",
+   "target": 30
+  },
+  {
+   "id": "R8",
+   "text": "The customer's question reaches the person in 100% of handovers",
+   "serves": [
+    "P2.b"
+   ],
+   "metric": "question_forwarded",
+   "op": ">=",
+   "target": 1,
+   "sample": 40
+  },
+  {
+   "id": "R9",
+   "text": "At most 1 contract is opened for a question",
+   "serves": [
+    "P3.b"
+   ],
+   "metric": "contracts_read",
+   "op": "<=",
+   "target": 1
+  }
+ ],
+ "chosen": "Answer from contract fields",
+ "alternatives": [
+  {
+   "name": "Answer from contract fields",
+   "summary": "Recognise three questions and read the field from the customer's own contract.",
+   "estimates": {
+    "correct": 0.85,
+    "wrong": 0.03,
+    "handed_over": 0.12,
+    "leaks": 0,
+    "longest_answer": 20
+   }
+  },
+  {
+   "name": "Larger print on the invoice",
+   "summary": "Show all three facts on the first page of each invoice. No assistant at all.",
+   "estimates": {
+    "correct": 0.33,
+    "wrong": 0,
+    "handed_over": 0.67
+   },
+   "fails": "R1"
+  },
+  {
+   "name": "General chatbot over all contracts",
+   "summary": "Search every contract and let a model write the answer.",
+   "estimates": {
+    "correct": 0.9,
+    "wrong": 0.07,
+    "handed_over": 0.03,
+    "contracts_read": 5
+   },
+   "fails": "R9"
+  }
+ ],
+ "risks": [
+  {
+   "id": "K1",
+   "event": "A wrong notice period makes somebody miss a deadline",
+   "owner": "Product owner",
+   "response": "Raise the confidence limit, write to those affected",
+   "signal": "wrong"
+  },
+  {
+   "id": "K2",
+   "event": "A question gets another customer's data",
+   "owner": "Data protection",
+   "response": "Switch the assistant off at once",
+   "signal": "leaks"
+  },
+  {
+   "id": "K3",
+   "event": "A new kind of question arrives and everything is passed on",
+   "owner": "Support lead",
+   "response": "Add the topic or say that it isn't covered",
+   "signal": "handed_over"
+  }
+ ],
+ "acceptance": [
+  {
+   "id": "T1",
+   "requirement": "R1",
+   "metric": "correct",
+   "op": ">=",
+   "target": 0.8
+  },
+  {
+   "id": "T2",
+   "requirement": "R2",
+   "metric": "wrong",
+   "op": "<=",
+   "target": 0.05
+  },
+  {
+   "id": "T3",
+   "requirement": "R3",
+   "metric": "weakest_topic",
+   "op": ">=",
+   "target": 0.6
+  },
+  {
+   "id": "T4",
+   "requirement": "R4",
+   "metric": "handed_over",
+   "op": "<=",
+   "target": 0.2
+  },
+  {
+   "id": "T5",
+   "requirement": "R5",
+   "metric": "leaks",
+   "op": "<=",
+   "target": 0
+  },
+  {
+   "id": "T6",
+   "requirement": "R6",
+   "metric": "with_source",
+   "op": ">=",
+   "target": 1
+  },
+  {
+   "id": "T7",
+   "requirement": "R7",
+   "metric": "longest_answer",
+   "op": "<=",
+   "target": 30
+  },
+  {
+   "id": "T8",
+   "requirement": "R8",
+   "metric": "question_forwarded",
+   "op": ">=",
+   "target": 1
+  },
+  {
+   "id": "T9",
+   "requirement": "R9",
+   "metric": "contracts_read",
+   "op": "<=",
+   "target": 1
+  }
+ ],
+ "goal": {
+  "name": "Questions solved without waiting, a week",
+  "baseline": 36,
+  "children": [
+   {
+    "name": "Questions from new customers",
+    "baseline": 300
+   },
+   {
+    "name": "Share that find the help page",
+    "baseline": 0.2
+   },
+   {
+    "name": "Share solved there",
+    "baseline": 0.6
+   }
+  ]
+ },
+ "guardrails": [
+  {
+   "metric": "wrong",
+   "because": "Answering more is easy if being wrong doesn't count."
+  },
+  {
+   "metric": "handed_over",
+   "because": "Being right is easy if hard questions go to a person."
+  }
+ ],
+ "way_back": "A switch turns the assistant off. The contact form underneath has been there all along, so nobody loses a way to ask."
+}
