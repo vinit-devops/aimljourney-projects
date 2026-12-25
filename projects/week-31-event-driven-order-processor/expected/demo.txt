@@ -1,0 +1,36 @@
+24 invented orders, four services, each with its own SQLite database
+
+1. Every order ends in one of two ways
+  9 cancelled, 15 confirmed, audit problems: 0
+  order-007, step by step:
+    1. reserving
+    2. charging
+    3. compensating
+    4. cancelled
+    because: card declined
+
+2. The customer's page is a copy, and it is behind
+  75 events behind. Page says 'unknown', or 'updating' to someone who saw version 3
+  after catching up: 'confirmed'
+
+3. The whole history arrives again, shuffled
+  207 old events published again, 207 recognised as duplicates
+  business effects changed: False
+
+4. A poisoned message
+  set aside after 3 tries: ValidationError in order-900/1
+  order-900 exists: False, its cancellation is parked
+  repaired and sent again: cancelled, audit problems: 0
+
+5. Killed between the effect and the acknowledgement
+  payments:after_effect   exit 9, 5 payment calls before, 1 repeated after, audit problems: 0
+  payments:before_ack     exit 9, 5 payment calls before, 0 repeated after, audit problems: 0
+  orders:after_publish    exit 9, 0 payment calls before, 0 repeated after, audit problems: 0
+
+6. The same replay without inbox, sequence or idempotency keys
+  207 events again: 0 problems before, 58 after, 18 customers charged more than once
+
+7. A shop imports 300 jobs, two small shops send 45 each (simulated, 4 workers)
+  rule              small: median wait   worst   big: median   worst
+  first come                    57.5 s  74.3 s        37.0 s  74.0 s
+  fair by shop                   0.3 s   1.8 s        62.1 s 112.0 s

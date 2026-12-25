@@ -1,0 +1,33 @@
+{
+  "id": "week-31-event-driven-order-processor",
+  "week": 31,
+  "order": 1,
+  "phase": "Principal System Design",
+  "week_title": "Messaging and workflow correctness",
+  "title": "Process orders once when messages arrive twice, late or never",
+  "summary": "Run an order saga across four services and a small partitioned broker, then repeat, shuffle, poison and crash it, and prove that nobody is charged twice and no stock goes missing.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w31_event_processor",
+  "concepts": ["Partitions and offsets", "Event ordering", "Inbox and outbox", "Saga compensation", "Dead letters", "Eventual consistency", "Fair scheduling"],
+  "objectives": [
+    {"topic": "Message brokers", "outcome": "Explain what a partitioned log promises about order and redelivery", "evidence": "tests/test_event_processor.py::test_broker_keeps_order_per_key_and_redelivers_until_commit"},
+    {"topic": "Event ordering", "outcome": "Get one result from any order of arrival, with any repeats", "evidence": "tests/test_event_processor.py::test_any_order_and_any_repeats_give_the_same_result"},
+    {"topic": "Delivery guarantees", "outcome": "Survive a process killed between an outside effect and the acknowledgement", "evidence": "tests/test_event_processor.py::test_killed_process_recovers_without_a_second_effect"},
+    {"topic": "Saga pattern", "outcome": "Undo completed steps in reverse when a later step fails or the customer cancels", "evidence": "tests/test_event_processor.py::test_saga_ends_confirmed_or_fully_undone"},
+    {"topic": "Dead letters", "outcome": "Set a poisoned message aside, repair it and resume that order", "evidence": "tests/test_event_processor.py::test_poisoned_event_blocks_only_its_own_order_until_repaired"},
+    {"topic": "Eventual consistency", "outcome": "Tell a reader that a copy is behind instead of showing older data", "evidence": "tests/test_event_processor.py::test_reader_never_sees_an_older_version_than_before"},
+    {"topic": "Worker scheduling", "outcome": "Protect small customers from a large import, and say who pays", "evidence": "tests/test_event_processor.py::test_fair_scheduling_protects_small_shops_and_loses_no_job"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w31_event_processor demo", "purpose": "Walk through all seven parts"},
+    {"run": "uv run python -m w31_event_processor replay --copies 2 --seed 5", "purpose": "Shuffle and repeat everything, then compare the effects"},
+    {"run": "uv run python -m w31_event_processor replay --unsafe --copies 1", "purpose": "Do the same with the protections off"},
+    {"run": "uv run python -m w31_event_processor crash --at payments:after_effect", "purpose": "Kill a worker at the worst moment and recover"},
+    {"run": "uv run python -m w31_event_processor schedule --big 1000 --small 45 --workers 8", "purpose": "Compare two scheduling rules on your own load"}
+  ],
+  "optional_integrations": [
+    {"name": "Apache Kafka", "cost": "Free to run locally. Managed clusters are billed while they run, even when idle.", "privacy": "Events stay on your machine unless you use a hosted cluster."}
+  ],
+  "reading": ["w31-message-brokers-kafka", "w31-event-ordering", "w31-saga-pattern", "w31-eventual-consistency", "w31-worker-scheduling", "w31-protocol-contracts"]
+}
