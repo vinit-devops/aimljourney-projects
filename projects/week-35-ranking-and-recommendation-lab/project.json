@@ -1,0 +1,30 @@
+{
+  "id": "week-35-ranking-and-recommendation-lab",
+  "week": 35,
+  "order": 1,
+  "phase": "System Case Studies",
+  "week_title": "Search/recommendation design interviews",
+  "title": "Improve search ranking and prove it on new queries",
+  "summary": "Build two-stage search and a recommender in numpy, train a small ranker, measure it on held-out queries, then see how leaked and biased clicks produce convincing but wrong results.",
+  "difficulty": "intermediate",
+  "hours": [6, 9],
+  "package": "w35_ranking",
+  "concepts": ["Candidate generation", "Learning to rank", "Ranking plugins", "Recall@10 and NDCG", "Position bias and leakage", "Approximate vector search", "Recommendation"],
+  "objectives": [
+    {"topic": "Retrieval outcome metrics", "outcome": "Show an improvement on held-out queries with an interval, not one average", "evidence": "tests/test_ranking.py::test_learned_ranker_beats_the_baseline_on_held_out_queries"},
+    {"topic": "Search architecture", "outcome": "Measure the ceiling that candidate generation puts on ranking", "evidence": "tests/test_ranking.py::test_second_stage_cannot_beat_the_candidates"},
+    {"topic": "Ranking plugins", "outcome": "Add a typed ranking signal and name the plugin that misbehaves", "evidence": "tests/test_ranking.py::test_plugin_with_a_bad_result_is_named"},
+    {"topic": "Leakage and position bias", "outcome": "Recognize a result that is too good because the answer leaked into a feature", "evidence": "tests/test_ranking.py::test_click_feature_from_the_future_flatters_the_model"},
+    {"topic": "Scaling vector retrieval", "outcome": "Trade recall for fewer comparisons with an inverted-file index", "evidence": "tests/test_ranking.py::test_more_probes_buy_recall_with_work"},
+    {"topic": "Ranking and recommendation", "outcome": "Recommend from shared views and state what variety costs", "evidence": "tests/test_ranking.py::test_viewed_together_beats_popular_and_variety_has_a_price"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w35_ranking demo", "purpose": "Run every comparison once"},
+    {"run": "uv run python -m w35_ranking search --seed 1 --split validation", "purpose": "Compare search systems on another invented catalogue"},
+    {"run": "uv run python -m w35_ranking clicks --steepness 2", "purpose": "Train on clicks with stronger position bias"},
+    {"run": "uv run python -m w35_ranking index --items 20000 --clusters 400 --probes 5,10,20,40", "purpose": "Trade recall for work in a vector index"},
+    {"run": "uv run python -m w35_ranking recommend --balance 0.8", "purpose": "Mix relevance and variety"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w35-ranking-and-recommendation", "w35-ranking-plugins", "w35-retrieval-outcome-metrics", "w35-scaling-vector-retrieval", "w35-search-architecture"]
+}
