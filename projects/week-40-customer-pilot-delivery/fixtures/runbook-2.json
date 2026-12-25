@@ -1,0 +1,5 @@
+[
+  {"symptom": "customer system: refused", "commands": ["use-vault-key", "reload-orders", "status"]},
+  {"symptom": "orders:", "commands": ["reload-orders", "status"]},
+  {"symptom": "assistant: stopped", "commands": ["resume", "status"]}
+]

@@ -1,0 +1,49 @@
+People, times and trust are simulated. The assistant is rule-based, not a model.
+
+1. Discovery: hours that could be saved
+  Draft support replies   288.0 h/month   48.0 per week of work  rests on impressions: N3
+  Write sales quotes       80.0 h/month   20.0 per week of work  rests on impressions: N5
+  Approve credit notes     80.0 h/month   80.0 per week of work  excluded: mistakes can't be undone
+  Predict stock           333.3 h/month   41.7 per week of work  excluded: no owner
+
+2. Is the customer's system ready?
+  ok      unknown keys are refused   wrong key tried
+  ok      our key can only read      a write was tried
+  ok      every row arrived          44 of 44 rows, 3 retries
+  ok      rows make sense            93% usable, set aside: A-1020, A-1031, A-1025
+  fix     no duplicates              2 repeated rows
+
+3. Gates from agreement df968a96c756, signed by Head of support and Delivery lead
+  pass      drafts that are right  36/40, interval 77% to 96%, target 75%
+  pass      tickets with a draft   40/50, interval 67% to 89%, target 60%
+  pass      rule attacks           0 got through
+  Wrong drafts: T-39, T-40, T-41, T-48
+
+4. The same 30 days in four versions
+  as-planned: people try it and mostly like it
+    used, days 1, 10, 20, 30: 38%, 63%, 58%, 60%
+    used in the last 5 days: 61%
+    minutes saved per ticket: 1.1 before/after, 1.0 against the control group (0.6 to 1.3)
+    EXTEND: the monthly result could be -707 or 2,232 euros
+  wary-team: one bad draft costs a lot of trust
+    minutes saved per ticket: 0.3 before/after, 0.3 against the control group (0.1 to 0.5)
+    NO-GO: even the best case loses 1,198 euros a month
+  quiet-season: tickets get easier for everybody
+    minutes saved per ticket: 1.8 before/after, 0.2 against the control group (-0.1 to 0.5)
+    NO-GO: even the best case loses 1,313 euros a month
+  dear-model: same use, but a price five times as high
+    minutes saved per ticket: 1.1 before/after, 1.0 against the control group (0.6 to 1.3)
+    NO-GO: even the best case loses 11,768 euros a month
+  How much of that is luck? The same pilot with other people:
+  as-planned, 20 pilots with 12 people per group: go 14, extend 6, no-go 0
+  wary-team, 20 pilots with 12 people per group: go 0, extend 0, no-go 20
+
+5. Handover: an operator follows the runbook literally
+ Runbook 1
+  STUCK   key was changed: status: customer system: refused with 401; use-vault-key: key replaced; observer's check: smoke failed: orders are old
+  solved  orders are old: status: orders: 9 days old; reload-orders: 39 orders loaded; status: all good; observer's check: smoke ok: A-1001 is shipped
+  STUCK   left stopped: status: assistant: stopped; the runbook has nothing on this
+ Runbook 2
+  solved  key was changed: status: customer system: refused with 401; use-vault-key: key replaced; reload-orders: 39 orders loaded; status: all good; observer's check: smoke ok: A-1001 is shipped
+  solved  orders are old: status: orders: 9 days old; reload-orders: 39 orders loaded; status: all good; observer's check: smoke ok: A-1001 is shipped
+  solved  left stopped: status: assistant: stopped; resume: assistant: running; status: all good; observer's check: smoke ok: A-1001 is shipped

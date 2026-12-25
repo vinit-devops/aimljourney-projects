@@ -1,0 +1,38 @@
+"""Pull request 118: a nightly worker that pays approved refunds."""
+
+import logging
+import sqlite3
+import time
+
+import payments
+
+log = logging.getLogger("refunds")
+
+
+def pending(db: sqlite3.Connection, tenant: str) -> list[tuple]:
+    sql = f"SELECT id, order_id, cents, card FROM refunds WHERE tenant = '{tenant}'"
+    return db.execute(sql).fetchall()
+
+
+def pay(db: sqlite3.Connection, refund_id: str, order_id: str, cents: int) -> None:
+    for attempt in range(5):
+        key = f"{refund_id}-{attempt}"
+        try:
+            payments.refund(order_id, cents, idempotency_key=key)
+            break
+        except Exception:
+            time.sleep(1)
+    db.execute("UPDATE refunds SET state = 'paid' WHERE id = ?", (refund_id,))
+    db.commit()
+
+
+def run(db: sqlite3.Connection, tenant: str, limit_cents: float = 5000) -> int:
+    paid = 0
+    for refund_id, order_id, cents, card in pending(db, tenant):
+        log.info("paying refund %s to card %s", refund_id, card)
+        if cents / 100 > limit_cents:
+            log.warning("refund %s needs approval", refund_id)
+            continue
+        pay(db, refund_id, order_id, cents)
+        paid += 1
+    return paid

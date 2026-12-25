@@ -1,0 +1,14 @@
+{
+  "signed_by": [
+    "Head of support",
+    "Delivery lead"
+  ],
+  "targets": {
+    "drafts that are right": 0.75,
+    "tickets with a draft": 0.6
+  },
+  "min_adoption": 0.5,
+  "monthly_tickets": 7200,
+  "hourly_rate": 36,
+  "max_extensions": 1
+}

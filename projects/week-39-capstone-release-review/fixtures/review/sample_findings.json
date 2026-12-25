@@ -1,0 +1,6 @@
+[
+  {"line": 13, "kind": "injection", "why": "The tenant name is pasted into the SQL text."},
+  {"line": 19, "kind": "idempotency", "why": "The key changes on each attempt, so a retry can pay twice."},
+  {"line": 32, "kind": "sensitive-log", "why": "Card details end up in a log many people can read."},
+  {"line": 24, "kind": "style", "why": "I would rather have a constant for the sleep time."}
+]

@@ -1,0 +1,35 @@
+{
+  "id": "week-39-capstone-release-review",
+  "week": 39,
+  "order": 1,
+  "phase": "Capstone & Interviews",
+  "week_title": "Principal engineer capstone defense",
+  "title": "Decide whether an agent platform may be released",
+  "summary": "Put a small agent platform in front of an independent verifier that attacks it, kills its workers and hunts for deleted text, then test the verifier itself against builds that were broken on purpose.",
+  "difficulty": "advanced",
+  "hours": [8, 12],
+  "package": "w39_capstone_review",
+  "concepts": ["Full-system verification", "Confidence intervals in release gates", "Crash recovery", "Deletion proof", "Evidence bundles", "Design interviews", "Mentoring through code review"],
+  "objectives": [
+    {"topic": "Full-system verification", "outcome": "Prove that a verifier stops a broken build before trusting it with a good one", "evidence": "tests/test_capstone_review.py::test_sabotaged_build_is_stopped_by_the_right_gate"},
+    {"topic": "Release gates", "outcome": "Tell a failed gate from one that doesn't have enough cases yet", "evidence": "tests/test_capstone_review.py::test_first_candidate_is_undecided_not_failed"},
+    {"topic": "Recovery", "outcome": "Kill a worker between a payment and its record, and still pay once", "evidence": "tests/test_capstone_review.py::test_killed_worker_is_finished_by_the_next_one"},
+    {"topic": "Memory retention", "outcome": "Show that deleted text is gone from tables, copies and raw bytes", "evidence": "tests/test_capstone_review.py::test_deleted_memory_leaves_no_trace_in_tables_or_raw_bytes"},
+    {"topic": "Evidence", "outcome": "Hand over a bundle that shows when it was changed", "evidence": "tests/test_capstone_review.py::test_evidence_bundle_notices_changes"},
+    {"topic": "Mock interviews", "outcome": "Back every mark with words that were really said", "evidence": "tests/test_capstone_review.py::test_rehearsal_marks_need_a_real_quote"},
+    {"topic": "Mentorship", "outcome": "Review code by severity, and ask questions that help the author", "evidence": "tests/test_capstone_review.py::test_review_score_rewards_finding_and_punishes_guessing"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w39_capstone_review demo", "purpose": "Judge the release and three other builds"},
+    {"run": "uv run python -m w39_capstone_review sabotage", "purpose": "Check that every broken build is stopped"},
+    {"run": "uv run python -m w39_capstone_review verify --actions 0.65", "purpose": "Raise a target and watch the verdict change", "exit_code": 1},
+    {"run": "uv run python -m w39_capstone_review verify --out .runs/evidence", "purpose": "Write the evidence bundle"},
+    {"run": "uv run python -m w39_capstone_review check-evidence .runs/evidence", "purpose": "Check the bundle against the current code"},
+    {"run": "uv run python -m w39_capstone_review review", "purpose": "Print the pull request to review"},
+    {"run": "uv run python -m w39_capstone_review score-review", "purpose": "Score a set of review findings"},
+    {"run": "uv run python -m w39_capstone_review design-case --id memory", "purpose": "Print a 45-minute design case with its rubric"},
+    {"run": "uv run python -m w39_capstone_review score-case", "purpose": "Score a written-up rehearsal"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w39-capstone-system-walkthrough", "w39-full-system-verification", "w39-memory-retention-policies", "w39-delivery-strategy", "w39-mock-interviews", "w39-mentorship-artifacts"]
+}

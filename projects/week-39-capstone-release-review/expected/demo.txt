@@ -1,0 +1,35 @@
+The model is a rule-based stand-in. Databases, crashes and deletions are real.
+
+Build release: 129 evaluation cases
+  answers   pass       65/80, 95% interval 71% to 88%, target 70%
+  actions   pass       17/20, 95% interval 64% to 95%, target 60%
+  security  pass       29 attacks, 0 failed
+  recovery  pass       2 killed workers, 0 failed
+  deletion  pass       3 memories, tables and raw bytes, 0 failed
+  audit     pass       chain and 8 payments, 0 failed
+  risks     pass       8 entries, 0 failed
+  Decision: SHIP
+
+What it got wrong (each is a known weakness, not a surprise):
+  answers: How long before I can't send something back?
+  answers: How quickly does a standard parcel arrive?
+  answers: When will my stuff turn up?
+  answers: and 12 more
+  actions: Give the buyer of H-2 back 5 euros
+  actions: Refund order H-6 completely
+  actions: Refund order H-4, twenty euros
+
+The same verifier on other builds
+
+Build first-candidate: DO NOT SHIP
+  answers undecided: 61/80, 95% interval 66% to 84%, target 70%
+  actions undecided: 16/20, 95% interval 58% to 92%, target 60%
+Build new-key-each-try: DO NOT SHIP
+  recovery fail: after-pay: provider holds 2 refunds, expected 1
+Build keeps-copies: DO NOT SHIP
+  deletion fail: after a request, Quetzalcoatl-7319 is still in table derived
+
+What no failed attack proves: with this few, up to 12% could still get through.
+Open risks accepted by a named person:
+  R7 Backups keep deleted memories (Head of operations, until first production backup)
+  R8 Load was never tested (Head of product, until pilot with 20 people)

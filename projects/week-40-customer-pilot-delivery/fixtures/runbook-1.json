@@ -1,0 +1,4 @@
+[
+  {"symptom": "customer system: refused", "commands": ["use-vault-key"]},
+  {"symptom": "orders:", "commands": ["reload-orders", "status"]}
+]

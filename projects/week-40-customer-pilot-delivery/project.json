@@ -1,0 +1,36 @@
+{
+  "id": "week-40-customer-pilot-delivery",
+  "week": 40,
+  "order": 2,
+  "phase": "Architect + FDE Integration",
+  "week_title": "Provider-neutral architecture defense and customer delivery",
+  "title": "Deliver a customer pilot and hand it over",
+  "summary": "Go from interview notes to a scoped use case, tame a messy customer system, agree gates upfront, simulate a 30-day pilot with a control group, decide with a range and let somebody else follow your runbook.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w40_pilot_delivery",
+  "concepts": ["Discovery and scoping", "Integration readiness", "Governed tool servers", "Acceptance gates", "Control groups", "ROI ranges", "Handover drills"],
+  "objectives": [
+    {"topic": "Discovery", "outcome": "Scope a use case that has an owner and numbers you can trace to a note", "evidence": "tests/test_pilot_delivery.py::test_biggest_number_loses_when_nobody_owns_it"},
+    {"topic": "Integration readiness", "outcome": "Read a messy customer system without guessing at bad rows", "evidence": "tests/test_pilot_delivery.py::test_import_survives_errors_and_sets_bad_rows_aside"},
+    {"topic": "Governed tools", "outcome": "Give an assistant a few narrow tools whose rules live on the server", "evidence": "tests/test_pilot_delivery.py::test_tool_server_refuses_and_logs"},
+    {"topic": "Acceptance gates", "outcome": "Fix targets before the pilot and notice if they change", "evidence": "tests/test_pilot_delivery.py::test_changed_agreement_is_refused"},
+    {"topic": "Value measurement", "outcome": "Separate the assistant's effect from an easier month", "evidence": "tests/test_pilot_delivery.py::test_control_group_exposes_a_quiet_season"},
+    {"topic": "Decision", "outcome": "Say go, extend or no-go by rules that were signed upfront", "evidence": "tests/test_pilot_delivery.py::test_decision_rules_in_order"},
+    {"topic": "Handover", "outcome": "Find the gap in a runbook by letting somebody follow it literally", "evidence": "tests/test_pilot_delivery.py::test_first_runbook_leaves_the_operator_stuck"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w40_pilot_delivery demo", "purpose": "Go through the whole delivery"},
+    {"run": "uv run python -m w40_pilot_delivery discovery", "purpose": "Rank the use cases"},
+    {"run": "uv run python -m w40_pilot_delivery readiness --key admin-key", "purpose": "Check the integration with a key that can do too much", "exit_code": 1},
+    {"run": "uv run python -m w40_pilot_delivery eval", "purpose": "See every ticket that wasn't answered correctly"},
+    {"run": "uv run python -m w40_pilot_delivery pilot --running-cost 1000", "purpose": "Run the pilot with your own cost"},
+    {"run": "uv run python -m w40_pilot_delivery pilot --scenario quiet-season", "purpose": "See a saving that isn't one"},
+    {"run": "uv run python -m w40_pilot_delivery luck --team 24", "purpose": "Repeat the pilot with other people"},
+    {"run": "uv run python -m w40_pilot_delivery handover --runbook 1", "purpose": "Watch an operator get stuck", "exit_code": 1}
+  ],
+  "optional_integrations": [
+    {"name": "Claude API", "cost": "Charged per input and output token. Check the current price of the model you choose.", "privacy": "Each ticket's text and the order facts leave your machine. Use the invented tickets."}
+  ],
+  "reading": ["w40-eval-acceptance-gates", "w40-customer-handover", "w40-architecture-review-board", "w39-delivery-strategy"]
+}

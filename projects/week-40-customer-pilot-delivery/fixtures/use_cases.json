@@ -1,0 +1,6 @@
+[
+  {"name": "Draft support replies", "monthly_volume": 7200, "minutes_each": 8, "share_helped": 0.3, "effort_weeks": 6, "owner": "Head of support", "if_wrong": "noticed before sending", "based_on": ["N1", "N2", "N3"]},
+  {"name": "Approve credit notes", "monthly_volume": 300, "minutes_each": 20, "share_helped": 0.8, "effort_weeks": 1, "owner": "Finance", "if_wrong": "can't be undone", "based_on": ["N4", "N7"]},
+  {"name": "Write sales quotes", "monthly_volume": 200, "minutes_each": 60, "share_helped": 0.4, "effort_weeks": 4, "owner": "Sales", "if_wrong": "customer sees it", "based_on": ["N5"]},
+  {"name": "Predict stock", "monthly_volume": 4000, "minutes_each": 10, "share_helped": 0.5, "effort_weeks": 8, "owner": null, "if_wrong": "noticed before sending", "based_on": ["N6"]}
+]
