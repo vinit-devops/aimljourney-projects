@@ -1,0 +1,30 @@
+{
+  "id": "week-25-architecture-case-reviews",
+  "week": 25,
+  "order": 1,
+  "phase": "Capstone & Leadership",
+  "week_title": "Principal-level system design and interviews",
+  "title": "Defend five AI system designs with numbers",
+  "summary": "Work through five AI design cases, estimate load and cost, compare building with buying, plan a migration, and get feedback that checks your claims against the case.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w25_case_reviews",
+  "concepts": ["Capacity estimation", "Build versus buy under uncertainty", "Migration waves", "Governance decisions", "Evidence-based design review"],
+  "objectives": [
+    {"topic": "System design interviews", "outcome": "Turn a vague load into peak rate, tokens per second, storage and monthly cost", "evidence": "tests/test_case_reviews.py::test_estimate_matches_hand_arithmetic"},
+    {"topic": "Build versus buy", "outcome": "Find the break-even volume and explain why uncertain ranges can disagree with it", "evidence": "tests/test_case_reviews.py::test_uncertainty_can_disagree_with_the_likely_values"},
+    {"topic": "Migration design", "outcome": "Order moves by dependency and risk, with a small pilot and one-way moves alone", "evidence": "tests/test_case_reviews.py::test_every_plan_passes_its_own_checker"},
+    {"topic": "AI governance decisions", "outcome": "Say who may approve a system and when that approval stops counting", "evidence": "tests/test_case_reviews.py::test_approval_dies_when_facts_change_or_time_passes"},
+    {"topic": "Defending trade-offs", "outcome": "Reject an alternative with a requirement it really fails", "evidence": "tests/test_case_reviews.py::test_rejection_must_cite_a_requirement_that_really_fails"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w25_case_reviews demo", "purpose": "See all the parts, then a good and a weak answer reviewed"},
+    {"run": "uv run python -m w25_case_reviews case refund-agent", "purpose": "Read one case with every option checked"},
+    {"run": "uv run python -m w25_case_reviews template refund-agent", "purpose": "Print a blank answer file to fill in"},
+    {"run": "uv run python -m w25_case_reviews tco --cases 80000 --months 36", "purpose": "Compare build and buy at your own volume"},
+    {"run": "uv run python -m w25_case_reviews review fixtures/answer-good.json", "purpose": "Review an answer that passes"},
+    {"run": "uv run python -m w25_case_reviews review fixtures/answer-weak.json", "purpose": "Review an answer that needs work", "exit_code": 1}
+  ],
+  "optional_integrations": [],
+  "reading": ["w25-system-design-interviews", "w25-build-vs-buy", "w25-migration-design", "w25-ai-governance-decisions", "w25-executive-tradeoff-defense", "w25-roi-baseline-measurement"]
+}

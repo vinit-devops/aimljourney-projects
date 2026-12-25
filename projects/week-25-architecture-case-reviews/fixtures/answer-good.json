@@ -1,0 +1,99 @@
+{
+  "case": "support-assistant",
+  "summary": "Search one customer's articles, then ask a model in the region. An agent scores better on the pilot but takes eleven seconds, and customers leave the page before that.",
+  "estimates": {
+    "peak_qps": 1.9,
+    "peak_tokens_per_second": 560,
+    "index_gb": 28,
+    "log_gb": 29,
+    "monthly_cost": 3200
+  },
+  "chosen": "managed-rag",
+  "claims": [
+    {
+      "requirement": "R1",
+      "component": "answer-cache",
+      "because": "repeat questions skip the model"
+    },
+    {
+      "requirement": "R2",
+      "component": "regional-model-api",
+      "because": "one call, 300 tokens"
+    },
+    {
+      "requirement": "R3",
+      "component": "search-index",
+      "because": "the pilot misses were mostly missing passages"
+    },
+    {
+      "requirement": "R4",
+      "component": "regional-model-api",
+      "because": "2,000 tokens a second against 560 at peak"
+    },
+    {
+      "requirement": "R5",
+      "component": "regional-model-api",
+      "because": "the contract names the region"
+    }
+  ],
+  "rejected": [
+    {
+      "option": "managed-agent",
+      "fails": "R2",
+      "because": "three turns in a row"
+    },
+    {
+      "option": "self-hosted-small",
+      "fails": "R3",
+      "because": "79% on the pilot"
+    }
+  ],
+  "failures": [
+    {
+      "component": "regional-model-api",
+      "signal": "share of calls over 8 seconds",
+      "threshold": 0.05,
+      "fallback": "show the top three articles without a written answer",
+      "fallback_uses": [
+        "search-index",
+        "tenant-filter"
+      ]
+    },
+    {
+      "component": "search-index",
+      "signal": "questions with no passage found",
+      "threshold": 0.2,
+      "fallback": "open a ticket for a person",
+      "fallback_uses": []
+    },
+    {
+      "component": "tenant-filter",
+      "signal": "passages from another customer in the hourly probe",
+      "fallback": "stop answering",
+      "fallback_uses": []
+    }
+  ],
+  "waves": [
+    [
+      "internal-helpdesk"
+    ],
+    [
+      "search-index-v2",
+      "small-customers"
+    ],
+    [
+      "large-customers"
+    ],
+    [
+      "old-index-removal"
+    ]
+  ],
+  "governance": {
+    "tier": 2,
+    "approver": "department head"
+  },
+  "reopen_when": {
+    "field": "daily_requests",
+    "value": 70000
+  }
+}

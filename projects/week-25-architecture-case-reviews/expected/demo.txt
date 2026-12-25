@@ -1,0 +1,47 @@
+Five cases, estimated with example prices and invented loads
+  case               peak rps  tokens/s  index GB  cost/month  passes
+  support-assistant      1.85       556      27.6       3,240  managed-rag
+  contract-extraction     0.29       202       0.0       2,163  batch-model-api
+  code-assistant         6.94       417       9.2      16,500  self-hosted-pool
+  refund-agent           0.21       250       0.2       2,574  agent-with-approval
+  clinic-letters         0.62       312       3.7       2,958  regional-managed, on-premise
+  support-assistant holds until about 87,179 requests a day
+
+Build or buy: 30,000 cases a month for 36 months, invented cost ranges
+  buy    p10   236,029   p50   262,586   p90   294,480
+  build  p10   294,452   p50   361,191   p90   449,161
+  Build is cheaper in 3% of 4,000 draws; on likely values, above 48,056 cases a month
+
+Migration waves for support-assistant
+  1. internal-helpdesk
+  2. search-index-v2, small-customers
+  3. large-customers
+  4. old-index-removal
+
+An approval that stops being valid
+  day 60, same facts: valid
+  day 60, now sends refunds: new since approval: acts_alone, hard_to_undo
+  day 60, now sends refunds: tier 3 needs AI board, not department head
+  day 60, now sends refunds: missing controls: human oversight, impact assessment
+
+Review of answer-good.json
+  2/2 Estimates       all five numbers are within 25%  [estimates]
+  2/2 Choice          meets every requirement  [chosen]
+  2/2 Traceability    every requirement points at a component that serves it  [claims]
+  2/2 Alternatives    each rejection cites a requirement that option really fails  [rejected]
+  1/2 Failure plans   tenant-filter: 'passages from another customer in the hourly probe' has no threshold, so no alert can use it  [failures]
+  2/2 Migration       order, capacity and pilot size all hold  [waves]
+  2/2 Governance      facts public_output, personal_data make tier 2, department head decides  [governance]
+  2/2 Reopen trigger  managed-rag breaks at daily_requests 87,179, the trigger is 70,000: it leaves time to act  [reopen_when]
+  Total 94%, pass  (buzzword counter: 5/18)
+
+Review of answer-weak.json
+  1/2 Estimates       peak_qps is 0.46, the case gives 1.852: that is the average, not the peak; peak_tokens_per_second is 139, the case gives 1,667  [estimates]
+  0/2 Choice          managed-agent misses R1: monthly_cost 8,220, needs <= 6,000; managed-agent misses R2: p95_seconds 11, needs <= 5; managed-agent misses R4: headroom 1.2, needs >= 1.5  [chosen]
+  0/2 Traceability    kubernetes-autoscaler is not part of managed-agent; tool-runner does nothing for R5; nothing explains how R5 is met  [claims]
+  0/2 Alternatives    managed-rag does not fail R3; it passes everything; self-hosted-small does not fail R2; it fails R3, R4  [rejected]
+  0/2 Failure plans   the fallback for regional-model-api needs regional-model-api to be working; search-index: 'vector latency' has no threshold, so no alert can use it; 0 usable failure plans, at least 2 components needed  [failures]
+  0/2 Migration       wave 1 moves large-customers before search-index-v2, small-customers; wave 2 moves 3 systems, capacity is 2; wave 2 mixes one-way move old-index-removal with other changes; wave 1 touches 70% of users, a pilot should stay under 10%  [waves]
+  0/2 Governance      facts public_output, personal_data make tier 2, department head decides  [governance]
+  0/2 Reopen trigger  managed-agent already fails today, so no future trigger can help  [reopen_when]
+  Total 6%, revise  (buzzword counter: 18/18)
