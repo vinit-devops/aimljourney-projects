@@ -50,6 +50,11 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | 13 | [Package a skill once and share it across agents](projects/week-13-portable-skills-and-a2a/README.md)<br>Agent skills and protocol interoperability | intermediate | 5 to 8 |
 | 13 | [Answer hard questions about an agent's plan](projects/week-13-agent-graph-toolkit/README.md)<br>Agent skills and protocol interoperability | intermediate | 5 to 8 |
 | 14 | [Build the harness around a coding agent](projects/week-14-coding-agent-harness/README.md)<br>Harness foundations and repository engineering | advanced | 6 to 9 |
+| 15 | [Run a coding agent behind a protected branch](projects/week-15-patch-review-repair-loop/README.md)<br>Coding agent SDLC and long-running tasks | advanced | 6 to 9 |
+| 16 | [Build an evaluation gate you can trust](projects/week-16-agent-evaluation-statistics/README.md)<br>Advanced agent evaluations and statistical rigor | advanced | 6 to 9 |
+| 17 | [Contain an agent that has been tricked](projects/week-17-tool-sandbox-and-injection-lab/README.md)<br>AI security, sandboxing and identity | advanced | 6 to 9 |
+| 18 | [Prove what your model release is made of](projects/week-18-dataset-and-supply-chain-ledger/README.md)<br>AI data provenance, supply chain and governance | intermediate | 5 to 8 |
+| 19 | [Trace an agent and explain its incidents](projects/week-19-agent-observability-and-incidents/README.md)<br>Agent observability and AI reliability | advanced | 6 to 9 |
 | 20 | [See why a model server slows down under load](projects/week-20-llm-serving-simulator/README.md)<br>Inference architecture, serving and optimization | advanced | 6 to 9 |
 | 20 | [Plan GPU inference on EKS before you pay for a node](projects/week-20-eks-gpu-scheduling-planner/README.md)<br>Inference architecture, serving and optimization | advanced | 5 to 8 |
 | 21 | [Build an AI gateway that keeps budgets and promises](projects/week-21-ai-gateway/README.md)<br>AI gateway and enterprise platform design | advanced | 7 to 10 |

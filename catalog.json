@@ -536,6 +536,178 @@
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-14-coding-agent-harness/w14_coding_harness"
     },
     {
+      "id": "week-15-patch-review-repair-loop",
+      "week": 15,
+      "order": 1,
+      "phase": "Harness & Evals",
+      "week_title": "Coding agent SDLC and long-running tasks",
+      "title": "Run a coding agent behind a protected branch",
+      "summary": "Drive six tasks from patch to tests, review, repair and approval in real git worktrees, survive a killed process, and prove that no unapproved commit reached main.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Repair loops with a stop rule",
+        "Git worktrees for agents",
+        "Protected branches and approval",
+        "Session recovery from a journal",
+        "Commit provenance",
+        "Rollback"
+      ],
+      "reading": [
+        "w15-agent-driven-coding",
+        "w15-repair-loops-and-rollback",
+        "w15-session-recovery",
+        "w15-git-worktrees-for-agents",
+        "w15-pr-review-with-agents",
+        "w15-ci-policy-and-human-approval",
+        "w15-artifact-provenance",
+        "w15-code-review-standards"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-15-patch-review-repair-loop/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-15-patch-review-repair-loop/w15_patch_loop"
+    },
+    {
+      "id": "week-16-agent-evaluation-statistics",
+      "week": 16,
+      "order": 1,
+      "phase": "Harness & Evals",
+      "week_title": "Advanced agent evaluations and statistical rigor",
+      "title": "Build an evaluation gate you can trust",
+      "summary": "Grade 120 agent cases by what they did, calibrate a flawed judge on 20 human labels, and block a hidden regression without blocking ordinary noise.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Trajectory grading",
+        "Judge calibration and kappa",
+        "Wilson intervals",
+        "Paired bootstrap",
+        "Strata",
+        "CI gates",
+        "Failure backlog"
+      ],
+      "reading": [
+        "w16-confidence-intervals-for-evals",
+        "w16-judge-calibration",
+        "w16-eval-ci-gates",
+        "w16-eval-to-improvement-backlog",
+        "w16-reproducible-evals",
+        "w16-task-environment-fixtures",
+        "w16-pytest-parametrize"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-16-agent-evaluation-statistics/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-16-agent-evaluation-statistics/w16_eval_stats"
+    },
+    {
+      "id": "week-17-tool-sandbox-and-injection-lab",
+      "week": 17,
+      "order": 1,
+      "phase": "AI Security & Ops",
+      "week_title": "AI security, sandboxing and identity",
+      "title": "Contain an agent that has been tricked",
+      "summary": "Build a tool broker that confines files, network, credentials and commands, then play 30 attacks against it and switch controls off to see what each one stops.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Prompt injection",
+        "Data flow taint",
+        "Path confinement",
+        "Egress control and DNS rebinding",
+        "Delegated short-lived credentials",
+        "Tenant isolation",
+        "Process limits"
+      ],
+      "reading": [
+        "w17-prompt-injection",
+        "w17-tool-exfiltration",
+        "w17-sandboxing-agents",
+        "w17-secure-python-io",
+        "w17-delegated-identity",
+        "w17-least-privilege-for-agents",
+        "w17-secret-handling",
+        "w17-executable-tool-trust-boundaries"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-17-tool-sandbox-and-injection-lab/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-17-tool-sandbox-and-injection-lab/w17_tool_sandbox"
+    },
+    {
+      "id": "week-18-dataset-and-supply-chain-ledger",
+      "week": 18,
+      "order": 1,
+      "phase": "AI Security & Ops",
+      "week_title": "AI data provenance, supply chain and governance",
+      "title": "Prove what your model release is made of",
+      "summary": "Rebuild two dataset versions byte for byte, trace a bad file to every model it reached, and block a release over a flawed library or an unproven artifact.",
+      "difficulty": "intermediate",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Dataset lineage",
+        "Typed dataset schemas",
+        "Synthetic data policy",
+        "AI bill of materials",
+        "Signed provenance",
+        "Reproducible builds",
+        "NIST AI RMF"
+      ],
+      "reading": [
+        "w18-dataset-lineage",
+        "w18-typed-dataset-schemas",
+        "w18-synthetic-data-policy",
+        "w18-ai-bill-of-materials",
+        "w18-supply-chain-integrity-slsa",
+        "w18-reproducible-python-builds",
+        "w18-nist-ai-rmf"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-18-dataset-and-supply-chain-ledger/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-18-dataset-and-supply-chain-ledger/w18_supply_chain"
+    },
+    {
+      "id": "week-19-agent-observability-and-incidents",
+      "week": 19,
+      "order": 1,
+      "phase": "AI Security & Ops",
+      "week_title": "Agent observability and AI reliability",
+      "title": "Trace an agent and explain its incidents",
+      "summary": "Follow one trace through async tasks, a real queue and worker processes, then detect, explain and fix four faults, one of which never raises an error.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Spans and traces",
+        "Context propagation",
+        "W3C Trace Context",
+        "Outcome SLOs and burn rate",
+        "Queue age",
+        "Token cost attribution",
+        "Incident timeline"
+      ],
+      "reading": [
+        "w19-semantic-tracing",
+        "w19-context-propagation-contextvars",
+        "w19-distributed-python-workers",
+        "w19-queue-behavior",
+        "w19-outcome-slos",
+        "w19-token-cost-attribution",
+        "w19-ai-incident-response",
+        "w19-production-feedback"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-19-agent-observability-and-incidents/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-19-agent-observability-and-incidents/w19_observability"
+    },
+    {
       "id": "week-20-llm-serving-simulator",
       "week": 20,
       "order": 1,
