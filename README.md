@@ -65,6 +65,12 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | 23 | [Build one thin slice of an AI platform](projects/week-23-enterprise-ai-platform-slice/README.md)<br>Integrated enterprise platform build | advanced | 8 to 12 |
 | 24 | [Stop a bad release four different ways](projects/week-24-release-hardening-suite/README.md)<br>Resilience and platform hardening | advanced | 6 to 10 |
 | 24 | [Speak to two clouds through one contract](projects/week-24-cloud-ai-contract-adapters/README.md)<br>Resilience and platform hardening | advanced | 5 to 8 |
+| 25 | [Defend five AI system designs with numbers](projects/week-25-architecture-case-reviews/README.md)<br>Principal-level system design and interviews | advanced | 7 to 10 |
+| 25 | [Coding kata with AI-system themes](projects/week-25-interview-coding-kata/README.md)<br>Principal-level system design and interviews | advanced | 8 to 14 |
+| 26 | [An AI roadmap that changes when evidence arrives](projects/week-26-ai-strategy-and-roi-model/README.md)<br>Leadership, portfolio and roadmap defence | advanced | 6 to 9 |
+| 26 | [Agent search that respects who is asking](projects/week-26-agent-search-identity-contracts/README.md)<br>Leadership, portfolio and roadmap defence | advanced | 6 to 9 |
+| 27 | [Find out why a streaming AI server is slow](projects/week-27-inference-performance-lab/README.md)<br>Inference integration & Python performance | advanced | 6 to 9 |
+| 28 | [Write an AI product RFC that can be tested](projects/week-28-ai-product-rfc-kit/README.md)<br>Product requirements and architecture framing | advanced | 5 to 8 |
 | 29 | [Build a job API and predict when it will fill up](projects/week-29-capacity-and-job-api/README.md)<br>Capacity and API design | advanced | 6 to 9 |
 | 30 | [Keep search, vectors and the database telling the same story](projects/week-30-enterprise-data-architecture/README.md)<br>Data architecture and enterprise retrieval | advanced | 7 to 10 |
 | 31 | [Process orders once when messages arrive twice, late or never](projects/week-31-event-driven-order-processor/README.md)<br>Messaging and workflow correctness | advanced | 7 to 10 |

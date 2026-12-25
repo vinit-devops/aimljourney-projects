@@ -1020,6 +1020,195 @@
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-24-cloud-ai-contract-adapters/w24_cloud_contracts"
     },
     {
+      "id": "week-25-architecture-case-reviews",
+      "week": 25,
+      "order": 1,
+      "phase": "Capstone & Leadership",
+      "week_title": "Principal-level system design and interviews",
+      "title": "Defend five AI system designs with numbers",
+      "summary": "Work through five AI design cases, estimate load and cost, compare building with buying, plan a migration, and get feedback that checks your claims against the case.",
+      "difficulty": "advanced",
+      "hours": [
+        7,
+        10
+      ],
+      "concepts": [
+        "Capacity estimation",
+        "Build versus buy under uncertainty",
+        "Migration waves",
+        "Governance decisions",
+        "Evidence-based design review"
+      ],
+      "reading": [
+        "w25-system-design-interviews",
+        "w25-build-vs-buy",
+        "w25-migration-design",
+        "w25-ai-governance-decisions",
+        "w25-executive-tradeoff-defense",
+        "w25-roi-baseline-measurement"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-25-architecture-case-reviews/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-25-architecture-case-reviews/w25_case_reviews"
+    },
+    {
+      "id": "week-25-interview-coding-kata",
+      "week": 25,
+      "order": 2,
+      "phase": "Capstone & Leadership",
+      "week_title": "Principal-level system design and interviews",
+      "title": "Coding kata with AI-system themes",
+      "summary": "Practise nine timed problems on graphs, heaps, dynamic programming, windows and thread-safe design, checked against slow oracles that show the input you got wrong.",
+      "difficulty": "advanced",
+      "hours": [
+        8,
+        14
+      ],
+      "concepts": [
+        "Graphs and cycles",
+        "Heaps",
+        "Dynamic programming",
+        "Sliding window",
+        "Low-level design",
+        "Thread safety",
+        "Property tests"
+      ],
+      "reading": [
+        "w25-dsa-for-interviews",
+        "w25-low-level-design",
+        "w25-system-design-interviews"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-25-interview-coding-kata/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-25-interview-coding-kata/w25_coding_kata"
+    },
+    {
+      "id": "week-26-ai-strategy-and-roi-model",
+      "week": 26,
+      "order": 1,
+      "phase": "Capstone & Leadership",
+      "week_title": "Leadership, portfolio and roadmap defence",
+      "title": "An AI roadmap that changes when evidence arrives",
+      "summary": "Forecast an AI portfolio with ranges and adoption curves, check it against a risk appetite, schedule it for a small team, then let measured outcomes stop work and replan.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Portfolio strategy",
+        "Adoption curves",
+        "Monte Carlo forecasts",
+        "Risk appetite and controls",
+        "Feedback loops",
+        "Ownership and runbooks"
+      ],
+      "reading": [
+        "w26-architecture-strategy",
+        "w26-platform-roadmap-and-cost-ownership",
+        "w26-risk-committee-review",
+        "w26-enterprise-adoption-stages",
+        "w26-continuous-feedback-loops",
+        "w26-agent-sdlc-rfc",
+        "w26-cross-team-ai-policy",
+        "w25-roi-baseline-measurement"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-26-ai-strategy-and-roi-model/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-26-ai-strategy-and-roi-model/w26_strategy_model"
+    },
+    {
+      "id": "week-26-agent-search-identity-contracts",
+      "week": 26,
+      "order": 2,
+      "phase": "Capstone & Leadership",
+      "week_title": "Leadership, portfolio and roadmap defence",
+      "title": "Agent search that respects who is asking",
+      "summary": "Build an agent API that checks Entra-style tokens, searches on behalf of its user with an injection-proof filter, and needs a second person before it shares anything.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "Token claims validation",
+        "On-behalf-of flow",
+        "Security filters",
+        "Hybrid search contracts",
+        "Tool approval",
+        "Provider portability"
+      ],
+      "reading": [
+        "w26-hyperscaler-ai-on-azure",
+        "w26-cross-team-ai-policy",
+        "w26-agent-sdlc-rfc",
+        "w26-risk-committee-review"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-26-agent-search-identity-contracts/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-26-agent-search-identity-contracts/w26_search_identity"
+    },
+    {
+      "id": "week-27-inference-performance-lab",
+      "week": 27,
+      "order": 1,
+      "phase": "Inference Deep Dive",
+      "week_title": "Inference integration & Python performance",
+      "title": "Find out why a streaming AI server is slow",
+      "summary": "Load a small streaming server on your laptop, measure first-token and per-token latency, prove two bottlenecks with counts, and make cancelled work really stop.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        9
+      ],
+      "concepts": [
+        "TTFT and TPOT",
+        "Open-loop load",
+        "Event loop blocking",
+        "Quadratic copying",
+        "Worker cancellation",
+        "Latency budgets",
+        "Managed versus self-hosted"
+      ],
+      "reading": [
+        "w27-inference-benchmarking",
+        "w27-latency-budgets",
+        "w27-worker-cancellation",
+        "w27-py-spy-sampling-profiler",
+        "w27-managed-vs-self-hosted-inference"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-27-inference-performance-lab/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-27-inference-performance-lab/w27_perf_lab"
+    },
+    {
+      "id": "week-28-ai-product-rfc-kit",
+      "week": 28,
+      "order": 1,
+      "phase": "Principal System Design",
+      "week_title": "Product requirements and architecture framing",
+      "title": "Write an AI product RFC that can be tested",
+      "summary": "Describe personas, measurable requirements, alternatives and risks as data, let a linter find gaps and contradictions, then run the acceptance tests against a small prototype.",
+      "difficulty": "advanced",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Persona-driven constraints",
+        "Measurable requirements",
+        "SLIs and samples",
+        "Design alternatives",
+        "Metric trees and guardrails",
+        "Acceptance tests"
+      ],
+      "reading": [
+        "w28-ai-product-requirements",
+        "w28-persona-driven-constraints",
+        "w28-ai-success-metrics",
+        "w28-design-alternatives",
+        "w28-writing-an-rfc",
+        "w28-maintainable-interfaces"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-28-ai-product-rfc-kit/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-28-ai-product-rfc-kit/w28_product_rfc"
+    },
+    {
       "id": "week-29-capacity-and-job-api",
       "week": 29,
       "order": 1,
