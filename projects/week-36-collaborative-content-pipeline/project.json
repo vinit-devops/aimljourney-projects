@@ -1,0 +1,29 @@
+{
+  "id": "week-36-collaborative-content-pipeline",
+  "week": 36,
+  "order": 1,
+  "phase": "System Case Studies",
+  "week_title": "Collaboration and multimedia product systems",
+  "title": "Merge edits, read images and tones, and delete for good",
+  "summary": "Write a sequence CRDT that converges in any delivery order, read text from bitmaps and tone recordings, and build a versioned pipeline in which a deleted document can't come back.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w36_content_pipeline",
+  "concepts": ["Sequence CRDT", "Document versions", "Image and audio ingestion", "Character and word error rate", "Storage interfaces", "Leased job queue", "Deletion tombstones"],
+  "objectives": [
+    {"topic": "Document sync and collaboration", "outcome": "Merge offline edits so that every replica shows the same text", "evidence": "tests/test_content_pipeline.py::test_replicas_converge_for_any_order_and_repetition"},
+    {"topic": "Document versioning", "outcome": "Refuse to overwrite a version the writer never saw, and go back without losing history", "evidence": "tests/test_content_pipeline.py::test_search_uses_the_newest_version_and_history_is_kept"},
+    {"topic": "OCR and audio ingestion", "outcome": "Measure character, word and number errors as noise grows", "evidence": "tests/test_content_pipeline.py::test_more_noise_means_more_errors_and_less_confidence"},
+    {"topic": "Storage interfaces", "outcome": "Swap storage classes that pass one shared contract test", "evidence": "tests/test_content_pipeline.py::test_storage_contract"},
+    {"topic": "Multimodal data pipelines", "outcome": "Recover jobs from lost workers and isolate broken files", "evidence": "tests/test_content_pipeline.py::test_silent_worker_loses_its_job_to_another"},
+    {"topic": "Deletion", "outcome": "Keep a deleted document out of search even if work on it finishes later", "evidence": "tests/test_content_pipeline.py::test_late_result_cannot_bring_a_deleted_document_back"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w36_content_pipeline demo", "purpose": "Edit together, measure the readers, ingest and delete"},
+    {"run": "uv run python -m w36_content_pipeline sync --people 8 --edits 1000", "purpose": "Shuffle and repeat edits between replicas"},
+    {"run": "uv run python -m w36_content_pipeline errors --kind image --noise 0.2,0.3,0.4", "purpose": "Measure reading errors in noisy images"},
+    {"run": "uv run python -m w36_content_pipeline errors --kind audio --noise 2,3,4 --copies 5", "purpose": "Measure reading errors in noisy recordings"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w36-document-sync-and-collaboration", "w36-document-versioning", "w36-multimodal-data-pipelines", "w36-ocr-and-audio-ingestion", "w36-storage-interfaces"]
+}
