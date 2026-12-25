@@ -867,6 +867,157 @@
       ],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-22-read-only-sql-analyst/README.md",
       "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-22-read-only-sql-analyst/w22_sql_analyst"
+    },
+    {
+      "id": "week-22-invoice-vision-route",
+      "week": 22,
+      "order": 2,
+      "phase": "Serving & Platform",
+      "week_title": "Structured-data agents and multimodal capabilities",
+      "title": "Decide when an invoice needs eyes",
+      "summary": "Route each invoice to its embedded text, its pixels or both, use layout to find the fields, and let arithmetic decide what a person must check.",
+      "difficulty": "intermediate",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Text and vision routing",
+        "Layout reasoning",
+        "Structured extraction",
+        "Cross-checks and human review",
+        "Typed plugins"
+      ],
+      "reading": [
+        "w22-document-and-vision-inputs",
+        "w22-typed-plugins",
+        "w04-vision-language-models",
+        "w08-multimodal-document-extraction"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-22-invoice-vision-route/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-22-invoice-vision-route/w22_invoice_vision"
+    },
+    {
+      "id": "week-22-inference-identity-and-rollout",
+      "week": 22,
+      "order": 3,
+      "phase": "Serving & Platform",
+      "week_title": "Structured-data agents and multimodal capabilities",
+      "title": "Operate a model server you can trust",
+      "summary": "Evaluate who may load a model file, whether the network lets them, when a canary must be rolled back and how a fleet recovers from a lost node.",
+      "difficulty": "advanced",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Workload identity",
+        "IAM policy evaluation",
+        "Network policies",
+        "Canary rollouts",
+        "Disruption budgets"
+      ],
+      "reading": [
+        "w22-eks-pod-identity-and-day2",
+        "w24-failure-recovery",
+        "w24-release-gates",
+        "w24-slos-and-error-budgets"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-22-inference-identity-and-rollout/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-22-inference-identity-and-rollout/w22_eks_operations"
+    },
+    {
+      "id": "week-23-enterprise-ai-platform-slice",
+      "week": 23,
+      "order": 1,
+      "phase": "Capstone & Leadership",
+      "week_title": "Integrated enterprise platform build",
+      "title": "Build one thin slice of an AI platform",
+      "summary": "Connect retrieval, a model gateway, policy, a runtime and an audit trail behind one versioned API, with a typed SDK and a release check that can say no.",
+      "difficulty": "advanced",
+      "hours": [
+        8,
+        12
+      ],
+      "concepts": [
+        "Modular monolith",
+        "Ports and adapters",
+        "OpenAPI contracts",
+        "Typed SDK",
+        "Audit actor chains",
+        "Release checks"
+      ],
+      "reading": [
+        "w23-platform-integration",
+        "w23-modular-python-architecture",
+        "w23-openapi-and-versioned-contracts",
+        "w23-audit-actor-provenance",
+        "w23-release-supply-chain-checks",
+        "w22-sdk-developer-experience"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-23-enterprise-ai-platform-slice/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-23-enterprise-ai-platform-slice/w23_platform_slice"
+    },
+    {
+      "id": "week-24-release-hardening-suite",
+      "week": 24,
+      "order": 1,
+      "phase": "Capstone & Leadership",
+      "week_title": "Resilience and platform hardening",
+      "title": "Stop a bad release four different ways",
+      "summary": "Run quality, security, load and recovery suites against a multi-tenant service, then let one gate decide, with an exact significance test and an error budget.",
+      "difficulty": "advanced",
+      "hours": [
+        6,
+        10
+      ],
+      "concepts": [
+        "Release gates",
+        "Significance testing",
+        "Security regression tests",
+        "Load and profiling",
+        "Backup and restore drills",
+        "Error budgets"
+      ],
+      "reading": [
+        "w24-release-gates",
+        "w24-significance-testing",
+        "w24-regression-dashboard",
+        "w24-failure-recovery",
+        "w24-slos-and-error-budgets",
+        "w24-sandbox-escape-testing"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-24-release-hardening-suite/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-24-release-hardening-suite/w24_hardening"
+    },
+    {
+      "id": "week-24-cloud-ai-contract-adapters",
+      "week": 24,
+      "order": 2,
+      "phase": "Capstone & Leadership",
+      "week_title": "Resilience and platform hardening",
+      "title": "Speak to two clouds through one contract",
+      "summary": "Translate Gemini on Vertex AI and Amazon Bedrock Converse into one contract for text, citations, embeddings and safety, and report what each translation loses.",
+      "difficulty": "advanced",
+      "hours": [
+        5,
+        8
+      ],
+      "concepts": [
+        "Provider-neutral ports",
+        "Contract test suites",
+        "Capability matrices",
+        "Lossy translation",
+        "Error taxonomies"
+      ],
+      "reading": [
+        "w24-hyperscaler-ai-on-google-cloud",
+        "w23-openapi-and-versioned-contracts",
+        "w22-layered-safety-controls",
+        "w22-typed-plugins"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/projects/week-24-cloud-ai-contract-adapters/README.md",
+      "code_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/projects/week-24-cloud-ai-contract-adapters/w24_cloud_contracts"
     }
   ]
 }

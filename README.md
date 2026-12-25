@@ -60,6 +60,11 @@ Tasks usually change the code, so some tests or the saved demo output may stop m
 | 21 | [Build an AI gateway that keeps budgets and promises](projects/week-21-ai-gateway/README.md)<br>AI gateway and enterprise platform design | advanced | 7 to 10 |
 | 21 | [Scale GPUs on the right signal and find the break-even](projects/week-21-gpu-autoscaling-economics/README.md)<br>AI gateway and enterprise platform design | advanced | 5 to 8 |
 | 22 | [Let a model write SQL without trusting its SQL](projects/week-22-read-only-sql-analyst/README.md)<br>Structured-data agents and multimodal capabilities | advanced | 6 to 9 |
+| 22 | [Decide when an invoice needs eyes](projects/week-22-invoice-vision-route/README.md)<br>Structured-data agents and multimodal capabilities | intermediate | 5 to 8 |
+| 22 | [Operate a model server you can trust](projects/week-22-inference-identity-and-rollout/README.md)<br>Structured-data agents and multimodal capabilities | advanced | 5 to 8 |
+| 23 | [Build one thin slice of an AI platform](projects/week-23-enterprise-ai-platform-slice/README.md)<br>Integrated enterprise platform build | advanced | 8 to 12 |
+| 24 | [Stop a bad release four different ways](projects/week-24-release-hardening-suite/README.md)<br>Resilience and platform hardening | advanced | 6 to 10 |
+| 24 | [Speak to two clouds through one contract](projects/week-24-cloud-ai-contract-adapters/README.md)<br>Resilience and platform hardening | advanced | 5 to 8 |
 
 <!-- index:end -->
 

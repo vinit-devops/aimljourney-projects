@@ -35,6 +35,11 @@
     "projects/week-20-eks-gpu-scheduling-planner",
     "projects/week-21-ai-gateway",
     "projects/week-21-gpu-autoscaling-economics",
-    "projects/week-22-read-only-sql-analyst"
+    "projects/week-22-read-only-sql-analyst",
+    "projects/week-22-invoice-vision-route",
+    "projects/week-22-inference-identity-and-rollout",
+    "projects/week-23-enterprise-ai-platform-slice",
+    "projects/week-24-release-hardening-suite",
+    "projects/week-24-cloud-ai-contract-adapters"
   ]
 }
