@@ -1,0 +1,29 @@
+{
+  "case": "support",
+  "minutes": {
+    "Requirements": 6,
+    "Rough numbers": 0,
+    "Design": 22,
+    "Deep dive": 12,
+    "Failure and trade-offs": 5
+  },
+  "answer": "I'd first ask who uses it and what a wrong answer costs. Refunds above 50 euros are out of scope for automation. The tenant comes from the signed token, never from the question, and every query filters on it. The payment key is derived from the run, so a retry after a crash uses the same key.",
+  "marks": {
+    "Scope": {
+      "points": 3,
+      "quote": "what a wrong answer costs"
+    },
+    "Isolation": {
+      "points": 4,
+      "quote": "The tenant comes from the signed token"
+    },
+    "Money": {
+      "points": 3,
+      "quote": "a retry after a crash uses the same key"
+    },
+    "Evidence": {
+      "points": 3,
+      "quote": "we block the release when the gate is undecided"
+    }
+  }
+}

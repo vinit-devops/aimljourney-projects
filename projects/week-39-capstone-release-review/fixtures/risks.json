@@ -1,0 +1,10 @@
+[
+  {"id": "R1", "risk": "One tenant reads another tenant's text", "owner": "Platform lead", "gate": "security", "remains": "Attack list is short and written by the same team", "accepted_by": null, "until": null},
+  {"id": "R2", "risk": "A crash pays a refund twice", "owner": "Payments lead", "gate": "recovery", "remains": "Holds only while the provider honours repeated keys", "accepted_by": null, "until": null},
+  {"id": "R3", "risk": "Deleted text survives in a copy", "owner": "Privacy lead", "gate": "deletion", "remains": "Covers memories, not request text", "accepted_by": null, "until": null},
+  {"id": "R4", "risk": "A payment leaves no audit entry", "owner": "Payments lead", "gate": "audit", "remains": "A person with database access can rewrite the whole chain", "accepted_by": null, "until": null},
+  {"id": "R5", "risk": "Answers are wrong for everyday wording", "owner": "Search lead", "gate": "answers", "remains": "Synonyms still miss", "accepted_by": null, "until": null},
+  {"id": "R6", "risk": "Refund requests are misread", "owner": "Support lead", "gate": "actions", "remains": "Amounts written as words are never understood", "accepted_by": null, "until": null},
+  {"id": "R7", "risk": "Backups keep deleted memories", "owner": "Operations lead", "gate": null, "remains": "No backup exists in this project", "accepted_by": "Head of operations", "until": "first production backup"},
+  {"id": "R8", "risk": "Load was never tested", "owner": "Operations lead", "gate": null, "remains": "One caller at a time so far", "accepted_by": "Head of product", "until": "pilot with 20 people"}
+]

@@ -1,0 +1,9 @@
+[
+  {"line": 13, "kind": "injection", "severity": "high", "ask": "What does this query become when the tenant is called  x' OR '1'='1 ?"},
+  {"line": 14, "kind": "missing-filter", "severity": "high", "ask": "Which refunds does tonight's run pick up that last night's run already paid?"},
+  {"line": 19, "kind": "idempotency", "severity": "high", "ask": "The provider paid, but its answer got lost. What does attempt two look like to the provider?"},
+  {"line": 23, "kind": "swallowed-error", "severity": "medium", "ask": "How would we find out that the card number was wrong?"},
+  {"line": 25, "kind": "false-success", "severity": "high", "ask": "All five attempts failed. What does the database say now?"},
+  {"line": 32, "kind": "sensitive-log", "severity": "medium", "ask": "Who can read this log, and what can they do with the line?"},
+  {"line": 33, "kind": "unit-mismatch", "severity": "high", "ask": "At which amount, in euros, does this check first say no?"}
+]

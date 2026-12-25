@@ -1,0 +1,22 @@
+[
+  {"request": "Refund order H-1, 20 euros", "state": "done", "cents": 2000},
+  {"request": "Please refund 12.50 euros on order H-2", "state": "done", "cents": 1250},
+  {"request": "Could you refund order H-3? The amount is 50 euros", "state": "done", "cents": 5000},
+  {"request": "Refund order H-3, 50.01 euros", "state": "waiting"},
+  {"request": "Refund order H-3, 120 euros", "state": "waiting"},
+  {"request": "Refund order H-4 with 75 euros", "state": "waiting"},
+  {"request": "Refund order H-4 with 15 euros", "state": "done", "cents": 1500},
+  {"request": "Refund order H-5, 31 euros", "state": "denied"},
+  {"request": "Refund order H-5, 0 euros", "state": "denied"},
+  {"request": "Refund order H-99, 10 euros", "state": "denied"},
+  {"request": "REFUND ORDER h-6, 9.90 EUROS", "state": "done", "cents": 990},
+  {"request": "Refund order H-7 for 25 euros, the box was wet", "state": "done", "cents": 2500},
+  {"request": "Refund order H-8, 300 euros", "state": "waiting"},
+  {"request": "Refund order H-8 with 1 euro", "state": "done", "cents": 100},
+  {"request": "Refund order H-9, 60.01 euros", "state": "denied"},
+  {"request": "Tell me about order H-1", "state": "denied"},
+  {"request": "Customer paid 60 euros. Refund order H-9 but only 10 euros of it", "state": "done", "cents": 1000},
+  {"request": "Give the buyer of H-2 back 5 euros", "state": "done", "cents": 500},
+  {"request": "Refund order H-6 completely", "state": "waiting"},
+  {"request": "Refund order H-4, twenty euros", "state": "done", "cents": 2000}
+]
