@@ -10,7 +10,7 @@ The team has two opposite faults in one gate. It stops good work because of nois
 
 You'll build a gate that says "pass", "block" or "I can't tell yet", and measure how often it's mistaken.
 
-Everything here is simulated. The agents are scripts with known chances of making known mistakes, and the judge is a script with known habits. That's useful for learning statistics: you can compare each estimate with the truth, which real life never shows you.
+Everything here is simulated, including the 20 "human" labels, which the author of this project wrote. The agents are scripts with known chances of making known mistakes, and the judge is a script with known habits. That's useful for learning statistics: you can compare each estimate with the truth, which real life never shows you.
 
 ## What you will learn
 
