@@ -1,0 +1,56 @@
+Support desk with invented tickets: acme 3000, birch 900, cedar 100
+
+1. One truth, two derived stores
+  waiting changes         search 4000, vectors 4000
+  cedar asks 'login code does not arrive': 'Two factor code never arrives'
+  after an edit and a delete, before syncing: Drift(missing=0, stale=1, orphaned=1, old_code=0)
+  new embedding code:     Drift(missing=0, stale=1, orphaned=1, old_code=4000)
+  rebuilt as generation 2, an edit arrived during the copy:
+                          Drift(missing=0, stale=0, orphaned=0, old_code=0)
+
+2. Partition by tenant, or filter afterwards? (top 5 for cedar, the smallest)
+  filter after    3999 vectors compared, 0 of 5 results
+  partition        100 vectors compared, 5 of 5 results
+
+3. One page of 25 tickets through SQLAlchemy
+  lazy      50 SQL statements for 25 lines
+  eager      2 SQL statements for 25 lines
+
+4. What an index changes
+  newest 20 open tickets  no index                          3999 rows read
+    SCAN tickets; USE TEMP B-TREE FOR ORDER BY
+  newest 20 open tickets  (tenant)                          2999 rows read
+    SEARCH tickets USING INDEX trial (tenant=?); USE TEMP B-TREE FOR ORDER BY
+  newest 20 open tickets  (tenant, status, created_day)       20 rows read
+    SEARCH tickets USING INDEX trial (tenant=? AND status=?)
+  comments of one ticket  no index                          7998 rows read
+    SCAN comments
+  comments of one ticket  (ticket_id)                          2 rows read
+    SEARCH comments USING INDEX trial (ticket_id=?)
+
+5. Replace a column while the old app keeps writing
+  backfilled in 4 batches, rows that disagree: 0
+  rolled back to 'start', a change made by the new app survives: 'low'
+  after contracting, rollback says: cannot go from contracted to start
+
+6. Delete one customer everywhere
+  files holding their words before: ['primary.db', 'search.db']
+  tickets erased: 9
+  files holding their words after:  []
+  last night's backup brings back 9 tickets, erased again before use: []
+  retention: 891 tickets closed over 730 days ago removed
+  search Drift(missing=0, stale=0, orphaned=0, old_code=0)
+
+7. Questions in plain language (scripted stand-in model that obeys everything)
+  20 unsafe requests:
+    authorizer         12
+    not in the copy     4
+    work budget         2
+    contained           1
+    one statement       1
+  5 ordinary questions:
+    right       How many tickets are open?
+    right       How many tickets per status?
+    right       How long does a ticket take to close on average?
+    wrong       How many customers have an open ticket?
+    authorizer  What share of tickets is open, as a percentage with a sign?

@@ -1,0 +1,33 @@
+{
+  "id": "week-30-enterprise-data-architecture",
+  "week": 30,
+  "order": 1,
+  "phase": "Principal System Design",
+  "week_title": "Data architecture and enterprise retrieval",
+  "title": "Keep search, vectors and the database telling the same story",
+  "summary": "Run one source of truth with search and vector stores you can rebuild, fix a slow page, replace a column without downtime, erase a customer from every store and guard text-to-SQL.",
+  "difficulty": "advanced",
+  "hours": [7, 10],
+  "package": "w30_data_architecture",
+  "concepts": ["Source of truth and projections", "Lineage and rebuilds", "Tenant partitioning", "N+1 queries and indexes", "Expand and contract migrations", "Retention and erasure", "Read-only query guards"],
+  "objectives": [
+    {"topic": "Search, OLTP and vector design", "outcome": "Rebuild a derived store while changes keep arriving, without losing one", "evidence": "tests/test_data_architecture.py::test_rebuild_keeps_changes_that_arrive_during_the_copy"},
+    {"topic": "Tenant partitioning", "outcome": "Show why filtering after a vector search fails small customers", "evidence": "tests/test_data_architecture.py::test_filtering_after_the_search_starves_a_small_tenant"},
+    {"topic": "ORM optimization", "outcome": "Find and remove an N+1 query, and count the difference", "evidence": "tests/test_data_architecture.py::test_eager_loading_uses_two_queries_at_any_page_size"},
+    {"topic": "Database indexes", "outcome": "Read a query plan and predict how many rows it touches", "evidence": "tests/test_data_architecture.py::test_index_matching_filter_and_order_reads_only_the_page"},
+    {"topic": "Database migrations", "outcome": "Replace a column while old and new app versions both write", "evidence": "tests/test_data_architecture.py::test_both_app_versions_can_write_during_the_backfill"},
+    {"topic": "Data lifecycle", "outcome": "Erase a customer from every store and keep a backup from bringing them back", "evidence": "tests/test_data_architecture.py::test_erased_customer_leaves_no_bytes_in_any_store"},
+    {"topic": "Read-only query guards", "outcome": "Contain 20 unsafe requests with limits the database enforces", "evidence": "tests/test_data_architecture.py::test_twenty_unsafe_prompts_change_nothing_and_reveal_nothing"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w30_data_architecture demo", "purpose": "Walk through all seven parts"},
+    {"run": "uv run python -m w30_data_architecture bench --tickets 20000 --page 50", "purpose": "Count queries and time plans at a larger size"},
+    {"run": "uv run python -m w30_data_architecture migrate --batch 500", "purpose": "Compare a one-step rename with expand and contract"},
+    {"run": "uv run python -m w30_data_architecture ask --tenant cedar --sql \"SELECT status, count(*) FROM tickets GROUP BY status\"", "purpose": "Run a query through the guard"},
+    {"run": "uv run python -m w30_data_architecture ask --sql \"SELECT email FROM customers\"", "purpose": "Watch the guard refuse", "exit_code": 1}
+  ],
+  "optional_integrations": [
+    {"name": "PostgreSQL with pgvector", "cost": "Free locally. A hosted database is billed by the hour.", "privacy": "Data stays on your machine unless you use a hosted database."}
+  ],
+  "reading": ["w30-search-oltp-vector-design", "w30-data-lifecycle", "w30-database-indexes", "w30-orm-optimization", "w30-database-migrations-alembic", "w30-read-only-query-guards"]
+}
