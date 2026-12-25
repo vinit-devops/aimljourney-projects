@@ -2,6 +2,7 @@ import json
 import random
 import subprocess
 import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -13,6 +14,8 @@ from w36_content_pipeline.evaluate import distance, error_rates, sweep
 from w36_content_pipeline.media import RATE, draw, goertzel, play, read_audio, read_image
 from w36_content_pipeline.pipeline import MAX_ATTEMPTS, Conflict, Pipeline
 from w36_content_pipeline.storage import FolderBlobs, MemoryBlobs
+
+PROJECT = Path(__file__).parent.parent  # Lets a child process import the package.
 
 SYMBOLS = st.text(alphabet="ABCXYZ0189-. ", min_size=1, max_size=8)
 
@@ -252,7 +255,7 @@ def test_job_survives_a_killed_worker(tmp_path):
         "p = Pipeline(sys.argv[1] + '/db', FolderBlobs(Path(sys.argv[1]) / 'b'), lambda: 0.0)\n"
         "p.save('a', 'text', b'hello'); p.extract(p.claim()); os._exit(9)\n"
     )
-    done = subprocess.run([sys.executable, "-c", code, str(tmp_path)], timeout=60)
+    done = subprocess.run([sys.executable, "-c", code, str(tmp_path)], cwd=PROJECT, timeout=60)
     assert done.returncode == 9
     later = Pipeline(tmp_path / "db", FolderBlobs(tmp_path / "b"), lambda: 61.0)
     later.drain()

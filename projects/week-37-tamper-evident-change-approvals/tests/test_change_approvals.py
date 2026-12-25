@@ -1,6 +1,7 @@
 import sqlite3
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 from hypothesis import given, settings
@@ -13,6 +14,8 @@ from w37_change_approvals.db import connect, transaction
 from w37_change_approvals.experiments import attack_log, crash_at, new_company, storm
 from w37_change_approvals.ledger import balance, post, total
 from w37_change_approvals.payments import POINTS, Payment, Payments, Refused
+
+PROJECT = Path(__file__).parent.parent  # Lets a child process import the package.
 
 
 @pytest.fixture
@@ -119,7 +122,9 @@ def test_killed_process_recovers_from_disk(point, tmp_path):
         "Payments(new_company(folder + '/a'), Bank(folder + '/b'), stop)"
         ".pay('k', 'courier', 500, 'omar')\n"
     )
-    done = subprocess.run([sys.executable, "-c", code, str(tmp_path), point], timeout=60)
+    done = subprocess.run(
+        [sys.executable, "-c", code, str(tmp_path), point], cwd=PROJECT, timeout=60
+    )
     assert done.returncode == 9
     db, bank = connect(tmp_path / "a"), Bank(tmp_path / "b")
     Payments(db, bank).reconcile()
