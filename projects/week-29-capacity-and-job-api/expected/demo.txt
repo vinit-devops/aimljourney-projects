@@ -1,0 +1,38 @@
+Larkfield job API v1: real app, in-memory database, fake clock
+
+1. Submitting
+  new request                 202  /v1/jobs/job-01
+  same key, same body         202  /v1/jobs/job-01
+  same key, other body        422  key_reused
+
+2. Backpressure (6 queued per tenant, 8 in total)
+  acme's 7th job              429  tenant_queue_full, retry after 2 s
+  birch's 3rd, service full   503  service_queue_full, retry after 2 s
+  acme retries job 1          202  replay still works
+
+3. A worker freezes
+  first worker, fence 1       409  lost_lease
+  second worker, fence 2       204  stored
+
+4. Two new jobs arrive between page 1 and page 2
+  offset  ['job-06', 'job-05', 'job-04'] then ['job-04', 'job-03', 'job-02']
+  cursor  ['job-06', 'job-05', 'job-04'] then ['job-03', 'job-02', 'job-01']
+  acme's cursor sent by birch 400  bad_cursor
+
+5. Capacity model, from invented planning assumptions
+  8 workers, 2 s per job, queue of 120
+  slow above   3.24/s  p95 wait passes 3 s
+  full above   4.00/s  queue grows until jobs are refused
+
+  Load        jobs/s   needed     model tokens per minute  database writes per second          open model streams
+  1x             2.4        8                         42%                          2%                         12%
+  10x             24       74                        420%                         16%                        120%
+
+6. Model against the real queue code with simulated arrivals (30 virtual minutes)
+   jobs/s   busy          p95 wait, s          refused    first refusal, s
+                      model       sim    model     sim      model      sim
+     1.20    30%        0.0       0.0       0%      0%          -        -
+     2.40    60%        0.6       0.6       0%      0%          -        -
+     3.00    75%        2.0       1.3       0%      0%          -        -
+     3.60    90%        6.6       8.1       0%      0%          -        -
+     6.00   100%   no limit      33.2      33%     32%         60       44

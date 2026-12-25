@@ -1,0 +1,15 @@
+{
+  "note": "Invented planning assumptions for Larkfield Notes, a fictional meeting-summary product.",
+  "arrivals_per_second": 2.4,
+  "job_seconds": 2.0,
+  "workers": 8,
+  "queue_limit": 120,
+  "tenant_queue_limit": 60,
+  "target_utilisation": 0.65,
+  "wait_target_seconds": 3.0,
+  "resources": [
+    {"name": "model tokens per minute", "limit": 1200000, "per_job": 3500, "unit": "per_minute"},
+    {"name": "database writes per second", "limit": 900, "per_job": 6, "unit": "per_second"},
+    {"name": "open model streams", "limit": 40, "per_job": 1, "unit": "concurrent"}
+  ]
+}
