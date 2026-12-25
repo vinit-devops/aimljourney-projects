@@ -1,0 +1,30 @@
+{
+  "id": "week-26-agent-search-identity-contracts",
+  "week": 26,
+  "order": 2,
+  "phase": "Capstone & Leadership",
+  "week_title": "Leadership, portfolio and roadmap defence",
+  "title": "Agent search that respects who is asking",
+  "summary": "Build an agent API that checks Entra-style tokens, searches on behalf of its user with an injection-proof filter, and needs a second person before it shares anything.",
+  "difficulty": "advanced",
+  "hours": [6, 9],
+  "package": "w26_search_identity",
+  "concepts": ["Token claims validation", "On-behalf-of flow", "Security filters", "Hybrid search contracts", "Tool approval", "Provider portability"],
+  "objectives": [
+    {"topic": "Agent identity", "outcome": "Reject a correctly signed token that was issued for another service", "evidence": "tests/test_search_identity.py::test_token_for_another_service_is_rejected_despite_a_good_signature"},
+    {"topic": "Delegated and app-only access", "outcome": "Tell a user's scope from a program's role and never accept one for the other", "evidence": "tests/test_search_identity.py::test_scope_and_app_role_do_not_replace_each_other"},
+    {"topic": "Search with permissions", "outcome": "Build a filter that no user text can widen", "evidence": "tests/test_search_identity.py::test_no_category_text_can_widen_the_filter"},
+    {"topic": "Hybrid search contract", "outcome": "Send and read a keyword plus vector request in the documented shape", "evidence": "tests/test_search_identity.py::test_request_and_response_follow_the_documented_shape"},
+    {"topic": "Agent tool approval", "outcome": "Bind an approval to exact arguments and let it work once", "evidence": "tests/test_search_identity.py::test_approval_covers_exactly_what_was_shown_once"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w26_search_identity demo", "purpose": "See tokens, injection, approval and evaluation"},
+    {"run": "uv run python -m w26_search_identity ask --user piotr --text \"meals on a long route\"", "purpose": "Search with one user's rights"},
+    {"run": "uv run python -m w26_search_identity request --user omar --text \"release week\" --category it", "purpose": "Print the search request body"},
+    {"run": "uv run python -m w26_search_identity inject --user piotr --category \"it' or category eq 'people\"", "purpose": "Try your own injection against both filter builders"}
+  ],
+  "optional_integrations": [
+    {"name": "Azure AI Search", "cost": "A billable search service runs by the hour on paid tiers, and embeddings are charged per token", "privacy": "Documents, questions and group ids are stored or processed in your Azure tenant"}
+  ],
+  "reading": ["w26-hyperscaler-ai-on-azure", "w26-cross-team-ai-policy", "w26-agent-sdlc-rfc", "w26-risk-committee-review"]
+}

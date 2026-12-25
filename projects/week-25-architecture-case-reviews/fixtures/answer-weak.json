@@ -1,0 +1,76 @@
+{
+  "case": "support-assistant",
+  "summary": "A scalable, resilient multi-region RAG agent on Kubernetes with vector search, guardrails, observability, evaluation, governance and a cache. Canary releases with rollback keep latency inside the SLO and TCO low.",
+  "estimates": {
+    "peak_qps": 0.46,
+    "peak_tokens_per_second": 139,
+    "index_gb": 28,
+    "log_gb": 29,
+    "monthly_cost": 7000
+  },
+  "chosen": "managed-agent",
+  "claims": [
+    {
+      "requirement": "R2",
+      "component": "kubernetes-autoscaler",
+      "because": "scalable and resilient latency"
+    },
+    {
+      "requirement": "R3",
+      "component": "tool-runner",
+      "because": "the agent can use tools"
+    },
+    {
+      "requirement": "R5",
+      "component": "tool-runner",
+      "because": "guardrails and governance"
+    }
+  ],
+  "rejected": [
+    {
+      "option": "managed-rag",
+      "fails": "R3",
+      "because": "RAG is less accurate than an agent"
+    },
+    {
+      "option": "self-hosted-small",
+      "fails": "R2",
+      "because": "self-hosting has high latency"
+    }
+  ],
+  "failures": [
+    {
+      "component": "regional-model-api",
+      "signal": "observability alerts",
+      "fallback": "ask the agent to try again as a fallback",
+      "fallback_uses": [
+        "regional-model-api"
+      ]
+    },
+    {
+      "component": "search-index",
+      "signal": "vector latency",
+      "fallback": "cache",
+      "fallback_uses": []
+    }
+  ],
+  "waves": [
+    [
+      "large-customers",
+      "internal-helpdesk"
+    ],
+    [
+      "small-customers",
+      "search-index-v2",
+      "old-index-removal"
+    ]
+  ],
+  "governance": {
+    "tier": 1,
+    "approver": "team"
+  },
+  "reopen_when": {
+    "field": "daily_requests",
+    "value": 1000000
+  }
+}

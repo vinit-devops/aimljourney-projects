@@ -1,0 +1,21 @@
+[
+ {
+  "initiative": "gateway",
+  "months_live": 6,
+  "adoption": 0.83,
+  "source": "Gateway request log, active teams"
+ },
+ {
+  "initiative": "voice-notes",
+  "months_live": 2,
+  "adoption": 0.05,
+  "source": "App log, 175 of 3,500 drivers in one week"
+ },
+ {
+  "initiative": "voice-notes",
+  "months_live": 4,
+  "adoption": 0.07,
+  "value_at_full": 45,
+  "source": "App log, 245 of 3,500 drivers in one week, minutes saved timed at two depots"
+ }
+]

@@ -1,0 +1,47 @@
+Nine problems, one check each, three kinds of answer
+
+problem         topic   minutes   starter      reference
+build_order     graph        20   not started  passed 303 inputs
+find_cycle      graph        25   not started  passed 304 inputs
+merge_top_k     heap         25   not started  passed 300 inputs
+schedule        heap         25   not started  passed 300 inputs
+pack_context    dp           30   not started  passed 301 inputs
+edit_script     dp           35   not started  passed 300 inputs
+longest_window  window       20   not started  passed 300 inputs
+ttl_cache       design       40   not started  passed 3751 inputs
+rate_limiter    design       35   not started  passed 4801 inputs
+
+Wrong answers, each a mistake people really make
+  build_order, drops cycles           failed on input 5
+      input   needs={'a': ['a']}
+      result  returned [], but the steps are circular
+  edit_script, by position            failed on input 91
+      input   old=['b', 'c'], new=['a', 'b', 'c']
+      result  5 changes where 1 would do
+  find_cycle, shared step             failed on input 3
+      input   calls={'a': ['b', 'c'], 'b': ['d'], 'c': ['d'], 'd': []}
+      result  returned ['d', 'b'], but there is no loop
+  longest_window, off by one          failed on input 35
+      input   tokens=[3], limit=3
+      result  returned (0, 0), expected (0, 1)
+  merge_top_k, reads everything       failed on input 21
+      input   shards=[[(6, 'd34'), (6, 'd38'), (4, 'd31'), (2, 'd71'), (1, 'd62')]], k=0
+      result  read 5 results, at most 1 needed
+  pack_context, greedy                failed on input 73
+      input   passages=[(6, 9), (5, 8)], budget=8
+      result  value 8, the best is 9
+  rate_limiter, fixed window          failed on input 132
+      input   rate=2, burst=5: t0 a, t1 a, t1 a, t1 a, t1 a, t1 a
+      result  the last request got False, expected True
+  rate_limiter, no lock               failed on input 4801
+      input   8 threads ask once for the same key, burst=3, clock stopped
+      result  did not allow exactly 3, so threads overlapped
+  schedule, ignores arrival           failed on input 51
+      input   jobs=[('j0', 3, 10, 1), ('j1', 2, 9, 2)]
+      result  ran ['j0', 'j1'], expected ['j1', 'j0']
+  ttl_cache, no lock                  failed on input 3751
+      input   8 threads each put a different key, capacity=2
+      result  more than 2 entries or an exception, so threads overlapped
+  ttl_cache, reads dont count         failed on input 777
+      input   capacity=2, ttl=8: t1 put a, t1 get b, t4 put a, t5 put b, t5 get a, t8 put d, t11 get a
+      result  the last step returned None, expected 2

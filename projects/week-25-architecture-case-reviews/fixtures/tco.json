@@ -1,0 +1,36 @@
+{
+  "buy": {
+    "upfront": {
+      "low": 15000,
+      "likely": 20000,
+      "high": 40000
+    },
+    "monthly": {
+      "low": 2000,
+      "likely": 2400,
+      "high": 3500
+    },
+    "per_case": {
+      "low": 0.1,
+      "likely": 0.12,
+      "high": 0.18
+    }
+  },
+  "build": {
+    "upfront": {
+      "low": 45000,
+      "likely": 67000,
+      "high": 150000
+    },
+    "monthly": {
+      "low": 4000,
+      "likely": 5900,
+      "high": 11000
+    },
+    "per_case": {
+      "low": 0.01,
+      "likely": 0.02,
+      "high": 0.05
+    }
+  }
+}

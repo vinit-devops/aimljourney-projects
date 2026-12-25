@@ -1,0 +1,29 @@
+{
+  "id": "week-28-ai-product-rfc-kit",
+  "week": 28,
+  "order": 1,
+  "phase": "Principal System Design",
+  "week_title": "Product requirements and architecture framing",
+  "title": "Write an AI product RFC that can be tested",
+  "summary": "Describe personas, measurable requirements, alternatives and risks as data, let a linter find gaps and contradictions, then run the acceptance tests against a small prototype.",
+  "difficulty": "advanced",
+  "hours": [5, 8],
+  "package": "w28_product_rfc",
+  "concepts": ["Persona-driven constraints", "Measurable requirements", "SLIs and samples", "Design alternatives", "Metric trees and guardrails", "Acceptance tests"],
+  "objectives": [
+    {"topic": "AI product requirements", "outcome": "Write requirements that hold a metric, a limit and enough cases to show it", "evidence": "tests/test_product_rfc.py::test_one_gap_gives_one_clear_message"},
+    {"topic": "Persona-driven constraints", "outcome": "Trace every requirement to a person or a risk, and notice who was forgotten", "evidence": "tests/test_product_rfc.py::test_weak_rfc_breaks_every_kind_of_rule"},
+    {"topic": "Design alternatives", "outcome": "Reject an option for a requirement its own estimate misses", "evidence": "tests/test_product_rfc.py::test_good_rfc_is_accepted_and_covers_enough"},
+    {"topic": "AI success metrics", "outcome": "Use opposing limits so that neither guessing nor hiding counts as success", "evidence": "tests/test_product_rfc.py::test_acceptance_results_depend_on_the_prototype"},
+    {"topic": "Writing an RFC", "outcome": "Generate a readable RFC from the same data the checks use", "evidence": "tests/test_product_rfc.py::test_rendered_rfc_holds_reasons_and_results"}
+  ],
+  "commands": [
+    {"run": "uv run python -m w28_product_rfc demo", "purpose": "Lint two drafts, test the prototype and vary its caution"},
+    {"run": "uv run python -m w28_product_rfc lint fixtures/rfc-weak.json", "purpose": "List the gaps in the first draft", "exit_code": 1},
+    {"run": "uv run python -m w28_product_rfc lint fixtures/rfc-good.json", "purpose": "Check the rewritten RFC"},
+    {"run": "uv run python -m w28_product_rfc accept --confidence 0.45", "purpose": "Run the acceptance tests on a more cautious prototype", "exit_code": 1},
+    {"run": "uv run python -m w28_product_rfc render", "purpose": "Print the RFC as Markdown, with results"}
+  ],
+  "optional_integrations": [],
+  "reading": ["w28-ai-product-requirements", "w28-persona-driven-constraints", "w28-ai-success-metrics", "w28-design-alternatives", "w28-writing-an-rfc", "w28-maintainable-interfaces"]
+}

@@ -1,0 +1,366 @@
+{
+ "company": "Linden Freight",
+ "diagnosis": "Six teams buy model access separately, nobody can say what any of it earns, and depot staff lose about an hour a day looking for documents. The shared parts come first, then the uses with the clearest measurements.",
+ "capacity": 6,
+ "person_month": 10,
+ "appetite": {
+  "expected_loss": 40,
+  "severe_damage": 250,
+  "severe_chance": 0.05
+ },
+ "initiatives": [
+  {
+   "id": "gateway",
+   "name": "Shared model gateway",
+   "build_owner": "Platform team",
+   "run_owner": "Platform on-call",
+   "build_people": 2,
+   "build_months": 2,
+   "run_people": 1,
+   "run_cost": 3,
+   "value": {
+    "low": 10,
+    "likely": 18,
+    "high": 28
+   },
+   "adoption": {
+    "low": 0.7,
+    "likely": 0.85,
+    "high": 0.95
+   },
+   "months_to_half": {
+    "low": 1,
+    "likely": 2,
+    "high": 3
+   },
+   "needs": [],
+   "runbook": {
+    "alert": "Error rate above 2% for 5 minutes",
+    "first_action": "Switch traffic to the second provider"
+   }
+  },
+  {
+   "id": "depot-search",
+   "name": "Document search for depots",
+   "build_owner": "Knowledge team",
+   "run_owner": "Knowledge team",
+   "build_people": 3,
+   "build_months": 3,
+   "run_people": 0,
+   "run_cost": 6,
+   "value": {
+    "low": 20,
+    "likely": 45,
+    "high": 80
+   },
+   "adoption": {
+    "low": 0.3,
+    "likely": 0.6,
+    "high": 0.8
+   },
+   "months_to_half": {
+    "low": 2,
+    "likely": 4,
+    "high": 7
+   },
+   "needs": [
+    "gateway"
+   ],
+   "runbook": {
+    "alert": "Nightly index older than 26 hours",
+    "first_action": "Serve yesterday's index and rerun the import"
+   }
+  },
+  {
+   "id": "quote-drafts",
+   "name": "Quote drafting for sales",
+   "build_owner": "Sales systems",
+   "run_owner": "Sales systems",
+   "build_people": 2,
+   "build_months": 3,
+   "run_people": 0,
+   "run_cost": 5,
+   "value": {
+    "low": 14,
+    "likely": 28,
+    "high": 50
+   },
+   "adoption": {
+    "low": 0.25,
+    "likely": 0.5,
+    "high": 0.75
+   },
+   "months_to_half": {
+    "low": 2,
+    "likely": 3,
+    "high": 6
+   },
+   "needs": [
+    "gateway"
+   ],
+   "runbook": {
+    "alert": "Accepted drafts below 40% for a day",
+    "first_action": "Turn drafting off, the old form still works"
+   }
+  },
+  {
+   "id": "voice-notes",
+   "name": "Voice notes for drivers",
+   "build_owner": "Fleet apps",
+   "run_owner": "Fleet apps",
+   "build_people": 2,
+   "build_months": 2,
+   "run_people": 1,
+   "run_cost": 8,
+   "value": {
+    "low": 35,
+    "likely": 60,
+    "high": 95
+   },
+   "adoption": {
+    "low": 0.15,
+    "likely": 0.55,
+    "high": 0.8
+   },
+   "months_to_half": {
+    "low": 2,
+    "likely": 3,
+    "high": 6
+   },
+   "needs": [
+    "gateway"
+   ],
+   "runbook": {
+    "alert": "Transcription backlog above 30 minutes",
+    "first_action": "Queue recordings and tell drivers"
+   }
+  },
+  {
+   "id": "voice-dispatch",
+   "name": "Dispatch by voice",
+   "build_owner": "Fleet apps",
+   "run_owner": "Dispatch office",
+   "build_people": 3,
+   "build_months": 3,
+   "run_people": 1,
+   "run_cost": 8,
+   "value": {
+    "low": 45,
+    "likely": 85,
+    "high": 140
+   },
+   "adoption": {
+    "low": 0.3,
+    "likely": 0.5,
+    "high": 0.75
+   },
+   "months_to_half": {
+    "low": 3,
+    "likely": 5,
+    "high": 8
+   },
+   "needs": [
+    "voice-notes"
+   ]
+  },
+  {
+   "id": "claims-triage",
+   "name": "Claims triage with a person deciding",
+   "build_owner": "Claims team",
+   "run_owner": "Claims team",
+   "build_people": 3,
+   "build_months": 3,
+   "run_people": 0,
+   "run_cost": 7,
+   "value": {
+    "low": 25,
+    "likely": 50,
+    "high": 85
+   },
+   "adoption": {
+    "low": 0.4,
+    "likely": 0.65,
+    "high": 0.85
+   },
+   "months_to_half": {
+    "low": 2,
+    "likely": 4,
+    "high": 6
+   },
+   "needs": [
+    "depot-search"
+   ]
+  },
+  {
+   "id": "auto-credit",
+   "name": "Automatic credit limits for customers",
+   "build_owner": "Finance systems",
+   "run_owner": "Finance systems",
+   "build_people": 3,
+   "build_months": 3,
+   "run_people": 0,
+   "run_cost": 4,
+   "value": {
+    "low": 50,
+    "likely": 90,
+    "high": 140
+   },
+   "adoption": {
+    "low": 0.8,
+    "likely": 0.9,
+    "high": 1
+   },
+   "months_to_half": {
+    "low": 1,
+    "likely": 2,
+    "high": 3
+   },
+   "needs": [
+    "gateway"
+   ]
+  }
+ ],
+ "risks": [
+  {
+   "id": "R1",
+   "initiative": "gateway",
+   "event": "Provider down for a day",
+   "per_year": {
+    "low": 0.5,
+    "likely": 1,
+    "high": 2
+   },
+   "damage": {
+    "low": 10,
+    "likely": 25,
+    "high": 60
+   },
+   "controls": [
+    {
+     "name": "second provider",
+     "owner": "Platform team",
+     "keeps": 0.2,
+     "cost": 15,
+     "in_place": false
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "initiative": "depot-search",
+   "event": "Staff see documents from another customer",
+   "per_year": {
+    "low": 0.1,
+    "likely": 0.2,
+    "high": 0.6
+   },
+   "damage": {
+    "low": 50,
+    "likely": 200,
+    "high": 700
+   },
+   "controls": [
+    {
+     "name": "filter in the database",
+     "owner": "Knowledge team",
+     "keeps": 0.1,
+     "cost": 20,
+     "in_place": false
+    },
+    {
+     "name": "hourly leak probe",
+     "owner": "Security",
+     "keeps": 0.5,
+     "cost": 8,
+     "in_place": false
+    }
+   ]
+  },
+  {
+   "id": "R3",
+   "initiative": "quote-drafts",
+   "event": "Wrong price sent to a customer",
+   "per_year": {
+    "low": 4,
+    "likely": 10,
+    "high": 20
+   },
+   "damage": {
+    "low": 1,
+    "likely": 3,
+    "high": 10
+   },
+   "controls": [
+    {
+     "name": "prices only from the price list",
+     "owner": "Sales systems",
+     "keeps": 0.1,
+     "cost": 12,
+     "in_place": false
+    },
+    {
+     "name": "person sends every quote",
+     "owner": "Sales systems",
+     "keeps": 0.3,
+     "cost": 0,
+     "in_place": true
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "initiative": "claims-triage",
+   "event": "A valid claim is closed by mistake",
+   "per_year": {
+    "low": 1,
+    "likely": 3,
+    "high": 6
+   },
+   "damage": {
+    "low": 5,
+    "likely": 20,
+    "high": 60
+   },
+   "controls": [
+    {
+     "name": "person decides every claim",
+     "owner": "Claims team",
+     "keeps": 0.1,
+     "cost": 0,
+     "in_place": true
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "initiative": "auto-credit",
+   "event": "A group of customers is treated unfairly",
+   "per_year": {
+    "low": 0.3,
+    "likely": 0.6,
+    "high": 1
+   },
+   "damage": {
+    "low": 100,
+    "likely": 400,
+    "high": 1500
+   },
+   "controls": [
+    {
+     "name": "monthly fairness test",
+     "owner": "Finance systems",
+     "keeps": 0.5,
+     "cost": 25,
+     "in_place": false
+    },
+    {
+     "name": "appeal to a person",
+     "owner": "Finance systems",
+     "keeps": 0.7,
+     "cost": 15,
+     "in_place": false
+    }
+   ]
+  }
+ ]
+}

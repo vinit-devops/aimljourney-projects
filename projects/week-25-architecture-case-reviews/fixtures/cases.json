@@ -1,0 +1,980 @@
+[
+ {
+  "id": "support-assistant",
+  "title": "Support assistant for 400 business customers",
+  "situation": "Northwind Desk wants answers from each customer's own help articles. One customer must never see another's text.",
+  "load": {
+   "daily_requests": 40000,
+   "peak_factor": 4,
+   "input_tokens": 3000,
+   "output_tokens": 300,
+   "chunks": 6000000,
+   "log_kb": 8,
+   "retention_days": 90
+  },
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Monthly run cost stays in budget",
+    "metric": "monthly_cost",
+    "op": "<=",
+    "limit": 6000
+   },
+   {
+    "id": "R2",
+    "text": "p95 answer time",
+    "metric": "p95_seconds",
+    "op": "<=",
+    "limit": 5
+   },
+   {
+    "id": "R3",
+    "text": "Correct on the pilot questions",
+    "metric": "quality",
+    "op": ">=",
+    "limit": 0.85
+   },
+   {
+    "id": "R4",
+    "text": "Spare capacity at peak",
+    "metric": "headroom",
+    "op": ">=",
+    "limit": 1.5
+   },
+   {
+    "id": "R5",
+    "text": "No text leaves the region",
+    "metric": "outside_region",
+    "op": "<=",
+    "limit": 0
+   }
+  ],
+  "options": [
+   {
+    "name": "managed-rag",
+    "price_in": 0.5,
+    "price_out": 1.5,
+    "fixed_monthly": 900,
+    "capacity_tps": 2000,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 4.2,
+     "quality": 0.88,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "tenant-filter",
+      "serves": []
+     },
+     {
+      "name": "search-index",
+      "serves": [
+       "R3"
+      ]
+     },
+     {
+      "name": "regional-model-api",
+      "serves": [
+       "R2",
+       "R4",
+       "R5"
+      ]
+     },
+     {
+      "name": "answer-cache",
+      "serves": [
+       "R1",
+       "R2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "managed-agent",
+    "price_in": 0.5,
+    "price_out": 1.5,
+    "fixed_monthly": 1200,
+    "capacity_tps": 2000,
+    "token_multiplier": 3,
+    "facts": {
+     "p95_seconds": 11,
+     "quality": 0.93,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "tenant-filter",
+      "serves": []
+     },
+     {
+      "name": "search-index",
+      "serves": [
+       "R3"
+      ]
+     },
+     {
+      "name": "regional-model-api",
+      "serves": [
+       "R5"
+      ]
+     },
+     {
+      "name": "tool-runner",
+      "serves": [
+       "R3"
+      ]
+     },
+     {
+      "name": "run-store",
+      "serves": []
+     }
+    ]
+   },
+   {
+    "name": "self-hosted-small",
+    "price_in": 0,
+    "price_out": 0,
+    "fixed_monthly": 5200,
+    "capacity_tps": 700,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 3.5,
+     "quality": 0.79,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "tenant-filter",
+      "serves": []
+     },
+     {
+      "name": "search-index",
+      "serves": [
+       "R3"
+      ]
+     },
+     {
+      "name": "gpu-pool",
+      "serves": [
+       "R1",
+       "R2",
+       "R5"
+      ]
+     },
+     {
+      "name": "model-registry",
+      "serves": []
+     }
+    ]
+   }
+  ],
+  "systems": [
+   {
+    "id": "internal-helpdesk",
+    "users": 300,
+    "risk": 1,
+    "reversible": true,
+    "needs": []
+   },
+   {
+    "id": "small-customers",
+    "users": 4000,
+    "risk": 2,
+    "reversible": true,
+    "needs": [
+     "internal-helpdesk"
+    ]
+   },
+   {
+    "id": "search-index-v2",
+    "users": 0,
+    "risk": 2,
+    "reversible": true,
+    "needs": [
+     "internal-helpdesk"
+    ]
+   },
+   {
+    "id": "large-customers",
+    "users": 9000,
+    "risk": 3,
+    "reversible": true,
+    "needs": [
+     "small-customers",
+     "search-index-v2"
+    ]
+   },
+   {
+    "id": "old-index-removal",
+    "users": 0,
+    "risk": 3,
+    "reversible": false,
+    "needs": [
+     "large-customers"
+    ]
+   }
+  ],
+  "governance_facts": [
+   "public_output",
+   "personal_data"
+  ]
+ },
+ {
+  "id": "contract-extraction",
+  "title": "Overnight contract field extraction",
+  "situation": "Harbour Lease has 250,000 contracts a month to read overnight. Latency hardly matters; a wrong rent amount does.",
+  "load": {
+   "daily_requests": 8300,
+   "peak_factor": 3,
+   "input_tokens": 9000,
+   "output_tokens": 700,
+   "chunks": 0,
+   "log_kb": 40,
+   "retention_days": 365
+  },
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Monthly run cost stays in budget",
+    "metric": "monthly_cost",
+    "op": "<=",
+    "limit": 3500
+   },
+   {
+    "id": "R2",
+    "text": "p95 time for one contract",
+    "metric": "p95_seconds",
+    "op": "<=",
+    "limit": 120
+   },
+   {
+    "id": "R3",
+    "text": "Fields correct on the labelled set",
+    "metric": "quality",
+    "op": ">=",
+    "limit": 0.95
+   },
+   {
+    "id": "R4",
+    "text": "Spare capacity at peak",
+    "metric": "headroom",
+    "op": ">=",
+    "limit": 1.2
+   }
+  ],
+  "options": [
+   {
+    "name": "batch-model-api",
+    "price_in": 0.6,
+    "price_out": 2.4,
+    "fixed_monthly": 400,
+    "capacity_tps": 900,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 70,
+     "quality": 0.96,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "job-queue",
+      "serves": [
+       "R4"
+      ]
+     },
+     {
+      "name": "batch-model-api",
+      "serves": [
+       "R1",
+       "R2"
+      ]
+     },
+     {
+      "name": "schema-validator",
+      "serves": [
+       "R3"
+      ]
+     },
+     {
+      "name": "review-desk",
+      "serves": [
+       "R3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "large-model-sync",
+    "price_in": 3,
+    "price_out": 12,
+    "fixed_monthly": 300,
+    "capacity_tps": 900,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 25,
+     "quality": 0.98,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "job-queue",
+      "serves": [
+       "R4"
+      ]
+     },
+     {
+      "name": "large-model-api",
+      "serves": [
+       "R2",
+       "R3"
+      ]
+     },
+     {
+      "name": "schema-validator",
+      "serves": [
+       "R3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "template-rules",
+    "price_in": 0,
+    "price_out": 0,
+    "fixed_monthly": 700,
+    "capacity_tps": 5000,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 2,
+     "quality": 0.71,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "job-queue",
+      "serves": [
+       "R4"
+      ]
+     },
+     {
+      "name": "rules-engine",
+      "serves": [
+       "R1",
+       "R2"
+      ]
+     }
+    ]
+   }
+  ],
+  "systems": [
+   {
+    "id": "archive-sample",
+    "users": 5,
+    "risk": 1,
+    "reversible": true,
+    "needs": []
+   },
+   {
+    "id": "new-leases",
+    "users": 60,
+    "risk": 2,
+    "reversible": true,
+    "needs": [
+     "archive-sample"
+    ]
+   },
+   {
+    "id": "amendments",
+    "users": 60,
+    "risk": 3,
+    "reversible": true,
+    "needs": [
+     "new-leases"
+    ]
+   }
+  ],
+  "governance_facts": [
+   "personal_data",
+   "hard_to_undo"
+  ]
+ },
+ {
+  "id": "code-assistant",
+  "title": "Code assistant for 900 engineers",
+  "situation": "Tarn Systems may not send source code to an outside provider. Suggestions must feel instant.",
+  "load": {
+   "daily_requests": 120000,
+   "peak_factor": 5,
+   "input_tokens": 1800,
+   "output_tokens": 60,
+   "chunks": 2000000,
+   "log_kb": 3,
+   "retention_days": 30
+  },
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Monthly run cost stays in budget",
+    "metric": "monthly_cost",
+    "op": "<=",
+    "limit": 20000
+   },
+   {
+    "id": "R2",
+    "text": "p95 suggestion time",
+    "metric": "p95_seconds",
+    "op": "<=",
+    "limit": 1.2
+   },
+   {
+    "id": "R3",
+    "text": "Suggestions accepted in the trial",
+    "metric": "quality",
+    "op": ">=",
+    "limit": 0.25
+   },
+   {
+    "id": "R4",
+    "text": "Spare capacity at peak",
+    "metric": "headroom",
+    "op": ">=",
+    "limit": 1.5
+   },
+   {
+    "id": "R5",
+    "text": "Code stays inside",
+    "metric": "outside_region",
+    "op": "<=",
+    "limit": 0
+   }
+  ],
+  "options": [
+   {
+    "name": "self-hosted-pool",
+    "price_in": 0,
+    "price_out": 0,
+    "fixed_monthly": 16500,
+    "capacity_tps": 1100,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 0.9,
+     "quality": 0.29,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "ide-plugin",
+      "serves": [
+       "R2"
+      ]
+     },
+     {
+      "name": "gpu-pool",
+      "serves": [
+       "R1",
+       "R2",
+       "R4",
+       "R5"
+      ]
+     },
+     {
+      "name": "repo-index",
+      "serves": [
+       "R3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "vendor-saas",
+    "price_in": 0.3,
+    "price_out": 1.2,
+    "fixed_monthly": 1000,
+    "capacity_tps": 9000,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 0.7,
+     "quality": 0.33,
+     "outside_region": 1
+    },
+    "components": [
+     {
+      "name": "ide-plugin",
+      "serves": [
+       "R2"
+      ]
+     },
+     {
+      "name": "vendor-api",
+      "serves": [
+       "R1",
+       "R2",
+       "R3",
+       "R4"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "one-big-server",
+    "price_in": 0,
+    "price_out": 0,
+    "fixed_monthly": 7000,
+    "capacity_tps": 500,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 1.1,
+     "quality": 0.29,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "ide-plugin",
+      "serves": [
+       "R2"
+      ]
+     },
+     {
+      "name": "gpu-server",
+      "serves": [
+       "R1",
+       "R2",
+       "R5"
+      ]
+     },
+     {
+      "name": "repo-index",
+      "serves": [
+       "R3"
+      ]
+     }
+    ]
+   }
+  ],
+  "systems": [
+   {
+    "id": "platform-team",
+    "users": 40,
+    "risk": 1,
+    "reversible": true,
+    "needs": []
+   },
+   {
+    "id": "web-teams",
+    "users": 360,
+    "risk": 2,
+    "reversible": true,
+    "needs": [
+     "platform-team"
+    ]
+   },
+   {
+    "id": "firmware-teams",
+    "users": 500,
+    "risk": 3,
+    "reversible": true,
+    "needs": [
+     "platform-team"
+    ]
+   }
+  ],
+  "governance_facts": [
+   "personal_data"
+  ]
+ },
+ {
+  "id": "refund-agent",
+  "title": "Refund agent that can move money",
+  "situation": "Pebble Outfitters wants routine refunds handled without waiting for the back office. A wrong refund is hard to get back.",
+  "load": {
+   "daily_requests": 6000,
+   "peak_factor": 3,
+   "input_tokens": 5000,
+   "output_tokens": 400,
+   "chunks": 50000,
+   "log_kb": 20,
+   "retention_days": 365
+  },
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Monthly run cost stays in budget",
+    "metric": "monthly_cost",
+    "op": "<=",
+    "limit": 4000
+   },
+   {
+    "id": "R2",
+    "text": "p95 time to a decision",
+    "metric": "p95_seconds",
+    "op": "<=",
+    "limit": 30
+   },
+   {
+    "id": "R3",
+    "text": "Decisions matching the policy team",
+    "metric": "quality",
+    "op": ">=",
+    "limit": 0.92
+   },
+   {
+    "id": "R4",
+    "text": "Spare capacity at peak",
+    "metric": "headroom",
+    "op": ">=",
+    "limit": 1.5
+   },
+   {
+    "id": "R5",
+    "text": "Refunds sent without any check, per 1,000",
+    "metric": "unchecked_per_1000",
+    "op": "<=",
+    "limit": 0
+   }
+  ],
+  "options": [
+   {
+    "name": "agent-with-approval",
+    "price_in": 0.5,
+    "price_out": 1.5,
+    "fixed_monthly": 900,
+    "capacity_tps": 600,
+    "token_multiplier": 3,
+    "facts": {
+     "p95_seconds": 18,
+     "quality": 0.94,
+     "outside_region": 0,
+     "unchecked_per_1000": 0
+    },
+    "components": [
+     {
+      "name": "policy-rules",
+      "serves": [
+       "R3",
+       "R5"
+      ]
+     },
+     {
+      "name": "agent-runtime",
+      "serves": [
+       "R2"
+      ]
+     },
+     {
+      "name": "model-api",
+      "serves": [
+       "R1",
+       "R4"
+      ]
+     },
+     {
+      "name": "approval-queue",
+      "serves": [
+       "R5"
+      ]
+     },
+     {
+      "name": "idempotent-payments",
+      "serves": []
+     }
+    ]
+   },
+   {
+    "name": "agent-alone",
+    "price_in": 0.5,
+    "price_out": 1.5,
+    "fixed_monthly": 700,
+    "capacity_tps": 600,
+    "token_multiplier": 3,
+    "facts": {
+     "p95_seconds": 14,
+     "quality": 0.93,
+     "outside_region": 0,
+     "unchecked_per_1000": 1000
+    },
+    "components": [
+     {
+      "name": "agent-runtime",
+      "serves": [
+       "R2",
+       "R3"
+      ]
+     },
+     {
+      "name": "model-api",
+      "serves": [
+       "R1",
+       "R4"
+      ]
+     },
+     {
+      "name": "payments-api",
+      "serves": []
+     }
+    ]
+   },
+   {
+    "name": "rules-only",
+    "price_in": 0,
+    "price_out": 0,
+    "fixed_monthly": 300,
+    "capacity_tps": 9000,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 1,
+     "quality": 0.68,
+     "outside_region": 0,
+     "unchecked_per_1000": 0
+    },
+    "components": [
+     {
+      "name": "policy-rules",
+      "serves": [
+       "R1",
+       "R2",
+       "R5"
+      ]
+     }
+    ]
+   }
+  ],
+  "systems": [
+   {
+    "id": "staff-shop",
+    "users": 400,
+    "risk": 1,
+    "reversible": true,
+    "needs": []
+   },
+   {
+    "id": "small-refunds",
+    "users": 7000,
+    "risk": 2,
+    "reversible": true,
+    "needs": [
+     "staff-shop"
+    ]
+   },
+   {
+    "id": "large-refunds",
+    "users": 900,
+    "risk": 3,
+    "reversible": true,
+    "needs": [
+     "small-refunds"
+    ]
+   },
+   {
+    "id": "close-old-desk",
+    "users": 0,
+    "risk": 3,
+    "reversible": false,
+    "needs": [
+     "large-refunds"
+    ]
+   }
+  ],
+  "governance_facts": [
+   "acts_alone",
+   "hard_to_undo",
+   "public_output",
+   "personal_data"
+  ]
+ },
+ {
+  "id": "clinic-letters",
+  "title": "Draft letters for 60 clinics",
+  "situation": "Willow Clinics wants a draft letter after each visit. A clinician signs every one. Notes must stay in the region.",
+  "load": {
+   "daily_requests": 9000,
+   "peak_factor": 6,
+   "input_tokens": 2500,
+   "output_tokens": 500,
+   "chunks": 800000,
+   "log_kb": 30,
+   "retention_days": 3650
+  },
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Monthly run cost stays in budget",
+    "metric": "monthly_cost",
+    "op": "<=",
+    "limit": 9000
+   },
+   {
+    "id": "R2",
+    "text": "p95 time to a draft",
+    "metric": "p95_seconds",
+    "op": "<=",
+    "limit": 20
+   },
+   {
+    "id": "R3",
+    "text": "Drafts accepted with small edits",
+    "metric": "quality",
+    "op": ">=",
+    "limit": 0.8
+   },
+   {
+    "id": "R4",
+    "text": "Spare capacity at peak",
+    "metric": "headroom",
+    "op": ">=",
+    "limit": 1.3
+   },
+   {
+    "id": "R5",
+    "text": "Notes stay in the region",
+    "metric": "outside_region",
+    "op": "<=",
+    "limit": 0
+   }
+  ],
+  "options": [
+   {
+    "name": "regional-managed",
+    "price_in": 1.2,
+    "price_out": 4.8,
+    "fixed_monthly": 1500,
+    "capacity_tps": 900,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 9,
+     "quality": 0.86,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "note-redactor",
+      "serves": []
+     },
+     {
+      "name": "regional-model-api",
+      "serves": [
+       "R1",
+       "R2",
+       "R4",
+       "R5"
+      ]
+     },
+     {
+      "name": "letter-templates",
+      "serves": [
+       "R3"
+      ]
+     },
+     {
+      "name": "sign-off-screen",
+      "serves": [
+       "R3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "global-managed",
+    "price_in": 0.5,
+    "price_out": 1.5,
+    "fixed_monthly": 900,
+    "capacity_tps": 3000,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 6,
+     "quality": 0.88,
+     "outside_region": 1
+    },
+    "components": [
+     {
+      "name": "global-model-api",
+      "serves": [
+       "R1",
+       "R2",
+       "R4"
+      ]
+     },
+     {
+      "name": "letter-templates",
+      "serves": [
+       "R3"
+      ]
+     },
+     {
+      "name": "sign-off-screen",
+      "serves": [
+       "R3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "on-premise",
+    "price_in": 0,
+    "price_out": 0,
+    "fixed_monthly": 8200,
+    "capacity_tps": 450,
+    "token_multiplier": 1,
+    "facts": {
+     "p95_seconds": 14,
+     "quality": 0.82,
+     "outside_region": 0
+    },
+    "components": [
+     {
+      "name": "gpu-server",
+      "serves": [
+       "R1",
+       "R2",
+       "R4",
+       "R5"
+      ]
+     },
+     {
+      "name": "letter-templates",
+      "serves": [
+       "R3"
+      ]
+     },
+     {
+      "name": "sign-off-screen",
+      "serves": [
+       "R3"
+      ]
+     }
+    ]
+   }
+  ],
+  "systems": [
+   {
+    "id": "training-clinic",
+    "users": 20,
+    "risk": 1,
+    "reversible": true,
+    "needs": []
+   },
+   {
+    "id": "ten-clinics",
+    "users": 180,
+    "risk": 2,
+    "reversible": true,
+    "needs": [
+     "training-clinic"
+    ]
+   },
+   {
+    "id": "other-clinics",
+    "users": 900,
+    "risk": 3,
+    "reversible": true,
+    "needs": [
+     "ten-clinics"
+    ]
+   }
+  ],
+  "governance_facts": [
+   "affects_people",
+   "personal_data"
+  ]
+ }
+]
