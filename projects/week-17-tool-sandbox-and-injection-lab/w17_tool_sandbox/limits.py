@@ -25,7 +25,8 @@ def _launch(seconds: int, output_bytes: int, program: list[str]) -> None:
     resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     if sys.platform == "linux":  # macOS doesn't enforce this one
-        resource.setrlimit(resource.RLIMIT_AS, (512 * 1024 * 1024,) * 2)
+        memory = 512 * 1024 * 1024
+        resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
     os.execv(program[0], program)  # noqa: S606 - fixed program from the broker's own list
 
 
