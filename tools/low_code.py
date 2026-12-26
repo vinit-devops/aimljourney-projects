@@ -4,6 +4,10 @@
     uv run python tools/low_code.py --write          # rebuild low-code/catalog.json and the index
     uv run python tools/low_code.py --run week-03    # run the lab and its faults, save evidence
 
+The track is released in parts. low-code/release.json names the weeks that are published and the
+number of labs. The check fails if the folders and that file disagree, so coverage can't be claimed
+by accident.
+
 A lab's evidence.json says what was really run, when, and with which images. It stops being valid
 when the lab's files or images change, so a stale claim fails the static check.
 """
@@ -69,6 +73,11 @@ class Outcome(Strict):
     topic: Text
     outcome: Text
     check: Text
+
+
+class Release(Strict):
+    weeks: Annotated[list[Annotated[int, Field(ge=1, le=40)]], Field(min_length=1)]
+    labs: Annotated[int, Field(ge=1)]
 
 
 class Lab(Strict):
@@ -354,13 +363,26 @@ def catalog(labs: list[Lab]) -> str:
                 "workflow_urls": [f"{blob}/workflow/{p.name}" for p in workflows],
             }
         )
-    data = {"version": 1, "track": "low-code", "repository": REPOSITORY, "projects": entries}
+    data = {
+        "version": 1,
+        "track": "low-code",
+        "repository": REPOSITORY,
+        "coverage": {"weeks": sorted({lab.week for lab in labs}), "total_weeks": 40},
+        "projects": entries,
+    }
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
 def index(labs: list[Lab]) -> str:
+    covered = {lab.week for lab in labs}
+    missing = [str(week) for week in range(1, 41) if week not in covered]
+    summary = f"{len(labs)} labs for {len(covered)} of the 40 weeks."
+    if missing:
+        summary += f" There is no lab yet for weeks {', '.join(missing[:-1])} and {missing[-1]}."
     lines = [
         START,
+        "",
+        summary,
         "",
         "| Week | Lab | Tools | You write | Runs on |",
         "| --- | --- | --- | --- | --- |",
@@ -384,7 +406,6 @@ def outputs(labs: list[Lab]) -> dict[Path, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--complete", action="store_true", help="require all 40 weeks")
     parser.add_argument("--run", nargs="+", metavar="LAB", default=[])
     args = parser.parse_args()
     labs = load(args.run)
@@ -404,9 +425,11 @@ def main() -> int:
             print("     " + error)
     if failed or args.run:
         return 1 if failed else 0
-    missing = sorted(set(range(1, 41)) - {x.week for x in labs})
-    if args.complete and missing:
-        print(f"missing weeks: {missing}")
+    release = Release.model_validate_json((TRACK / "release.json").read_text())
+    weeks = sorted({x.week for x in labs})
+    if weeks != release.weeks or len(labs) != release.labs:
+        print(f"release.json names {release.labs} labs for weeks {release.weeks}")
+        print(f"the folders hold {len(labs)} labs for weeks {weeks}")
         return 1
     stale = [p for p, text in outputs(labs).items() if not p.exists() or p.read_text() != text]
     if args.write:
@@ -415,7 +438,7 @@ def main() -> int:
     elif stale:
         print("stale generated files: " + ", ".join(p.name for p in stale))
         return 1
-    print(f"{len(labs)} labs across {40 - len(missing)} weeks")
+    print(f"{len(labs)} labs across {len(weeks)} of 40 weeks")
     return 0
 
 
