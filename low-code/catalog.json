@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "track": "low-code",
+  "repository": "https://github.com/vinit-devops/aimljourney-projects",
+  "projects": [
+    {
+      "id": "week-03-compare-model-providers",
+      "track": "low-code",
+      "week": 3,
+      "order": 1,
+      "phase": "Foundation",
+      "week_title": "Model APIs, structured outputs and model evaluation",
+      "title": "Put three model providers behind one contract",
+      "summary": "Build an n8n flow that reads three reply formats, checks each answer against a schema, repairs it once, and compares the providers on the same 36 tickets.",
+      "difficulty": "beginner",
+      "hours": [
+        3,
+        5
+      ],
+      "concepts": [
+        "Provider adapters",
+        "Structured outputs",
+        "Bounded repair",
+        "Error taxonomy",
+        "Paired evaluation",
+        "Model routing"
+      ],
+      "tools": [
+        "n8n",
+        "Mockoon",
+        "DuckDB"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-26",
+        "checks_passed": 7,
+        "faults_caught": [
+          "repair-never-works",
+          "schema-check-too-loose"
+        ]
+      },
+      "not_run": [
+        "Optional live route: a local Ollama model in place of one mock provider"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-03-compare-model-providers/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-03-compare-model-providers",
+      "workflow_urls": [
+        "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-03-compare-model-providers/workflow/compare-providers.json"
+      ]
+    }
+  ]
+}

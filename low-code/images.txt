@@ -1,0 +1,10 @@
+duckdb 33 MB, MIT, duckdb/duckdb:2.0.1
+mock 106 MB, MIT, mockoon/cli:9.12.0
+n8n 312 MB, Sustainable Use License (source-available, not open source), n8nio/n8n:3.7.6
+node 80 MB, MIT, node:22-slim
+opa 28 MB, Apache-2.0, openpolicyagent/opa:1.23.3
+qdrant 76 MB, Apache-2.0, qdrant/qdrant:v1.20.4
+structurizr 279 MB, Apache-2.0, structurizr/structurizr:2026.10.26
+postgres 118 MB, PostgreSQL License, postgres:17-alpine
+opensearch 886 MB, Apache-2.0, opensearchproject/opensearch:3
+stub 80 MB, MIT, node:22-slim (same image as node)

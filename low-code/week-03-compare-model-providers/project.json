@@ -1,0 +1,21 @@
+{
+  "id": "week-03-compare-model-providers",
+  "week": 3,
+  "title": "Put three model providers behind one contract",
+  "summary": "Build an n8n flow that reads three reply formats, checks each answer against a schema, repairs it once, and compares the providers on the same 36 tickets.",
+  "difficulty": "beginner",
+  "hours": [3, 5],
+  "effort": "configure",
+  "effort_note": "You edit n8n nodes, one-line expressions and a SQL threshold that are already written. No Python.",
+  "hosting": ["local"],
+  "tools": ["n8n", "Mockoon", "DuckDB"],
+  "concepts": ["Provider adapters", "Structured outputs", "Bounded repair", "Error taxonomy", "Paired evaluation", "Model routing"],
+  "outcomes": [
+    { "topic": "Structured outputs", "outcome": "Reject an answer that breaks the schema, even when it is valid JSON", "check": "accepted answers use only categories from the schema" },
+    { "topic": "Bounded repair", "outcome": "Ask again once for broken JSON and never for a refusal, a 429 or a timeout", "check": "broken answers get one repair attempt and nothing else does" },
+    { "topic": "Paired evaluation", "outcome": "Keep a row for every ticket and provider so failures count against the provider", "check": "every provider has exactly one row for each of the 36 tickets" },
+    { "topic": "Model routing", "outcome": "Choose the cheapest provider that is good enough for each kind of ticket", "check": "clear and mixed tickets go to different providers" }
+  ],
+  "simulated": "The three providers are recorded replies served by Mockoon. Their quality, prices, token counts and latencies were written by hand.",
+  "not_run": ["Optional live route: a local Ollama model in place of one mock provider"]
+}

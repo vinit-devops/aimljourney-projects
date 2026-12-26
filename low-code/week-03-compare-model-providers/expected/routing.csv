@@ -1,0 +1,3 @@
+kind,route,evidence
+clear,gamma,"alpha 92%, beta 88%, gamma 88%"
+mixed,alpha,"alpha 90%, beta 70%, gamma 0%"

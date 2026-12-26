@@ -1,0 +1,8 @@
+check,result
+every provider has exactly one row for each of the 36 tickets,PASS
+accepted answers use only categories from the schema,PASS
+broken answers get one repair attempt and nothing else does,PASS
+at least half of the repairs give a usable answer,PASS
+correct answers plus classified errors add up to all tickets,PASS
+timeouts and rate limits and refusals are all seen,PASS
+clear and mixed tickets go to different providers,PASS

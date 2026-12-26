@@ -1,0 +1,15 @@
+{
+  "ran_on": "2026-12-26",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "repair-never-works",
+    "schema-check-too-loose"
+  ],
+  "images": {
+    "duckdb": "duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95",
+    "mock": "mockoon/cli:9.12.0@sha256:7612ba6e56074c5a908629c2771a53595c2e97e827c15a20d5d9f7b47200315c",
+    "n8n": "n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4"
+  },
+  "files_sha256": "4ce601aa93237d94c5ccd41df6d9472adbc6000e71880977eec9e6dfdd7e0359"
+}

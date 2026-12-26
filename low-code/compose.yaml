@@ -1,0 +1,131 @@
+# Shared services for every low-code lab. Started by lab.sh, which sets LAB_DIR to a private scratch
+# copy of one project and LAB_USER to your own user, so files never need wider permissions.
+# Images are pinned by version and digest.
+networks:
+  lab:
+    internal: true # no route to the internet, so a lab cannot call a real service
+  desk: {} # joined only by the port forwarder below, never by a tool
+
+services:
+  # Mock HTTP services from mock/mock.json. Open that file in the Mockoon desktop app to edit it.
+  mock:
+    image: mockoon/cli:9.12.0@sha256:7612ba6e56074c5a908629c2771a53595c2e97e827c15a20d5d9f7b47200315c
+    user: "${LAB_USER:?}"
+    command: ["--data", "/lab/mock/mock.json", "--port", "3000", "--disable-admin-api"]
+    volumes: ["${LAB_DIR:?}:/lab:ro", "${LAB_DIR:?}/.passwd:/etc/passwd:ro"]
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(3000,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  # A fresh n8n with no saved state: imports every workflow, then runs the ones it is given.
+  n8n:
+    image: &n8n n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4
+    user: "${LAB_USER:?}"
+    environment: &n8n-env
+      HOME: /state
+      N8N_USER_FOLDER: /state
+      N8N_RESTRICT_FILE_ACCESS_TO: /lab
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_LOG_LEVEL: error
+      GENERIC_TIMEZONE: UTC
+      TZ: UTC
+      NODES_EXCLUDE: '["n8n-nodes-base.executeCommand","n8n-nodes-base.ssh","n8n-nodes-base.localFileTrigger"]'
+    tmpfs: ["/state:mode=1777"]
+    volumes: ["${LAB_DIR:?}:/lab", "./run-flows.sh:/run-flows.sh:ro"]
+    networks: [lab]
+    entrypoint: ["sh", "/run-flows.sh"]
+
+  # The visual editor, for `lab.sh open`. Same network as the checks: it cannot reach the internet.
+  n8n-ui:
+    image: *n8n
+    user: "${LAB_USER:?}"
+    environment: *n8n-env
+    tmpfs: ["/state:mode=1777"]
+    volumes: ["${LAB_DIR:?}:/lab"]
+    networks: [lab]
+    entrypoint: ["sh", "-c", "n8n import:workflow --separate --input=/lab/workflow && exec n8n start"]
+
+  # Docker does not publish ports from an internal network, so this forwards one local port to n8n.
+  desk:
+    image: &node node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+    user: "${LAB_USER:?}"
+    command: ["node", "-e", "require('net').createServer(a=>{const b=require('net').connect(5678,'n8n-ui');a.pipe(b).pipe(a);a.on('error',()=>b.destroy());b.on('error',()=>a.destroy())}).listen(5678)"]
+    networks: [lab, desk]
+    ports: ["127.0.0.1:5678:5678"]
+
+  duckdb:
+    image: duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95
+    user: "${LAB_USER:?}"
+    environment: { HOME: /tmp }
+    volumes: ["${LAB_DIR:?}:/lab"]
+    working_dir: /lab
+    network_mode: none
+
+  opa:
+    image: openpolicyagent/opa:1.23.3@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74
+    user: "${LAB_USER:?}"
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "--disable-telemetry", "--log-level=error", "/lab/policy"]
+    volumes: ["${LAB_DIR:?}:/lab:ro"]
+    working_dir: /lab
+    networks: [lab]
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.4@sha256:82ffd84c4e2fff9634e7d2ef1e48c17f397585e0f96e6d90362b95c89d8e6439
+    environment: { QDRANT__TELEMETRY_DISABLED: "true", QDRANT__LOG_LEVEL: ERROR }
+    networks: [lab]
+
+  structurizr:
+    image: structurizr/structurizr:2026.10.26@sha256:8aebde645a7cc8d3b9e1e774cd6d75a84ce45d74ae70eb783876182fe7db31a2
+    user: "${LAB_USER:?}"
+    volumes: ["${LAB_DIR:?}:/lab"]
+    working_dir: /lab
+    networks: [lab]
+
+  # Reachable only from the lab network, with made-up data, so it needs no password.
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment: { POSTGRES_USER: lab, POSTGRES_HOST_AUTH_METHOD: trust }
+    volumes: ["${LAB_DIR:?}:/lab:ro"]
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lab", "-h", "127.0.0.1"]
+      interval: 1s
+      timeout: 3s
+      retries: 40
+
+  opensearch:
+    image: opensearchproject/opensearch@sha256:e4376b22e50c281676aba06a35eefcb28c6481d956ac751c71f2a4551eb4a108
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9200/_cluster/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  # A lab's own long-running service, from stub/server.mjs.
+  stub:
+    image: *node
+    user: "${LAB_USER:?}"
+    command: ["node", "stub/server.mjs"]
+    volumes: ["${LAB_DIR:?}:/lab"]
+    working_dir: /lab
+    networks: [lab]
+
+  # Small supplied programs (stubs, load generators). Learners change their settings, not their code.
+  node:
+    image: *node
+    entrypoint: ["node"]
+    user: "${LAB_USER:?}"
+    volumes: ["${LAB_DIR:?}:/lab"]
+    working_dir: /lab
+    networks: [lab]

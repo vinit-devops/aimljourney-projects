@@ -1,0 +1,37 @@
+id,text,kind
+T01,"I was charged twice for March",clear
+T02,"Please send me last year's invoices",clear
+T03,"My card was declined but the bank says it is fine",clear
+T04,"Can I switch from monthly to yearly?",clear
+T05,"The refund you promised has not arrived",clear
+T06,"Why did my price go up?",clear
+T07,"Remove the extra seats from our bill",clear
+T08,"The invoice page shows an error when I open it",mixed
+T09,"I can't pay because the page logs me out",mixed
+T10,"I forgot my password",clear
+T11,"The sign-in code never arrives",clear
+T12,"Our new colleague needs an account",clear
+T13,"Please remove a former employee today",clear
+T14,"I am locked out after three tries",clear
+T15,"How do I turn on two-step sign-in?",mixed
+T16,"Single sign-on sends me round in a loop",mixed
+T17,"I can see another team's folder",mixed
+T18,"My session ends every ten minutes",mixed
+T19,"Export stops at 90 percent",clear
+T20,"The app crashes when I upload a photo",clear
+T21,"Search returns nothing since this morning",clear
+T22,"Dates show in the wrong time zone",clear
+T23,"The dark theme hides the save button",clear
+T24,"Two people editing lose each other's changes",clear
+T25,"Totals on the report do not add up",mixed
+T26,"Notifications arrive a day late",clear
+T27,"The page is blank on my old phone",clear
+T28,"How do I export to a spreadsheet?",clear
+T29,"Where can I change my language?",clear
+T30,"Can I schedule a report every Monday?",clear
+T31,"What does the archive button do?",clear
+T32,"How do I invite a guest for one project?",mixed
+T33,"Is there a way to undo a delete?",mixed
+T34,"How do I merge two projects?",clear
+T35,"How do I see who changed a page?",clear
+T36,"Which plan includes the audit log?",mixed

@@ -1,0 +1,1 @@
+accepted answers use only categories from the schema

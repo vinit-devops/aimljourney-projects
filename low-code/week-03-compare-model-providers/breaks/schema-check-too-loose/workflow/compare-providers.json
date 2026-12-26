@@ -1,0 +1,662 @@
+{
+  "id": "w03providers0001",
+  "name": "Week 3: three providers, one contract",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "1efb1eb9-8c00-b716-1945-381e2eab9c37",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "4ca8897e-d312-f6ff-b109-ab02e8a71c83",
+      "name": "Read Tickets",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/tickets.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "aa67ea5d-f199-e0c6-e6cf-f05c780057a9",
+      "name": "Tickets",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "85f0bb9e-e7a3-2ac9-9e2d-6a7780709598",
+      "name": "Ask all three",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ requests: ['alpha','beta','gamma'].map(provider => ({ provider, id: $json.id, text: $json.text })) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "9e43d706-4fe9-b1a9-51ba-6c59bbf8d51b",
+      "name": "One request per provider",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "requests",
+        "options": {}
+      }
+    },
+    {
+      "id": "c1a72c18-b11b-ce76-2eec-9a5f841c8b87",
+      "name": "Call the provider",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://mock:3000/{{ $json.provider }}/classify",
+        "options": {
+          "timeout": 1500,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id, attempt: 'first', text: $json.text }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "9de8f076-eb84-2a93-426e-bac17012853d",
+      "name": "Open reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('One request per provider').item.json.id, provider: $('One request per provider').item.json.provider, attempt: 'first',  http: $json.statusCode ?? 0, reply: ($json.data || '{}').parseJson() }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "cd25cc0e-720b-4e6c-0f6d-fea95a1d2772",
+      "name": "Adapter: reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, reply: null,\n  text: ($json.provider === 'alpha' ? $json.reply?.choices?.[0]?.message?.content : $json.provider === 'beta' ? $json.reply?.output?.[0]?.text : $json.reply?.reply) ?? '',\n  input_tokens: ($json.provider === 'alpha' ? $json.reply?.usage?.prompt_tokens : $json.provider === 'beta' ? $json.reply?.tokens?.in : $json.reply?.counts?.[0]) ?? 0,\n  output_tokens: ($json.provider === 'alpha' ? $json.reply?.usage?.completion_tokens : $json.provider === 'beta' ? $json.reply?.tokens?.out : $json.reply?.counts?.[1]) ?? 0,\n  simulated_ms: $json.reply?.simulated_ms ?? 0 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "2e5bc0d2-fb44-1230-bcb7-5bf58a6d1f1c",
+      "name": "Parse reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ answer: $json.text.parseJson() }) }}",
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "da79e193-2304-a685-5fe2-eed8127fe9ea",
+      "name": "Schema check: reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$('Adapter: reply').item.json, answer: $json.answer ?? null, valid: !!$json.answer && !!$json.answer.category && ['low','normal','high'].includes($json.answer.priority) && $json.answer.confidence >= 0 && $json.answer.confidence <= 1 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "47b96274-5231-413f-432c-f70bcb387630",
+      "name": "Name the outcome: reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, category: $json.valid ? $json.answer.category : '', priority: $json.valid ? $json.answer.priority : '',\n  outcome: $json.http === 0 ? 'timeout' : $json.http === 429 ? 'rate_limit' : $json.http !== 200 ? 'http_error' : $json.valid ? 'valid' : $json.text.startsWith(\"I'm sorry\") ? 'refusal' : 'schema' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "5589f52d-3d92-5c23-0113-116fcd1e8a08",
+      "name": "Broken answer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b0b95bc6-722c-2385-d6b0-a5d993ff3e86",
+              "leftValue": "={{ $json.outcome === 'schema' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "3bf12288-5f7d-f89d-4b04-c199cc4fdf63",
+      "name": "Ask once more",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://mock:3000/{{ $json.provider }}/classify",
+        "options": {
+          "timeout": 1500,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id, attempt: 'repair', text: 'Return only JSON that matches the schema.' }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "d4c92dec-52d6-8074-7c03-59ddcfbdb64e",
+      "name": "Open repair",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Broken answer?').item.json.id, provider: $('Broken answer?').item.json.provider, attempt: 'repair', first_input_tokens: $('Broken answer?').item.json.input_tokens, first_output_tokens: $('Broken answer?').item.json.output_tokens, http: $json.statusCode ?? 0, reply: ($json.data || '{}').parseJson() }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "56bcb284-497b-5c9e-65bb-ffeeb2c1bb12",
+      "name": "Adapter: repair",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, reply: null,\n  text: ($json.provider === 'alpha' ? $json.reply?.choices?.[0]?.message?.content : $json.provider === 'beta' ? $json.reply?.output?.[0]?.text : $json.reply?.reply) ?? '',\n  input_tokens: ($json.provider === 'alpha' ? $json.reply?.usage?.prompt_tokens : $json.provider === 'beta' ? $json.reply?.tokens?.in : $json.reply?.counts?.[0]) ?? 0,\n  output_tokens: ($json.provider === 'alpha' ? $json.reply?.usage?.completion_tokens : $json.provider === 'beta' ? $json.reply?.tokens?.out : $json.reply?.counts?.[1]) ?? 0,\n  simulated_ms: $json.reply?.simulated_ms ?? 0 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "8b9a3725-caab-ac66-95af-dc970c5acf8b",
+      "name": "Parse repair",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ answer: $json.text.parseJson() }) }}",
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c709c68e-3d00-a559-42e5-4276d7d16521",
+      "name": "Schema check: repair",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$('Adapter: repair').item.json, answer: $json.answer ?? null, valid: !!$json.answer && !!$json.answer.category && ['low','normal','high'].includes($json.answer.priority) && $json.answer.confidence >= 0 && $json.answer.confidence <= 1 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "b9b96293-63df-1691-017f-acb9370672dc",
+      "name": "Name the outcome: repair",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3740,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, category: $json.valid ? $json.answer.category : '', priority: $json.valid ? $json.answer.priority : '',\n  outcome: $json.http === 0 ? 'timeout' : $json.http === 429 ? 'rate_limit' : $json.http !== 200 ? 'http_error' : $json.valid ? 'valid' : $json.text.startsWith(\"I'm sorry\") ? 'refusal' : 'schema' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "f9038a67-4763-a50d-7fe9-fd19b79337d2",
+      "name": "All answers",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        3960,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "008133ae-de81-15b7-3c6f-8a688817bbe4",
+      "name": "Keep these columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4180,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, provider: $json.provider, attempts: $json.attempt === 'repair' ? 2 : 1, outcome: $json.outcome, category: $json.category, priority: $json.priority, input_tokens: $json.input_tokens + ($json.first_input_tokens || 0), output_tokens: $json.output_tokens + ($json.first_output_tokens || 0), simulated_ms: $json.simulated_ms }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "7325a7ce-0e17-dce2-bbe2-52a73bab4147",
+      "name": "To CSV: answers",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        4400,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "a6251069-8d4b-9aa3-3160-19e25a4692c2",
+      "name": "Save answers",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        4620,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/answers.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "ba741acd-4e83-19cf-fdc7-2f6fb68948fe",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. Same question, three wire formats\nEach provider names its fields differently. The adapter node turns every reply into one shape. Add a provider here, not in the rest of the flow.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "440856a6-6139-5b79-f7b5-411f45a23535",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. Check, then repair once\nAn answer that is not valid JSON for the schema gets one more try. A refusal, a 429 or a timeout does not: asking again for better JSON would not help.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "e2613b86-bf18-a908-68ba-6b0ea0dd8e25",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. Keep every outcome\nFailures are rows too. The SQL report needs 36 rows per provider, or the comparison is not paired.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tickets": {
+      "main": [
+        [
+          {
+            "node": "Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tickets": {
+      "main": [
+        [
+          {
+            "node": "Ask all three",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask all three": {
+      "main": [
+        [
+          {
+            "node": "One request per provider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One request per provider": {
+      "main": [
+        [
+          {
+            "node": "Call the provider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call the provider": {
+      "main": [
+        [
+          {
+            "node": "Open reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open reply": {
+      "main": [
+        [
+          {
+            "node": "Adapter: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Adapter: reply": {
+      "main": [
+        [
+          {
+            "node": "Parse reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse reply": {
+      "main": [
+        [
+          {
+            "node": "Schema check: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schema check: reply": {
+      "main": [
+        [
+          {
+            "node": "Name the outcome: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Name the outcome: reply": {
+      "main": [
+        [
+          {
+            "node": "Broken answer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Broken answer?": {
+      "main": [
+        [
+          {
+            "node": "Ask once more",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "All answers",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ask once more": {
+      "main": [
+        [
+          {
+            "node": "Open repair",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open repair": {
+      "main": [
+        [
+          {
+            "node": "Adapter: repair",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Adapter: repair": {
+      "main": [
+        [
+          {
+            "node": "Parse repair",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse repair": {
+      "main": [
+        [
+          {
+            "node": "Schema check: repair",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schema check: repair": {
+      "main": [
+        [
+          {
+            "node": "Name the outcome: repair",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Name the outcome: repair": {
+      "main": [
+        [
+          {
+            "node": "All answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All answers": {
+      "main": [
+        [
+          {
+            "node": "Keep these columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep these columns": {
+      "main": [
+        [
+          {
+            "node": "To CSV: answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: answers": {
+      "main": [
+        [
+          {
+            "node": "Save answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
