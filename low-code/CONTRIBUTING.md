@@ -51,4 +51,6 @@ Services reach each other by name, for example `http://mock:3000`, `http://stub:
 
 - Use one expression per field. Statements and `try` blocks don't work in a Set node.
 - `parseJson()` fails on malformed text. Give that node **On error: continue** and test the result in the next node.
+- When a flow reads a CSV that n8n wrote, the first column's name starts with an invisible mark. Read that file in DuckDB, or put a throwaway column first.
+- Expressions can't read a field called `arguments`. Rename it in the node before.
 - To treat a 429 or a timeout as data, set the HTTP node to never error and to continue on error.

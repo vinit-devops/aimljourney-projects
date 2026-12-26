@@ -1,0 +1,142 @@
+{
+  "id": "w15readwithgit01",
+  "name": "Week 15 B: read the history with Git",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "b10bb0a2-3a13-0d12-294c-ce45860fe8cf",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "71ee4c96-0563-48ab-279a-8a131c6b8953",
+      "name": "Git log",
+      "type": "n8n-nodes-base.git",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "log",
+        "repositoryPath": "/lab/out/repo",
+        "returnAll": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "02bdc811-3df0-eb7e-a43f-671998c89ad1",
+      "name": "Commit",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ commit: $json.hash, message: $json.message, author: $json.author_name }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "9f880129-53bf-6e06-99aa-fe60f63d4534",
+      "name": "To CSV: log",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "b3414d22-d75c-fadf-1090-4eade16cfcc4",
+      "name": "Save log",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/git-log.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "b4f052ec-4f7d-2ffe-732b-7e646887c349",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## The real Git\nThis node runs Git on the repository that the code host wrote.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Git log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Git log": {
+      "main": [
+        [
+          {
+            "node": "Commit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit": {
+      "main": [
+        [
+          {
+            "node": "To CSV: log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: log": {
+      "main": [
+        [
+          {
+            "node": "Save log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

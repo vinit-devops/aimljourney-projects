@@ -73,5 +73,11 @@ lab run week-01; ok "an expected failure that succeeds stops the lab" '[ $code =
 printf 'save x.txt opa test policy\nsql a.sql\n' > "$tmp/low-code/week-01-good/steps.txt"
 lab run week-01; ok "save keeps what a step prints" '[ $code = 0 ] && [ -f "$tmp/low-code/.lab/week-01-good/out/x.txt" ]'
 lab setup week-01; ok "setup sees behind step prefixes" 'echo "$output" | grep -q "opa 28 MB"'
+sed 's/^echo "$\*" >>/case "$*" in *broken.sql*) echo "useful message"; exit 1 ;; esac; &/' "$tmp/bin/docker" > "$tmp/docker2" && cat "$tmp/docker2" > "$tmp/bin/docker"
+echo 'sql broken.sql' > "$tmp/low-code/week-01-good/steps.txt"
+lab run week-01; ok "a failed step shows what the tool said" '[ $code = 2 ] && echo "$output" | grep -q "useful message"'
+mkdir "$tmp/low-code/week-01-good/workflow"
+printf 'sql first.sql\nflow abc\nsql later.sql\n' > "$tmp/low-code/week-01-good/steps.txt"
+lab open week-01; ok "open runs only the steps before the first flow" '[ $code = 0 ] && grep -q first.sql "$FAKE_LOG" && ! grep -qE "later.sql|run .*n8n abc" "$FAKE_LOG"'
 echo "$((total - failed))/$total lab.sh safety tests passed"
 [ $failed = 0 ]

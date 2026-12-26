@@ -1,0 +1,5 @@
+{
+  "approval_covers": "exact change",
+  "tests_must_pass": false,
+  "recognise_repeated_commits": true
+}

@@ -136,19 +136,23 @@ kafka() { # one of Kafka's own command-line tools, inside the broker
   dc exec -T -e KAFKA_HEAP_OPTS=-Xmx128m kafka "/opt/kafka/bin/kafka-$tool.sh" --bootstrap-server localhost:9092 "$@"
 }
 once() { dc run --rm -T --no-deps --pull never "$@"; }
+run_steps() { # run_steps [flow]: run every step, or only those before the first n8n flow
+  while read -r verb args <&3; do
+    [ "${1:-}" != flow ] || case "$verb $args" in "flow "* | *" flow "*) return 0 ;; esac
+    # shellcheck disable=SC2086  # arguments were checked in steps() and are meant to split
+    (step $verb $args) > "$LAB_DIR/.printed" || {
+      tail -15 "$LAB_DIR/.printed" | cut -c1-300 >&2
+      dc logs --no-color --no-log-prefix --tail 5 2>&1 | cut -c1-300 >&2 || true
+      die "step failed: $verb $args (if an image is missing, run: sh low-code/lab.sh setup $lab)"
+    }
+  done 3< "$LAB_DIR/.steps"
+}
 run() {
   prepare "${1:-}"
   steps "$LAB_DIR" > "$LAB_DIR/.steps"
   trap down EXIT
   trap 'exit 130' INT TERM
-  while read -r verb args <&3; do
-    # shellcheck disable=SC2086  # arguments were checked in steps() and are meant to split
-    [ "$verb" = save ] && printed=/dev/stdout || printed=/dev/null
-    (step $verb $args) > "$printed" || {
-      dc logs --no-color --no-log-prefix --tail 5 2>&1 | cut -c1-300 >&2 || true
-      die "step failed: $verb $args (images missing? run: sh low-code/lab.sh setup $lab)"
-    }
-  done 3< "$LAB_DIR/.steps"
+  run_steps
   [ -s "$LAB_DIR/out/checks.csv" ] || die "the lab wrote no checks"
   down
   trap - EXIT
@@ -214,8 +218,10 @@ case $action in
     [ -d "$src/workflow" ] || die "$lab has no n8n workflow; its README says how to open its tools"
     prepare
     extra=$(steps "$src" | sed -n 's/^up //p' | xargs)
-    # shellcheck disable=SC2086
     echo "starting n8n; this can take half a minute"
+    steps "$LAB_DIR" > "$LAB_DIR/.steps"
+    run_steps flow # whatever the first flow needs, such as prepared data
+    # shellcheck disable=SC2086
     dc up -d --wait --pull never $extra n8n-ui desk
     echo "n8n is ready at http://localhost:5678 and has no internet access."
     echo "It asks for a local owner account: any made-up email will do. Download workflows you want to keep."

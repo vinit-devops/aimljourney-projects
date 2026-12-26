@@ -1,0 +1,55 @@
+{
+  "id": "week-15-merge-only-what-was-approved",
+  "week": 15,
+  "title": "Merge only what was approved, even after a crash",
+  "summary": "Crash a coding agent twice, let it continue from its journal, and send its changes through a review flow in n8n where an approval covers one exact change.",
+  "difficulty": "advanced",
+  "hours": [
+    4,
+    6
+  ],
+  "effort": "configure",
+  "effort_note": "You edit review steps, rules and an n8n workflow. The agent and the code host are supplied. No Python.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "n8n",
+    "Git",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Journals and recovery",
+    "Repeated commits",
+    "Protected branches",
+    "Approval bound to a change",
+    "Required tests",
+    "Undo with a new commit"
+  ],
+  "outcomes": [
+    {
+      "topic": "Recovery",
+      "outcome": "Continue a long job after a crash without doing a step twice",
+      "check": "two crashes leave exactly one commit per task"
+    },
+    {
+      "topic": "Approval",
+      "outcome": "Make an approval worthless as soon as the change differs",
+      "check": "every merged change is exactly the one that was approved"
+    },
+    {
+      "topic": "Protected main",
+      "outcome": "Let main change only through a reviewed and tested merge",
+      "check": "main changes only by merging"
+    },
+    {
+      "topic": "Undo",
+      "outcome": "Take back a bad change without rewriting history",
+      "check": "undoing gives back the same files in a new commit and keeps the history"
+    }
+  ],
+  "simulated": "The agent is a script and the code host is a small supplied server, not GitHub or GitLab. The repository it writes is a real Git repository, which Git reads in the lab.",
+  "not_run": [
+    "Branch protection on GitHub or another real code host"
+  ]
+}

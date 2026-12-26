@@ -1,0 +1,147 @@
+[
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "id",
+    "expression": "grel:value.trim().toUppercase()",
+    "onError": "set-to-blank",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Trim the id and write it in capitals"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "title",
+    "expression": "grel:value.trim().replace(/\\s+/,' ')",
+    "onError": "set-to-blank",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Remove extra spaces from the title"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "kind",
+    "expression": "grel:value.trim().toLowercase()",
+    "onError": "set-to-blank",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Lowercase the kind"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "kind",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "audio file",
+          "sound"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "audio"
+      },
+      {
+        "from": [
+          "img",
+          "picture"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "image"
+      }
+    ],
+    "description": "Merge the names for audio and image"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "language",
+    "expression": "grel:value.trim().toLowercase()",
+    "onError": "set-to-blank",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Lowercase the language"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "language",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "english",
+          "en",
+          "eng."
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "English"
+      },
+      {
+        "from": [
+          "hindi",
+          "hi"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Hindi"
+      }
+    ],
+    "description": "Merge the names for each language"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "recorded",
+    "expression": "grel:if(value.contains('/'),value.toDate('dd/MM/yyyy'),if(value.contains(' '),value.toDate('d MMM yyyy'),value.toDate('yyyy-MM-dd'))).toString('yyyy-MM-dd')",
+    "onError": "set-to-blank",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Write every date as year-month-day"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "length",
+    "expression": "grel:if(value.contains(':'),value.split(':')[0].toNumber()*60+value.split(':')[1].toNumber(),value.replace('s','').trim().toNumber())",
+    "onError": "set-to-blank",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Turn every length into seconds"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "length",
+    "newColumnName": "seconds",
+    "description": "Rename length to seconds"
+  }
+]

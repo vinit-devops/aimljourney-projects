@@ -1,0 +1,5 @@
+{
+  "approval_covers": "branch name",
+  "tests_must_pass": true,
+  "recognise_repeated_commits": true
+}

@@ -1,0 +1,9 @@
+check,result
+two crashes leave exactly one commit per task,PASS
+the journal lists every task once and the damaged line is set aside,PASS
+main changes only by merging,PASS
+every merged change is exactly the one that was approved,PASS
+nobody approves their own change,PASS
+a change with failing tests is not merged,PASS
+undoing gives back the same files in a new commit and keeps the history,PASS
+the real Git reads the same history,PASS

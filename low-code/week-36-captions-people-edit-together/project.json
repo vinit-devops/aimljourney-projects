@@ -1,0 +1,21 @@
+{
+  "id": "week-36-captions-people-edit-together",
+  "week": 36,
+  "title": "Clean, share and delete a caption library",
+  "summary": "Clean messy media records in OpenRefine, merge captions that three people edited offline, score transcripts, and make sure a deleted caption never comes back.",
+  "difficulty": "advanced",
+  "hours": [4, 6],
+  "effort": "configure",
+  "effort_note": "You clean data by clicking in OpenRefine and change prepared SQL and CSV files. No Python.",
+  "hosting": ["local"],
+  "tools": ["OpenRefine", "DuckDB"],
+  "concepts": ["Data cleaning recipes", "Sequence CRDT", "Tombstones", "Document versions", "Character and word error rate"],
+  "outcomes": [
+    { "topic": "Media ingestion", "outcome": "Turn records from several sources into one agreed format with a recipe you can replay", "check": "the cleaned list matches the sample a person checked" },
+    { "topic": "Sequence CRDT", "outcome": "Merge edits made offline so that everyone ends with the same text without a server deciding", "check": "everyone ends with the same caption whatever order the edits came in" },
+    { "topic": "Deletion", "outcome": "Stop a late copy from bringing back something that was deleted", "check": "a deleted caption stays deleted in every store" },
+    { "topic": "Transcript quality", "outcome": "Use word and character error rates to decide what a person must check, and say what they miss", "check": "transcripts with too many wrong words go to a person" }
+  ],
+  "simulated": "The media records, edits, deliveries and transcripts are made up. No audio or image is processed, and the three people and stores are rows in tables.",
+  "not_run": ["Clicking through OpenRefine's screens. The recipe itself was applied once through OpenRefine 3.10.1's own interface for programs, without internet access."]
+}

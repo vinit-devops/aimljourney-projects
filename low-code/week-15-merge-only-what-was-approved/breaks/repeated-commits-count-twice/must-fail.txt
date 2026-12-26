@@ -1,0 +1,1 @@
+two crashes leave exactly one commit per task

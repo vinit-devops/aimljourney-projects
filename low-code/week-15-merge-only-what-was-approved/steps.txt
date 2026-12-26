@@ -1,0 +1,8 @@
+up stub
+# the agent dies twice: after a commit but before its note, and in the middle of writing a note
+fails node start.mjs worker.mjs after-commit T2
+fails node start.mjs worker.mjs half-a-line T4
+node start.mjs worker.mjs
+flow w15reviewmerging w15readwithgit01
+node save-state.mjs
+sql sql/report.sql

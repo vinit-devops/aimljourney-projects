@@ -1,0 +1,590 @@
+{
+  "id": "w15reviewmerging",
+  "name": "Week 15 A: review and merge",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "ff45b701-24e3-fead-a9eb-dbdce50925bb",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "9cd9567b-544e-c67b-8a9b-2efb25822607",
+      "name": "Read Review steps",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/review.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "c8a71fdb-2404-4838-7ffe-27bc190bcbbb",
+      "name": "Review steps",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "876eae8a-c99b-4163-81eb-32ca631374c0",
+      "name": "What happens?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9ec1fb27-1164-4089-faaa-1b275725a845",
+                    "leftValue": "={{ $json.action === 'approve' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "approve"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5771e9d7-3eb8-5a02-bde0-a8bf1016281a",
+                    "leftValue": "={{ $json.action === 'merge' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "merge"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "06e2deba-578d-724b-037c-0dda3bb14566",
+                    "leftValue": "={{ $json.action === 'update' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "update"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "43712015-a728-25c9-d55a-561750743b31",
+                    "leftValue": "={{ $json.action === 'undo' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "undo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b12cff39-1fb2-154e-7870-626ca692c844",
+                    "leftValue": "={{ $json.action === 'commit' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "commit"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "8101dfd0-eebf-a399-722d-e1eedda140ea",
+      "name": "One step at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "4a46ecbc-f7a8-6dc0-9216-b0b1fbca04d6",
+      "name": "Approve the change",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/approve",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ branch: $json.branch, by: $json.by }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "109b5d27-e496-925c-72e0-49e086ca26fa",
+      "name": "Merge into main",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/merge",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ branch: $json.branch, by: $json.by }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "09f3a258-25aa-6344-14ca-e5d37738cbdb",
+      "name": "Update from main",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/update",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ branch: $json.branch, by: $json.by }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "eb588e28-694a-3554-3001-e78e85672527",
+      "name": "Undo the newest merge",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        600
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/undo",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ branch: $json.branch, by: $json.by }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "28eaab86-c92c-a6a6-492a-4caabd486740",
+      "name": "Commit a change",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        800
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/commit",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ branch: $json.branch, by: $json.by, message: 'Change after approval', files: { 'src/discount.mjs': $json.new_code + '\\n' } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c83b4050-cbbe-1ef7-6544-e3f01aae9b51",
+      "name": "Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('One step at a time').item.json.id, result: $json.data.parseJson().done ? 'done' : $json.data.parseJson().why }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "d149e68e-b268-5a5b-e6de-ec873bd50c0f",
+      "name": "To CSV: review",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "0fa4e525-f744-fc5f-a165-6a12432fa75c",
+      "name": "Save review",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        1000
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/review.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "372cefd7-2c29-c6c4-1882-ca9dc7c2364b",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## One step after another\nEach row of fixtures/review.csv is one step. The order matters.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "180ed281-75a9-f8b3-660b-75f62a77bd4a",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## The branches do not decide\nThis workflow only asks. The code host decides whether an approval counts and whether main may change.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Review steps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Review steps": {
+      "main": [
+        [
+          {
+            "node": "Review steps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review steps": {
+      "main": [
+        [
+          {
+            "node": "One step at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One step at a time": {
+      "main": [
+        [
+          {
+            "node": "To CSV: review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "What happens?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: review": {
+      "main": [
+        [
+          {
+            "node": "Save review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What happens?": {
+      "main": [
+        [
+          {
+            "node": "Approve the change",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge into main",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update from main",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Undo the newest merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Commit a change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve the change": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge into main": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update from main": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Undo the newest merge": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit a change": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result": {
+      "main": [
+        [
+          {
+            "node": "One step at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

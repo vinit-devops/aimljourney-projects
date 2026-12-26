@@ -1,0 +1,10 @@
+check,result
+cleaning keeps every item exactly once,PASS
+kind and language use only the agreed words,PASS
+no item was recorded after the export date,PASS
+the cleaned list matches the sample a person checked,PASS
+an edit that arrives before the word it follows waits for it,PASS
+everyone ends with the same caption whatever order the edits came in,PASS
+the three stores agree although changes reached them in different orders,PASS
+a deleted caption stays deleted in every store,PASS
+transcripts with too many wrong words go to a person,PASS

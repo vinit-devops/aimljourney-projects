@@ -1,0 +1,21 @@
+id,what,action,branch,by,new_code,expected
+A01,The lead approves task 1,approve,task-1,lead,,done
+A02,and it is merged,merge,task-1,lead,,done
+A03,Task 2 without an approval,merge,task-2,lead,,this exact change is not approved
+A04,The agent approves its own work,approve,task-2,agent,,only people can approve
+A05,The lead approves task 2,approve,task-2,lead,,done
+A06,The agent changes the code after the approval,commit,task-2,agent,"export const discount = (cents, percent) => (percent > 50 ? 0 : Math.round((cents * (100 - percent)) / 100));",done
+A07,Task 2 gets the newest main,update,task-2,agent,,done
+A08,The changed task 2 uses the old approval,merge,task-2,agent,,this exact change is not approved
+A09,Task 3 is approved,approve,task-3,reviewer,,done
+A10,but it is behind main,merge,task-3,lead,,the branch is behind main
+A11,so it is updated,update,task-3,agent,,done
+A12,and its tests fail,merge,task-3,lead,,the tests fail
+A13,Task 4 is approved,approve,task-4,lead,,done
+A14,and updated: the change is the same,update,task-4,agent,,done
+A15,so the approval still counts,merge,task-4,lead,,done
+A16,The agent writes to main directly,commit,main,agent,export const discount = () => 0;,main is protected
+A17,Task 4 was wrong at exactly 50 euros: undo it,undo,undo-task-4,reviewer,,done
+A18,The author of the undo approves it,approve,undo-task-4,reviewer,,authors cannot approve their own change
+A19,The lead approves the undo,approve,undo-task-4,lead,,done
+A20,and it is merged like any other change,merge,undo-task-4,lead,,done

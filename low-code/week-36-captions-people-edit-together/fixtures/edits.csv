@@ -1,0 +1,14 @@
+op,action,target,word
+1a,insert,,the
+2a,insert,1a,bus
+3a,insert,2a,leaves
+4a,insert,3a,at
+5a,insert,4a,nine
+6a,delete,2a,
+7a,insert,2a,tram
+6b,insert,1a,first
+7b,delete,5a,
+8b,insert,5a,ten
+6c,insert,1a,last
+7c,insert,5a,sharp
+9c,insert,7c,today

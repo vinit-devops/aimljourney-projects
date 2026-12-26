@@ -1,0 +1,29 @@
+person,step,arrived,caption,waiting
+Ana,5,5a,the bus leaves at nine,0
+Ana,6,6a,the leaves at nine,0
+Ana,7,7a,the tram leaves at nine,0
+Ana,8,6b,the first tram leaves at nine,0
+Ana,9,7b,the first tram leaves at,0
+Ana,10,8b,the first tram leaves at ten,0
+Ana,11,6c,the last first tram leaves at ten,0
+Ana,12,7c,the last first tram leaves at ten sharp,0
+Ana,13,9c,the last first tram leaves at ten sharp today,0
+Bea,5,5a,the bus leaves at nine,0
+Bea,6,6b,the first bus leaves at nine,0
+Bea,7,7b,the first bus leaves at,0
+Bea,8,8b,the first bus leaves at ten,0
+Bea,9,9c,the first bus leaves at ten,1
+Bea,10,6c,the last first bus leaves at ten,1
+Bea,11,7c,the last first bus leaves at ten sharp today,0
+Bea,12,7a,the last first bus tram leaves at ten sharp today,0
+Bea,13,6a,the last first tram leaves at ten sharp today,0
+Bea,14,8b,the last first tram leaves at ten sharp today,0
+Cal,5,5a,the bus leaves at nine,0
+Cal,6,6c,the last bus leaves at nine,0
+Cal,7,7c,the last bus leaves at nine sharp,0
+Cal,8,9c,the last bus leaves at nine sharp today,0
+Cal,9,8b,the last bus leaves at nine ten sharp today,0
+Cal,10,7a,the last bus tram leaves at nine ten sharp today,0
+Cal,11,7b,the last bus tram leaves at ten sharp today,0
+Cal,12,6b,the last first bus tram leaves at ten sharp today,0
+Cal,13,6a,the last first tram leaves at ten sharp today,0
