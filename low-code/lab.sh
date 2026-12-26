@@ -200,8 +200,9 @@ case $action in
     prepare
     extra=$(steps "$src" | sed -n 's/^up //p' | xargs)
     # shellcheck disable=SC2086
-    dc up -d --pull never $extra n8n-ui desk
-    echo "n8n is starting at http://localhost:5678 and has no internet access."
+    echo "starting n8n; this can take half a minute"
+    dc up -d --wait --pull never $extra n8n-ui desk
+    echo "n8n is ready at http://localhost:5678 and has no internet access."
     echo "It asks for a local owner account: any made-up email will do. Download workflows you want to keep."
     echo "When you finish: sh low-code/lab.sh stop $lab" ;;
   stop)

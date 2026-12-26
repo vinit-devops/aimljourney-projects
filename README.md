@@ -19,6 +19,8 @@ uv run pytest tests
 
 uv downloads Python 3.12 if you need it. The first sync uses the network. After that you can work offline.
 
+**Don't write Python?** The [low-code labs](low-code/README.md) cover the same weeks with visual flows, YAML and SQL.
+
 ## How to work through a project
 
 1. Read **The problem** and **Architecture** in the project's README, then run the demo.

@@ -49,6 +49,11 @@ services:
     volumes: ["${LAB_DIR:?}:/lab"]
     networks: [lab]
     entrypoint: ["sh", "-c", "n8n import:workflow --separate --input=/lab/workflow && exec n8n start"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:5678/healthz/readiness"]
+      interval: 2s
+      timeout: 3s
+      retries: 45
 
   # Docker does not publish ports from an internal network, so this forwards one local port to n8n.
   desk:

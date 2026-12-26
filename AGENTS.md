@@ -6,6 +6,7 @@ Public, runnable Python projects for a 40-week AI engineering and architecture c
 
 - `projects/week-NN-slug/` is one self-contained project: `project.json`, `README.md`, a package named `wNN_name`, `fixtures/`, `expected/demo.txt` and `tests/`. Projects never import each other.
 - `catalog.json`, `pyrightconfig.json` and the index in `README.md` are generated. Run `uv run python tools/catalog.py --write` after changing a `project.json`.
+- `low-code/week-NN-slug/` is a separate track of labs without Python. Read [low-code/CONTRIBUTING.md](low-code/CONTRIBUTING.md). `tools/low_code.py` checks it and generates `low-code/catalog.json` and its index.
 - `tools/check.sh` runs everything CI runs. `uv run python tools/validate.py week-07` checks one week.
 
 ## Rules
