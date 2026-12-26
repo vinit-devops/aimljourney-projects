@@ -1,6 +1,6 @@
 # Build a knowledge base that forgets on request
 
-**Week 7: Secure and living knowledge bases**
+**Week 7: Enterprise knowledge controls**
 
 ## The problem
 
@@ -76,7 +76,7 @@ This takes about 45 seconds. Seven requests are asked in four rounds. Follow Ana
 
 Between rounds 3 and 4, the first eleven changes arrive a second time. `expected/index_after_replay.csv` shows that n6 is still a tombstone without text.
 
-To see the flows, use `sh low-code/lab.sh open week-07` and go to <http://localhost:5678>. The gateway needs files that the lab prepares, so use `run` to execute it and the editor to read and change it.
+To see the flows, use `sh low-code/lab.sh open week-07` and go to <http://localhost:5678>. `open` runs only the steps before the first flow. Use `run` to execute the whole lab and the editor to read and change the flows.
 
 | File | What it is |
 | --- | --- |

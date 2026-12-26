@@ -77,7 +77,7 @@ sh low-code/lab.sh check week-05-crash
 
 `recall_on_this_computer.csv` in the scratch folder compares the graph index with the exact search. The graph is built with some randomness, so your numbers will differ a little. When this lab was tested, a wide search found all the best results and a narrow one missed about 3 in 100.
 
-To see the flows, use `sh low-code/lab.sh open week-05-crash` and go to <http://localhost:5678>. The searches need the prepared files, so use `run` to execute the lab and the editor to read and change the flows.
+To see the flows, use `sh low-code/lab.sh open week-05-crash` and go to <http://localhost:5678>. `open` prepares the source files. The first flow stops part way on purpose, so use `run` to execute the whole lab and the editor to read and change the flows.
 
 | File | What it is |
 | --- | --- |

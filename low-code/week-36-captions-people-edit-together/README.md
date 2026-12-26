@@ -76,7 +76,8 @@ Now look at the results:
 | --- | --- | --- | --- |
 | M05 "first floor" heard as "third floor" | 11.8% | 12.5% | Person |
 | M06 "on friday" heard as "friday" | 9.4% | 14.3% | Person |
-| M08 "along the river" heard as "a long the river" | 10.5% | 62.5% | Person |
+| M08 "walk along the river to the old bridge" heard as "talk a long the river to the cold ridge" | 10.5% | 62.5% | Person |
+| M15 "before you jump in" heard as "before you jump in now" | 12.5% | 14.3% | Person |
 
 | File | What it is |
 | --- | --- |

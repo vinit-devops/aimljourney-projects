@@ -1,6 +1,6 @@
 # Build one thin slice of an AI platform
 
-**Week 23: Enterprise AI platform, thin slice**
+**Week 23: Integrated enterprise platform build**
 
 ## The problem
 

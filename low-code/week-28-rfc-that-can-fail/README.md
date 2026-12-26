@@ -55,7 +55,7 @@ You need Docker with Compose v2 and about 2 GB of free memory. From the reposito
 
 ```sh
 sh low-code/lab.sh setup week-28             # shows what would be downloaded
-sh low-code/lab.sh setup week-28 --download  # downloads it, at most 460 MB
+sh low-code/lab.sh setup week-28 --download  # downloads it, at most 540 MB
 ```
 
 Images you already have from another lab are not downloaded again.
@@ -155,7 +155,7 @@ sh low-code/lab.sh break week-28 guardrail-only-a-warning
 
 **Simulated:** the assistant. Its answers, mistakes, delays and costs are fixtures.
 
-Marking works by comparing text, because the expected answers are short. Real answers need graders, which week 8 and week 16 cover. The 60 cases were written for this lab. Real ones should come from real questions, with personal data removed.
+Marking works by comparing text, because the expected answers are short. Real answers need graders, which the Python project for week 8 and the lab for week 16 cover. The 60 cases were written for this lab. Real ones should come from real questions, with personal data removed.
 
 ## Cost, data and cleanup
 

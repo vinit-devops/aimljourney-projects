@@ -376,7 +376,10 @@ def catalog(labs: list[Lab]) -> str:
 def index(labs: list[Lab]) -> str:
     covered = {lab.week for lab in labs}
     missing = [str(week) for week in range(1, 41) if week not in covered]
-    summary = f"{len(labs)} labs for {len(covered)} of the 40 weeks."
+    flows = sum((TRACK / lab.id / "workflow").is_dir() for lab in labs)
+    summary = (
+        f"{len(labs)} labs for {len(covered)} of the 40 weeks. {flows} have a visual n8n flow."
+    )
     if missing:
         summary += f" There is no lab yet for weeks {', '.join(missing[:-1])} and {missing[-1]}."
     lines = [

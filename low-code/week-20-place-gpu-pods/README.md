@@ -53,7 +53,7 @@ You need Docker with Compose v2 and about 2 GB of free memory. From the reposito
 
 ```sh
 sh low-code/lab.sh setup week-20-p             # shows what would be downloaded
-sh low-code/lab.sh setup week-20-p --download  # downloads it, at most 140 MB
+sh low-code/lab.sh setup week-20-p --download  # downloads it, at most 150 MB
 ```
 
 Images you already have from another lab are not downloaded again.

@@ -72,7 +72,7 @@ Now read `expected/paired.csv`. Against vectors, hybrid was better on 4 question
 
 `expected/places.csv` lists every question. An empty cell means the passage wasn't found at all.
 
-To see the flow, use `sh low-code/lab.sh open week-06` and go to <http://localhost:5678>. The flow reads files that the lab prepares first, so use `run` to execute it.
+To see the flow, use `sh low-code/lab.sh open week-06` and go to <http://localhost:5678>. `open` prepares the files the flow reads, so you can execute it there. Use `run` for the whole lab with its checks.
 
 | File | What it is |
 | --- | --- |

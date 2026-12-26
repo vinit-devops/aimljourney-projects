@@ -17,5 +17,5 @@
     { "topic": "Budgets", "outcome": "Stop an agent that keeps looking the same thing up", "check": "no ticket used more than six model calls" }
   ],
   "simulated": "The agent's decisions are recorded in advance and written by hand. Orders, refunds, token counts and prices are made up.",
-  "not_run": ["Optional live route: a local model that chooses the tools itself"]
+  "not_run": []
 }

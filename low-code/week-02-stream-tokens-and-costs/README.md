@@ -35,7 +35,7 @@ flowchart LR
 | --- | --- | --- |
 | Turn users away when 3 are waiting | Let everyone wait | Batch jobs that nobody is watching. |
 | Give up after 400 ms of silence | A limit on total time | Short replies of a known length. |
-| Newline-separated JSON | Server-sent events | Browsers, which reconnect to event streams by themselves. Week 34 covers this. |
+| Newline-separated JSON | Server-sent events | Browsers, which reconnect to event streams by themselves. The Python project for week 34 covers this. |
 
 ## Tools and versions
 

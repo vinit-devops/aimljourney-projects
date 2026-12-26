@@ -1,6 +1,6 @@
 # Shared services for every low-code lab. Started by lab.sh, which sets LAB_DIR to a private scratch
 # copy of one project and LAB_USER to your own user, so files never need wider permissions.
-# Images are pinned by version and digest.
+# Images are pinned by digest. images.txt names their tags.
 networks:
   lab:
     internal: true # no route to the internet, so a lab cannot call a real service

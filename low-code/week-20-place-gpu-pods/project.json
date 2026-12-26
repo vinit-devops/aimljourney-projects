@@ -52,6 +52,7 @@
   "simulated": "The cluster, its GPUs and the scheduler. The model covers GPU counts, card memory, labels and taints. The YAML and the OPA rules are real.",
   "not_run": [
     "Applying the manifests to a local kind cluster with KWOK nodes",
-    "Dynamic Resource Allocation on a real cluster"
+    "Dynamic Resource Allocation on a real cluster",
+    "GPU nodes on Amazon EKS"
   ]
 }

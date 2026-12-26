@@ -1,6 +1,6 @@
 # Put two model providers behind one port
 
-**Week 24: Platform hardening and cloud AI portability**
+**Week 24: Resilience and platform hardening**
 
 ## The problem
 

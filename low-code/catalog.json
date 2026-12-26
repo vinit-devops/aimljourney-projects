@@ -495,9 +495,7 @@
           "no-tool-guard"
         ]
       },
-      "not_run": [
-        "Optional live route: a local model that chooses the tools itself"
-      ],
+      "not_run": [],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-09-refund-desk/README.md",
       "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-09-refund-desk",
       "workflow_urls": [
@@ -1164,7 +1162,8 @@
       },
       "not_run": [
         "Applying the manifests to a local kind cluster with KWOK nodes",
-        "Dynamic Resource Allocation on a real cluster"
+        "Dynamic Resource Allocation on a real cluster",
+        "GPU nodes on Amazon EKS"
       ],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-20-place-gpu-pods/README.md",
       "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-20-place-gpu-pods",

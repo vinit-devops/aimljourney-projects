@@ -220,9 +220,11 @@ case $action in
     extra=$(steps "$src" | sed -n 's/^up //p' | xargs)
     echo "starting n8n; this can take half a minute"
     steps "$LAB_DIR" > "$LAB_DIR/.steps"
+    trap down EXIT # remove containers if a step or the editor fails to start
     run_steps flow # whatever the first flow needs, such as prepared data
     # shellcheck disable=SC2086
     dc up -d --wait --pull never $extra n8n-ui desk
+    trap - EXIT
     echo "n8n is ready at http://localhost:5678 and has no internet access."
     echo "It asks for a local owner account: any made-up email will do. Download workflows you want to keep."
     echo "When you finish: sh low-code/lab.sh stop $lab" ;;

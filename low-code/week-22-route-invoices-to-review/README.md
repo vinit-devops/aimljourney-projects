@@ -49,7 +49,7 @@ You need Docker with Compose v2 and about 2 GB of free memory. From the reposito
 
 ```sh
 sh low-code/lab.sh setup week-22-r             # shows what would be downloaded
-sh low-code/lab.sh setup week-22-r --download  # downloads it, at most 340 MB
+sh low-code/lab.sh setup week-22-r --download  # downloads it, at most 430 MB
 ```
 
 Images you already have from another lab are not downloaded again.
@@ -81,7 +81,7 @@ Then open the flow and follow the data through it:
 sh low-code/lab.sh open week-22-r
 ```
 
-Go to <http://localhost:5678>, create the local owner account with a made-up email, and open **Week 22: which invoices need eyes**. The flow reads `out/candidates.csv`, which only exists after the extraction step, so use `run` to execute it and the editor to change the rules.
+Go to <http://localhost:5678>, create the local owner account with a made-up email, and open **Week 22: which invoices need eyes**. `open` runs the extraction step first, so you can execute the flow there. Use `run` for the whole lab with its checks.
 
 To keep an edited workflow, use **Download** in the n8n menu and save it over the file in `workflow/`. Then run `sh low-code/lab.sh run week-22-r`.
 

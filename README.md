@@ -19,7 +19,7 @@ uv run pytest tests
 
 uv downloads Python 3.12 if you need it. The first sync uses the network. After that you can work offline.
 
-**Don't write Python?** The [low-code labs](low-code/README.md) cover 30 of the 40 weeks so far, with visual flows, YAML and SQL.
+**Don't write Python?** The [low-code labs](low-code/README.md) cover 30 of the 40 weeks so far, with prepared settings, YAML and SQL. Many also have visual flows.
 
 ## How to work through a project
 

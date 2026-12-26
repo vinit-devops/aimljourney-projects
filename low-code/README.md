@@ -30,7 +30,7 @@ Labs share a few images, so later weeks download little or nothing. Only `setup 
 
 <!-- index:start -->
 
-36 labs for 30 of the 40 weeks. There is no lab yet for weeks 8, 30, 31, 32, 34, 35, 37, 38, 39 and 40.
+36 labs for 30 of the 40 weeks. 17 have a visual n8n flow. There is no lab yet for weeks 8, 30, 31, 32, 34, 35, 37, 38, 39 and 40.
 
 | Week | Lab | Tools | You write | Runs on |
 | --- | --- | --- | --- | --- |

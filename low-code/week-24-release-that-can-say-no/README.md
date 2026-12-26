@@ -1,6 +1,6 @@
 # Run a release gate that can say no
 
-**Week 24: Platform hardening and cloud AI portability**
+**Week 24: Resilience and platform hardening**
 
 ## The problem
 
@@ -52,7 +52,7 @@ You need Docker with Compose v2 and about 2 GB of free memory. From the reposito
 
 ```sh
 sh low-code/lab.sh setup week-24-rel             # shows what would be downloaded
-sh low-code/lab.sh setup week-24-rel --download  # downloads it, at most 230 MB
+sh low-code/lab.sh setup week-24-rel --download  # downloads it, at most 240 MB
 ```
 
 Images you already have from another lab are not downloaded again.
