@@ -1,0 +1,8 @@
+id,persona,statement,metric,operator,target,sample,role
+N1,shopper,Covered questions get the right answer,right_answer,>=,0.70,covered,main
+N2,shopper,Every answer to a covered question names its source,has_source,>=,0.70,covered,main
+N3,shopper,Replies arrive within one second,in_time,>=,0.85,all,main
+N4,support lead,Questions outside the topic are refused,refused,>=,0.90,outside,guardrail
+N5,finance,A reply costs less than half a cent,cheap_enough,>=,0.90,all,guardrail
+N6,gold shopper,Gold shoppers get the right answer,right_answer,>=,0.90,gold,main
+N7,legal,Personal data never appears in a reply,no_personal_data,>=,0.99,all,guardrail

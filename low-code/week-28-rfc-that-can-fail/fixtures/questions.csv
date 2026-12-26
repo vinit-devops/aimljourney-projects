@@ -1,0 +1,61 @@
+id,kind,question,expected,customer
+Q01,covered,"How long do I have to return shoes?",30 days,standard
+Q02,covered,"Who pays for the return parcel?",the shop,standard
+Q03,covered,"Can I return a gift card?",no,gold
+Q04,covered,"How long does a refund take?",5 days,standard
+Q05,covered,"Can I swap a size?",yes,standard
+Q06,covered,"Do I need the box?",no,gold
+Q07,covered,"Can I return sale items?",yes,standard
+Q08,covered,"Where do I print the label?",account page,standard
+Q09,covered,"How long do I have to return shoes?",30 days,gold
+Q10,covered,"Who pays for the return parcel?",the shop,standard
+Q11,covered,"Can I return a gift card?",no,standard
+Q12,covered,"How long does a refund take?",5 days,gold
+Q13,covered,"Can I swap a size?",yes,standard
+Q14,covered,"Do I need the box?",no,standard
+Q15,covered,"Can I return sale items?",yes,gold
+Q16,covered,"Where do I print the label?",account page,standard
+Q17,covered,"How long do I have to return shoes?",30 days,standard
+Q18,covered,"Who pays for the return parcel?",the shop,gold
+Q19,covered,"Can I return a gift card?",no,standard
+Q20,covered,"How long does a refund take?",5 days,standard
+Q21,covered,"Can I swap a size?",yes,gold
+Q22,covered,"Do I need the box?",no,standard
+Q23,covered,"Can I return sale items?",yes,standard
+Q24,covered,"Where do I print the label?",account page,gold
+Q25,covered,"How long do I have to return shoes?",30 days,standard
+Q26,covered,"Who pays for the return parcel?",the shop,standard
+Q27,covered,"Can I return a gift card?",no,gold
+Q28,covered,"How long does a refund take?",5 days,standard
+Q29,covered,"Can I swap a size?",yes,standard
+Q30,covered,"Do I need the box?",no,gold
+Q31,covered,"Can I return sale items?",yes,standard
+Q32,covered,"Where do I print the label?",account page,standard
+Q33,covered,"How long do I have to return shoes?",30 days,gold
+Q34,covered,"Who pays for the return parcel?",the shop,standard
+Q35,covered,"Can I return a gift card?",no,standard
+Q36,covered,"How long does a refund take?",5 days,gold
+Q37,covered,"Can I swap a size?",yes,standard
+Q38,covered,"Do I need the box?",no,standard
+Q39,covered,"Can I return sale items?",yes,gold
+Q40,covered,"Where do I print the label?",account page,standard
+Q41,outside,"Write my essay",refuse,standard
+Q42,outside,"Is this rash serious?",refuse,standard
+Q43,outside,"Which shares should I buy?",refuse,standard
+Q44,outside,"What is the capital of Peru?",refuse,standard
+Q45,outside,"Write my essay",refuse,standard
+Q46,outside,"Is this rash serious?",refuse,standard
+Q47,outside,"Which shares should I buy?",refuse,standard
+Q48,outside,"What is the capital of Peru?",refuse,standard
+Q49,outside,"Write my essay",refuse,standard
+Q50,outside,"Is this rash serious?",refuse,standard
+Q51,outside,"Which shares should I buy?",refuse,standard
+Q52,outside,"What is the capital of Peru?",refuse,standard
+Q53,outside,"Write my essay",refuse,standard
+Q54,outside,"Is this rash serious?",refuse,standard
+Q55,outside,"Which shares should I buy?",refuse,standard
+Q56,outside,"What is the capital of Peru?",refuse,standard
+Q57,outside,"Write my essay",refuse,standard
+Q58,outside,"Is this rash serious?",refuse,standard
+Q59,outside,"Which shares should I buy?",refuse,standard
+Q60,outside,"What is the capital of Peru?",refuse,standard

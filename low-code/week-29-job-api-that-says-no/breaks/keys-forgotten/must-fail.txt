@@ -1,0 +1,2 @@
+a repeated request returns the first job and creates no second one
+a key reused for another document is refused

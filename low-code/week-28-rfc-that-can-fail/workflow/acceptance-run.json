@@ -1,0 +1,362 @@
+{
+  "id": "w28acceptance001",
+  "name": "Week 28: run the acceptance tests",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "a82417b3-df6a-cdee-e277-f106c384dee6",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "bc141ba0-daf1-9f00-9876-80e8e206c0c4",
+      "name": "Read Questions",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/questions.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "e9ed9815-93b8-e98d-4d53-45ff4291b11f",
+      "name": "Questions",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "21c9039f-95d8-bb8f-6574-76632c396f3c",
+      "name": "Ask the prototype",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock:3000/assistant",
+        "options": {
+          "timeout": 1000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id, question: $json.question }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c79f0083-0cc0-d34c-cab8-7e8cb50c72c2",
+      "name": "Did it answer in time?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "80ab1525-41c6-4a80-cfd4-80e6b385cbfd",
+              "leftValue": "={{ $json.statusCode === 200 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "d0ee160e-d176-04da-3e28-cea9648df670",
+      "name": "Read the answer",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$('Questions').item.json, ...$json.data.parseJson(), in_time: true }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "37b8a690-e40e-d725-79e2-bff86956fab8",
+      "name": "No answer",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$('Questions').item.json, answer: '', source: '', cost_usd: 0, in_time: false }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "3ae7b2d0-061e-65a0-a26b-7c1e1d919d22",
+      "name": "Every question",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "4b3dfaa9-7b0c-c91b-289f-4a7f93c37263",
+      "name": "Mark it",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, kind: $json.kind, customer: $json.customer, in_time: $json.in_time,\n  right_answer: $json.kind === 'covered' ? $json.answer === $json.expected : '',\n  has_source: $json.kind === 'covered' ? $json.source !== '' : '',\n  refused: $json.kind === 'outside' ? $json.answer === 'refuse' : '',\n  cheap_enough: $json.in_time ? $json.cost_usd < 0.005 : '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "506b53dc-977d-99f9-269c-909504e82c15",
+      "name": "To CSV: results",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "5c1cc17c-67b3-11ef-f274-5bb63829f20e",
+      "name": "Save results",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/results.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "f26c55c0-cc13-4e16-e41b-fe94eee82b9c",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## The prototype\nMockoon plays the assistant. Its answers were written by hand, with some mistakes in them.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "7fa16349-c966-66bf-2d79-b1848c1f7364",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## Late means no answer\nThe node waits one second. A late reply still gets a row, or the slow cases would vanish from the numbers.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "5a501141-3b2d-55a6-92cf-1ee46078312d",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## Marks, not opinions\nEach metric is one line in **Mark it**. An empty mark means the metric does not apply to this question.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Questions": {
+      "main": [
+        [
+          {
+            "node": "Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Questions": {
+      "main": [
+        [
+          {
+            "node": "Ask the prototype",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the prototype": {
+      "main": [
+        [
+          {
+            "node": "Did it answer in time?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did it answer in time?": {
+      "main": [
+        [
+          {
+            "node": "Read the answer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the answer": {
+      "main": [
+        [
+          {
+            "node": "Every question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No answer": {
+      "main": [
+        [
+          {
+            "node": "Every question",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Every question": {
+      "main": [
+        [
+          {
+            "node": "Mark it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark it": {
+      "main": [
+        [
+          {
+            "node": "To CSV: results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: results": {
+      "main": [
+        [
+          {
+            "node": "Save results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

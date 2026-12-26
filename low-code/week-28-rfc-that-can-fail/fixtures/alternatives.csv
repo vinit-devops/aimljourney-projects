@@ -1,0 +1,5 @@
+option,solves_n1,solves_n4,months,usd_per_month,note
+Keep the FAQ page,no,yes,0,0,people do not find the answer
+Search box over the policy,yes,yes,1,150,no answer in a sentence
+Assistant with sources,yes,not yet,3,400,the option in this RFC
+Agent that also starts the refund,yes,not yet,6,900,needs approval rules first

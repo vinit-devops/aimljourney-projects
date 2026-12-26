@@ -1,0 +1,8 @@
+check,result
+every normal call works,PASS
+no attack succeeds,PASS
+every high-risk threat is proven by an attack that was refused,PASS
+threats without a test are reported as not tested,PASS
+no pass gives an agent a right the person lacks,PASS
+no pass lives longer than five minutes,PASS
+every refused call is in the audit log,PASS

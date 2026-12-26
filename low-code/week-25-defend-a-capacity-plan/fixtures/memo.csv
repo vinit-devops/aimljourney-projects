@@ -1,0 +1,7 @@
+case,claim,claimed_value
+support chat,busiest_requests_per_second,3.67
+support chat,gpus,2
+contract search,index_gb,221.2
+contract search,api_usd_per_month,2736
+meeting notes,gpus,11
+meeting notes,self_host_usd_per_month,47120

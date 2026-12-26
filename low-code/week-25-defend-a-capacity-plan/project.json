@@ -1,0 +1,49 @@
+{
+  "id": "week-25-defend-a-capacity-plan",
+  "week": 25,
+  "title": "Defend a capacity plan with numbers",
+  "summary": "Size three AI products from traffic to GPUs and money, find the one assumption that flips build or buy, and catch a memo that disagrees with its own sheet.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You edit spreadsheet-like CSV files: assumptions, a migration plan and a memo. The SQL is written for you.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "DuckDB"
+  ],
+  "concepts": [
+    "Capacity estimation",
+    "Build versus buy",
+    "Sensitivity analysis",
+    "Migration waves",
+    "Evidence-based design review"
+  ],
+  "outcomes": [
+    {
+      "topic": "Capacity estimation",
+      "outcome": "Size a service for its busiest hour and prove it by replaying the day",
+      "check": "no hour of the day exceeds the safe load"
+    },
+    {
+      "topic": "Build versus buy",
+      "outcome": "Name the single assumption that would change the answer",
+      "check": "at least one case has an answer that one assumption can flip"
+    },
+    {
+      "topic": "Migration waves",
+      "outcome": "Order a migration so nothing moves before what it needs",
+      "check": "no service moves before something it needs"
+    },
+    {
+      "topic": "Evidence-based review",
+      "outcome": "Reject a claim in a memo that the sheet does not support",
+      "check": "every number in the memo matches the sheet"
+    }
+  ],
+  "simulated": "Traffic, prices, GPU speeds and salaries are made-up inputs. The sheet shows the method, not real costs."
+}

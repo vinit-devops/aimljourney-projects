@@ -1,0 +1,46 @@
+{
+  "load": {
+    "mode": "open",
+    "requests": 60,
+    "every_ms": 25,
+    "leave_early_every": 5,
+    "leave_after_tokens": 4
+  },
+  "reply": {
+    "tokens": 24,
+    "ms_per_token": 6,
+    "bytes_per_token": 400
+  },
+  "variants": [
+    {
+      "name": "as found",
+      "prepare": "blocks everyone",
+      "buffer": "copies again",
+      "when_user_leaves": "keeps working"
+    },
+    {
+      "name": "fix prepare",
+      "prepare": "waits politely",
+      "buffer": "copies again",
+      "when_user_leaves": "keeps working"
+    },
+    {
+      "name": "fix buffer",
+      "prepare": "blocks everyone",
+      "buffer": "sends each part",
+      "when_user_leaves": "keeps working"
+    },
+    {
+      "name": "fix leaving",
+      "prepare": "blocks everyone",
+      "buffer": "copies again",
+      "when_user_leaves": "stops"
+    },
+    {
+      "name": "all fixed",
+      "prepare": "waits politely",
+      "buffer": "sends each part",
+      "when_user_leaves": "stops"
+    }
+  ]
+}

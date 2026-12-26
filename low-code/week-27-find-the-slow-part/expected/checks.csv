@@ -1,0 +1,8 @@
+check,result
+every variant received the same requests,PASS
+requests start on time even when the server is slow,PASS
+the blocking step makes the first token late,PASS
+rebuilding the reply copies far more bytes than it sends,PASS
+work stops when the user leaves,PASS
+the fixed server meets its latency budget,PASS
+each fix alone leaves another problem,PASS

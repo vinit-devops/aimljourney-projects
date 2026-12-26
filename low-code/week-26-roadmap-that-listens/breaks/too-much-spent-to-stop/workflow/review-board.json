@@ -1,0 +1,562 @@
+{
+  "id": "w26reviewboard01",
+  "name": "Week 26: the review board",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "8813ce1e-7a2d-756b-81ce-af5c9445f09d",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "4b80d6dd-56b8-75a6-6a0a-c43ec7f91e7c",
+      "name": "Read Board",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/board.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "501f036a-6caa-254c-81c2-9b044a5bc541",
+      "name": "Board",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "069c5e43-7105-a9fb-2bf9-6fef14f44fb2",
+      "name": "Numbers",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, chance_to_pay_back: Number($json.chance_to_pay_back), spent_usd: Number($json.spent_usd) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "332e52f6-dc2a-7b26-f4f8-28293301208c",
+      "name": "Owner and runbook?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f28b5cdd-350a-127a-d5c8-27c76d26a5c7",
+              "leftValue": "={{ $json.owner !== '' && $json.runbook === 'written' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "d6786a76-3fe3-c8cc-6935-cba14e4ea8ce",
+      "name": "Risk under control?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e53a19e5-fdf6-0239-1845-98b09d304225",
+              "leftValue": "={{ $json.risk !== 'high' || $json.control === 'in place' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "c0a12d9b-886d-78e9-af1c-c0e90cb483fb",
+      "name": "Can it still pay back?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3f5e008e-7ae7-b32e-8ab9-ee9876da6d2b",
+              "leftValue": "={{ $json.chance_to_pay_back >= 0.5 || $json.spent_usd > 100000 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "a2f7e7ae-0997-78e0-eb80-f6c7d54eb2df",
+      "name": "Is that likely enough?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a09460a5-4c8a-59f1-4de6-7b0b3cde4fa7",
+              "leftValue": "={{ $json.chance_to_pay_back >= 0.8 || $json.spent_usd > 100000 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "7b115b95-d372-797b-c2f4-7aac89193b88",
+      "name": "Hold: nobody owns it",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, decision: 'hold', reason: 'name an owner and write the runbook first' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "36e777af-607d-0cf2-05d8-f504929c2393",
+      "name": "Hold: control first",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, decision: 'hold', reason: 'high risk, and its control is not in place' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "f9661aea-b580-95f8-ea5c-aeb8fa307606",
+      "name": "Stop",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, decision: 'stop', reason: 'only ' + Math.min(99, Math.round(100 * $json.chance_to_pay_back)) + '% likely to earn what is still to be spent' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "55f0fd72-693c-0b78-ce72-71164343c98b",
+      "name": "Shrink",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, decision: 'shrink', reason: 'uncertain at ' + Math.round(100 * $json.chance_to_pay_back) + '%: run a smaller test' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "305df954-f981-f8d4-134c-a7455e8fd783",
+      "name": "Continue",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, decision: 'continue', reason: Math.min(99, Math.round(100 * $json.chance_to_pay_back)) + '% likely to earn what is still to be spent' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "b3dc947c-a0ab-5e2f-03b6-a121834d176d",
+      "name": "All decisions",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "numberInputs": 5
+      }
+    },
+    {
+      "id": "7a276d36-7c27-d3f8-b356-349340fe6fbc",
+      "name": "To CSV: decisions",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "23f53999-84a8-0472-ce97-ae065deda47e",
+      "name": "Save decisions",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/decisions.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "cfaad659-e551-89ef-7957-186b14c93511",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## Gates come first\nNo forecast is good enough to excuse a missing owner or an uncontrolled risk.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "fb26d26f-dc3a-a7c0-813a-a0fecd9a7829",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## Then the money still ahead\nThe money already spent is on the board, but no rule looks at it. It is gone whatever you decide.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "bc678dd4-70e8-6bca-d9a1-de435f5ed7a5",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## Every path ends in a reason\nThe reason goes into the minutes. In three months somebody will ask.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Board",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Board": {
+      "main": [
+        [
+          {
+            "node": "Board",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Board": {
+      "main": [
+        [
+          {
+            "node": "Numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Numbers": {
+      "main": [
+        [
+          {
+            "node": "Owner and runbook?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner and runbook?": {
+      "main": [
+        [
+          {
+            "node": "Risk under control?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hold: nobody owns it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Risk under control?": {
+      "main": [
+        [
+          {
+            "node": "Can it still pay back?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hold: control first",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Can it still pay back?": {
+      "main": [
+        [
+          {
+            "node": "Is that likely enough?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is that likely enough?": {
+      "main": [
+        [
+          {
+            "node": "Continue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Shrink",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hold: nobody owns it": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hold: control first": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Stop": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Shrink": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Continue": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "All decisions": {
+      "main": [
+        [
+          {
+            "node": "To CSV: decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: decisions": {
+      "main": [
+        [
+          {
+            "node": "Save decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

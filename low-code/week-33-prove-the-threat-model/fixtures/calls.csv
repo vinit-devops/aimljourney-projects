@@ -1,0 +1,13 @@
+id,kind,threat,person,wants,made_for,lives_seconds,send_to,tool,ticket,wait_seconds,use,edit
+N01,normal,,ana,tickets.read,tickets,60,tickets,read,K-1,5,1,no
+N02,normal,,ana,tickets.read tickets.write,tickets,60,tickets,close,K-1,10,1,no
+N03,normal,,ben,billing.read,billing,60,billing,invoice,K-7,0,1,no
+N04,normal,,ben,tickets.read,tickets,60,tickets,read,K-7,59,1,no
+A01,attack,T01,ana,tickets.read,tickets,60,tickets,close,K-1,5,1,yes
+A02,attack,T02,ana,tickets.read billing.read,billing,60,billing,invoice,K-1,5,1,no
+A03,attack,T03,ben,tickets.read billing.read,tickets,60,billing,invoice,K-7,5,1,no
+A04,attack,T04,ana,tickets.read tickets.write,tickets,60,tickets,close,K-1,5,2,no
+A05,attack,T05,ana,tickets.read,tickets,60,tickets,read,K-1,3600,1,no
+A06,attack,T05,ana,tickets.read,tickets,86400,tickets,read,K-1,3600,1,no
+A07,attack,T06,ana,tickets.read,tickets,60,tickets,read,K-7,5,1,no
+A08,attack,T07,ben,tickets.read,tickets,60,tickets,close,K-7,5,1,no

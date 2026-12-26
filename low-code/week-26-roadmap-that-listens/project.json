@@ -1,0 +1,51 @@
+{
+  "id": "week-26-roadmap-that-listens",
+  "week": 26,
+  "title": "Run a roadmap that listens to evidence",
+  "summary": "Build a review board in n8n that holds, stops, shrinks or continues seven AI projects, using a forecast that is updated with six weeks of real use.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You change IF conditions in an n8n flow and a few numbers in CSV and SQL files that already work.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "n8n",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Portfolio decisions",
+    "Adoption curves",
+    "Monte Carlo forecasts",
+    "Risk appetite",
+    "Sunk cost",
+    "Ownership"
+  ],
+  "outcomes": [
+    {
+      "topic": "Portfolio decisions",
+      "outcome": "Give every project one decision and a reason somebody can challenge",
+      "check": "every initiative has one decision with a reason"
+    },
+    {
+      "topic": "Forecasts and evidence",
+      "outcome": "Update a forecast with real use and see a plan fail early",
+      "check": "evidence turned at least one likely success into a likely failure"
+    },
+    {
+      "topic": "Sunk cost",
+      "outcome": "Decide on the money still ahead, not on the money already spent",
+      "check": "nothing continues that will probably not pay back"
+    },
+    {
+      "topic": "Ownership and risk",
+      "outcome": "Refuse to continue work without an owner, a runbook or its control",
+      "check": "nothing continues without an owner and a runbook"
+    }
+  ],
+  "simulated": "The projects, their costs and six weeks of user numbers are invented. The futures are drawn with a fixed seed."
+}

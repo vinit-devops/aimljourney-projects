@@ -1,0 +1,3 @@
+no hour of the day exceeds the safe load
+at least one case has an answer that one assumption can flip
+every number in the memo matches the sheet

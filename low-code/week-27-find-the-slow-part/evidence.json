@@ -1,0 +1,15 @@
+{
+  "ran_on": "2026-12-26",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "load-waits-for-the-server",
+    "nobody-tells-the-server"
+  ],
+  "images": {
+    "duckdb": "duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95",
+    "node": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "stub": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070"
+  },
+  "files_sha256": "9c6dfa053f13a9a7b8d5c5a30b9c33ce957dab08b4656223a0a390df927501fb"
+}

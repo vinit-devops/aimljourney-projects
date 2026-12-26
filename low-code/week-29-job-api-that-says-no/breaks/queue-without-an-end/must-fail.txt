@@ -1,0 +1,3 @@
+requests are refused only above the predicted capacity
+the first refusal comes close to the predicted moment
+nobody waits longer than one second

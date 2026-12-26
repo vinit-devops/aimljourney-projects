@@ -1,0 +1,10 @@
+check,result
+nobody sees a passage of the other company,PASS
+unknown and expired sessions get the same empty answer,PASS
+outdated passages are held back until the index catches up,PASS
+after delivery the new version is found and the deleted passage is not,PASS
+old changes that arrive again change nothing,PASS
+changes in one company do not show in the answers of the other,PASS
+the log has no question and no passage text,PASS
+without the policy service nobody gets an answer,PASS
+the outbox is empty at the end,PASS

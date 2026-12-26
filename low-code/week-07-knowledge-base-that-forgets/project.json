@@ -1,0 +1,21 @@
+{
+  "id": "week-07-knowledge-base-that-forgets",
+  "week": 7,
+  "title": "Build a knowledge base that forgets on request",
+  "summary": "Put a policy in front of a vector search, delete and revoke documents, let old changes arrive late, and prove that nobody sees what they may not see.",
+  "difficulty": "intermediate",
+  "hours": [4, 6],
+  "effort": "configure",
+  "effort_note": "You change n8n nodes, access rules and prepared SQL. The policy is short and explained. No Python.",
+  "hosting": ["local"],
+  "tools": ["n8n", "Open Policy Agent", "Qdrant", "PostgreSQL", "DuckDB"],
+  "concepts": ["Tenant isolation", "Policy as code", "Transactional outbox", "Tombstones", "Private logs", "Failing closed"],
+  "outcomes": [
+    { "topic": "Tenant isolation", "outcome": "Take the company from the session and never from the request", "check": "nobody sees a passage of the other company" },
+    { "topic": "Second check", "outcome": "Hold back passages that changed before the index noticed", "check": "outdated passages are held back until the index catches up" },
+    { "topic": "Outbox and tombstones", "outcome": "Keep a deleted document deleted when old messages arrive again", "check": "old changes that arrive again change nothing" },
+    { "topic": "Failing closed", "outcome": "Give no answer at all when the policy service is down", "check": "without the policy service nobody gets an answer" }
+  ],
+  "simulated": "The companies, people and documents are made up. Sessions are names in a file, not signed tokens. The vectors are four hand-written numbers.",
+  "not_run": []
+}

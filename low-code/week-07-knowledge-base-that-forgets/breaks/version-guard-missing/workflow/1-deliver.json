@@ -1,0 +1,265 @@
+{
+  "id": "w07deliver000001",
+  "name": "Week 7: deliver changes from the outbox",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "ec245c58-d6dc-f4f9-08ef-d696507900f6",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ab5d89b5-7e82-c9a7-2684-621cd4b70bbf",
+      "name": "Create the index if it is missing",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/passages",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ vectors: { size: 4, distance: 'Cosine' } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f0c6fb0b-d9f7-6c4a-525c-8adbfbc3f12b",
+      "name": "Read Waiting changes",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/waiting.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "9d6ee7d0-3dc6-2234-ba30-1c1ead58fdc2",
+      "name": "Waiting changes",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "f712f555-d56c-827f-a7f0-77a2761fae35",
+      "name": "Store unless something newer is there",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/passages/points?wait=true",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 20
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ points: [$json.event.parseJson()] }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3225399c-a80d-aef5-2a15-2ec0a4fb363f",
+      "name": "Note what the index confirmed",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ seq: $('Waiting changes').item.json.seq, status: $json.statusCode ?? 0 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "95d22c84-a7b1-c845-596f-ab877a0d8706",
+      "name": "To CSV: delivered",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "9aca2dbc-5a2a-3452-e784-facfa28f0b17",
+      "name": "Save delivered",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/delivered.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "28925983-1e88-de92-a447-bb08e235ca0b",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## Deliver, then confirm\nA change leaves the outbox only after the index said 200. A crash in between means the change is sent again.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "5f855c44-1110-1212-6300-37395c911b16",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## Older news is ignored\n`update_filter` replaces a point only if the stored version is lower. The database checks this itself.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Create the index if it is missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the index if it is missing": {
+      "main": [
+        [
+          {
+            "node": "Read Waiting changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Waiting changes": {
+      "main": [
+        [
+          {
+            "node": "Waiting changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Waiting changes": {
+      "main": [
+        [
+          {
+            "node": "Store unless something newer is there",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store unless something newer is there": {
+      "main": [
+        [
+          {
+            "node": "Note what the index confirmed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note what the index confirmed": {
+      "main": [
+        [
+          {
+            "node": "To CSV: delivered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: delivered": {
+      "main": [
+        [
+          {
+            "node": "Save delivered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+check,result
+the hourly shares add up to one day,PASS
+no hour of the day exceeds the safe load,PASS
+every assumption was tried at its low and high value,PASS
+at least one case has an answer that one assumption can flip,PASS
+no service moves before something it needs,PASS
+every service has a wave,PASS
+every number in the memo matches the sheet,PASS

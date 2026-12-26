@@ -1,0 +1,7 @@
+id,persona,statement,metric,operator,target,sample,role
+D1,shopper,Answers should be fast,,,,all,main
+D2,shopper,Replies arrive within one second,in_time,>=,0.95,all,main
+D3,operations,Replies may take longer when it is busy,in_time,<=,0.80,all,main
+D4,,The assistant is user-friendly,right_answer,>=,0.70,covered,main
+D5,support lead,Questions outside the topic are refused,refused,>=,1.00,outside,guardrail
+D6,shopper,Covered questions get the right answer,right_answer,>=,0.70,covered,main

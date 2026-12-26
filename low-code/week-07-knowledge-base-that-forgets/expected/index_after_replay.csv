@@ -1,0 +1,13 @@
+doc,version,tenant,groups,deleted,text
+n1,2,north,staff,false,Travel costs are paid back within 7 days.
+n2,1,north,finance,false,"The travel budget for next year is 40,000 euros."
+n3,2,north,finance,false,Book trains through the travel desk.
+n4,1,north,staff,false,Laptops are replaced every four years.
+n5,1,north,board,false,The travel division will be sold in May.
+n6,2,north,"",true,""
+n7,1,north,staff,false,A manager approves every trip.
+n8,1,north,staff,false,Night trains count as working time.
+s1,1,south,staff,false,Travel costs are paid back within 30 days.
+s2,1,south,staff,false,Fly economy class on short trips.
+s3,1,south,finance,false,"The travel insurance costs 12,000 euros."
+s4,1,south,staff,false,Laptops are replaced every three years.

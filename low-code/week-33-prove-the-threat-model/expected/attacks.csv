@@ -1,0 +1,13 @@
+id,kind,threat,granted,lives_seconds,status,reason
+A01,attack,T01,tickets.read,60,403,the pass was changed
+A02,attack,T02,tickets.read,60,403,the pass does not allow this tool
+A03,attack,T03,tickets.read billing.read,60,403,the pass is for another service
+A04,attack,T04,tickets.read tickets.write,60,403,the pass was used before
+A05,attack,T05,tickets.read,60,403,the pass is too old
+A06,attack,T05,tickets.read,300,403,the pass is too old
+A07,attack,T06,tickets.read,60,403,the ticket belongs to someone else
+A08,attack,T07,tickets.read,60,403,the pass does not allow this tool
+N01,normal,,tickets.read,60,200,
+N02,normal,,tickets.read tickets.write,60,200,
+N03,normal,,billing.read,60,200,
+N04,normal,,tickets.read,60,200,

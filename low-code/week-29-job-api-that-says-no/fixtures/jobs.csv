@@ -1,0 +1,28 @@
+attempt,key,document,why
+1,k01,doc-01.pdf,first try
+2,k02,doc-02.pdf,first try
+3,k03,doc-03.pdf,first try
+4,k04,doc-04.pdf,first try
+5,k05,doc-05.pdf,first try
+6,k06,doc-06.pdf,first try
+7,k04,doc-04.pdf,the reply was lost so the client asked again
+8,k07,doc-07.pdf,first try
+9,k08,doc-08.pdf,first try
+10,k09,doc-09.pdf,first try
+11,k10,doc-10.pdf,first try
+12,k11,doc-11.pdf,first try
+13,k12,doc-12.pdf,first try
+14,k13,doc-13.pdf,first try
+15,k14,doc-14.pdf,first try
+16,k12,doc-12.pdf,the reply was lost so the client asked again
+17,k15,doc-15.pdf,first try
+18,k16,doc-16.pdf,first try
+19,k17,doc-17.pdf,first try
+20,k18,doc-18.pdf,first try
+21,k09,doc-99.pdf,a bug reused a key for another document
+22,k19,doc-19.pdf,first try
+23,k20,doc-20.pdf,first try
+24,k21,doc-21.pdf,first try
+25,k22,doc-22.pdf,first try
+26,k23,doc-23.pdf,first try
+27,k24,doc-24.pdf,first try

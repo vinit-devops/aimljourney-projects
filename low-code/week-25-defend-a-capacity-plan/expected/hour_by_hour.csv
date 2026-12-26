@@ -1,0 +1,4 @@
+case,busiest_hour,busiest_load_pct,average_load_pct
+contract search,10,19.6,7.4
+meeting notes,10,66.7,25.3
+support chat,10,49.2,18.6

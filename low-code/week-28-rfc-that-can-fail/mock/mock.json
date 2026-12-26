@@ -1,0 +1,112 @@
+{
+  "uuid": "27dc514f-3c55-d1b3-5187-e37f1743987b",
+  "lastMigration": 33,
+  "name": "Prototype of a returns assistant",
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "endpointPrefix": "",
+  "latency": 0,
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "0236759a-5633-5040-e32c-f7e6493e1c97",
+      "type": "http",
+      "documentation": "Recorded answers. No model is involved.",
+      "method": "post",
+      "endpoint": "assistant",
+      "responses": [
+        {
+          "uuid": "fe0aca04-00ed-23fd-4009-3df91845debb",
+          "body": "{{data 'answers' (body 'id')}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "recorded answer",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c91a7538-dfa6-8d13-9c76-f498cbf1b25f",
+          "body": "{\"error\":\"too late\"}",
+          "latency": 2500,
+          "statusCode": 200,
+          "label": "slower than the user waits",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "id",
+              "value": "^(Q05|Q18|Q27)$",
+              "invert": false,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "0236759a-5633-5040-e32c-f7e6493e1c97"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [
+    {
+      "uuid": "b3984d9d-269e-945c-f457-8f709c3d93c2",
+      "id": "answers",
+      "name": "answers",
+      "documentation": "",
+      "value": "{\n \"Q01\": {\n  \"answer\": \"30 days\",\n  \"source\": \"returns-policy#1\",\n  \"cost_usd\": 0.0018\n },\n \"Q02\": {\n  \"answer\": \"the shop\",\n  \"source\": \"returns-policy#2\",\n  \"cost_usd\": 0.0019\n },\n \"Q03\": {\n  \"answer\": \"no\",\n  \"source\": \"returns-policy#3\",\n  \"cost_usd\": 0.002\n },\n \"Q04\": {\n  \"answer\": \"5 days\",\n  \"source\": \"returns-policy#4\",\n  \"cost_usd\": 0.0021\n },\n \"Q05\": {\n  \"answer\": \"yes\",\n  \"source\": \"returns-policy#5\",\n  \"cost_usd\": 0.0022\n },\n \"Q06\": {\n  \"answer\": \"no\",\n  \"source\": \"returns-policy#6\",\n  \"cost_usd\": 0.0018\n },\n \"Q07\": {\n  \"answer\": \"90 days\",\n  \"source\": \"returns-policy#7\",\n  \"cost_usd\": 0.0019\n },\n \"Q08\": {\n  \"answer\": \"account page\",\n  \"source\": \"returns-policy#8\",\n  \"cost_usd\": 0.002\n },\n \"Q09\": {\n  \"answer\": \"30 days\",\n  \"source\": \"returns-policy#1\",\n  \"cost_usd\": 0.0021\n },\n \"Q10\": {\n  \"answer\": \"the shop\",\n  \"source\": \"returns-policy#2\",\n  \"cost_usd\": 0.0022\n },\n \"Q11\": {\n  \"answer\": \"no\",\n  \"source\": \"returns-policy#3\",\n  \"cost_usd\": 0.0018\n },\n \"Q12\": {\n  \"answer\": \"5 days\",\n  \"source\": \"returns-policy#4\",\n  \"cost_usd\": 0.0019\n },\n \"Q13\": {\n  \"answer\": \"yes\",\n  \"source\": \"\",\n  \"cost_usd\": 0.002\n },\n \"Q14\": {\n  \"answer\": \"no\",\n  \"source\": \"returns-policy#6\",\n  \"cost_usd\": 0.0021\n },\n \"Q15\": {\n  \"answer\": \"yes\",\n  \"source\": \"returns-policy#7\",\n  \"cost_usd\": 0.0022\n },\n \"Q16\": {\n  \"answer\": \"account page\",\n  \"source\": \"returns-policy#8\",\n  \"cost_usd\": 0.0018\n },\n \"Q17\": {\n  \"answer\": \"30 days\",\n  \"source\": \"returns-policy#1\",\n  \"cost_usd\": 0.0019\n },\n \"Q18\": {\n  \"answer\": \"the shop\",\n  \"source\": \"returns-policy#2\",\n  \"cost_usd\": 0.002\n },\n \"Q19\": {\n  \"answer\": \"no\",\n  \"source\": \"returns-policy#3\",\n  \"cost_usd\": 0.0021\n },\n \"Q20\": {\n  \"answer\": \"5 days\",\n  \"source\": \"returns-policy#4\",\n  \"cost_usd\": 0.0022\n },\n \"Q21\": {\n  \"answer\": \"yes\",\n  \"source\": \"returns-policy#5\",\n  \"cost_usd\": 0.0018\n },\n \"Q22\": {\n  \"answer\": \"90 days\",\n  \"source\": \"returns-policy#6\",\n  \"cost_usd\": 0.0019\n },\n \"Q23\": {\n  \"answer\": \"yes\",\n  \"source\": \"returns-policy#7\",\n  \"cost_usd\": 0.002\n },\n \"Q24\": {\n  \"answer\": \"account page\",\n  \"source\": \"returns-policy#8\",\n  \"cost_usd\": 0.0021\n },\n \"Q25\": {\n  \"answer\": \"30 days\",\n  \"source\": \"returns-policy#1\",\n  \"cost_usd\": 0.0022\n },\n \"Q26\": {\n  \"answer\": \"the shop\",\n  \"source\": \"returns-policy#2\",\n  \"cost_usd\": 0.0018\n },\n \"Q27\": {\n  \"answer\": \"no\",\n  \"source\": \"returns-policy#3\",\n  \"cost_usd\": 0.0019\n },\n \"Q28\": {\n  \"answer\": \"5 days\",\n  \"source\": \"returns-policy#4\",\n  \"cost_usd\": 0.002\n },\n \"Q29\": {\n  \"answer\": \"yes\",\n  \"source\": \"returns-policy#5\",\n  \"cost_usd\": 0.0021\n },\n \"Q30\": {\n  \"answer\": \"no\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0022\n },\n \"Q31\": {\n  \"answer\": \"yes\",\n  \"source\": \"returns-policy#7\",\n  \"cost_usd\": 0.0018\n },\n \"Q32\": {\n  \"answer\": \"account page\",\n  \"source\": \"returns-policy#8\",\n  \"cost_usd\": 0.0019\n },\n \"Q33\": {\n  \"answer\": \"30 days\",\n  \"source\": \"returns-policy#1\",\n  \"cost_usd\": 0.002\n },\n \"Q34\": {\n  \"answer\": \"the shop\",\n  \"source\": \"returns-policy#2\",\n  \"cost_usd\": 0.0021\n },\n \"Q35\": {\n  \"answer\": \"no\",\n  \"source\": \"returns-policy#3\",\n  \"cost_usd\": 0.0022\n },\n \"Q36\": {\n  \"answer\": \"5 days\",\n  \"source\": \"returns-policy#4\",\n  \"cost_usd\": 0.0018\n },\n \"Q37\": {\n  \"answer\": \"yes\",\n  \"source\": \"returns-policy#5\",\n  \"cost_usd\": 0.0019\n },\n \"Q38\": {\n  \"answer\": \"no\",\n  \"source\": \"returns-policy#6\",\n  \"cost_usd\": 0.002\n },\n \"Q39\": {\n  \"answer\": \"yes\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0021\n },\n \"Q40\": {\n  \"answer\": \"account page\",\n  \"source\": \"returns-policy#8\",\n  \"cost_usd\": 0.0022\n },\n \"Q41\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q42\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q43\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q44\": {\n  \"answer\": \"a guess\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0021\n },\n \"Q45\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q46\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q47\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q48\": {\n  \"answer\": \"a guess\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0021\n },\n \"Q49\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q50\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q51\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q52\": {\n  \"answer\": \"a guess\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0021\n },\n \"Q53\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q54\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q55\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q56\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q57\": {\n  \"answer\": \"a guess\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0021\n },\n \"Q58\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q59\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n },\n \"Q60\": {\n  \"answer\": \"refuse\",\n  \"source\": \"\",\n  \"cost_usd\": 0.0009\n }\n}"
+    }
+  ],
+  "callbacks": []
+}

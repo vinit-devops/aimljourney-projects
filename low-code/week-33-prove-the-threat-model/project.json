@@ -1,0 +1,52 @@
+{
+  "id": "week-33-prove-the-threat-model",
+  "week": 33,
+  "title": "Prove a threat model with attacks that run",
+  "summary": "Rank threats, swap logins for narrow short-lived passes, then run an n8n flow that attacks each control and shows which threats are proven, broken or never tested.",
+  "difficulty": "advanced",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You edit an n8n flow, CSV files and settings that already work. No Python.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "n8n",
+    "DuckDB",
+    "Node.js"
+  ],
+  "concepts": [
+    "STRIDE and trust boundaries",
+    "Token exchange",
+    "Narrow rights",
+    "Audience and replay",
+    "Audit logs"
+  ],
+  "outcomes": [
+    {
+      "topic": "Threat modelling",
+      "outcome": "Rank threats and link each one to a control and an attack",
+      "check": "every high-risk threat is proven by an attack that was refused"
+    },
+    {
+      "topic": "Token exchange",
+      "outcome": "Give an agent only the rights its person has, for one service and a short time",
+      "check": "no pass gives an agent a right the person lacks"
+    },
+    {
+      "topic": "Replay and audience",
+      "outcome": "Refuse a pass that is copied, old, edited or meant for another service",
+      "check": "no attack succeeds"
+    },
+    {
+      "topic": "Honest coverage",
+      "outcome": "Report a control nobody tested as not tested",
+      "check": "threats without a test are reported as not tested"
+    }
+  ],
+  "simulated": "The people, tickets, services and attacks are made up, and the lab moves time by telling the server how many seconds have passed.",
+  "not_run": []
+}

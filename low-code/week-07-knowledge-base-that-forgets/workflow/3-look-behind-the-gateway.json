@@ -1,0 +1,179 @@
+{
+  "id": "w07look000000001",
+  "name": "Week 7: look behind the gateway",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "9587f1eb-2561-17b4-c1f6-a8ba194a7bac",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "92a9482b-3edd-4337-f97c-7719fcc47b5c",
+      "name": "Read the index directly",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/passages/points/scroll",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ limit: 100, with_payload: true }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "a62a3d42-9a8b-4206-7533-b1c3bfbbbb16",
+      "name": "Read the points",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ points: ($json.data || '{}').parseJson().result.points.map(p => ({ doc: p.payload.doc, version: p.payload.version, tenant: p.payload.tenant, groups: p.payload.groups.join(' '), deleted: p.payload.deleted, text: p.payload.text })) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "eb6fec0f-c9b8-2909-c460-4f5505f9f0f3",
+      "name": "One line each",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "points",
+        "options": {}
+      }
+    },
+    {
+      "id": "46dcb9d0-f157-2981-7543-9e5e7d9e9713",
+      "name": "To CSV: index",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "0f6eab43-c01f-5d65-b732-99f6c1dd1439",
+      "name": "Save index",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/index.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "bec1b422-5ec5-5a0d-f750-821b2f950315",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## This is the attack to prevent\nNo session, no policy. Whoever reaches the database port reads both companies.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read the index directly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the index directly": {
+      "main": [
+        [
+          {
+            "node": "Read the points",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the points": {
+      "main": [
+        [
+          {
+            "node": "One line each",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One line each": {
+      "main": [
+        [
+          {
+            "node": "To CSV: index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: index": {
+      "main": [
+        [
+          {
+            "node": "Save index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

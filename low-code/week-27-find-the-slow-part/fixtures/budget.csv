@@ -1,0 +1,4 @@
+stage,limit_ms,why
+prepare the request,30,measured on its own
+first token of the model,10,measured on its own
+p95 first token,200,what users accept

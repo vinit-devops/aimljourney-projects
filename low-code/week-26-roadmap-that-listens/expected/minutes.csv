@@ -1,0 +1,8 @@
+id,name,decision,reason,chance_to_pay_back
+R1,Support reply drafts,continue,99% likely to earn what is still to be spent,1.0
+R2,Contract clause finder,shrink,uncertain at 62%: run a smaller test,0.619
+R3,Automatic refunds,hold,"high risk, and its control is not in place",1.0
+R4,Meeting summaries,stop,only 32% likely to earn what is still to be spent,0.322
+R5,Sales email writer,hold,name an owner and write the runbook first,1.0
+R6,Search over manuals,continue,99% likely to earn what is still to be spent,1.0
+R7,Forecast helper,continue,99% likely to earn what is still to be spent,0.987

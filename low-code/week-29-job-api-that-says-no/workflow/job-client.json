@@ -1,0 +1,799 @@
+{
+  "id": "w29jobclient0001",
+  "name": "Week 29: a client for the job API",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "9dba88d7-be70-271b-bbc4-d074bf13f31c",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "3f0e9901-9a47-7da6-d1cb-2f83c6ba8806",
+      "name": "Read Jobs to send",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/jobs.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "3f4f52cd-642e-193f-6593-f95b07bc2eae",
+      "name": "Jobs to send",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "75ef304e-ae49-4f9c-6be9-8b952bc2a6a7",
+      "name": "Submit with a key",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/jobs",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 20
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ key: $json.key, document: $json.document }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "d0a0845a-93ce-a4be-7cc1-ff61c443cb4d",
+      "name": "What came back",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ attempt: $('Jobs to send').item.json.attempt, key: $('Jobs to send').item.json.key, status: $json.statusCode, id: $json.data.parseJson().id ?? '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "8da1dce3-ff0f-91b6-2df0-179427652453",
+      "name": "To CSV: submitted",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "c2664f1e-8166-3d0d-587b-db63b6aa1b40",
+      "name": "Save submitted",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/submitted.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "30963edd-a99c-5e04-066d-0f295086f475",
+      "name": "Read all pages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://stub:3000/jobs",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "pagination": {
+            "pagination": {
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "after",
+                    "value": "={{ $response?.body?.next ?? 0 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ !$response.body.more }}",
+              "limitPagesFetched": true,
+              "maxRequests": 30
+            }
+          }
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "36d18124-7f67-6db6-167f-c5377988c49e",
+      "name": "One row per job",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "jobs",
+        "options": {}
+      }
+    },
+    {
+      "id": "5ad721e4-b81c-fc1a-ed9a-2975f2772c88",
+      "name": "To CSV: listed",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "08077cd5-066d-d325-a1bd-cab4ec7ef9cd",
+      "name": "Save listed",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/listed.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "ea42e143-9092-5740-74eb-a76b976cef8b",
+      "name": "1 Worker A takes a job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/lease",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ worker: 'worker A' }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "96a1bf23-665e-1b76-f4be-cc24111ad08c",
+      "name": "2 Worker A is stuck",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/wait",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ms: 31000 }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "af776b32-a920-2108-8e61-7046644d722f",
+      "name": "3 Worker B takes a job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/lease",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ worker: 'worker B' }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "de949013-b894-00fd-b451-528fd0e39273",
+      "name": "4 Worker A wakes up",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/done",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ worker: 'worker A', ...$('1 Worker A takes a job').first().json.data.parseJson() }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "89f6cf18-b2ef-6bd6-7967-a2c8732b720f",
+      "name": "5 Worker B finishes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/done",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('3 Worker B takes a job').first().json.data.parseJson()) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "715fdcdc-a10f-5e04-33d3-0255a36d310d",
+      "name": "The lease story",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ steps: [1,2,3,4,5].map(step => ({ step, what: ['1 Worker A takes a job','2 Worker A is stuck','3 Worker B takes a job','4 Worker A wakes up','5 Worker B finishes'][step - 1], step_reply: 0 })) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "6737c2cf-1a2a-6bdd-8aba-e4fba055f0ed",
+      "name": "One row per step",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        3740,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "steps",
+        "options": {}
+      }
+    },
+    {
+      "id": "803284dc-4a12-9004-0355-fac706c731ca",
+      "name": "Add the replies",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3960,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ step: $json.step, what: $json.what.slice(2), status: $($json.what).first().json.statusCode, token: $($json.what).first().json.data.parseJson().token ?? '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "87ccdb2f-b09a-ef73-2ae8-1a0db6e799c0",
+      "name": "To CSV: leases",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        4180,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "34ed1706-eabc-23fc-cdb0-1291a1d6e18c",
+      "name": "Save leases",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        4400,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/leases.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "e012e851-855d-38e4-a9fd-25a8ca8721ef",
+      "name": "What the database kept",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4620,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://stub:3000/all",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "da5b6884-6189-f3bf-fae0-5bb5c6670445",
+      "name": "One row per kept job",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        4840,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "jobs",
+        "options": {}
+      }
+    },
+    {
+      "id": "31e1232d-d41a-40ed-6728-5aa3a5eb3509",
+      "name": "To CSV: kept",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        5060,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "ec156e40-d1cf-9d70-1be0-17317e123653",
+      "name": "Save kept",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        5280,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/kept.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "eef06009-fa49-94ad-9845-c7efc1fa8da3",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. Send, and send again\nThree requests are repeats. A key tells the server whether a request is new, a repeat or a mistake.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "d5923c06-d302-8d6c-7d5f-7469dc046fed",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. Read a list that moves\nWhile the client reads, old jobs are archived and new ones arrive. Look at the pagination settings of **Read all pages**.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "879703eb-e62c-3587-c22b-ae51520d8883",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. Two workers, one job\nWorker A is stuck for longer than its lease. The token decides who may finish.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Jobs to send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Jobs to send": {
+      "main": [
+        [
+          {
+            "node": "Jobs to send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jobs to send": {
+      "main": [
+        [
+          {
+            "node": "Submit with a key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit with a key": {
+      "main": [
+        [
+          {
+            "node": "What came back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What came back": {
+      "main": [
+        [
+          {
+            "node": "To CSV: submitted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: submitted": {
+      "main": [
+        [
+          {
+            "node": "Save submitted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save submitted": {
+      "main": [
+        [
+          {
+            "node": "Read all pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read all pages": {
+      "main": [
+        [
+          {
+            "node": "One row per job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One row per job": {
+      "main": [
+        [
+          {
+            "node": "To CSV: listed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: listed": {
+      "main": [
+        [
+          {
+            "node": "Save listed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save listed": {
+      "main": [
+        [
+          {
+            "node": "1 Worker A takes a job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 Worker A takes a job": {
+      "main": [
+        [
+          {
+            "node": "2 Worker A is stuck",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 Worker A is stuck": {
+      "main": [
+        [
+          {
+            "node": "3 Worker B takes a job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 Worker B takes a job": {
+      "main": [
+        [
+          {
+            "node": "4 Worker A wakes up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 Worker A wakes up": {
+      "main": [
+        [
+          {
+            "node": "5 Worker B finishes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 Worker B finishes": {
+      "main": [
+        [
+          {
+            "node": "The lease story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "The lease story": {
+      "main": [
+        [
+          {
+            "node": "One row per step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One row per step": {
+      "main": [
+        [
+          {
+            "node": "Add the replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add the replies": {
+      "main": [
+        [
+          {
+            "node": "To CSV: leases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: leases": {
+      "main": [
+        [
+          {
+            "node": "Save leases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save leases": {
+      "main": [
+        [
+          {
+            "node": "What the database kept",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What the database kept": {
+      "main": [
+        [
+          {
+            "node": "One row per kept job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One row per kept job": {
+      "main": [
+        [
+          {
+            "node": "To CSV: kept",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: kept": {
+      "main": [
+        [
+          {
+            "node": "Save kept",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

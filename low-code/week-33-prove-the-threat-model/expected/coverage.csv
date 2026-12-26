@@ -1,0 +1,10 @@
+id,risk,state,attacks_run,control,threat
+T02,9,proven,1,narrowing,An agent asks for more than the person it works for may do
+T04,9,proven,1,single use,A copied pass is used a second time
+T06,9,proven,1,tenant check,An agent reads another customer's ticket
+T01,6,proven,1,signature,Someone edits a pass to give themselves more rights
+T03,6,proven,1,audience,A pass meant for the ticket service opens the billing service
+T05,6,proven,2,short life,An old pass from a log file still works
+T07,6,proven,1,audit log,A refused call leaves no record
+T09,4,not tested,0,rate limit,One agent sends calls without a pause
+T08,3,not tested,0,locked versions,A changed helper library enters the tool server

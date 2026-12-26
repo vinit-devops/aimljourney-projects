@@ -1,0 +1,7 @@
+check,result
+all 60 acceptance cases have a result,PASS
+the linter finds every planted problem in the draft,PASS
+the final requirements have no lint problems,PASS
+a requirement without a test is never called met,PASS
+a small sample cannot prove a high target,PASS
+an open guardrail stops the RFC,PASS

@@ -1,0 +1,6 @@
+variant,first_token_too_late,copies_too_much,works_for_nobody,finished,left
+all fixed,false,false,false,48,12
+as found,true,true,true,48,12
+fix buffer,true,false,true,48,12
+fix leaving,true,true,false,48,12
+fix prepare,false,true,true,48,12

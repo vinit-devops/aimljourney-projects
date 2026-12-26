@@ -1,0 +1,9 @@
+name,low,base,high,unit,where_it_came_from
+api_usd_per_million_input,0.20,0.50,1.00,USD,made up for this lab
+api_usd_per_million_output,0.80,2.00,4.00,USD,made up for this lab
+gpu_usd_per_hour,2.00,4.00,8.00,USD,made up for this lab
+output_tokens_per_second_per_gpu,400,1200,2500,tokens,replace with your own load test
+input_tokens_per_second_per_gpu,10000,30000,60000,tokens,replace with your own load test
+safe_utilisation,0.50,0.70,0.85,share,leaves room for bursts and one lost server
+operations_usd_per_month,6000,15000,30000,USD,people on call for self-hosting
+demand_multiplier,0.50,1.00,3.00,times,nobody knows adoption yet

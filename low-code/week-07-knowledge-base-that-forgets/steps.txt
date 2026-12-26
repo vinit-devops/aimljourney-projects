@@ -1,0 +1,30 @@
+up postgres qdrant opa
+psql db/1-create.sql
+
+# Round 1: fill the index from the outbox, then ask.
+save waiting.csv psql db/waiting.sql
+save access.csv psql db/access.sql
+flow w07deliver000001 w07ask0000000001
+psql db/confirm.sql
+
+# Round 2: documents change, but the index doesn't know yet.
+psql db/2-change.sql
+save access.csv psql db/access.sql
+flow w07ask0000000001
+
+# Round 3: the changes arrive.
+save waiting.csv psql db/waiting.sql
+save access.csv psql db/access.sql
+flow w07deliver000001 w07ask0000000001
+psql db/confirm.sql
+
+# Old changes arrive a second time. Then look at the index directly, without the gateway.
+save still_waiting.csv psql db/waiting.sql
+save waiting.csv psql db/replay.sql
+flow w07deliver000001 w07look000000001
+
+# Round 4: the policy service dies.
+kill opa
+save access.csv psql db/access.sql
+flow w07ask0000000001
+sql sql/report.sql

@@ -1,0 +1,9 @@
+case,assumption,level,base_answer,new_answer,api_usd_per_month,self_host_usd_per_month
+meeting notes,api_usd_per_million_input,low,build,buy,27000,47120
+meeting notes,api_usd_per_million_output,low,build,buy,44820,47120
+meeting notes,demand_multiplier,low,build,buy,25650,32520
+meeting notes,gpu_usd_per_hour,high,build,buy,51300,79240
+meeting notes,input_tokens_per_second_per_gpu,low,build,buy,51300,70480
+meeting notes,operations_usd_per_month,high,build,buy,51300,62120
+meeting notes,output_tokens_per_second_per_gpu,low,build,buy,51300,85080
+meeting notes,safe_utilisation,low,build,buy,51300,58800

@@ -1,0 +1,8 @@
+{
+  "sessions": {
+    "demo-ana": { "user": "ana", "tenant": "north", "groups": ["staff"], "expires": "2099-01-01T00:00:00Z" },
+    "demo-omar": { "user": "omar", "tenant": "north", "groups": ["staff", "finance"], "expires": "2099-01-01T00:00:00Z" },
+    "demo-lea": { "user": "lea", "tenant": "south", "groups": ["staff"], "expires": "2099-01-01T00:00:00Z" },
+    "demo-old": { "user": "kim", "tenant": "north", "groups": ["staff", "board"], "expires": "2020-01-01T00:00:00Z" }
+  }
+}

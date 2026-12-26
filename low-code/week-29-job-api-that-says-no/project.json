@@ -1,0 +1,52 @@
+{
+  "id": "week-29-job-api-that-says-no",
+  "week": 29,
+  "title": "Build on a job API that says no in time",
+  "summary": "Configure an n8n client for a real job API with safe repeats, moving pages and leases, then predict the load at which the queue fills and check it.",
+  "difficulty": "intermediate",
+  "hours": [
+    4,
+    6
+  ],
+  "effort": "configure",
+  "effort_note": "You configure HTTP Request nodes in n8n, including pagination, and change capacity numbers in settings.json.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "n8n",
+    "Node.js",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Idempotency keys",
+    "Keyset pagination",
+    "Leases and fencing",
+    "Backpressure",
+    "Little's law",
+    "Open-loop load"
+  ],
+  "outcomes": [
+    {
+      "topic": "Idempotency",
+      "outcome": "Repeat a request safely and refuse a key that was used for something else",
+      "check": "a repeated request returns the first job and creates no second one"
+    },
+    {
+      "topic": "Pagination",
+      "outcome": "Read a list that changes while you read it without losing a row",
+      "check": "the list shows every job that still exists"
+    },
+    {
+      "topic": "Leases",
+      "outcome": "Stop a slow worker from finishing a job that somebody else has taken over",
+      "check": "a worker whose lease ended cannot finish the job"
+    },
+    {
+      "topic": "Capacity",
+      "outcome": "Predict when a queue fills up, then measure it",
+      "check": "the first refusal comes close to the predicted moment"
+    }
+  ],
+  "simulated": "The work itself is a 50 ms wait, and the lease test moves a virtual clock. The API, its SQLite database, the HTTP calls and the load test are real."
+}

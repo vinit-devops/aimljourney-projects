@@ -1,0 +1,7 @@
+case,claim,claimed_value,sheet_value,verdict
+contract search,api_usd_per_month,2736.0,2736.0,supported
+contract search,index_gb,221.2,221.18,supported
+meeting notes,gpus,11.0,11.0,supported
+meeting notes,self_host_usd_per_month,47120.0,47120.0,supported
+support chat,busiest_requests_per_second,3.67,3.67,supported
+support chat,gpus,2.0,2.0,supported

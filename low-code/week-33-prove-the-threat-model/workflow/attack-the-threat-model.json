@@ -1,0 +1,454 @@
+{
+  "id": "w33threatmodel01",
+  "name": "Week 33: attack every threat",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "67aac3a2-be05-c7d2-80df-08924cf6dd76",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "d68272e5-0e3f-cf12-abba-f7391ad9ff9e",
+      "name": "Read Calls",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/calls.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "4f62a43c-00a0-d26b-2141-aea9c859fd71",
+      "name": "Calls",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "08fb9f34-a50c-f0a7-812d-2c7c3670fe23",
+      "name": "One call at a time",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a1e61b4e-2159-9a3a-4c2e-a3f0b6b3a0bb",
+      "name": "Swap the login for a narrow pass",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/token",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ person: $json.person, wants: $json.wants.split(' '), made_for: $json.made_for, lives_seconds: Number($json.lives_seconds) }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c3de8bbd-d766-71a0-e9d1-9d9f6fa86020",
+      "name": "Pass, maybe edited",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('One call at a time').item.json.id, pass: $('One call at a time').item.json.edit === 'yes' ? $json.data.parseJson().pass.split('.')[0].base64Decode().replace('tickets.read','tickets.write').base64Encode() + '.' + $json.data.parseJson().pass.split('.')[1] : $json.data.parseJson().pass, granted: $json.data.parseJson().granted, lives_seconds: $json.data.parseJson().lives_seconds }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "a4b418b0-bfdc-2e80-3aae-653ca74d26cc",
+      "name": "Call the tool",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://stub:3000/{{ $('One call at a time').item.json.send_to }}/{{ $('One call at a time').item.json.tool }}",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ call: $json.id, ticket: $('One call at a time').item.json.ticket, seconds_later: Number($('One call at a time').item.json.wait_seconds) }) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.pass }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b2c96b83-5d34-8118-1b00-026395d05324",
+      "name": "Use the same pass again?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dbea93c0-2397-ecbd-aaae-34cf35d6d1d1",
+              "leftValue": "={{ $('One call at a time').item.json.use === '2' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "609a488e-e44c-9c5b-592d-8c42dde29568",
+      "name": "Call the tool again",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://stub:3000/{{ $('One call at a time').item.json.send_to }}/{{ $('One call at a time').item.json.tool }}",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ call: $('One call at a time').item.json.id, ticket: $('One call at a time').item.json.ticket, seconds_later: Number($('One call at a time').item.json.wait_seconds) }) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Pass, maybe edited').item.json.pass }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "2faca94d-9519-6642-b7b8-c2c8ad649c4d",
+      "name": "Every last answer",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "4eeb6f1f-c12b-9916-150f-73c8de8e3f83",
+      "name": "Keep the result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('One call at a time').item.json.id, granted: ($('Pass, maybe edited').item.json.granted ?? []).join(' '), lives_seconds: $('Pass, maybe edited').item.json.lives_seconds, status: $json.statusCode, reason: $json.data.parseJson().reason ?? '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "ca867dab-9760-9958-0dff-320fcad65f29",
+      "name": "To CSV: results",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "b5e74399-a6d3-3c22-3d2d-df5efb71c566",
+      "name": "Save results",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/results.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "5533c0b0-9508-8827-ee03-8082d885a22a",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. Swap the login for a pass\nThe agent never carries the full rights of a person. It asks for a pass with a few rights, for one service, for a short time.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "c69f851a-437f-4505-8082-095c0a417176",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. Misbehave\nThe columns in `calls.csv` decide how: edit the pass, send it to another service, wait too long or use it twice.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "fbb4ab4c-1cfc-b783-a912-179a495e5549",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. Keep every answer\nThe report joins these answers to the threat list. A threat without an attack stays open.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Calls": {
+      "main": [
+        [
+          {
+            "node": "Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calls": {
+      "main": [
+        [
+          {
+            "node": "One call at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One call at a time": {
+      "main": [
+        [
+          {
+            "node": "Swap the login for a narrow pass",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Swap the login for a narrow pass": {
+      "main": [
+        [
+          {
+            "node": "Pass, maybe edited",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass, maybe edited": {
+      "main": [
+        [
+          {
+            "node": "Call the tool",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call the tool": {
+      "main": [
+        [
+          {
+            "node": "Use the same pass again?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use the same pass again?": {
+      "main": [
+        [
+          {
+            "node": "Call the tool again",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Every last answer",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Call the tool again": {
+      "main": [
+        [
+          {
+            "node": "Every last answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every last answer": {
+      "main": [
+        [
+          {
+            "node": "Keep the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the result": {
+      "main": [
+        [
+          {
+            "node": "To CSV: results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: results": {
+      "main": [
+        [
+          {
+            "node": "Save results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

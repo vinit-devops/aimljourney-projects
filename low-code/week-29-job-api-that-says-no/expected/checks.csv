@@ -1,0 +1,9 @@
+check,result
+a repeated request returns the first job and creates no second one,PASS
+a key reused for another document is refused,PASS
+the list shows every job that still exists,PASS
+the list shows no job twice,PASS
+a worker whose lease ended cannot finish the job,PASS
+requests are refused only above the predicted capacity,PASS
+the first refusal comes close to the predicted moment,PASS
+nobody waits longer than one second,PASS

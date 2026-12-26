@@ -1,0 +1,6 @@
+step,what,status,token
+1,Worker A takes a job,200,1
+2,Worker A is stuck,200,
+3,Worker B takes a job,200,2
+4,Worker A wakes up,409,
+5,Worker B finishes,200,

@@ -1,0 +1,52 @@
+{
+  "id": "week-28-rfc-that-can-fail",
+  "week": 28,
+  "title": "Write an RFC that is able to fail",
+  "summary": "Turn an AI product proposal into requirements that can fail, lint them, run 60 acceptance cases against a prototype in n8n, and let the evidence decide.",
+  "difficulty": "beginner",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You edit a table of requirements, one n8n node with the marking rules and the mock answers. The statistics are written for you.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "n8n",
+    "Mockoon",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Measurable requirements",
+    "Personas",
+    "Acceptance tests",
+    "Sample size",
+    "Guardrail metrics",
+    "Design alternatives"
+  ],
+  "outcomes": [
+    {
+      "topic": "Measurable requirements",
+      "outcome": "Find vague, contradicting and impossible requirements before anyone builds them",
+      "check": "the linter finds every planted problem in the draft"
+    },
+    {
+      "topic": "Acceptance tests",
+      "outcome": "Keep a result for every case, including the ones that timed out",
+      "check": "all 60 acceptance cases have a result"
+    },
+    {
+      "topic": "Sample size",
+      "outcome": "Say \"not proven\" when the sample is too small for the target",
+      "check": "a small sample cannot prove a high target"
+    },
+    {
+      "topic": "Guardrail metrics",
+      "outcome": "Let one open guardrail stop a proposal that looks good on its main numbers",
+      "check": "an open guardrail stops the RFC"
+    }
+  ],
+  "simulated": "The assistant is a set of recorded answers in Mockoon, with planted mistakes. The costs are invented and the late replies are a fixed delay."
+}

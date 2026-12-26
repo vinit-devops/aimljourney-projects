@@ -1,0 +1,11 @@
+service,depends_on
+sign-in,
+document store,sign-in
+search index,document store
+model gateway,sign-in
+support chat,search index
+support chat,model gateway
+meeting notes,model gateway
+contract search,search index
+contract search,model gateway
+reports,document store

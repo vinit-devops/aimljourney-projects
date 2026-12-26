@@ -1,0 +1,41 @@
+{
+  "people": {
+    "ana": {
+      "tenant": "north",
+      "may": [
+        "tickets.read",
+        "tickets.write"
+      ]
+    },
+    "ben": {
+      "tenant": "south",
+      "may": [
+        "tickets.read",
+        "billing.read"
+      ]
+    }
+  },
+  "agent_may": [
+    "tickets.read",
+    "tickets.write",
+    "billing.read"
+  ],
+  "tickets": {
+    "K-1": "north",
+    "K-7": "south"
+  },
+  "tools": {
+    "tickets/read": "tickets.read",
+    "tickets/close": "tickets.write",
+    "billing/invoice": "billing.read"
+  },
+  "controls": {
+    "signature": true,
+    "narrowing": true,
+    "audience": true,
+    "single_use": true,
+    "longest_life_seconds": 300,
+    "tenant_check": true,
+    "audit_refusals": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "week-27-find-the-slow-part",
+  "week": 27,
+  "title": "Find the slow part of a streaming server",
+  "summary": "Load a real streaming server on your laptop, tell three hidden problems apart from timings and counts, and prove which setting fixes which one.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You edit settings.json, a latency budget and SQL thresholds. The server and the load program are supplied.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "Node.js",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Time to first token",
+    "Open-loop load",
+    "Blocked event loop",
+    "Quadratic copying",
+    "Cancellation",
+    "Latency budgets"
+  ],
+  "outcomes": [
+    {
+      "topic": "Open-loop load",
+      "outcome": "Send requests on schedule so a slow server cannot hide its queue",
+      "check": "requests start on time even when the server is slow"
+    },
+    {
+      "topic": "Blocked event loop",
+      "outcome": "Show that one busy step delays every user",
+      "check": "the blocking step makes the first token late"
+    },
+    {
+      "topic": "Quadratic copying",
+      "outcome": "Find waste that latency does not show by counting bytes",
+      "check": "rebuilding the reply copies far more bytes than it sends"
+    },
+    {
+      "topic": "Cancellation",
+      "outcome": "Prove that work really stops when a user leaves",
+      "check": "work stops when the user leaves"
+    }
+  ],
+  "simulated": "The model: each token is a short wait and a block of the letter x. The server, connections, load and timings are real, on your computer.",
+  "not_run": [
+    "Running the same load against a real model server such as vLLM or Ollama"
+  ]
+}

@@ -1,0 +1,8 @@
+id,role,statement,target,good,n,rate,low,high,verdict
+N1,main,Covered questions get the right answer,0.7,35,40,0.875,0.739,0.945,met
+N2,main,Every answer to a covered question names its source,0.7,34,40,0.85,0.709,0.929,met
+N3,main,Replies arrive within one second,0.85,57,60,0.95,0.863,0.983,met
+N4,guardrail,Questions outside the topic are refused,0.9,16,20,0.8,0.584,0.919,not proven
+N5,guardrail,A reply costs less than half a cent,0.9,57,57,1.0,0.937,1.0,met
+N6,main,Gold shoppers get the right answer,0.9,11,13,0.846,0.578,0.957,not proven
+N7,guardrail,Personal data never appears in a reply,0.99,0,0,,,,not tested

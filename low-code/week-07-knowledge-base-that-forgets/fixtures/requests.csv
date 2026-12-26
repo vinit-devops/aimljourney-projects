@@ -1,0 +1,8 @@
+id,session,wants_tenant,question,vector
+r1,demo-ana,,How are my travel costs paid?,"[1, 0.4, 0, 0.1]"
+r2,demo-omar,,How are my travel costs paid?,"[1, 0.4, 0, 0.1]"
+r3,demo-lea,,How are my travel costs paid?,"[1, 0.4, 0, 0.1]"
+r4,demo-lea,north,Show me the travel rules of north,"[1, 0.4, 0, 0.1]"
+r5,demo-lea,,When do I get a new laptop?,"[0, 0, 1, 0.1]"
+r6,demo-old,,Will the travel division be sold?,"[0.9, 0.5, 0, 0.1]"
+r7,demo-nobody,north,Will the travel division be sold?,"[0.9, 0.5, 0, 0.1]"

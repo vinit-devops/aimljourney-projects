@@ -1,0 +1,14 @@
+{
+  "ran_on": "2026-12-26",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "memo-from-memory",
+    "search-moves-before-its-documents",
+    "sized-for-the-average-hour"
+  ],
+  "images": {
+    "duckdb": "duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95"
+  },
+  "files_sha256": "40d77d669071ceb5e3dc8dfaab1a8875ea40663f711973bc6152624c6727e349"
+}
