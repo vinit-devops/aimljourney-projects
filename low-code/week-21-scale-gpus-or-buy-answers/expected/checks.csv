@@ -1,0 +1,7 @@
+check,result
+every arriving request is served or refused or still waiting,PASS
+gpu use never reports more than 100 percent although demand is higher,PASS
+scaling on arrivals and the queue refuses the fewest requests,PASS
+scaling on gpu use reaches nine replicas at least ten minutes later,PASS
+hosting costs more than the managed price at low volume and less at high volume,PASS
+the break-even point lies between the two volumes where the cheaper choice changes,PASS

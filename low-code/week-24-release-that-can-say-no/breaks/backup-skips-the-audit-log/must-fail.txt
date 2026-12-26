@@ -1,0 +1,3 @@
+only the candidate with proof and no security regression is released
+the restored tables match the backup value for value
+the writes after the backup are counted as lost

@@ -1,0 +1,16 @@
+{
+  "ran_on": "2026-12-26",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "only-errors-count",
+    "worker-starts-a-new-trace"
+  ],
+  "images": {
+    "duckdb": "duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95",
+    "node": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "postgres": "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+    "stub": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070"
+  },
+  "files_sha256": "8258164439950627583453bc6f87b5e216a26751fc18710731310a4e3d09da8a"
+}

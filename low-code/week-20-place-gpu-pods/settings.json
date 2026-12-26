@@ -1,0 +1,19 @@
+{
+  "setups": [
+    {
+      "name": "spread",
+      "score": "spread",
+      "match": "count"
+    },
+    {
+      "name": "pack",
+      "score": "pack",
+      "match": "count"
+    },
+    {
+      "name": "pack-by-attributes",
+      "score": "pack",
+      "match": "attributes"
+    }
+  ]
+}

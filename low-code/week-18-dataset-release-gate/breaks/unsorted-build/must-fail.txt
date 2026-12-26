@@ -1,0 +1,3 @@
+building twice gives byte-identical datasets
+the signed manifest matches both datasets before release
+the gate blocks only the release with a flawed library

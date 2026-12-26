@@ -1,0 +1,18 @@
+{
+  "ran_on": "2026-12-26",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "adapter-lets-the-provider-format-through",
+    "contract-renames-a-field",
+    "search-ignores-the-level"
+  ],
+  "images": {
+    "duckdb": "duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95",
+    "mock": "mockoon/cli:9.12.0@sha256:7612ba6e56074c5a908629c2771a53595c2e97e827c15a20d5d9f7b47200315c",
+    "node": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "opa": "openpolicyagent/opa:1.23.3@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74",
+    "stub": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070"
+  },
+  "files_sha256": "10a043db548ad4b41fef2f82505ce25463cd5eb28094a270fab31490a5eb60bd"
+}

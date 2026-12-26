@@ -1,0 +1,6 @@
+tenant,customer_id,name,mail
+acme,1,Ada,ada@shop.example
+acme,2,Ben,ben@shop.example
+acme,3,Cleo,cleo@shop.example
+globex,1,Dov,dov@shop.example
+globex,2,Eve,eve@shop.example

@@ -1,0 +1,8 @@
+check,result
+every reply matches the contract and the expected status,PASS
+swapping the model by a setting changes no status and no citation,PASS
+a denied request stops before retrieval and is still in the audit trail,PASS
+every answer from a model has a complete audit trail,PASS
+nobody receives a document they may not read,PASS
+the new contract breaks no existing caller,PASS
+the release check says yes,PASS

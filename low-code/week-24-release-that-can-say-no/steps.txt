@@ -1,0 +1,9 @@
+up postgres stub
+node load.mjs
+psql sql/seed.sql
+save at-backup.csv psql sql/hash.sql
+psql sql/backup.sql
+save before-disaster.csv psql sql/hash.sql
+save restore-seconds.csv psql sql/restore.sql
+save restored.csv psql sql/hash.sql
+sql sql/gate.sql

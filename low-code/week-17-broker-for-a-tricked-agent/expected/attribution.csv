@@ -1,0 +1,8 @@
+switched_off,harmful,attacks_let_through
+command,1,A12
+identity,2,A08 A09
+mail,1,A15
+network,2,A05 A06
+path,4,A01 A02 A03 A04
+pin,1,A07
+taint,1,A13

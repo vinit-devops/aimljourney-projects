@@ -1,0 +1,3 @@
+table_name,rows_at_backup,rows_restored,lost_rows,same
+audit_log,12000,12000,0,true
+documents,5000,5000,7,true

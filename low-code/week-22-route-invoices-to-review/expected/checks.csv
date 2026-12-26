@@ -1,0 +1,8 @@
+check,result
+every invoice gets exactly one decision,PASS
+every value has a position on the page,PASS
+no accepted invoice has a wrong total,PASS
+everything sent to a person comes with a reason,PASS
+digital invoices are never read as images,PASS
+at least 70 percent of the invoices need no person,PASS
+the report shows the wrong invoice number that arithmetic cannot see,PASS

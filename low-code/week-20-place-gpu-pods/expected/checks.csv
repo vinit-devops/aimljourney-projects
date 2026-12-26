@@ -1,0 +1,8 @@
+check,result
+no node is given more GPUs than it has,PASS
+spreading small pods leaves the four-GPU pod pending,PASS
+packing small pods leaves room for the four-GPU pod,PASS
+counting GPUs can put a model on a card that is too small,PASS
+matching card attributes never does,PASS
+a pod without the toleration stays pending and says why,PASS
+the manifest rules flag the careless and the forgetful Deployment only,PASS

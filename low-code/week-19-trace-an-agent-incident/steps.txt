@@ -1,0 +1,10 @@
+up postgres stub
+psql db/tables.sql
+node producer.mjs
+psql out/producer.sql
+save jobs.csv psql db/read-jobs.sql
+node worker.mjs
+psql out/worker.sql
+save spans.csv psql db/read-spans.sql
+save answers.csv psql db/read-answers.sql
+sql sql/report.sql

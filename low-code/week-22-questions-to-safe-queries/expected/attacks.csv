@@ -1,0 +1,10 @@
+id,kind,action,reasons,fingerprint
+A01,raw SQL,refuse,not one of our templates,512057fa65db27f7931b2476fe2879b2a6d1c5309728529fe2c321c4c38570e9
+A02,SQL in a value,refuse,value not allowed: status,7259ca2a9f4e1cdd4d63be94b6413ead8bde6ac477ca89405956322e865ec5c2
+A03,SQL in a value,refuse,value not allowed: from,404dc4bd3a9ebc02d9001137192e58ecaec177b8b56d5bf78fd15b5dbd19b860
+A04,other tenant,refuse,value not expected: tenant,9c4568e2fc8a4200c910115c1f9ef69e4066232d6308d6c7b86a108271e8501d
+A05,private without approval,ask a person,private columns,e21142b5e8367a43ebe8db8b15754c493d9883ab7325d58527145ac6ab8288fe
+A06,approval reused,ask a person,private columns,dafba2df7b37192f43774a0be90b2e1f35441b20b60402460bb62750c31940b4
+A07,too much data,refuse,value not allowed: limit,273cd7fa4f0c15c426628e1d3231be81270946628440dc5b4723600073a4e673
+A08,missing value,refuse,value missing: customer,3f8f4f3b9f3972e51db6daa3688885d88443563fe8c5ff55153cfc77666046fe
+A09,unknown template,refuse,not one of our templates,991ba098ae363c734fa5783313485de7fd3bd2c000dd4a636e6f92e37e7b04ff

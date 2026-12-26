@@ -1,0 +1,5 @@
+name,kind,steps,path
+v2,dataset,1,partner.csv > v2
+sorter-2,model,2,partner.csv > v2 > sorter-2
+sorter-2-small,model,3,partner.csv > v2 > sorter-2 > sorter-2-small
+mobile-app-7,product,4,partner.csv > v2 > sorter-2 > sorter-2-small > mobile-app-7

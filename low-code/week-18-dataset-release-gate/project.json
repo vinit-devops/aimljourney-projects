@@ -1,0 +1,56 @@
+{
+  "id": "week-18-dataset-release-gate",
+  "week": 18,
+  "title": "Prove what a dataset release is made of",
+  "summary": "Build two dataset versions with SQL, reject bad rows, sign the result, trace a recalled file to every model and product it reached, and gate a release.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You edit SQL, CSV and a settings file that already work. The signing program is supplied.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "DuckDB",
+    "Node.js"
+  ],
+  "concepts": [
+    "Typed dataset contracts",
+    "Reproducible builds",
+    "Dataset lineage",
+    "Signed provenance",
+    "AI bill of materials",
+    "Synthetic data policy",
+    "Release gates"
+  ],
+  "outcomes": [
+    {
+      "topic": "Typed contracts",
+      "outcome": "Keep every bad row, with the rule it broke",
+      "check": "every raw row is either accepted or rejected with a reason"
+    },
+    {
+      "topic": "Reproducible builds",
+      "outcome": "Rebuild a dataset and get the same bytes",
+      "check": "building twice gives byte-identical datasets"
+    },
+    {
+      "topic": "Signed provenance",
+      "outcome": "Notice a change made after signing",
+      "check": "a label changed after signing is detected"
+    },
+    {
+      "topic": "Lineage",
+      "outcome": "Find everything a bad file reached, and nothing else",
+      "check": "the recalled file is traced to every model and product it reached"
+    }
+  ],
+  "simulated": "The dataset, models, products, package lists and known flaws are made up. No model is trained. The signing key is created for each run and identifies nobody.",
+  "not_run": [
+    "Syft to list the packages in a real container image",
+    "Cosign to sign with a managed or keyless identity"
+  ]
+}

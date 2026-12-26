@@ -1,0 +1,17 @@
+{
+  "release_date": "2026-06-15",
+  "max_p": 0.05,
+  "load": {
+    "requests": 200,
+    "at_once": 16,
+    "p95_limit_ms": 400
+  },
+  "app": {
+    "workers": 4,
+    "work_ms": 20
+  },
+  "objective": 0.995,
+  "min_budget_left": 0.1,
+  "max_restore_seconds": 60,
+  "max_lost_rows": 10
+}

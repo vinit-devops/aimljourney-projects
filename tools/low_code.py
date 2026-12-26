@@ -42,7 +42,7 @@ HEADINGS = [
 ]
 PLACEHOLDER = re.compile(r"\b(TODO|FIXME|TBD|lorem ipsum|coming soon)\b", re.I)
 SECRET = re.compile(
-    r"AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|xox[abpr]-[\w-]{10,}"
+    r"AKIA[0-9A-Z]{16}|\bsk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|xox[abpr]-[\w-]{10,}"
     r"|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[\w-]{15,}\.eyJ[\w-]{15,}"
 )
 EMAIL = re.compile(r"[\w.+-]+@([\w-]+\.)+[a-z]{2,}", re.I)
@@ -99,9 +99,12 @@ class Lab(Strict):
         return self
 
 
-def load() -> list[Lab]:
+def load(prefixes: list[str] | None = None) -> list[Lab]:
+    """Read every lab, or only those whose id starts with one of the prefixes."""
     labs: list[Lab] = []
     for folder in sorted(TRACK.glob("week-*")):
+        if prefixes and not any(folder.name.startswith(prefix) for prefix in prefixes):
+            continue
         try:
             lab = Lab.model_validate_json((folder / "project.json").read_text())
         except (OSError, ValidationError) as exc:
@@ -384,8 +387,8 @@ def main() -> int:
     parser.add_argument("--complete", action="store_true", help="require all 40 weeks")
     parser.add_argument("--run", nargs="+", metavar="LAB", default=[])
     args = parser.parse_args()
-    labs = load()
-    chosen = [x for x in labs if any(x.id.startswith(prefix) for prefix in args.run)]
+    labs = load(args.run)
+    chosen = labs if args.run else []
     if args.run and not chosen:
         print("no matching labs")
         return 1

@@ -1,0 +1,2 @@
+finding,reason,approved_by,expires
+DEMO-0001,the affected function is not reachable from our code,security-lead,2026-07-01

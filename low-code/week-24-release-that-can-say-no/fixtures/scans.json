@@ -1,0 +1,31 @@
+{
+  "note": "Made-up results in a simplified format. No scanner ran. Exit code 0 means clean, 1 means findings, anything else means the scanner itself failed.",
+  "scans": [
+    {
+      "scanner": "dependencies",
+      "exit_code": 1,
+      "findings": [
+        {
+          "id": "DEMO-0001",
+          "severity": "critical",
+          "where": "image-resizer 2.1"
+        },
+        {
+          "id": "DEMO-0002",
+          "severity": "medium",
+          "where": "date-tools 0.9"
+        }
+      ]
+    },
+    {
+      "scanner": "container image",
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "scanner": "secrets",
+      "exit_code": 0,
+      "findings": []
+    }
+  ]
+}

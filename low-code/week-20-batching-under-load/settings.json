@@ -1,0 +1,10 @@
+{
+  "requests": 80,
+  "slots": 8,
+  "block_tokens": 64,
+  "step_base_ms": 20,
+  "ms_per_running_request": 1,
+  "ms_per_prompt_token": 0.4,
+  "give_up_after_ms": 15000,
+  "usd_per_hour": 2.5
+}

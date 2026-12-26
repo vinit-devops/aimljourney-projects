@@ -1,0 +1,2 @@
+every span belongs to a trace that starts at the producer
+one trace joins the producer and the worker and the model

@@ -1,0 +1,6 @@
+fault,tasks,span_errors,bad_outcomes,verdicts,slowest_s,tokens,tokens_per_good_answer
+none,93,0,8,good late,30.5,39060,460
+slow worker,6,0,3,good late,32.0,2520,840
+duplicate delivery,5,0,0,good,11.5,4200,840
+silent wrong answer,10,0,10,wrong,3.5,4200,
+model errors,6,6,6,no answer,,0,

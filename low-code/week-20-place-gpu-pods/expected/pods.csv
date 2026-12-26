@@ -1,0 +1,10 @@
+pod,gpus,spread,pack,pack_by_attributes
+embedder-1,1,gpu-a,gpu-c,gpu-c
+embedder-2,1,gpu-b,gpu-d,gpu-d
+embedder-3,1,gpu-a,gpu-a,gpu-a
+chat-small-1,1,gpu-b,gpu-a,gpu-a
+chat-large-1,4,pending,gpu-b,gpu-b
+code-model-1,1,gpu-a,gpu-a,pending
+forgot-toleration-1,1,pending,pending,pending
+wrong-label-1,1,pending,pending,pending
+careless-1,1,gpu-b,gpu-a,gpu-a

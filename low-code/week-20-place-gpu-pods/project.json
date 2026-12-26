@@ -1,0 +1,57 @@
+{
+  "id": "week-20-place-gpu-pods",
+  "week": 20,
+  "order": 2,
+  "title": "Find out why GPU pods stay pending",
+  "summary": "Place seven Deployments of GPU pods with a small scheduler model, explain every pending pod, compare spreading with packing, and lint the manifests with OPA.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You edit Kubernetes YAML, a CSV of nodes and a settings file. The scheduler model is supplied.",
+  "hosting": [
+    "local",
+    "kubernetes"
+  ],
+  "tools": [
+    "OPA",
+    "Node.js",
+    "DuckDB"
+  ],
+  "concepts": [
+    "GPU scheduling",
+    "Taints and tolerations",
+    "Bin-packing and fragmentation",
+    "Device plugin and DRA",
+    "Secure GPU manifests"
+  ],
+  "outcomes": [
+    {
+      "topic": "Fragmentation",
+      "outcome": "Explain how free GPUs can still leave a pod pending",
+      "check": "spreading small pods leaves the four-GPU pod pending"
+    },
+    {
+      "topic": "Device selection",
+      "outcome": "Show what counting GPUs cannot express",
+      "check": "counting GPUs can put a model on a card that is too small"
+    },
+    {
+      "topic": "Taints and tolerations",
+      "outcome": "Read a pending reason and fix the right line",
+      "check": "a pod without the toleration stays pending and says why"
+    },
+    {
+      "topic": "Secure manifests",
+      "outcome": "Turn review comments into rules",
+      "check": "the manifest rules flag the careless and the forgetful Deployment only"
+    }
+  ],
+  "simulated": "The cluster, its GPUs and the scheduler. The model covers GPU counts, card memory, labels and taints. The YAML and the OPA rules are real.",
+  "not_run": [
+    "Applying the manifests to a local kind cluster with KWOK nodes",
+    "Dynamic Resource Allocation on a real cluster"
+  ]
+}

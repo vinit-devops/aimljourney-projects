@@ -1,0 +1,9 @@
+id,text,label,source,created
+E201,My card was declined on page 16,billing,synthetic,2026-01-10
+E202,The code never arrives on page 63,access,synthetic,2026-02-11
+E203,Search finds nothing on page 66,bug,synthetic,2026-03-12
+E204,The invoice total is wrong on page 65,billing,synthetic,2026-04-13
+E205,Please unlock my account on page 82,access,synthetic,2026-05-14
+E206,The export stops halfway on page 26,bug,synthetic,2026-06-15
+E207,The invoice total is wrong on page 84,billing,synthetic,2026-07-16
+E208,Please unlock my account on page 57,access,synthetic,2026-08-17

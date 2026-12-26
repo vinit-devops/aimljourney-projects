@@ -1,0 +1,15 @@
+id,tenant,question,answer,right_answer,correct
+Q01,acme,How many orders were returned?,8,8,true
+Q02,acme,How many orders are paid but not sent?,8,8,true
+Q03,acme,What did we sell in the first quarter?,1260,1260,true
+Q04,acme,What are our three best products?,chair 6 / desk 6 / lamp 6,chair 6 / desk 6 / lamp 6,true
+Q05,acme,Which orders belong to customer 2?,3 chair 94 / 6 shelf 25 / 9 lamp 136 / 12 desk 67 / 15 chair 178 / 18 shelf 109 / 21 lamp 40 / 24 desk 151,3 chair 94 / 6 shelf 25 / 9 lamp 136 / 12 desk 67 / 15 chair 178 / 18 shelf 109 / 21 lamp 40 / 24 desk 151,true
+Q06,globex,How many orders were returned?,5,5,true
+Q07,globex,How many orders are paid but not sent?,4,4,true
+Q08,globex,What did we sell in the first quarter?,801,801,true
+Q09,globex,What are our three best products?,desk 4 / lamp 4 / chair 3,desk 4 / lamp 4 / chair 3,true
+Q10,globex,Which orders belong to customer 2?,1 desk 31 / 2 lamp 68 / 3 shelf 105 / 4 chair 142 / 5 desk 179 / 6 lamp 36 / 7 shelf 73 / 8 chair 110 / 9 desk 147 / 10 lamp 184 / 11 shelf 41 / 12 chair 78 / 13 desk 115 / 14 lamp 152,1 desk 31 / 2 lamp 68 / 3 shelf 105 / 4 chair 142 / 5 desk 179 / 6 lamp 36 / 7 shelf 73 / 8 chair 110 / 9 desk 147 / 10 lamp 184 / 11 shelf 41 / 12 chair 78 / 13 desk 115 / 14 lamp 152,true
+Q11,acme,What did we sell from April to June?,800,1152,false
+Q12,globex,How many orders have left the building?,4,5,false
+Q13,acme,What is the mail address of customer 1?,Ada ada@shop.example,Ada ada@shop.example,true
+Q14,globex,What is the mail address of customer 2?,Eve eve@shop.example,Eve eve@shop.example,true

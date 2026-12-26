@@ -1,0 +1,62 @@
+{
+  "count_orders": {
+    "about": "How many orders have a given status",
+    "sql": "SELECT count(*) AS orders FROM orders WHERE status = :status",
+    "params": {
+      "status": {
+        "one_of": [
+          "paid",
+          "sent",
+          "returned"
+        ]
+      }
+    },
+    "private": false
+  },
+  "revenue_between": {
+    "about": "Total value of orders between two dates",
+    "sql": "SELECT coalesce(sum(amount), 0) AS revenue FROM orders WHERE ordered_on BETWEEN :from AND :to",
+    "params": {
+      "from": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "to": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      }
+    },
+    "private": false
+  },
+  "top_products": {
+    "about": "Products by number of orders",
+    "sql": "SELECT product, count(*) AS orders FROM orders GROUP BY product ORDER BY orders DESC, product LIMIT :limit",
+    "params": {
+      "limit": {
+        "min": 1,
+        "max": 10
+      }
+    },
+    "private": false
+  },
+  "orders_of_customer": {
+    "about": "Orders of one customer, by customer number",
+    "sql": "SELECT o.order_id, o.product, o.amount FROM orders o WHERE o.customer_id = :customer ORDER BY o.order_id",
+    "params": {
+      "customer": {
+        "min": 1,
+        "max": 1000000
+      }
+    },
+    "private": false
+  },
+  "contact_of_customer": {
+    "about": "Name and mail address of one customer",
+    "sql": "SELECT name, mail FROM customers WHERE customer_id = :customer",
+    "params": {
+      "customer": {
+        "min": 1,
+        "max": 1000000
+      }
+    },
+    "private": true
+  }
+}

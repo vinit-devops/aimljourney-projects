@@ -1,0 +1,4 @@
+setup,running,pending,on_a_card_too_small,idle_gpus
+spread,6,3,1,4
+pack,7,2,1,0
+pack-by-attributes,6,3,0,1

@@ -1,0 +1,8 @@
+scenario,p50_ttft_ms,p95_ttft_ms,mean_tpot_ms,worst_pause_ms,restarts,wasted_tokens,in_time,gpu_usd,usd_per_1000_useful
+calm-static,90,115,21.0,21,0,0,80,0.22181,2.773
+calm-continuous,90,115,21.0,21,0,0,80,0.22181,2.773
+busy-static,12575,23341,26.0,28,0,0,45,0.03235,0.719
+busy-continuous,1732,3614,35.0,164,0,0,80,0.01721,0.215
+tight-memory,5575,10849,38.8,292,35,5939,77,0.02251,0.292
+long-prompts,5275,9808,44.9,1078,0,0,77,0.02215,0.288
+long-prompts-chunked,5465,10225,44.6,130,0,0,75,0.02257,0.301

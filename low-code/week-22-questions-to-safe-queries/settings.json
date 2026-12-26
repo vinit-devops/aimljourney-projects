@@ -1,0 +1,7 @@
+{
+  "tenants": [
+    "acme",
+    "globex"
+  ],
+  "max_rows": 50
+}

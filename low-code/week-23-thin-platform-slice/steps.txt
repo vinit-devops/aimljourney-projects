@@ -1,0 +1,10 @@
+up mock opa
+node platform-test.mjs switch alpha
+up stub
+node platform-test.mjs test alpha
+# Swap the model by a setting, restart the platform and send the same requests again.
+kill stub
+node platform-test.mjs switch beta
+up stub
+node platform-test.mjs test beta
+sql sql/report.sql

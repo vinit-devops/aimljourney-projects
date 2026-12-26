@@ -1,0 +1,176 @@
+{
+  "uuid": "f12194ce-cc08-2808-5e4b-d5de10dc2a34",
+  "lastMigration": 33,
+  "name": "Two model providers",
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "endpointPrefix": "",
+  "latency": 0,
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "614a0555-c305-4302-980f-1057b64e1898",
+      "type": "http",
+      "documentation": "The better and more expensive model",
+      "method": "post",
+      "endpoint": "primary",
+      "responses": [
+        {
+          "uuid": "8c36d0e7-4d0f-435d-c101-624aab527bfc",
+          "body": "{\"answer\": \"primary says: {{body 'prompt'}}\", \"input_tokens\": 12, \"output_tokens\": 90}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "answer",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "8c38ddf3-2f00-5083-f269-9a6c279be83c",
+          "body": "{\"error\": \"unavailable\"}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "outage",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "lab_fault",
+              "value": "down",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "70de9c7e-058b-cf4d-0698-1ba29be557e4",
+          "body": "{\"error\": \"too late\"}",
+          "latency": 2500,
+          "statusCode": 200,
+          "label": "slower than the timeout",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "lab_fault",
+              "value": "slow",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "d6a57b42-bc90-de4b-26aa-4bda91852f2c",
+      "type": "http",
+      "documentation": "The cheaper model",
+      "method": "post",
+      "endpoint": "fallback",
+      "responses": [
+        {
+          "uuid": "c4defbd0-d1ab-3219-bd86-f70bd648946c",
+          "body": "{\"answer\": \"fallback says: {{body 'prompt'}}\", \"input_tokens\": 12, \"output_tokens\": 70}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "answer",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "614a0555-c305-4302-980f-1057b64e1898"
+    },
+    {
+      "type": "route",
+      "uuid": "d6a57b42-bc90-de4b-26aa-4bda91852f2c"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}

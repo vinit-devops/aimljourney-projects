@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-small
+  annotations:
+    lab.example/order: "2"            # the order in which the pods are created
+    lab.example/gpu-memory-gib: "18"      # what the model needs on each card
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: chat-small}
+  template:
+    metadata:
+      labels: {app: chat-small}
+    spec:
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: server
+          image: registry.example/chat-small:1.4.2
+          securityContext:
+            allowPrivilegeEscalation: false
+          resources:
+            requests: {cpu: "2", memory: 8Gi}
+            limits:
+              nvidia.com/gpu: 1
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 10

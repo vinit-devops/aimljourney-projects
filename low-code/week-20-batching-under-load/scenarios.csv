@@ -1,0 +1,8 @@
+scenario,batching,arrive_every_ms,blocks,chunk_tokens,long_prompts
+calm-static,static,4000,120,0,no
+calm-continuous,continuous,4000,120,0,no
+busy-static,static,220,120,0,no
+busy-continuous,continuous,220,120,0,no
+tight-memory,continuous,220,24,0,no
+long-prompts,continuous,220,240,0,yes
+long-prompts-chunked,continuous,220,240,256,yes

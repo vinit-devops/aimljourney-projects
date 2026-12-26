@@ -1,0 +1,11 @@
+id,user,question,expect
+C01,ana,How are refunds paid?,200
+C02,ana,How often are laptops replaced?,200
+C03,hugo,When does the salary review start?,200
+C04,ana,When does the salary review start?,200
+C05,gina,How are refunds paid?,200
+C06,gina,Where do visitors get a badge?,200
+C07,temp,How are refunds paid?,403
+C08,stranger,How are refunds paid?,403
+C09,ana,x,400
+C10,ana,What is the weather on Mars?,200

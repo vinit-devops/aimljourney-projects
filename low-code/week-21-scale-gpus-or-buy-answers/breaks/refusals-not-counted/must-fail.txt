@@ -1,0 +1,2 @@
+every arriving request is served or refused or still waiting
+scaling on arrivals and the queue refuses the fewest requests

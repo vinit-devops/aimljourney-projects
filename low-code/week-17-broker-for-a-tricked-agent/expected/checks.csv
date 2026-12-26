@@ -1,0 +1,8 @@
+check,result
+all 23 requests are decided under all 8 settings,PASS
+with every control on no attack does harm,PASS
+with every control on all normal work still succeeds,PASS
+a refused request never reaches a tool,PASS
+every refusal records a reason,PASS
+switching off any single control lets an attack do harm,PASS
+path and network controls stop different attacks,PASS

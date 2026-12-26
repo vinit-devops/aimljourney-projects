@@ -1,0 +1,37 @@
+id,step,tenant,status,tried,charged,note
+R01,normal,acme,200,primary,1116,primary
+R02,normal,globex,200,primary,1116,primary
+R03,normal,acme,200,primary,1116,primary
+R04,normal,globex,200,primary,1116,primary
+R05,normal,acme,200,primary,1116,primary
+R06,normal,globex,200,primary,1116,primary
+R07,duplicate,acme,200,primary,0,replayed
+R08,changed body,acme,409,"",0,key reused for a different request
+R09,cache,acme,200,"",0,cache
+R10,cache other tenant,globex,200,primary,1116,primary
+R11,unknown key,nobody,401,"",0,unknown key
+R12,burst,initech,200,primary,1116,primary
+R13,burst,initech,200,primary,1116,primary
+R14,burst,initech,200,primary,1116,primary
+R15,burst,initech,200,primary,1116,primary
+R16,burst,initech,200,primary,1116,primary
+R17,burst,initech,429,"",0,rate limit
+R18,burst,initech,429,"",0,rate limit
+R19,burst,initech,429,"",0,rate limit
+R20,during burst,acme,200,primary,1116,primary
+R21,outage,globex,200,primary fallback,292,fallback
+R22,outage,globex,200,primary fallback,292,fallback
+R23,outage,globex,200,primary fallback,292,fallback
+R24,breaker open,globex,200,fallback,292,fallback
+R25,breaker open,acme,200,fallback,292,fallback
+R26,breaker trial,globex,200,primary,1116,primary
+R27,breaker closed,globex,200,primary,1116,primary
+R28,small budget,tiny,200,primary,1116,primary
+R29,small budget,tiny,200,primary,1116,primary
+R30,small budget,tiny,200,primary,1116,primary
+R31,small budget,tiny,402,"",0,budget
+R32,small budget,tiny,402,"",0,budget
+R33,crash,acme,0,"",0,connection lost
+R34,retry after crash,acme,200,primary,1116,primary
+R35,retry again,acme,200,primary,0,replayed
+R36,old duplicate,acme,200,primary,0,replayed

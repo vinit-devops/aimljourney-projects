@@ -1,0 +1,25 @@
+{
+  "requests_per_replica_minute": 60,
+  "cold_start_minutes": 6,
+  "max_replicas": 12,
+  "min_replicas": 2,
+  "queue_limit": 900,
+  "signals": {
+    "gpu use": {
+      "target": 0.8
+    },
+    "waiting requests": {
+      "target": 30
+    },
+    "waiting and arriving": {
+      "target": 50
+    }
+  },
+  "scale_down_after_minutes": 10,
+  "spot_loss_minute": 130,
+  "spot_replicas_lost": 3,
+  "gpu_usd_per_hour": 1.8,
+  "average_use": 0.33,
+  "managed_usd_per_1000_requests": 2.4,
+  "engineer_usd_per_month": 1500
+}

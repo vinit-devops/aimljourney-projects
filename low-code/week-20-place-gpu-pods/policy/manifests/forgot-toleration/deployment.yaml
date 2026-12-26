@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forgot-toleration
+  annotations:
+    lab.example/order: "5"            # the order in which the pods are created
+    lab.example/gpu-memory-gib: "10"      # what the model needs on each card
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: forgot-toleration}
+  template:
+    metadata:
+      labels: {app: forgot-toleration}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: server
+          image: registry.example/forgot-toleration:1.4.2
+          securityContext:
+            allowPrivilegeEscalation: false
+          resources:
+            requests: {cpu: "2", memory: 8Gi}
+            limits:
+              nvidia.com/gpu: 1
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 10

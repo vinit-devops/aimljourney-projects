@@ -1,0 +1,21 @@
+request_id,chain,steps
+alpha-01,ana > assistant-api > retrieval > model:alpha,request policy retrieval model response
+alpha-02,ana > assistant-api > retrieval > model:alpha,request policy retrieval model response
+alpha-03,hugo > assistant-api > retrieval > model:alpha,request policy retrieval model response
+alpha-04,ana > assistant-api > retrieval,request policy retrieval response
+alpha-05,gina > assistant-api > retrieval > model:alpha,request policy retrieval model response
+alpha-06,gina > assistant-api > retrieval > model:alpha,request policy retrieval model response
+alpha-07,temp > assistant-api,request policy response
+alpha-08,stranger > assistant-api,request policy response
+alpha-09,ana > assistant-api,request response
+alpha-10,ana > assistant-api > retrieval,request policy retrieval response
+beta-01,ana > assistant-api > retrieval > model:beta,request policy retrieval model response
+beta-02,ana > assistant-api > retrieval > model:beta,request policy retrieval model response
+beta-03,hugo > assistant-api > retrieval > model:beta,request policy retrieval model response
+beta-04,ana > assistant-api > retrieval,request policy retrieval response
+beta-05,gina > assistant-api > retrieval > model:beta,request policy retrieval model response
+beta-06,gina > assistant-api > retrieval > model:beta,request policy retrieval model response
+beta-07,temp > assistant-api,request policy response
+beta-08,stranger > assistant-api,request policy response
+beta-09,ana > assistant-api,request response
+beta-10,ana > assistant-api > retrieval,request policy retrieval response

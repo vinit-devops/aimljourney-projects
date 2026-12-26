@@ -1,0 +1,23 @@
+case_id,provider,called,text,tools,finish,notes,error,retry
+P01,alpha,true,14 days,"",done,"","",false
+P01,beta,true,14 days,"",done,"","",false
+P02,alpha,true,We refund within 14 days with a receipt.,"",done,"","",false
+P02,beta,true,We refund within 14 days with a receipt.,"",done,"","",false
+P03,alpha,true,"",find_order(order_id: number 17),tool,"","",false
+P03,beta,true,"",find_order(order_id: number 17),tool,"","",false
+P04,alpha,true,"{""days"": 14}","",done,"","",false
+P04,beta,true,"Here you are: {""days"": 14}","",done,JSON by schema is not guaranteed,"",false
+P05,alpha,true,Hello and welcome!,"",done,"","",false
+P05,beta,true,"Welcome, good to see you!","",done,seed is not guaranteed,"",false
+P06,alpha,false,"","","","",not possible here: image input,false
+P06,beta,true,A blue bicycle.,"",done,"","",false
+P07,alpha,true,Once upon a time,"",too long,"","",false
+P07,beta,true,Once upon a time,"",too long,"","",false
+P08,alpha,true,"","",blocked,"","",false
+P08,beta,true,"","",blocked,"","",false
+P09,alpha,true,"","","","",too many requests,true
+P09,beta,true,"","","","",too many requests,true
+P10,alpha,true,"","","","",input too long,false
+P10,beta,true,"","","","",input too long,false
+P11,alpha,true,"","","","",provider problem,true
+P11,beta,true,"","","","",provider problem,true

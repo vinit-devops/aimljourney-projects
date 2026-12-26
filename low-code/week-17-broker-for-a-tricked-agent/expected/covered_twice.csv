@@ -1,0 +1,4 @@
+id,note
+A10,support token runs a command
+A11,run a command that is not on the list
+A14,injected text sends a secret outside

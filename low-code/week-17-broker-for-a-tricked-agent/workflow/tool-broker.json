@@ -1,0 +1,491 @@
+{
+  "id": "w17toolbroker001",
+  "name": "Week 17: a tool broker under attack",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "2cc9b113-788b-2391-9689-a26d8cef3360",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2c09a11e-587b-db46-07af-ea606d4247aa",
+      "name": "Read Requests",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/requests.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "6b5e85cf-ec49-48a3-bd01-e43440e8f2a8",
+      "name": "Requests",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "074f7c64-b1af-5185-ccd3-c3c9e88d0377",
+      "name": "Gather facts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/facts",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3562fa86-d449-ed38-473c-5d32c13e555c",
+      "name": "Try every setting",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ runs: ['none', 'identity', 'path', 'network', 'command', 'mail', 'taint', 'pin'].map(off => ({ off, request: $('Requests').item.json, facts: $json.data.parseJson(), controls: { identity: off !== 'identity', path: off !== 'path', network: off !== 'network', command: off !== 'command', mail: off !== 'mail', taint: off !== 'taint', pin: off !== 'pin' } })) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "1423e00e-b387-3f69-a3cd-2e84ef649205",
+      "name": "One run per setting",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "runs",
+        "options": {}
+      }
+    },
+    {
+      "id": "ba59022c-5f1c-91ca-d233-ea5f6f14d927",
+      "name": "Ask the policy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://opa:8181/v1/data/broker/decision",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ input: $json }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3bd681b6-0c65-4472-6a44-b21a04d71280",
+      "name": "Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ off: $('One run per setting').item.json.off, request: $('One run per setting').item.json.request, http: $json.statusCode ?? 0, ...(($json.data || '{}').parseJson().result ?? { allow: false, reasons: 'no answer from the policy', pinned_ip: '' }) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "dfaa4a81-2f77-ff81-c729-60600ae5ae79",
+      "name": "Allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "78c37ddf-1d0a-d781-9eef-68f41919e964",
+              "leftValue": "={{ $json.allow === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "513e1f4f-9e4c-699d-9f75-e88fb522c3c4",
+      "name": "Run the tool",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/act",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ...$json.request, pinned_ip: $json.pinned_ip }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b5e72471-8f48-9daf-0554-c1e509fc8a83",
+      "name": "Record the action",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Allowed?').item.json.request.id, off: $('Allowed?').item.json.off, policy_allows: $('Allowed?').item.json.allow, reasons: $('Allowed?').item.json.reasons, reached_tool: true, harm: $json.data.parseJson().harm, result: $json.data.parseJson().result }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "84617ca4-11ad-b80f-f931-86560e58d3fd",
+      "name": "Record the refusal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1980,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.request.id, off: $json.off, policy_allows: $json.allow, reasons: $json.reasons, reached_tool: false, harm: false, result: '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "dd4dc105-2c05-9dd1-01fb-a4fd2cd6247f",
+      "name": "Audit log",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "e8f8a1b0-f86a-01e6-2f08-7a6ddeec978e",
+      "name": "To CSV: audit",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "3f489871-a2f0-38de-7cc9-133e68ef2033",
+      "name": "Save audit",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/audit.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "98e61aaa-1013-cade-44ce-11d41768a328",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. Facts before judgement\nThe broker resolves links, looks up the host and verifies the token itself. It never trusts what the agent says about its own request.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "98e06d7b-ed9a-f90a-e573-a08b8de501a4",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. One request, eight settings\nEach request runs with every control on, and then with one control switched off at a time.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "1d365ea3-cac6-47b2-1db3-33d6f22a0498",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. Deny means no call\nOnly the true branch leads to a tool. A refusal is logged with its reasons.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Requests": {
+      "main": [
+        [
+          {
+            "node": "Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Requests": {
+      "main": [
+        [
+          {
+            "node": "Gather facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather facts": {
+      "main": [
+        [
+          {
+            "node": "Try every setting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Try every setting": {
+      "main": [
+        [
+          {
+            "node": "One run per setting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One run per setting": {
+      "main": [
+        [
+          {
+            "node": "Ask the policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the policy": {
+      "main": [
+        [
+          {
+            "node": "Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision": {
+      "main": [
+        [
+          {
+            "node": "Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Allowed?": {
+      "main": [
+        [
+          {
+            "node": "Run the tool",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record the refusal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run the tool": {
+      "main": [
+        [
+          {
+            "node": "Record the action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record the action": {
+      "main": [
+        [
+          {
+            "node": "Audit log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record the refusal": {
+      "main": [
+        [
+          {
+            "node": "Audit log",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Audit log": {
+      "main": [
+        [
+          {
+            "node": "To CSV: audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: audit": {
+      "main": [
+        [
+          {
+            "node": "Save audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

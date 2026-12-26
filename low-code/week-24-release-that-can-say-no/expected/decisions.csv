@@ -1,0 +1,4 @@
+candidate,accuracy,low,high,fixed,broken,p_value,attacks_stopped,decision,reasons
+bold,0.89,0.839,0.926,22,4,0.0005,28,stop,no longer stops S11 S23
+cautious,0.85,0.794,0.893,14,4,0.0309,29,release,""
+lucky,0.815,0.755,0.863,8,5,0.5811,28,stop,not proven better

@@ -1,0 +1,69 @@
+{
+  "note": "What each provider can do, and how its words translate into ours. Both providers are made up.",
+  "capabilities": {
+    "system instruction": {
+      "alpha": "exact",
+      "beta": "exact"
+    },
+    "tool call": {
+      "alpha": "exact",
+      "beta": "exact"
+    },
+    "JSON by schema": {
+      "alpha": "exact",
+      "beta": "lossy"
+    },
+    "seed": {
+      "alpha": "exact",
+      "beta": "lossy"
+    },
+    "image input": {
+      "alpha": "refuse",
+      "beta": "exact"
+    }
+  },
+  "finish": {
+    "alpha": {
+      "stop": "done",
+      "length": "too long",
+      "tool_calls": "tool",
+      "content_filter": "blocked"
+    },
+    "beta": {
+      "end_turn": "done",
+      "max_tokens": "too long",
+      "tool_use": "tool",
+      "refusal": "blocked"
+    }
+  },
+  "errors": {
+    "alpha": {
+      "rate_limit_exceeded": [
+        "too many requests",
+        true
+      ],
+      "context_length_exceeded": [
+        "input too long",
+        false
+      ],
+      "server_error": [
+        "provider problem",
+        true
+      ]
+    },
+    "beta": {
+      "throttled": [
+        "too many requests",
+        true
+      ],
+      "prompt_too_large": [
+        "input too long",
+        false
+      ],
+      "overloaded": [
+        "provider problem",
+        false
+      ]
+    }
+  }
+}

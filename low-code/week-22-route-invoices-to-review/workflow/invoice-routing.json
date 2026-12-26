@@ -1,0 +1,517 @@
+{
+  "id": "w22invoices00001",
+  "name": "Week 22: which invoices need eyes",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "d5f86226-973f-6802-2d46-e53aed753506",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1f01c17d-a369-eae9-82db-36969e4e6792",
+      "name": "Read Invoices",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/candidates.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "a212a206-10e6-45d6-40ea-f68e76999fc7",
+      "name": "Invoices",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "50cce38b-6574-3f8f-2cd8-dccdc68621d4",
+      "name": "Which source?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "07f15782-6847-66ae-75db-fbb54a59d7d0",
+                    "leftValue": "={{ $json.text_ok === 'true' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text layer"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2804da78-04c0-fbe0-c142-e0f3f88d4368",
+                    "leftValue": "={{ $json.has_text !== 'true' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "image only"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0eb79631-88b2-33d4-1546-615ae67fd93a",
+                    "leftValue": "={{ $json.has_text === 'true' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "both"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "7769ddd4-a9ec-f48b-1de9-b0dd9c47792b",
+      "name": "Use the text",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ invoice: $json.invoice, route: 'text', number: $json.text_number, total: $json.text_total, reasons: '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "06da84c3-0e98-6330-04e8-77f20be709b9",
+      "name": "Use the image",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ invoice: $json.invoice, route: 'image', number: $json.image_number, total: $json.image_total, reasons: [ $json.has_image !== 'true' ? 'no image' : '', $json.image_adds_up !== 'true' ? 'net plus VAT is not the total' : '', $json.image_known_rate !== 'true' ? 'unusual VAT rate' : '', Number($json.image_confidence) < 0.9 ? 'hard to read' : '' ].filter(r => r).join('; ') }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "9f92cac5-3c23-dc8d-6c63-387fe2c76569",
+      "name": "Text failed, so read the image too",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ invoice: $json.invoice, route: 'text and image', number: $json.image_number, total: $json.image_total, reasons: [ $json.has_image !== 'true' ? 'no image' : '', $json.image_adds_up !== 'true' ? 'net plus VAT is not the total' : '', $json.image_known_rate !== 'true' ? 'unusual VAT rate' : '', Number($json.image_confidence) < 0.9 ? 'hard to read' : '' ].filter(r => r).join('; ') }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "49dc8a04-497a-ef02-e4a5-0cade4b6ab08",
+      "name": "All invoices",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "numberInputs": 3
+      }
+    },
+    {
+      "id": "f356a035-52bf-6ac9-7c3f-99ab10230577",
+      "name": "Anything odd?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ab512bf2-7660-0bb5-7fcc-c16e7f8e0e3a",
+              "leftValue": "={{ $json.reasons }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "2e02c66b-f164-5a30-8ce7-52104613161c",
+      "name": "Send to a person",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, decision: 'person' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "0917f9ab-d8ad-b6d3-81a7-dfaf33c270ef",
+      "name": "Accept",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, decision: 'accept' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "7f7c2183-d3ae-fd18-fe61-6dc9223ccfb4",
+      "name": "Decisions",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "73e28e53-ae62-f2ca-a53b-3788cd525281",
+      "name": "To CSV: decisions",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "e3e27010-3098-aa16-24bf-e44a68df9c39",
+      "name": "Save decisions",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/decisions.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "80e7912c-6ec4-0b85-38a1-9f7ac52dc0d4",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. Cheapest source first\nA text layer that adds up is enough. Reading pixels costs more and makes new mistakes.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "008c815e-2290-d78a-905d-db5fc00bb3d8",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. Arithmetic decides\nNet plus VAT must be the total, and the VAT must match a known rate. The confidence score is only one more signal.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "216fa7a0-f77d-06ff-4aac-8eafce708833",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. A person gets a reason\nNot just \"please check\", but what looked wrong.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Invoices": {
+      "main": [
+        [
+          {
+            "node": "Invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invoices": {
+      "main": [
+        [
+          {
+            "node": "Which source?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which source?": {
+      "main": [
+        [
+          {
+            "node": "Use the text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Use the image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text failed, so read the image too",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use the text": {
+      "main": [
+        [
+          {
+            "node": "All invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use the image": {
+      "main": [
+        [
+          {
+            "node": "All invoices",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Text failed, so read the image too": {
+      "main": [
+        [
+          {
+            "node": "All invoices",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "All invoices": {
+      "main": [
+        [
+          {
+            "node": "Anything odd?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything odd?": {
+      "main": [
+        [
+          {
+            "node": "Send to a person",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Accept",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to a person": {
+      "main": [
+        [
+          {
+            "node": "Decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accept": {
+      "main": [
+        [
+          {
+            "node": "Decisions",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Decisions": {
+      "main": [
+        [
+          {
+            "node": "To CSV: decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: decisions": {
+      "main": [
+        [
+          {
+            "node": "Save decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

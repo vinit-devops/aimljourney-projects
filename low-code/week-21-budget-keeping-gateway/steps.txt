@@ -1,0 +1,6 @@
+up mock stub
+node client.mjs before-crash
+# The last request made the gateway exit. Start it again on the same ledger.
+up stub
+node client.mjs after-restart
+sql sql/report.sql

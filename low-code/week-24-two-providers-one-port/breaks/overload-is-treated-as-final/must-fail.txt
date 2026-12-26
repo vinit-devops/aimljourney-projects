@@ -1,0 +1,1 @@
+errors from both providers lead to the same decision about a retry

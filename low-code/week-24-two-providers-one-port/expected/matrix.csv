@@ -1,0 +1,12 @@
+case_id,needs,how,same,finish_alpha,finish_beta,tokens_alpha,tokens_beta
+P01,"",exact on both,true,done,done,12,15
+P02,system instruction,exact on both,true,done,done,27,34
+P03,tool call,exact on both,true,tool,tool,46,63
+P04,JSON by schema,one is lossy,false,done,done,33,51
+P05,seed,one is lossy,false,done,done,13,18
+P06,image input,one refuses,false,"",done,0,316
+P07,"",exact on both,true,too long,too long,109,111
+P08,"",exact on both,true,blocked,blocked,10,12
+P09,"",exact on both,true,"","",0,0
+P10,"",exact on both,true,"","",0,0
+P11,"",exact on both,true,"","",0,0

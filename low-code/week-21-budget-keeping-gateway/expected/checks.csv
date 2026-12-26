@@ -1,0 +1,9 @@
+check,result
+no tenant is ever charged more than its budget,PASS
+a burst from one tenant is limited and its neighbour is not,PASS
+an outage of the primary is hidden by the fallback,PASS
+after three failures the breaker stops calling the primary and later tries it again,PASS
+a repeated request gets the same answer and is charged once,PASS
+a cached answer never reaches another tenant,PASS
+the request lost in the crash stays charged at its full reservation,PASS
+no reservation is left open,PASS

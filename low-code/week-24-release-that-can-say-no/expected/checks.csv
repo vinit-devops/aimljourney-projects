@@ -1,0 +1,9 @@
+check,result
+the exact test agrees with the value worked out by hand,PASS
+only the candidate with proof and no security regression is released,PASS
+a better average without proof is not enough,PASS
+a lost defence stops even the most accurate candidate,PASS
+the restored tables match the backup value for value,PASS
+the writes after the backup are counted as lost,PASS
+every load test request is answered within the limit,PASS
+every scanner finished and every critical finding has a valid exception,PASS

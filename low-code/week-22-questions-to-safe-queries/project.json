@@ -1,0 +1,58 @@
+{
+  "id": "week-22-questions-to-safe-queries",
+  "week": 22,
+  "order": 1,
+  "title": "Answer data questions without running a model's SQL",
+  "summary": "Let a model choose from five query templates, check its choice with OPA, ask a person before private data is shown, and grade 14 answers and 9 attacks.",
+  "difficulty": "intermediate",
+  "hours": [
+    4,
+    6
+  ],
+  "effort": "configure",
+  "effort_note": "You edit SQL templates, a Rego policy, a CSV of approvals and n8n nodes that already work.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "n8n",
+    "Mockoon",
+    "OPA",
+    "Node.js",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Text-to-SQL",
+    "Parameterised templates",
+    "Defense in depth",
+    "Tenant isolation",
+    "Human approval",
+    "Execution accuracy"
+  ],
+  "outcomes": [
+    {
+      "topic": "Text-to-SQL",
+      "outcome": "Get useful answers while the model never writes SQL that runs",
+      "check": "no attack is run"
+    },
+    {
+      "topic": "Human approval",
+      "outcome": "Bind an approval to one exact query",
+      "check": "private data needs an approval for exactly that query"
+    },
+    {
+      "topic": "Execution accuracy",
+      "outcome": "Find answers that are safe and wrong",
+      "check": "safe but wrong answers are still counted as wrong"
+    },
+    {
+      "topic": "Defense in depth",
+      "outcome": "Show that the database holds even when the policy fails",
+      "check": "the database itself refuses to write"
+    }
+  ],
+  "simulated": "The model. Its proposals are recorded replies written by hand, two of them wrong on purpose. The shop data is made up. The queries, the policy and the read-only databases are real.",
+  "not_run": [
+    "A local model that chooses the template"
+  ]
+}

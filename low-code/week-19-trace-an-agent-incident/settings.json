@@ -1,0 +1,32 @@
+{
+  "tasks": 120,
+  "arrive_every_ms": 5000,
+  "work_ms": 3200,
+  "tokens_per_answer": 420,
+  "faults": [
+    {
+      "name": "slow worker",
+      "from_task": 25,
+      "to_task": 30,
+      "extra_work_ms": 6000
+    },
+    {
+      "name": "duplicate delivery",
+      "from_task": 60,
+      "to_task": 64,
+      "send_twice": true
+    },
+    {
+      "name": "silent wrong answer",
+      "from_task": 75,
+      "to_task": 84,
+      "wrong_answer": true
+    },
+    {
+      "name": "model errors",
+      "from_task": 100,
+      "to_task": 105,
+      "model_status": "error"
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "id": "w22safequery0001",
+  "name": "Week 22: from a question to a safe query",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "65e576b8-c1a6-861b-a302-21cfc6d11eae",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7ba61367-3b19-b8d8-7dd0-1830ae6f47d0",
+      "name": "Read Questions",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/questions.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "4442c99f-6f5b-dd2a-4c5d-d92a9951af6b",
+      "name": "Questions",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "24edb66a-7ddb-53f6-d9f2-92102938bd10",
+      "name": "Ask the model",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock:3000/propose",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id, question: $json.question }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e3607b83-3956-cdc1-a4ed-0bfbdf0d265f",
+      "name": "Proposal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Questions').item.json.id, tenant: $('Questions').item.json.tenant, proposal: $json.data.parseJson() }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "3d5d0ff8-0986-23c4-0a81-a260980d5543",
+      "name": "Read templates",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/templates.json",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "4bb5fd7b-70da-eadb-1987-2b575570540c",
+      "name": "Templates",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "57d16efd-000b-4b6f-1354-d9e0574f6d26",
+      "name": "Read approvals",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/approvals.csv",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "bd65b72c-0e08-752f-c97f-0bd5cdfce248",
+      "name": "Approvals",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "6593d46e-302d-b1b9-3345-ca3d6d3f08c8",
+      "name": "One question at a time",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ items: $('Proposal').all().map(i => i.json) }) }}",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "208673c6-44d5-6f60-4d62-f22b19a47808",
+      "name": "Proposals",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      }
+    },
+    {
+      "id": "e975e69d-03ae-df19-a118-81a7665d6b34",
+      "name": "Ask the policy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://opa:8181/v1/data/query/decision",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ input: { tenant: $json.tenant, proposal: $json.proposal, templates: $('Templates').first().json.data, approvals: $('Approvals').all().map(i => i.json) } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "bf4a8b02-3162-ec24-0cca-302df7bba56c",
+      "name": "Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$('Proposals').item.json, ...(($json.data || '{}').parseJson().result ?? { action: 'refuse', reasons: 'no answer from the policy', fingerprint: '' }) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "f725b8a8-9f44-6a0a-cd7c-a573edbde954",
+      "name": "What now?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "630081e3-89af-b368-620b-8ca3a1337897",
+                    "leftValue": "={{ $json.action !== 'refuse' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "run"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d53dc3ef-6c9f-eaa0-23eb-47e7fd100fde",
+                    "leftValue": "={{ $json.action === 'ask a person' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ask a person"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ceb009da-097f-f014-0495-6837b98b4e6d",
+                    "leftValue": "={{ $json.action === 'refuse' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "refuse"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "e75bf0c6-c775-9817-5834-87331416bf00",
+      "name": "Run the template",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/query",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tenant: $json.tenant, template: $json.proposal.template, params: $json.proposal.params }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "6d57798d-2850-1044-1152-bb37b8325403",
+      "name": "Answered",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Decision').item.json.id, action: $('Decision').item.json.action, ran: true, reasons: '', fingerprint: $('Decision').item.json.fingerprint, answer: $json.data.parseJson().answer }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "8d3b5715-5377-c2ed-7986-d089bb03702b",
+      "name": "Waiting for a person",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3080,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, action: $json.action, ran: false, reasons: 'private columns', fingerprint: $json.fingerprint, answer: '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "1ad97785-9451-ed92-21b7-cbfec7b1fdcd",
+      "name": "Refused",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3080,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, action: $json.action, ran: false, reasons: $json.reasons, fingerprint: $json.fingerprint, answer: '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "52255860-d92b-7377-c817-110db427c940",
+      "name": "Log",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {
+        "numberInputs": 3
+      }
+    },
+    {
+      "id": "cf52555b-39f3-27aa-d3fa-281f578c0fc9",
+      "name": "To CSV: log",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3740,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "8f500632-df0c-6634-5820-8e1ba7931121",
+      "name": "Save log",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        3960,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/log.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "63e75c50-5ff1-3b4f-ce49-d8640b7df5c5",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. The model proposes\nIt picks a template and fills in values. It never sends SQL that we run.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "81439a42-0cca-8377-254e-89969fcf74f1",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. The policy decides\nIt checks the template, every value and whether a person approved exactly this query.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "cd3c4497-e790-e983-c10f-cfaf19b2037e",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. The database limits\nOne read-only database per tenant. Even a wrong decision here cannot reach another tenant.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Questions": {
+      "main": [
+        [
+          {
+            "node": "Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Questions": {
+      "main": [
+        [
+          {
+            "node": "Ask the model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the model": {
+      "main": [
+        [
+          {
+            "node": "Proposal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proposal": {
+      "main": [
+        [
+          {
+            "node": "Read templates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read templates": {
+      "main": [
+        [
+          {
+            "node": "Templates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Templates": {
+      "main": [
+        [
+          {
+            "node": "Read approvals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read approvals": {
+      "main": [
+        [
+          {
+            "node": "Approvals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approvals": {
+      "main": [
+        [
+          {
+            "node": "One question at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One question at a time": {
+      "main": [
+        [
+          {
+            "node": "Proposals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proposals": {
+      "main": [
+        [
+          {
+            "node": "Ask the policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the policy": {
+      "main": [
+        [
+          {
+            "node": "Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision": {
+      "main": [
+        [
+          {
+            "node": "What now?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What now?": {
+      "main": [
+        [
+          {
+            "node": "Run the template",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Waiting for a person",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run the template": {
+      "main": [
+        [
+          {
+            "node": "Answered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answered": {
+      "main": [
+        [
+          {
+            "node": "Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Waiting for a person": {
+      "main": [
+        [
+          {
+            "node": "Log",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Refused": {
+      "main": [
+        [
+          {
+            "node": "Log",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Log": {
+      "main": [
+        [
+          {
+            "node": "To CSV: log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: log": {
+      "main": [
+        [
+          {
+            "node": "Save log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

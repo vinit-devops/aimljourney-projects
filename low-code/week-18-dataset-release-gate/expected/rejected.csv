@@ -1,0 +1,6 @@
+file,line,id,problem
+partner.csv,11,E311,text missing or too long
+partner.csv,12,E312,unknown label
+partner.csv,13,E313,source not allowed
+partner.csv,14,E314,created is not a date
+partner.csv,15,E301,duplicate id

@@ -1,0 +1,54 @@
+{
+  "id": "week-22-route-invoices-to-review",
+  "week": 22,
+  "order": 2,
+  "title": "Decide which invoices need a person",
+  "summary": "Find values by their position on the page, choose between the text layer and the image, and let arithmetic decide which of 18 invoices a person must check.",
+  "difficulty": "beginner",
+  "hours": [
+    3,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "You edit an n8n flow and SQL rules that already work.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "n8n",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Text and vision routing",
+    "Layout reasoning",
+    "Structured extraction",
+    "Arithmetic cross-checks",
+    "Human review"
+  ],
+  "outcomes": [
+    {
+      "topic": "Routing",
+      "outcome": "Read pixels only when the text layer fails",
+      "check": "digital invoices are never read as images"
+    },
+    {
+      "topic": "Cross-checks",
+      "outcome": "Use arithmetic instead of trusting a confidence score",
+      "check": "no accepted invoice has a wrong total"
+    },
+    {
+      "topic": "Human review",
+      "outcome": "Send a person the reason together with the invoice",
+      "check": "everything sent to a person comes with a reason"
+    },
+    {
+      "topic": "Limits of checks",
+      "outcome": "Name a mistake that no rule here can find",
+      "check": "the report shows the wrong invoice number that arithmetic cannot see"
+    }
+  ],
+  "simulated": "The page reading. Words, positions, confidence scores and reading mistakes were written by hand, so no OCR or vision model runs.",
+  "not_run": [
+    "Reading real scans with an OCR engine or a vision model"
+  ]
+}

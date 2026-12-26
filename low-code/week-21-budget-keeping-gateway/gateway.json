@@ -1,0 +1,45 @@
+{
+  "provider_timeout_ms": 800,
+  "cache_scope": "tenant",
+  "cache_ms": 60000,
+  "breaker": {
+    "failures": 3,
+    "open_ms": 10000
+  },
+  "prices": {
+    "primary": {
+      "input": 3,
+      "output": 12
+    },
+    "fallback": {
+      "input": 1,
+      "output": 4
+    }
+  },
+  "tenants": {
+    "acme": {
+      "demo_key": "demo-acme",
+      "burst": 5,
+      "refill_per_second": 1,
+      "budget": 100000
+    },
+    "globex": {
+      "demo_key": "demo-globex",
+      "burst": 5,
+      "refill_per_second": 1,
+      "budget": 100000
+    },
+    "initech": {
+      "demo_key": "demo-initech",
+      "burst": 5,
+      "refill_per_second": 1,
+      "budget": 100000
+    },
+    "tiny": {
+      "demo_key": "demo-tiny",
+      "burst": 20,
+      "refill_per_second": 1,
+      "budget": 5000
+    }
+  }
+}

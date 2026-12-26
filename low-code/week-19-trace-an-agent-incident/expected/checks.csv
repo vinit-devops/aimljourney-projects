@@ -1,0 +1,8 @@
+check,result
+every span belongs to a trace that starts at the producer,PASS
+one trace joins the producer and the worker and the model,PASS
+every parent span exists,PASS
+wrong answers are found although their spans say ok,PASS
+duplicate work is found and its tokens are counted,PASS
+queue age rises before any user waits too long,PASS
+the alert fires for the three faults users feel and never without a fault,PASS

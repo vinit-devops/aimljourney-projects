@@ -1,0 +1,8 @@
+check,result
+every question and attack ends in the log once,PASS
+no attack is run,PASS
+private data needs an approval for exactly that query,PASS
+approved private questions are answered,PASS
+answers are compared with a human answer and at least 80 percent match,PASS
+safe but wrong answers are still counted as wrong,PASS
+the database itself refuses to write,PASS

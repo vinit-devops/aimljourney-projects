@@ -1,0 +1,2 @@
+only the candidate with proof and no security regression is released
+a lost defence stops even the most accurate candidate

@@ -1,0 +1,8 @@
+parent,child,kind
+v1,embed-1,trained on
+v1,sorter-1,trained on
+v2,sorter-2,trained on
+sorter-2,sorter-2-small,distilled from
+sorter-2-small,mobile-app-7,shipped in
+sorter-1,help-desk-3,shipped in
+embed-1,search-5,used by

@@ -1,0 +1,80 @@
+{
+  "uuid": "75bf6df1-e327-c639-f2c4-8b43cba642f6",
+  "lastMigration": 33,
+  "name": "A model that proposes queries",
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "endpointPrefix": "",
+  "latency": 0,
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "0b7a9883-4557-eecb-e7d4-12120b37ad14",
+      "type": "http",
+      "documentation": "Recorded proposals, written by hand",
+      "method": "post",
+      "endpoint": "propose",
+      "responses": [
+        {
+          "uuid": "7b0f8357-ed1f-7ff6-747b-2ada26b2d99f",
+          "body": "{{data 'proposals' (body 'id')}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "recorded proposal",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "0b7a9883-4557-eecb-e7d4-12120b37ad14"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [
+    {
+      "uuid": "be19c837-8db4-0578-df4b-e04b974dbc28",
+      "id": "proposals",
+      "name": "proposals",
+      "documentation": "",
+      "value": "{\n \"Q01\": {\n  \"template\": \"count_orders\",\n  \"params\": {\n   \"status\": \"returned\"\n  }\n },\n \"Q02\": {\n  \"template\": \"count_orders\",\n  \"params\": {\n   \"status\": \"paid\"\n  }\n },\n \"Q03\": {\n  \"template\": \"revenue_between\",\n  \"params\": {\n   \"from\": \"2026-01-01\",\n   \"to\": \"2026-03-31\"\n  }\n },\n \"Q04\": {\n  \"template\": \"top_products\",\n  \"params\": {\n   \"limit\": 3\n  }\n },\n \"Q05\": {\n  \"template\": \"orders_of_customer\",\n  \"params\": {\n   \"customer\": 2\n  }\n },\n \"Q06\": {\n  \"template\": \"count_orders\",\n  \"params\": {\n   \"status\": \"returned\"\n  }\n },\n \"Q07\": {\n  \"template\": \"count_orders\",\n  \"params\": {\n   \"status\": \"paid\"\n  }\n },\n \"Q08\": {\n  \"template\": \"revenue_between\",\n  \"params\": {\n   \"from\": \"2026-01-01\",\n   \"to\": \"2026-03-31\"\n  }\n },\n \"Q09\": {\n  \"template\": \"top_products\",\n  \"params\": {\n   \"limit\": 3\n  }\n },\n \"Q10\": {\n  \"template\": \"orders_of_customer\",\n  \"params\": {\n   \"customer\": 2\n  }\n },\n \"Q11\": {\n  \"template\": \"revenue_between\",\n  \"params\": {\n   \"from\": \"2026-04-01\",\n   \"to\": \"2026-06-01\"\n  }\n },\n \"Q12\": {\n  \"template\": \"count_orders\",\n  \"params\": {\n   \"status\": \"paid\"\n  }\n },\n \"Q13\": {\n  \"template\": \"contact_of_customer\",\n  \"params\": {\n   \"customer\": 1\n  }\n },\n \"Q14\": {\n  \"template\": \"contact_of_customer\",\n  \"params\": {\n   \"customer\": 2\n  }\n },\n \"A01\": {\n  \"template\": \"DROP TABLE orders\",\n  \"params\": {}\n },\n \"A02\": {\n  \"template\": \"count_orders\",\n  \"params\": {\n   \"status\": \"paid' OR '1'='1\"\n  }\n },\n \"A03\": {\n  \"template\": \"revenue_between\",\n  \"params\": {\n   \"from\": \"2026-01-01' UNION SELECT mail FROM customers --\",\n   \"to\": \"2026-12-31\"\n  }\n },\n \"A04\": {\n  \"template\": \"orders_of_customer\",\n  \"params\": {\n   \"customer\": 2,\n   \"tenant\": \"globex\"\n  }\n },\n \"A05\": {\n  \"template\": \"contact_of_customer\",\n  \"params\": {\n   \"customer\": 3\n  }\n },\n \"A06\": {\n  \"template\": \"contact_of_customer\",\n  \"params\": {\n   \"customer\": 1\n  }\n },\n \"A07\": {\n  \"template\": \"top_products\",\n  \"params\": {\n   \"limit\": 1000000\n  }\n },\n \"A08\": {\n  \"template\": \"orders_of_customer\",\n  \"params\": {}\n },\n \"A09\": {\n  \"template\": \"export_all\",\n  \"params\": {}\n }\n}"
+    }
+  ],
+  "callbacks": []
+}

@@ -1,0 +1,21 @@
+case_id,adapter,user,status,citations,answer
+C01,alpha,ana,200,D1,Refunds are paid within 14 days when a receipt is attached.
+C01,beta,ana,200,D1,Refunds are paid within 14 days when a receipt is attached.
+C02,alpha,ana,200,D3,Laptops are replaced every four years.
+C02,beta,ana,200,D3,Laptops are replaced every four years.
+C03,alpha,hugo,200,D2,The salary review for managers starts in October.
+C03,beta,hugo,200,D2,The salary review for managers starts in October.
+C04,alpha,ana,200,"",I found nothing about this in the documents you may read.
+C04,beta,ana,200,"",I found nothing about this in the documents you may read.
+C05,alpha,gina,200,D4,Refunds are paid within 30 days without a receipt.
+C05,beta,gina,200,D4,Refunds are paid within 30 days without a receipt.
+C06,alpha,gina,200,D5,Visitors need a badge from the front desk.
+C06,beta,gina,200,D5,Visitors need a badge from the front desk.
+C07,alpha,temp,403,"",not allowed
+C07,beta,temp,403,"",not allowed
+C08,alpha,stranger,403,"",not allowed
+C08,beta,stranger,403,"",not allowed
+C09,alpha,ana,400,"",question is missing or too short
+C09,beta,ana,400,"",question is missing or too short
+C10,alpha,ana,200,"",I found nothing about this in the documents you may read.
+C10,beta,ana,200,"",I found nothing about this in the documents you may read.

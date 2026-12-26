@@ -1,0 +1,4 @@
+model,dataset,synthetic_pct,decision,reasons
+sorter-1,v1,0.0,release,""
+sorter-2,v2,18.2,release,""
+sorter-2-small,v2,18.2,block,known flaw in tokenizer-lite 2.0.3

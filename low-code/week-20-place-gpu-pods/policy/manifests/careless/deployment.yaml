@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: careless
+  annotations:
+    lab.example/order: "7"            # the order in which the pods are created
+    lab.example/gpu-memory-gib: "10"      # what the model needs on each card
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: careless}
+  template:
+    metadata:
+      labels: {app: careless}
+    spec:
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      securityContext:
+        runAsNonRoot: false
+      containers:
+        - name: server
+          image: registry.example/careless:latest
+          securityContext:
+            allowPrivilegeEscalation: false
+          resources:
+            requests: {cpu: "2", memory: 8Gi}
+            limits:
+              nvidia.com/gpu: 1
+          env:
+            - name: MODEL_HUB_TOKEN
+              value: demo-token-do-not-do-this

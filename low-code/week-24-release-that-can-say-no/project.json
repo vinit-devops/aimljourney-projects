@@ -1,0 +1,54 @@
+{
+  "id": "week-24-release-that-can-say-no",
+  "week": 24,
+  "order": 1,
+  "title": "Run a release gate that can say no",
+  "summary": "Judge three model versions on proof, security, load, a real database restore and the error budget, and see why the most accurate one is not released.",
+  "difficulty": "intermediate",
+  "hours": [
+    4,
+    6
+  ],
+  "effort": "configure",
+  "effort_note": "You edit limits, evidence files and SQL. The application and the load test are supplied programs.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "PostgreSQL",
+    "Node.js",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Release gates",
+    "Significance testing",
+    "Security regression",
+    "Restore drills",
+    "Error budgets",
+    "Risk exceptions"
+  ],
+  "outcomes": [
+    {
+      "topic": "Significance testing",
+      "outcome": "Tell a real improvement from luck",
+      "check": "a better average without proof is not enough"
+    },
+    {
+      "topic": "Security regression",
+      "outcome": "Compare attack by attack instead of counting",
+      "check": "a lost defence stops even the most accurate candidate"
+    },
+    {
+      "topic": "Restore drills",
+      "outcome": "Prove that a backup works, and count what it loses",
+      "check": "the restored tables match the backup value for value"
+    },
+    {
+      "topic": "Release gates",
+      "outcome": "Combine independent evidence into one decision with reasons",
+      "check": "only the candidate with proof and no security regression is released"
+    }
+  ],
+  "simulated": "Model results, attack results, scanner findings and the 28 days of traffic. The backup, the restore, the hashes and the small load test are real and run on your laptop.",
+  "not_run": ["Feeding the gate with results from a real scanner such as Trivy"]
+}

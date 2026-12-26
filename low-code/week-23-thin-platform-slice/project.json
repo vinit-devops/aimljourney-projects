@@ -1,0 +1,56 @@
+{
+  "id": "week-23-thin-platform-slice",
+  "week": 23,
+  "title": "Build one thin slice of an AI platform",
+  "summary": "Run retrieval, policy, a model port and an audit trail behind one OpenAPI contract, swap the model by a setting, and let a release check say yes or no.",
+  "difficulty": "advanced",
+  "hours": [
+    5,
+    7
+  ],
+  "effort": "configure",
+  "effort_note": "You edit an OpenAPI contract, a Rego policy, mock providers and SQL. The platform and the contract test are supplied programs.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "Node.js",
+    "OPA",
+    "Mockoon",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Modular monolith",
+    "Ports and adapters",
+    "OpenAPI contracts",
+    "Compatible changes",
+    "Audit actor chains",
+    "Release checks"
+  ],
+  "outcomes": [
+    {
+      "topic": "Contracts",
+      "outcome": "Test replies against the contract itself",
+      "check": "every reply matches the contract and the expected status"
+    },
+    {
+      "topic": "Ports and adapters",
+      "outcome": "Replace a provider without callers noticing",
+      "check": "swapping the model by a setting changes no status and no citation"
+    },
+    {
+      "topic": "Audit",
+      "outcome": "Show who acted for whom, for allowed and denied requests",
+      "check": "a denied request stops before retrieval and is still in the audit trail"
+    },
+    {
+      "topic": "Release checks",
+      "outcome": "Tell a compatible change from a breaking one",
+      "check": "the new contract breaks no existing caller"
+    }
+  ],
+  "simulated": "The two model providers, which repeat the source text, and the user names, which stand in for a login. The platform, the policy calls, the contract tests and the audit trail are real.",
+  "not_run": [
+    "Generating a typed client from the contract with OpenAPI Generator"
+  ]
+}

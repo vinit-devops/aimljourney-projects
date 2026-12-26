@@ -1,0 +1,8 @@
+check,result
+every case has one outcome for each provider,PASS
+exact features give the same result from both providers,PASS
+every lossy translation leaves a note,PASS
+what a provider cannot do is refused before it is called,PASS
+errors from both providers lead to the same decision about a retry,PASS
+every finish reason is translated,PASS
+token counts differ although the text is the same,PASS

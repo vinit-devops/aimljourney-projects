@@ -1,0 +1,56 @@
+{
+  "id": "week-19-trace-an-agent-incident",
+  "week": 19,
+  "title": "Follow one trace through a queue and explain four incidents",
+  "summary": "Carry a W3C trace header from a producer through a Postgres queue to a worker and a mock model, then use SQL to find four faults, including one with no errors.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You edit a settings file and SQL that already work. The producer, worker and mock model are supplied programs.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "PostgreSQL",
+    "DuckDB",
+    "Node.js"
+  ],
+  "concepts": [
+    "Spans and traces",
+    "W3C Trace Context",
+    "Context propagation through a queue",
+    "Queue age",
+    "Outcome SLOs and burn rate",
+    "Token cost attribution",
+    "Incident timeline"
+  ],
+  "outcomes": [
+    {
+      "topic": "Context propagation",
+      "outcome": "Keep one trace across a queue and an HTTP call",
+      "check": "one trace joins the producer and the worker and the model"
+    },
+    {
+      "topic": "Outcome SLOs",
+      "outcome": "Catch wrong answers that every technical signal calls healthy",
+      "check": "wrong answers are found although their spans say ok"
+    },
+    {
+      "topic": "Queue age",
+      "outcome": "See trouble in the queue before users feel it",
+      "check": "queue age rises before any user waits too long"
+    },
+    {
+      "topic": "Cost attribution",
+      "outcome": "Count the tokens that duplicate work burned",
+      "check": "duplicate work is found and its tokens are counted"
+    }
+  ],
+  "simulated": "Time is virtual, so the lab runs in seconds and repeats exactly. The model only adds numbers, and its token counts are made up. The queue, the HTTP calls and the trace headers are real.",
+  "not_run": [
+    "Sending the same spans to Grafana Tempo through OpenTelemetry"
+  ]
+}

@@ -1,0 +1,9 @@
+setup,pod,pending_because
+spread,chat-large-1,0 of 5 nodes: 5 not enough free GPUs
+spread,forgot-toleration-1,0 of 5 nodes: 1 not enough free GPUs; 4 untolerated taint
+spread,wrong-label-1,0 of 5 nodes: 5 label does not match
+pack-by-attributes,code-model-1,0 of 5 nodes: 4 card too small; 1 not enough free GPUs
+pack-by-attributes,forgot-toleration-1,0 of 5 nodes: 1 card too small; 4 untolerated taint
+pack-by-attributes,wrong-label-1,0 of 5 nodes: 5 label does not match
+pack,forgot-toleration-1,0 of 5 nodes: 1 not enough free GPUs; 4 untolerated taint
+pack,wrong-label-1,0 of 5 nodes: 5 label does not match

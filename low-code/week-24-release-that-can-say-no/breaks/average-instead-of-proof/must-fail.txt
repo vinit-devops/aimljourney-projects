@@ -1,0 +1,2 @@
+only the candidate with proof and no security regression is released
+a better average without proof is not enough

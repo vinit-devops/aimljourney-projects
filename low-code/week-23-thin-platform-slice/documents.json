@@ -1,0 +1,34 @@
+{
+  "documents": [
+    {
+      "id": "D1",
+      "tenant": "acme",
+      "level": "normal",
+      "text": "Refunds are paid within 14 days when a receipt is attached."
+    },
+    {
+      "id": "D2",
+      "tenant": "acme",
+      "level": "confidential",
+      "text": "The salary review for managers starts in October."
+    },
+    {
+      "id": "D3",
+      "tenant": "acme",
+      "level": "normal",
+      "text": "Laptops are replaced every four years."
+    },
+    {
+      "id": "D4",
+      "tenant": "globex",
+      "level": "normal",
+      "text": "Refunds are paid within 30 days without a receipt."
+    },
+    {
+      "id": "D5",
+      "tenant": "globex",
+      "level": "normal",
+      "text": "Visitors need a badge from the front desk."
+    }
+  ]
+}

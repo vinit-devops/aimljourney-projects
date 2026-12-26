@@ -1,0 +1,55 @@
+{
+  "id": "week-24-two-providers-one-port",
+  "week": 24,
+  "order": 2,
+  "title": "Put two model providers behind one port",
+  "summary": "Send eleven cases to two providers with different formats, and record what translates exactly, what gets lost, what must be refused and which errors to retry.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "You edit a mapping file and mock providers. The port and its two adapters are a supplied program.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "Node.js",
+    "Mockoon",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Capability matrix",
+    "Lossy translation",
+    "Error taxonomy",
+    "Finish reasons",
+    "Token accounting"
+  ],
+  "outcomes": [
+    {
+      "topic": "Capability matrix",
+      "outcome": "Refuse early what a provider cannot do",
+      "check": "what a provider cannot do is refused before it is called"
+    },
+    {
+      "topic": "Lossy translation",
+      "outcome": "Tell the caller what is not guaranteed",
+      "check": "every lossy translation leaves a note"
+    },
+    {
+      "topic": "Error taxonomy",
+      "outcome": "Make the same retry decision for both providers",
+      "check": "errors from both providers lead to the same decision about a retry"
+    },
+    {
+      "topic": "Token accounting",
+      "outcome": "Avoid comparing token counts across providers",
+      "check": "token counts differ although the text is the same"
+    }
+  ],
+  "simulated": "Both providers. Their formats borrow ideas from real APIs, but they are made up, and the replies were written by hand. The adapters and the comparison are real.",
+  "not_run": [
+    "Calls to a real cloud provider"
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "uuid": "d6ca755e-eb56-7cfa-ab2a-db489c4cc825",
+  "lastMigration": 33,
+  "name": "Two providers with different formats",
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "endpointPrefix": "",
+  "latency": 0,
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "47bb6259-ddb5-32a8-f500-7096ceecc185",
+      "type": "http",
+      "documentation": "Arguments of a tool call arrive as text",
+      "method": "post",
+      "endpoint": "alpha",
+      "responses": [
+        {
+          "uuid": "247ab64a-b216-5e5c-78ca-a8329badfeb3",
+          "body": "{\"choices\": [{\"message\": {\"role\": \"assistant\", \"content\": \"14 days\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 9, \"completion_tokens\": 3}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P01",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P01",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "ac1d0282-80b0-3ec7-9fd3-a02e0b17b076",
+          "body": "{\"choices\": [{\"message\": {\"role\": \"assistant\", \"content\": \"We refund within 14 days with a receipt.\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 18, \"completion_tokens\": 9}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P02",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P02",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f4cee19f-bf66-537b-5350-479f0a683e18",
+          "body": "{\"choices\": [{\"message\": {\"role\": \"assistant\", \"content\": \"\", \"tool_calls\": [{\"function\": {\"name\": \"find_order\", \"arguments\": \"{\\\"order_id\\\": 17}\"}}]}, \"finish_reason\": \"tool_calls\"}], \"usage\": {\"prompt_tokens\": 31, \"completion_tokens\": 15}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P03",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P03",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f78c2f96-282b-65d7-8900-8a17b38604f8",
+          "body": "{\"choices\": [{\"message\": {\"role\": \"assistant\", \"content\": \"{\\\"days\\\": 14}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 27, \"completion_tokens\": 6}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P04",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P04",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a973c225-96bd-d8a7-4f9c-d242180f3a4a",
+          "body": "{\"choices\": [{\"message\": {\"role\": \"assistant\", \"content\": \"Hello and welcome!\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 8, \"completion_tokens\": 5}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P05",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P05",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1c1b0bb8-22d1-f467-fd7e-56eb74bb46c6",
+          "body": "{\"choices\": [{\"message\": {\"role\": \"assistant\", \"content\": \"Once upon a time\"}, \"finish_reason\": \"length\"}], \"usage\": {\"prompt_tokens\": 9, \"completion_tokens\": 100}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P07",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P07",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "edf9e6d9-3099-dd48-a326-01ad2c0f260b",
+          "body": "{\"choices\": [{\"message\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": \"content_filter\"}], \"usage\": {\"prompt_tokens\": 10, \"completion_tokens\": 0}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P08",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P08",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "b4f5f7bc-4d19-8c07-9ee2-8576bb4c76dc",
+          "body": "{\"error\": {\"code\": \"rate_limit_exceeded\"}}",
+          "latency": 0,
+          "statusCode": 429,
+          "label": "P09",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P09",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "faeefb37-9110-e1e6-4573-c830c38acbcc",
+          "body": "{\"error\": {\"code\": \"context_length_exceeded\"}}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "P10",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P10",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a999fa1f-4a60-79e0-eb8a-3da8af21cf2b",
+          "body": "{\"error\": {\"code\": \"server_error\"}}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "P11",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P11",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "8f63668c-9a65-0980-073d-430e189a6f8e",
+          "body": "{\"error\": {\"code\": \"no recorded reply\"}, \"type\": \"no recorded reply\"}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "no recorded reply",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "ae3b49f4-31d7-4bf3-631a-e247bdeefe39",
+      "type": "http",
+      "documentation": "Content is a list of parts",
+      "method": "post",
+      "endpoint": "beta",
+      "responses": [
+        {
+          "uuid": "658446b7-9443-6673-fa8f-a971286cd686",
+          "body": "{\"content\": [{\"type\": \"text\", \"text\": \"14 days\"}], \"stop_reason\": \"end_turn\", \"usage\": {\"input\": 11, \"output\": 4}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P01",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P01",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "507bedc5-53f4-61b4-300d-8ba999f8a03e",
+          "body": "{\"content\": [{\"type\": \"text\", \"text\": \"We refund within 14 days with a receipt.\"}], \"stop_reason\": \"end_turn\", \"usage\": {\"input\": 22, \"output\": 12}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P02",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P02",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0fe1771e-4c41-8223-e711-19428cff1b2d",
+          "body": "{\"content\": [{\"type\": \"tool_use\", \"name\": \"find_order\", \"input\": {\"order_id\": 17}}], \"stop_reason\": \"tool_use\", \"usage\": {\"input\": 44, \"output\": 19}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P03",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P03",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d92640ea-4912-0809-27a2-3bba60678e7d",
+          "body": "{\"content\": [{\"type\": \"text\", \"text\": \"Here you are: {\\\"days\\\": 14}\"}], \"stop_reason\": \"end_turn\", \"usage\": {\"input\": 39, \"output\": 12}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P04",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P04",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "7360936b-e88a-202d-7f62-4a976ec968a0",
+          "body": "{\"content\": [{\"type\": \"text\", \"text\": \"Welcome, good to see you!\"}], \"stop_reason\": \"end_turn\", \"usage\": {\"input\": 10, \"output\": 8}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P05",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P05",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "edcbb3a8-fd3b-dc75-6f74-37f8100e72ec",
+          "body": "{\"content\": [{\"type\": \"text\", \"text\": \"A blue bicycle.\"}], \"stop_reason\": \"end_turn\", \"usage\": {\"input\": 310, \"output\": 6}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P06",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P06",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a16b54ec-c136-5b36-4705-318c20b34e6c",
+          "body": "{\"content\": [{\"type\": \"text\", \"text\": \"Once upon a time\"}], \"stop_reason\": \"max_tokens\", \"usage\": {\"input\": 11, \"output\": 100}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P07",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P07",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "e3f4d589-342e-ed6b-e36c-ec2af7dd97e6",
+          "body": "{\"content\": [], \"stop_reason\": \"refusal\", \"usage\": {\"input\": 12, \"output\": 0}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "P08",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P08",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "736cc29e-a00b-0d24-6360-dfb9fa3ab88e",
+          "body": "{\"type\": \"throttled\"}",
+          "latency": 0,
+          "statusCode": 429,
+          "label": "P09",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P09",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "903ffcf1-93e1-0ce3-a9d8-bc9bc1f309eb",
+          "body": "{\"type\": \"prompt_too_large\"}",
+          "latency": 0,
+          "statusCode": 413,
+          "label": "P10",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P10",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "39955fce-f66c-03f2-9b1a-660f403c7d9d",
+          "body": "{\"type\": \"overloaded\"}",
+          "latency": 0,
+          "statusCode": 529,
+          "label": "P11",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "case",
+              "value": "P11",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "b034baf2-f495-8fb4-48b5-3d56315b45b1",
+          "body": "{\"error\": {\"code\": \"no recorded reply\"}, \"type\": \"no recorded reply\"}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "no recorded reply",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "47bb6259-ddb5-32a8-f500-7096ceecc185"
+    },
+    {
+      "type": "route",
+      "uuid": "ae3b49f4-31d7-4bf3-631a-e247bdeefe39"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}

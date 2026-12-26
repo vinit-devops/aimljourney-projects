@@ -1,0 +1,1 @@
+reading prompts in chunks shortens the longest pause between tokens

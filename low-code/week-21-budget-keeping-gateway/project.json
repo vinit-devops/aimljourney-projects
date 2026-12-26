@@ -1,0 +1,56 @@
+{
+  "id": "week-21-budget-keeping-gateway",
+  "week": 21,
+  "order": 1,
+  "title": "Test a gateway that has to keep its budget",
+  "summary": "Send 36 requests through a gateway with tenant limits, reservations, a breaker and a cache, crash it halfway, and check every charge against its ledger.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You edit gateway settings, mock providers and a CSV of requests. The gateway and the client are supplied programs.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "Mockoon",
+    "Node.js",
+    "DuckDB"
+  ],
+  "concepts": [
+    "AI gateway",
+    "Fallback and circuit breakers",
+    "Budget reservation and settlement",
+    "Token buckets",
+    "Idempotency",
+    "Tenant-scoped caching"
+  ],
+  "outcomes": [
+    {
+      "topic": "Budget reservation",
+      "outcome": "Reserve before the call and settle after it, so a budget holds even through a crash",
+      "check": "no tenant is ever charged more than its budget"
+    },
+    {
+      "topic": "Circuit breakers",
+      "outcome": "Stop calling a provider that is down, and find out when it is back",
+      "check": "after three failures the breaker stops calling the primary and later tries it again"
+    },
+    {
+      "topic": "Idempotency",
+      "outcome": "Make a retry safe for the client and the bill",
+      "check": "a repeated request gets the same answer and is charged once"
+    },
+    {
+      "topic": "Tenant isolation",
+      "outcome": "Keep limits and cached answers inside one tenant",
+      "check": "a cached answer never reaches another tenant"
+    }
+  ],
+  "simulated": "Both model providers, their answers, prices and token counts. Request times are virtual. The gateway, its ledger on disk, the provider timeout and the crash are real.",
+  "not_run": [
+    "The same rules in LiteLLM, an open-source gateway"
+  ]
+}

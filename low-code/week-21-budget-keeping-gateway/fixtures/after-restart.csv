@@ -1,0 +1,4 @@
+id,step,time_ms,tenant,idem,prompt,max_tokens,lab_fault
+R34,retry after crash,60000,acme,k-unlucky,the unlucky one,200,
+R35,retry again,61000,acme,k-unlucky,the unlucky one,200,
+R36,old duplicate,62000,acme,k-R01,acme question 1,200,

@@ -1,0 +1,2 @@
+every reply matches the contract and the expected status
+the release check says yes

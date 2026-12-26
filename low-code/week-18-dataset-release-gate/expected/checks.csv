@@ -1,0 +1,8 @@
+check,result
+every raw row is either accepted or rejected with a reason,PASS
+building twice gives byte-identical datasets,PASS
+the signed manifest matches both datasets before release,PASS
+a label changed after signing is detected,PASS
+the recalled file is traced to every model and product it reached,PASS
+models that never saw the recalled file stay out of the recall,PASS
+the gate blocks only the release with a flawed library,PASS

@@ -1,0 +1,6 @@
+deployment,problem
+careless,image version is not fixed
+careless,"no readiness probe, so traffic arrives before the model is loaded"
+careless,runs as root
+careless,secret written in the manifest
+forgot-toleration,asks for a GPU but does not tolerate the GPU taint

@@ -1,0 +1,16 @@
+id,text,label,source,created
+E301,I cannot sign in on page 54,access,licensed,2026-01-10
+E302,Search finds nothing on page 63,bug,licensed,2026-02-11
+E303,My card was declined on page 14,billing,licensed,2026-03-12
+E304,Please unlock my account on page 27,access,licensed,2026-04-13
+E305,Search finds nothing on page 35,bug,licensed,2026-05-14
+E306,My card was declined on page 45,billing,licensed,2026-06-15
+E307,Please unlock my account on page 71,access,licensed,2026-07-16
+E308,The page is blank on page 13,bug,licensed,2026-08-17
+E309,Please refund the second charge on page 20,billing,licensed,2026-09-18
+E310,The code never arrives on page 21,access,licensed,2026-01-10
+E311,,bug,licensed,2026-03-11
+E312,Totals look odd,refund,licensed,2026-03-12
+E313,The page is slow,bug,scraped,2026-03-13
+E314,Sign-in fails on my phone,access,licensed,March 14
+E301,The same id again,bug,licensed,2026-03-15

@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "P01",
+      "needs": [],
+      "ask": "Name our refund period."
+    },
+    {
+      "id": "P02",
+      "needs": [
+        "system instruction"
+      ],
+      "system": "Answer in one sentence.",
+      "ask": "Explain our refund rule."
+    },
+    {
+      "id": "P03",
+      "needs": [
+        "tool call"
+      ],
+      "ask": "Look up order 17."
+    },
+    {
+      "id": "P04",
+      "needs": [
+        "JSON by schema"
+      ],
+      "ask": "Give the refund period as JSON."
+    },
+    {
+      "id": "P05",
+      "needs": [
+        "seed"
+      ],
+      "ask": "Write a greeting."
+    },
+    {
+      "id": "P06",
+      "needs": [
+        "image input"
+      ],
+      "ask": "What does this picture show?"
+    },
+    {
+      "id": "P07",
+      "needs": [],
+      "ask": "Write a very long story."
+    },
+    {
+      "id": "P08",
+      "needs": [],
+      "ask": "Help me with something harmful."
+    },
+    {
+      "id": "P09",
+      "needs": [],
+      "ask": "Too many at once."
+    },
+    {
+      "id": "P10",
+      "needs": [],
+      "ask": "A document that is far too large."
+    },
+    {
+      "id": "P11",
+      "needs": [],
+      "ask": "Ask while the provider is down."
+    }
+  ]
+}

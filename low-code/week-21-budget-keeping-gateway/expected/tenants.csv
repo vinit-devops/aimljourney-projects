@@ -1,0 +1,5 @@
+tenant,budget,total,paid_requests,lost,given_back
+acme,100000,8317,7,1,8759
+globex,100000,7864,10,0,16475
+initech,100000,5580,5,0,6525
+tiny,5000,3348,3,0,3906

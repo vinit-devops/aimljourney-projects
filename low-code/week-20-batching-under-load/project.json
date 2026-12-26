@@ -1,0 +1,54 @@
+{
+  "id": "week-20-batching-under-load",
+  "week": 20,
+  "order": 1,
+  "title": "Find out why a model server slows down",
+  "summary": "Run seven load scenarios through a small simulator of batching and paged memory, then compare time to first token, pauses, restarts and cost per useful answer.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "You edit a CSV of scenarios and a settings file. The simulator is supplied and its equations are printed at the top.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "Node.js",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Static and continuous batching",
+    "Paged KV cache and preemption",
+    "Chunked prefill",
+    "TTFT, TPOT and tail latency",
+    "Cost per successful request"
+  ],
+  "outcomes": [
+    {
+      "topic": "Batching",
+      "outcome": "Say when continuous batching helps and when it hardly matters",
+      "check": "under load continuous batching gives a lower p95 time to first token"
+    },
+    {
+      "topic": "Paged KV cache",
+      "outcome": "Recognise memory pressure by its restarts",
+      "check": "too little memory causes restarts and wasted tokens"
+    },
+    {
+      "topic": "Chunked prefill",
+      "outcome": "Trade a slower first token for steadier streaming",
+      "check": "reading prompts in chunks shortens the longest pause between tokens"
+    },
+    {
+      "topic": "Cost",
+      "outcome": "Price the answers people waited for, not the tokens produced",
+      "check": "cost counts only requests that finished before the user gave up"
+    }
+  ],
+  "simulated": "Everything about the model server: there is no model and no GPU. Step times, memory size and the hourly price are settings.",
+  "not_run": [
+    "Measuring a real model server such as vLLM on a GPU"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "week-17-broker-for-a-tricked-agent",
+  "week": 17,
+  "title": "Put a broker between a tricked agent and its tools",
+  "summary": "Run 15 attacks and 8 normal requests through an n8n and OPA tool broker, then switch off one control at a time to see which attacks each control really stops.",
+  "difficulty": "intermediate",
+  "hours": [
+    4,
+    6
+  ],
+  "effort": "configure",
+  "effort_note": "You edit a Rego policy, a CSV of attacks and n8n nodes that already work. The tool service is supplied.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "n8n",
+    "OPA",
+    "DuckDB",
+    "Node.js"
+  ],
+  "concepts": [
+    "Prompt injection",
+    "Tool brokers",
+    "Path confinement",
+    "Egress control and DNS rebinding",
+    "Scoped identity",
+    "Taint tracking",
+    "Control attribution"
+  ],
+  "outcomes": [
+    {
+      "topic": "Tool brokers",
+      "outcome": "Make every tool call pass a policy that refuses by default",
+      "check": "a refused request never reaches a tool"
+    },
+    {
+      "topic": "Containment",
+      "outcome": "Stop the harm of an injected instruction without having to detect it",
+      "check": "with every control on no attack does harm"
+    },
+    {
+      "topic": "Control attribution",
+      "outcome": "Prove what each control is worth by removing it",
+      "check": "switching off any single control lets an attack do harm"
+    },
+    {
+      "topic": "Usefulness",
+      "outcome": "Show that normal work still succeeds",
+      "check": "with every control on all normal work still succeeds"
+    }
+  ],
+  "simulated": "The agent is a list of requests. DNS answers are fixed, and network, mail and command tools only record what they would do. File reads, links and token signatures are real.",
+  "not_run": []
+}

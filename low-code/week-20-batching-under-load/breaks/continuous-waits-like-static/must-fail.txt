@@ -1,0 +1,2 @@
+under load continuous batching gives a lower p95 time to first token
+reading prompts in chunks shortens the longest pause between tokens

@@ -1,0 +1,19 @@
+invoice,kind,route,decision,reasons,number,total,number_right,total_right
+I01,digital,text,accept,"",L-4007,126.0,true,true
+I02,digital,text,accept,"",L-4014,102.6,true,true
+I03,digital,text,accept,"",L-4021,288.0,true,true
+I04,digital,text,accept,"",L-4028,63.0,true,true
+I05,digital,text,accept,"",L-4035,372.0,true,true
+I06,digital,text,accept,"",L-4042,114.0,true,true
+I07,scan,image,accept,"",L-4049,189.0,true,true
+I08,scan,image,accept,"",L-4056,504.0,true,true
+I09,scan,image,accept,"",L-4063,90.0,true,true
+I10,scan,image,accept,"",L-4070,139.65,true,true
+I11,bad text layer,text and image,accept,"",L-4077,252.0,true,true
+I12,bad text layer,text and image,accept,"",L-4084,76.8,true,true
+I13,misread digit,image,person,net plus VAT is not the total,L-4091,276.0,true,false
+I14,two misread digits,image,person,unusual VAT rate,L-4098,166.0,true,false
+I15,faint scan,image,person,hard to read,L-4105,180.0,true,true
+I16,missing line,image,person,net plus VAT is not the total; unusual VAT rate,L-4112,103.95,true,true
+I17,misread number,image,accept,"",L-4779,312.0,false,true
+I18,supplier mistake,text and image,person,net plus VAT is not the total,L-4126,93.0,true,true

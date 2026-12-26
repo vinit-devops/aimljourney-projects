@@ -1,0 +1,5 @@
+service,name,starts_after_ms,lasts_ms,status,trace_id
+producer,send task,0,20,ok,431f2c517bef2b537b81938577b90f58
+worker,handle task,22520,9500,ok,431f2c517bef2b537b81938577b90f58
+worker,call model,22720,9200,ok,431f2c517bef2b537b81938577b90f58
+model,generate,22720,9200,ok,431f2c517bef2b537b81938577b90f58

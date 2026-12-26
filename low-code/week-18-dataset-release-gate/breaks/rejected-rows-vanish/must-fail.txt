@@ -1,0 +1,1 @@
+every raw row is either accepted or rejected with a reason

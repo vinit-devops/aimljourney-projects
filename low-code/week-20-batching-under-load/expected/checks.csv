@@ -1,0 +1,7 @@
+check,result
+every request finishes in every scenario,PASS
+under load continuous batching gives a lower p95 time to first token,PASS
+when calm both kinds of batching give nearly the same time to first token,PASS
+too little memory causes restarts and wasted tokens,PASS
+reading prompts in chunks shortens the longest pause between tokens,PASS
+cost counts only requests that finished before the user gave up,PASS

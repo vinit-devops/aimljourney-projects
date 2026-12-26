@@ -1,0 +1,47 @@
+{
+  "id": "week-21-scale-gpus-or-buy-answers",
+  "week": 21,
+  "order": 2,
+  "title": "Scale GPUs on the right signal, or buy answers",
+  "summary": "Serve the same rush three times with different scaling signals and slow cold starts, then find the monthly volume where hosting a model beats a managed price.",
+  "difficulty": "intermediate",
+  "hours": [
+    2,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "You edit a settings file, a demand curve and prices. The simulator is supplied.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "Node.js",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Autoscaling signals",
+    "Cold starts",
+    "Spot interruptions",
+    "Cost per successful request",
+    "Break-even analysis"
+  ],
+  "outcomes": [
+    {
+      "topic": "Autoscaling signals",
+      "outcome": "Explain why GPU use is a poor signal in a rush",
+      "check": "gpu use never reports more than 100 percent although demand is higher"
+    },
+    {
+      "topic": "Cold starts",
+      "outcome": "Choose a signal that sees demand early",
+      "check": "scaling on arrivals and the queue refuses the fewest requests"
+    },
+    {
+      "topic": "Break-even analysis",
+      "outcome": "Give the volume where the cheaper choice changes",
+      "check": "the break-even point lies between the two volumes where the cheaper choice changes"
+    }
+  ],
+  "simulated": "Demand, GPU speed, cold starts, the spot loss and every price. Nothing was hosted or bought.",
+  "not_run": []
+}

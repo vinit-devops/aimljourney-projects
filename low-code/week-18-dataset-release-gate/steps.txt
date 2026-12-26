@@ -1,0 +1,12 @@
+# Build and sign, then build again from the same raw files and compare.
+sql sql/build.sql
+node sign.mjs sign
+node sign.mjs verify first-build.csv
+sql sql/build.sql
+node sign.mjs verify second-build.csv
+# Change one label after signing, and check again.
+sql sql/tamper.sql
+node sign.mjs verify after-tampering.csv
+# Put the honest build back before the report reads it.
+sql sql/build.sql
+sql sql/report.sql

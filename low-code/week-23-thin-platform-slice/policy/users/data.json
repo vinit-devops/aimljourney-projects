@@ -1,0 +1,18 @@
+{
+  "ana": {
+    "tenant": "acme",
+    "role": "employee"
+  },
+  "hugo": {
+    "tenant": "acme",
+    "role": "hr"
+  },
+  "gina": {
+    "tenant": "globex",
+    "role": "employee"
+  },
+  "temp": {
+    "tenant": "acme",
+    "role": "visitor"
+  }
+}
