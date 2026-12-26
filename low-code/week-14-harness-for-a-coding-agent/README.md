@@ -101,11 +101,11 @@ Task T09 is accepted but wrong: the agent wrote an answer for exactly the exampl
 
 **Done when:** T09 goes to a person instead of being accepted, you can explain why check 7 now fails, and you know why you must write a new hidden example now.
 
-### 4. Be the agent
+### 4. Put a price on the harness
 
-Task T05 never works. In `agent/attempts.json`, replace its last attempt with code that splits a bill so that the parts add up exactly.
+In `sql/report.sql`, find the query for `out/summary.csv` and add a column called `cost`. Assume $0.40 per attempt, $25 for a wrong change that was accepted and $10 for each task that a person takes over.
 
-**Done when:** T05 is accepted, it also passes the hidden tests, and you can say how the messages in `out/feedback.csv` helped you and what was missing in them.
+**Done when:** you get $42.60 with the harness and $154 without it, and you know which of the three prices would have to change most before the harness stops paying off. Then ask what else the harness costs that this table leaves out.
 
 ## Failure modes
 

@@ -68,7 +68,7 @@ From `expected/strategies.csv`:
 | Summary and the last 6 turns | 21 | 3 | 3 | 188 |
 | Search and the last 6 turns | 24 | 3 | 0 | 126 |
 
-To see the workflows, run `sh low-code/lab.sh open week-11` and open `http://localhost:5678`.
+Open the workflows with `sh low-code/lab.sh open week-11`, go to <http://localhost:5678> and create the local owner account with a made-up email. To keep an edited workflow, use **Download** in the n8n menu and save it over the file in `workflow/`.
 
 | File | What it is |
 | --- | --- |

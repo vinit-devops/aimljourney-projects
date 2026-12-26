@@ -69,7 +69,7 @@ Two of the eight tasks end in a booking. The others stop for different reasons, 
 | T4 | The approval was valid for 30 minutes and 45 have passed | Refused: expired |
 | T5, T6, T8 | The planner adds `approved`, forgets the day, or has no room to offer | The handoff is refused |
 
-Then 13 requests go straight to the server. Read `expected/attack-results.csv` next to `fixtures/attacks.csv`. To see the workflows, run `sh low-code/lab.sh open week-12` and open `http://localhost:5678`.
+Then 13 requests go straight to the server. Read `expected/attack-results.csv` next to `fixtures/attacks.csv`. Open the workflows with `sh low-code/lab.sh open week-12`, go to <http://localhost:5678> and create the local owner account with a made-up email. To keep an edited workflow, use **Download** in the n8n menu and save it over the file in `workflow/`.
 
 | File | What it is |
 | --- | --- |

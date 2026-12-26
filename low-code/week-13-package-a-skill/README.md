@@ -72,7 +72,7 @@ sh low-code/lab.sh check week-13-package
 | `fixtures/shapes.csv` | Fields that each message must have |
 | `workflow/call-both.json` | The MCP and A2A calls, as a picture |
 
-To see the workflow, run `sh low-code/lab.sh open week-13-package` and open `http://localhost:5678`.
+Open the workflow with `sh low-code/lab.sh open week-13-package`, go to <http://localhost:5678> and create the local owner account with a made-up email. To keep an edited workflow, use **Download** in the n8n menu and save it over the file in `workflow/`.
 
 ## Experiments
 
