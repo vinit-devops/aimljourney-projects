@@ -27,6 +27,9 @@
 | `psql db/file.sql` | Run a Postgres script |
 | `node file.mjs [args]` | Run a supplied program |
 | `opa ...`, `structurizr ...` | Run these tools' own commands |
+| `kafka-topic <name> <partitions>` | Create a topic (after `up kafka`) |
+| `kafka-send <name> <file>` | Send each `key\|message` line |
+| `kafka-read <name> <group> <count> [forget]` | Read as a consumer group; `forget` does not save the position, like a crash |
 | `kill <service>` | Stop a service the way a crash would |
 | `save out.txt <step>` | Keep what the step prints in `out/out.txt` |
 | `fails <step>` | The step must fail |

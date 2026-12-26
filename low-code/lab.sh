@@ -55,6 +55,7 @@ dc() { docker compose --progress quiet --env-file /dev/null -p "$project" -f "$h
 known_step() { # known_step verb "arguments": is this a step we know? Prefixes are checked too.
   case $1 in
     up | flow | sql | psql | node | opa | structurizr | kill) ;;
+    kafka-topic | kafka-send | kafka-read) ;;
     fails) known_step "${2%% *}" "${2#* }" ;;
     save) rest=${2#* }; known_step "${rest%% *}" "${rest#* }" ;;
     *) die "steps.txt: unknown step '$1'" ;;
@@ -116,9 +117,23 @@ step() { # step verb arguments...
     sql) once duckdb duckdb -bail -f "$@" ;;                       # sql file.sql [database-file]
     psql) dc exec -T postgres psql -qX -v ON_ERROR_STOP=1 -U lab -f "/lab/$1" ;;
     opa | structurizr | node) once "$verb" "$@" ;;
+    kafka-topic) # kafka-topic name partitions
+      kafka topics --create --topic "$1" --partitions "$2" ;;
+    kafka-send) # kafka-send name file, where each line is key|message
+      kafka console-producer --topic "$1" --reader-property parse.key=true --reader-property 'key.separator=|' < "$LAB_DIR/$2" ;;
+    kafka-read) # kafka-read name group count [forget]; "forget" reads without saving the position, like a crash
+      [ "${4:-}" = forget ] && keep=false || keep=true
+      kafka console-consumer --topic "$1" --group "$2" --max-messages "$3" --timeout-ms 8000 --from-beginning \
+        --command-property "enable.auto.commit=$keep" --formatter-property print.key=true \
+        --formatter-property print.partition=true --formatter-property print.offset=true --formatter-property 'key.separator=|' ;;
     save) name=$1; shift; (step "$@") > "$LAB_DIR/out/$(basename "$name")" ;; # keep what a step prints
     fails) if (step "$@"); then echo "this step should have failed: $*" >&2; return 1; fi ;;
   esac
+}
+kafka() { # one of Kafka's own command-line tools, inside the broker
+  tool=$1
+  shift
+  dc exec -T -e KAFKA_HEAP_OPTS=-Xmx128m kafka "/opt/kafka/bin/kafka-$tool.sh" --bootstrap-server localhost:9092 "$@"
 }
 once() { dc run --rm -T --no-deps --pull never "$@"; }
 run() {

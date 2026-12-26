@@ -8,3 +8,4 @@ structurizr 279 MB, Apache-2.0, structurizr/structurizr:2026.10.26
 postgres 118 MB, PostgreSQL License, postgres:17-alpine
 opensearch 886 MB, Apache-2.0, opensearchproject/opensearch:3
 stub 80 MB, MIT, node:22-slim (same image as node)
+kafka 239 MB, Apache-2.0, apache/kafka:4.3.1

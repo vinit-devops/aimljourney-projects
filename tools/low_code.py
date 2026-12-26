@@ -155,7 +155,7 @@ def images(folder: Path) -> dict[str, str]:
                 anchors[anchor] = image
             pins[service] = anchors[image[1:]] if image.startswith("*") else image
     used = {"flow": ["n8n"], "sql": ["duckdb"], "node": ["node"], "opa": ["opa"]}
-    used |= {"structurizr": ["structurizr"], "psql": ["postgres"]}
+    used |= {"structurizr": ["structurizr"], "psql": ["postgres"], "kafka-topic": ["kafka"]}
     names = {
         n for verb, *args in steps(folder) for n in (args if verb == "up" else used.get(verb, []))
     }
