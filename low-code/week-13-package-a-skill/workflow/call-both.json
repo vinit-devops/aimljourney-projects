@@ -1,0 +1,627 @@
+{
+  "id": "w13callbothways1",
+  "name": "Week 13: one rule over MCP and A2A",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "4a87610c-443e-a83b-83f2-ab0fc66c7fe0",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1bdeeca7-82a3-d91a-d39b-6be76b723c0b",
+      "name": "Read Expenses",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/expenses.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "abf25fe1-bf96-dd42-5eab-9b4337df83f9",
+      "name": "Expenses",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "ee80c7b9-6ffa-27f7-88a2-e5c324172025",
+      "name": "MCP: call the tool",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/mcp",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: $('Expenses').item.json.id, method: 'tools/call', params: { name: 'check_expense', arguments: { category: $('Expenses').item.json.category, amount: Number($('Expenses').item.json.amount), receipt: !$('Expenses').item.json.receipt ? undefined : $('Expenses').item.json.receipt === 'yes' }, _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': { name: 'lab', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': { } } } }) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            },
+            {
+              "name": "MCP-Protocol-Version",
+              "value": "2026-07-28"
+            },
+            {
+              "name": "Mcp-Method",
+              "value": "tools/call"
+            },
+            {
+              "name": "Mcp-Name",
+              "value": "check_expense"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "ea7a23a2-3127-b293-f800-7a4d6c4a84bc",
+      "name": "MCP request and reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ message: 'mcp call', id: $('Expenses').item.json.id, request: JSON.stringify({ jsonrpc: '2.0', id: $('Expenses').item.json.id, method: 'tools/call', params: { name: 'check_expense', arguments: { category: $('Expenses').item.json.category, amount: Number($('Expenses').item.json.amount), receipt: !$('Expenses').item.json.receipt ? undefined : $('Expenses').item.json.receipt === 'yes' }, _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': { name: 'lab', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': { } } } }), reply: $json.data }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "7e3c7aeb-4c93-4d0e-98d0-f89ba9e49a35",
+      "name": "A2A: write the message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ jsonrpc: '2.0', id: $('Expenses').item.json.id, method: 'SendMessage', params: { message: { messageId: 'first-' + $('Expenses').item.json.id, role: 'ROLE_USER', parts: [{ data: { category: $('Expenses').item.json.category, amount: Number($('Expenses').item.json.amount), receipt: !$('Expenses').item.json.receipt ? undefined : $('Expenses').item.json.receipt === 'yes' } }] } } }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "63719b75-8d38-3081-b817-23b3da19ac27",
+      "name": "A2A: send it",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/a2a",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "A2A-Version",
+              "value": "1.0"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f8226e1f-47fc-9c39-9bfc-e8823e4ea9b6",
+      "name": "A2A request and reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ message: 'a2a first', id: $('Expenses').item.json.id, request: JSON.stringify($('A2A: write the message').item.json), reply: $json.data }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "7790147e-5570-bc0b-faa5-304e82c9506f",
+      "name": "Agent asks for more?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "184d6b5e-603c-07b5-1200-d7524dfddf61",
+              "leftValue": "={{ $json.reply.parseJson().result?.task?.status?.state === 'TASK_STATE_INPUT_REQUIRED' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "60a36348-d4ac-dd3c-2232-30153782944a",
+      "name": "A2A: answer in the same task",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ jsonrpc: '2.0', id: $('Expenses').item.json.id, method: 'SendMessage', params: { message: { messageId: 'second-' + $('Expenses').item.json.id, taskId: $json.reply.parseJson().result.task.id, contextId: $json.reply.parseJson().result.task.contextId, role: 'ROLE_USER', parts: [{ data: { receipt: $('Expenses').item.json.receipt_when_asked === 'yes' } }] } } }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "73097c29-6b33-a3b9-fd1a-50348b475e0e",
+      "name": "A2A: send the answer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/a2a",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "A2A-Version",
+              "value": "1.0"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "98b317c0-6bcf-25a8-9bfc-909ace3a799d",
+      "name": "A2A second request and reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ message: 'a2a second', id: $('Expenses').item.json.id, request: JSON.stringify($('A2A: answer in the same task').item.json), reply: $json.data }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "29c86d1a-2663-b610-cf6e-e39fceab7dc6",
+      "name": "Once",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        660,
+        400
+      ],
+      "parameters": {
+        "maxItems": 1
+      }
+    },
+    {
+      "id": "765a5dd3-2008-7833-9108-79721559de4e",
+      "name": "A2A: read the agent card",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://stub:3000/.well-known/agent-card.json",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "6d12a14e-eada-6988-e705-d70da6c84ef5",
+      "name": "Card",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ message: 'a2a card', id: 'card', request: '{}', reply: $json.data }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "f82298bc-0f67-3408-1c17-b72d84ce9a4f",
+      "name": "All messages",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "numberInputs": 4
+      }
+    },
+    {
+      "id": "67668743-6655-0030-32b3-14ee874b32ab",
+      "name": "To CSV: messages",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "7cbf7610-ba27-02f1-6ddb-8585e6540486",
+      "name": "Save messages",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/messages.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "bbd42aa7-556d-15ff-17d1-28f8a920c821",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## MCP: a tool\nThe caller sends every value at once. If one is missing, it gets an error and has to call again.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "a24d5120-5cf9-3ebc-880d-ebe61ca71697",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## A2A: another agent\nThe agent keeps a task open and asks for what is missing. The answer names the same task.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "cf7351e5-7f5b-e8e6-35bf-da9852559ce3",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## Both reach one rule\nThe rule is skills/expense-check/scripts/check.mjs.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Expenses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Expenses": {
+      "main": [
+        [
+          {
+            "node": "Expenses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expenses": {
+      "main": [
+        [
+          {
+            "node": "MCP: call the tool",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "A2A: write the message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: call the tool": {
+      "main": [
+        [
+          {
+            "node": "MCP request and reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP request and reply": {
+      "main": [
+        [
+          {
+            "node": "All messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All messages": {
+      "main": [
+        [
+          {
+            "node": "To CSV: messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: messages": {
+      "main": [
+        [
+          {
+            "node": "Save messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A2A: write the message": {
+      "main": [
+        [
+          {
+            "node": "A2A: send it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A2A: send it": {
+      "main": [
+        [
+          {
+            "node": "A2A request and reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A2A request and reply": {
+      "main": [
+        [
+          {
+            "node": "Agent asks for more?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "All messages",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Agent asks for more?": {
+      "main": [
+        [
+          {
+            "node": "A2A: answer in the same task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A2A: answer in the same task": {
+      "main": [
+        [
+          {
+            "node": "A2A: send the answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A2A: send the answer": {
+      "main": [
+        [
+          {
+            "node": "A2A second request and reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A2A second request and reply": {
+      "main": [
+        [
+          {
+            "node": "All messages",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Once": {
+      "main": [
+        [
+          {
+            "node": "A2A: read the agent card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A2A: read the agent card": {
+      "main": [
+        [
+          {
+            "node": "Card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card": {
+      "main": [
+        [
+          {
+            "node": "All messages",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    }
+  }
+}

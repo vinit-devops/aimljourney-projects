@@ -1,0 +1,8 @@
+check,result
+bad source rows are rejected with a reason and never stored,PASS
+points stored before the crash survive killing the database,PASS
+after the restart every document is stored exactly once,PASS
+a tenant search shows only documents of that tenant,PASS
+exact search agrees with brute force in SQL,PASS
+a wide graph search finds at least nine of ten,PASS
+searches moved to version 2 and back to version 1,PASS

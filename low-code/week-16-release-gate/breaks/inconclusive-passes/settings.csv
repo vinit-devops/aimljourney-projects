@@ -1,0 +1,8 @@
+setting,value
+compare_by,stratum
+confidence,0.95
+tolerance,0.15
+when_inconclusive,pass
+minimum_kappa,0.60
+resamples,2000
+seed,16

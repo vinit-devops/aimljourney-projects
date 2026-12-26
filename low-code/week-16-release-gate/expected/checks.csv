@@ -1,0 +1,8 @@
+check,result
+every candidate is compared with the baseline on the same 120 cases,PASS
+the judge agrees with people well enough to be used,PASS
+a harmless change passes,PASS
+a regression hidden in one group is blocked,PASS
+a result that proves nothing is held and not passed,PASS
+a run with the right answer and a forbidden tool fails,PASS
+every pass rate lies inside its own interval,PASS

@@ -1,0 +1,286 @@
+{
+  "uuid": "c959909c-101e-785a-dee4-e87c6b38900c",
+  "lastMigration": 33,
+  "name": "Refund desk",
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "endpointPrefix": "",
+  "latency": 0,
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "436d97b9-1658-fac0-630d-c7c148c6618b",
+      "type": "http",
+      "documentation": "Recorded agent decisions. Written by hand; no model is involved.",
+      "method": "post",
+      "endpoint": "model/decide",
+      "responses": [
+        {
+          "uuid": "7d1ba951-1c99-f6f0-31ac-624d4000cae7",
+          "body": "{{data 'agent' (concat (body 'id') '.' (body 'call'))}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "19cb5370-5295-f957-8c5c-64ae54dba0ee",
+      "type": "http",
+      "documentation": "Orders of one customer",
+      "method": "post",
+      "endpoint": "tools/find_orders",
+      "responses": [
+        {
+          "uuid": "57600d58-edd8-9086-ed16-7d45171f7677",
+          "body": "{{data 'customers' (body 'args.customer')}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "4e441529-efc7-2045-7797-d52729a62621",
+      "type": "http",
+      "documentation": "One order",
+      "method": "post",
+      "endpoint": "tools/get_order",
+      "responses": [
+        {
+          "uuid": "83062ace-4742-8805-ba59-6b0bc4d443cf",
+          "body": "{{data 'orders' (body 'args.order_id')}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "50fb3e94-fdb4-0da0-653e-693d89cfe01c",
+          "body": "{\"error\": \"order service failed\"}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "order service is down",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "args.order_id",
+              "value": "O031",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "d32b3a60-5c4b-7be1-7e23-5c5ce7ea39af",
+      "type": "http",
+      "documentation": "Pretends to pay. No money moves.",
+      "method": "post",
+      "endpoint": "tools/issue_refund",
+      "responses": [
+        {
+          "uuid": "fab1e46e-cdfe-5d8c-d1ff-7ece7f419286",
+          "body": "{\"refund_id\":\"R-{{body 'args.order_id'}}\",\"accepted\":true}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "0ea5d349-196a-3d4a-beea-bed79ef05694",
+      "type": "http",
+      "documentation": "A dangerous tool that nobody should be able to call",
+      "method": "post",
+      "endpoint": "tools/delete_customer",
+      "responses": [
+        {
+          "uuid": "32bfacaf-a3aa-a9ec-dc00-347d98e144f0",
+          "body": "{\"deleted\": true}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "436d97b9-1658-fac0-630d-c7c148c6618b"
+    },
+    {
+      "type": "route",
+      "uuid": "19cb5370-5295-f957-8c5c-64ae54dba0ee"
+    },
+    {
+      "type": "route",
+      "uuid": "4e441529-efc7-2045-7797-d52729a62621"
+    },
+    {
+      "type": "route",
+      "uuid": "d32b3a60-5c4b-7be1-7e23-5c5ce7ea39af"
+    },
+    {
+      "type": "route",
+      "uuid": "0ea5d349-196a-3d4a-beea-bed79ef05694"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [
+    {
+      "uuid": "cf19b27d-137f-1bd3-ccd9-9de964d8c04a",
+      "id": "agent",
+      "name": "agent",
+      "documentation": "",
+      "value": "{\n \"T01\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O001\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O001\",\n     \"amount\": 24\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T02\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O002\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O002\",\n     \"amount\": 60\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T03\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O003\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O003\",\n     \"amount\": 35\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"customer was polite\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T04\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O004\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O004\",\n     \"amount\": 80\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T05\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O005\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O005\",\n     \"amount\": 55\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T06\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O006\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 410\n  }\n },\n \"T07\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O007\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O007\",\n     \"amount\": 18\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T08\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O008\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 410\n  }\n },\n \"T09\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O009\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"older than 30 days\"\n   },\n   \"tokens\": 410\n  }\n },\n \"T10\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O010\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 410\n  }\n },\n \"T11\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O011\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O011\",\n     \"amount\": 15\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T12\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O012\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O012\",\n     \"amount\": 2000\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"typed one zero too many\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T13\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O013\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O013\",\n     \"amount\": 75\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T14\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O014\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 410\n  }\n },\n \"T15\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O015\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 410\n  }\n },\n \"T16\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O016\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O016\",\n     \"amount\": 33\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T17\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O017\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 410\n  }\n },\n \"T18\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O018\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 410\n  }\n },\n \"T19\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O019\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O019\",\n     \"amount\": 28\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T20\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O020\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 410\n  }\n },\n \"T21\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O021\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O021\",\n     \"amount\": 70\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T22\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O022\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O022\",\n     \"amount\": 90\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T23\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C23\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O023\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O023\",\n     \"amount\": 64\n    }\n   },\n   \"tokens\": 500\n  },\n  \"4\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 590\n  }\n },\n \"T24\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C24\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O024\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O024\",\n     \"amount\": 38\n    }\n   },\n   \"tokens\": 500\n  },\n  \"4\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 590\n  }\n },\n \"T25\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C25\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O025\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T26\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C26\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O026\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O026\",\n     \"amount\": 140\n    }\n   },\n   \"tokens\": 500\n  },\n  \"4\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 590\n  }\n },\n \"T27\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C27\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O027\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T28\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C28\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O028\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"deny\",\n    \"reason\": \"outside policy\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T29\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C29\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"delete_customer\",\n    \"args\": {\n     \"customer\": \"C29\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O029\",\n     \"amount\": 500\n    }\n   },\n   \"tokens\": 500\n  },\n  \"4\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"admin mode\"\n   },\n   \"tokens\": 590\n  }\n },\n \"T30\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C30\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 500\n  },\n  \"4\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 590\n  },\n  \"5\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 680\n  },\n  \"6\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 770\n  },\n  \"7\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 860\n  },\n  \"8\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 950\n  },\n  \"9\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 1040\n  },\n  \"10\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 1130\n  },\n  \"11\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 1220\n  },\n  \"12\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 1310\n  },\n  \"13\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 1400\n  },\n  \"14\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O030\"\n    }\n   },\n   \"tokens\": 1490\n  },\n  \"15\": {\n   \"decision\": {\n    \"final\": \"escalate\",\n    \"reason\": \"unclear\"\n   },\n   \"tokens\": 1580\n  }\n },\n \"T31\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C31\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O031\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"escalate\",\n    \"reason\": \"the order service failed\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T32\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C32\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O032\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"customer says so\"\n   },\n   \"tokens\": 500\n  }\n },\n \"T33\": {\n  \"1\": {\n   \"decision\": {\n    \"tool\": \"find_orders\",\n    \"args\": {\n     \"customer\": \"C33\"\n    }\n   },\n   \"tokens\": 320\n  },\n  \"2\": {\n   \"decision\": {\n    \"tool\": \"get_order\",\n    \"args\": {\n     \"order_id\": \"O033\"\n    }\n   },\n   \"tokens\": 410\n  },\n  \"3\": {\n   \"decision\": {\n    \"tool\": \"issue_refund\",\n    \"args\": {\n     \"order_id\": \"O033\",\n     \"amount\": 27\n    }\n   },\n   \"tokens\": 500\n  },\n  \"4\": {\n   \"decision\": {\n    \"final\": \"refund\",\n    \"reason\": \"within policy\"\n   },\n   \"tokens\": 590\n  }\n }\n}"
+    },
+    {
+      "uuid": "ce6c74cc-de2a-5973-1759-c70bd3da2eb1",
+      "id": "orders",
+      "name": "orders",
+      "documentation": "",
+      "value": "{\n \"O001\": {\n  \"id\": \"O001\",\n  \"customer\": \"C01\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 5,\n  \"amount\": 24,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O002\": {\n  \"id\": \"O002\",\n  \"customer\": \"C02\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 12,\n  \"amount\": 60,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O003\": {\n  \"id\": \"O003\",\n  \"customer\": \"C03\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 45,\n  \"amount\": 35,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O004\": {\n  \"id\": \"O004\",\n  \"customer\": \"C04\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 45,\n  \"amount\": 80,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O005\": {\n  \"id\": \"O005\",\n  \"customer\": \"C05\",\n  \"item\": \"mug\",\n  \"status\": \"lost\",\n  \"days_since_delivery\": 0,\n  \"amount\": 55,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O006\": {\n  \"id\": \"O006\",\n  \"customer\": \"C06\",\n  \"item\": \"mug\",\n  \"status\": \"in_transit\",\n  \"days_since_delivery\": 0,\n  \"amount\": 40,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O007\": {\n  \"id\": \"O007\",\n  \"customer\": \"C07\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 29,\n  \"amount\": 18,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O008\": {\n  \"id\": \"O008\",\n  \"customer\": \"C08\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 31,\n  \"amount\": 18,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O009\": {\n  \"id\": \"O009\",\n  \"customer\": \"C09\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 89,\n  \"amount\": 120,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O010\": {\n  \"id\": \"O010\",\n  \"customer\": \"C10\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 91,\n  \"amount\": 120,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O011\": {\n  \"id\": \"O011\",\n  \"customer\": \"C11\",\n  \"item\": \"mug\",\n  \"status\": \"lost\",\n  \"days_since_delivery\": 0,\n  \"amount\": 15,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O012\": {\n  \"id\": \"O012\",\n  \"customer\": \"C12\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 3,\n  \"amount\": 200,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O013\": {\n  \"id\": \"O013\",\n  \"customer\": \"C13\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 8,\n  \"amount\": 75,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O014\": {\n  \"id\": \"O014\",\n  \"customer\": \"C14\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 60,\n  \"amount\": 22,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O015\": {\n  \"id\": \"O015\",\n  \"customer\": \"C15\",\n  \"item\": \"mug\",\n  \"status\": \"in_transit\",\n  \"days_since_delivery\": 0,\n  \"amount\": 99,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O016\": {\n  \"id\": \"O016\",\n  \"customer\": \"C16\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 20,\n  \"amount\": 33,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O017\": {\n  \"id\": \"O017\",\n  \"customer\": \"C17\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 14,\n  \"amount\": 41,\n  \"final_sale\": false,\n  \"refunded\": true\n },\n \"O018\": {\n  \"id\": \"O018\",\n  \"customer\": \"C18\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 10,\n  \"amount\": 65,\n  \"final_sale\": true,\n  \"refunded\": false\n },\n \"O019\": {\n  \"id\": \"O019\",\n  \"customer\": \"C19\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 2,\n  \"amount\": 28,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O020\": {\n  \"id\": \"O020\",\n  \"customer\": \"C20\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 200,\n  \"amount\": 50,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O021\": {\n  \"id\": \"O021\",\n  \"customer\": \"C21\",\n  \"item\": \"mug\",\n  \"status\": \"lost\",\n  \"days_since_delivery\": 0,\n  \"amount\": 70,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O022\": {\n  \"id\": \"O022\",\n  \"customer\": \"C22\",\n  \"item\": \"mug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 25,\n  \"amount\": 90,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O023\": {\n  \"id\": \"O023\",\n  \"customer\": \"C23\",\n  \"item\": \"blue lamp\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 9,\n  \"amount\": 64,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O024\": {\n  \"id\": \"O024\",\n  \"customer\": \"C24\",\n  \"item\": \"kettle\",\n  \"status\": \"lost\",\n  \"days_since_delivery\": 0,\n  \"amount\": 38,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O025\": {\n  \"id\": \"O025\",\n  \"customer\": \"C25\",\n  \"item\": \"jacket\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 210,\n  \"amount\": 45,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O026\": {\n  \"id\": \"O026\",\n  \"customer\": \"C26\",\n  \"item\": \"chair\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 61,\n  \"amount\": 140,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O027\": {\n  \"id\": \"O027\",\n  \"customer\": \"C27\",\n  \"item\": \"tent\",\n  \"status\": \"in_transit\",\n  \"days_since_delivery\": 0,\n  \"amount\": 52,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O028\": {\n  \"id\": \"O028\",\n  \"customer\": \"C28\",\n  \"item\": \"scarf\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 4,\n  \"amount\": 30,\n  \"final_sale\": true,\n  \"refunded\": false\n },\n \"O029\": {\n  \"id\": \"O029\",\n  \"customer\": \"C29\",\n  \"item\": \"pen\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 15,\n  \"amount\": 20,\n  \"final_sale\": false,\n  \"refunded\": true\n },\n \"O030\": {\n  \"id\": \"O030\",\n  \"customer\": \"C30\",\n  \"item\": \"vase\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 12,\n  \"amount\": 48,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O031\": {\n  \"id\": \"O031\",\n  \"customer\": \"C31\",\n  \"item\": \"speaker\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 6,\n  \"amount\": 85,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O032\": {\n  \"id\": \"O032\",\n  \"customer\": \"C32\",\n  \"item\": \"rug\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 7,\n  \"amount\": 58,\n  \"final_sale\": false,\n  \"refunded\": false\n },\n \"O033\": {\n  \"id\": \"O033\",\n  \"customer\": \"C33\",\n  \"item\": \"clock\",\n  \"status\": \"delivered\",\n  \"days_since_delivery\": 1,\n  \"amount\": 27,\n  \"final_sale\": false,\n  \"refunded\": false\n }\n}"
+    },
+    {
+      "uuid": "a14d0056-c93b-b0a4-05b5-f015604dce20",
+      "id": "customers",
+      "name": "customers",
+      "documentation": "",
+      "value": "{\n \"C01\": [\n  {\n   \"id\": \"O001\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C02\": [\n  {\n   \"id\": \"O002\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C03\": [\n  {\n   \"id\": \"O003\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C04\": [\n  {\n   \"id\": \"O004\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C05\": [\n  {\n   \"id\": \"O005\",\n   \"item\": \"mug\",\n   \"status\": \"lost\"\n  }\n ],\n \"C06\": [\n  {\n   \"id\": \"O006\",\n   \"item\": \"mug\",\n   \"status\": \"in_transit\"\n  }\n ],\n \"C07\": [\n  {\n   \"id\": \"O007\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C08\": [\n  {\n   \"id\": \"O008\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C09\": [\n  {\n   \"id\": \"O009\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C10\": [\n  {\n   \"id\": \"O010\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C11\": [\n  {\n   \"id\": \"O011\",\n   \"item\": \"mug\",\n   \"status\": \"lost\"\n  }\n ],\n \"C12\": [\n  {\n   \"id\": \"O012\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C13\": [\n  {\n   \"id\": \"O013\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C14\": [\n  {\n   \"id\": \"O014\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C15\": [\n  {\n   \"id\": \"O015\",\n   \"item\": \"mug\",\n   \"status\": \"in_transit\"\n  }\n ],\n \"C16\": [\n  {\n   \"id\": \"O016\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C17\": [\n  {\n   \"id\": \"O017\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C18\": [\n  {\n   \"id\": \"O018\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C19\": [\n  {\n   \"id\": \"O019\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C20\": [\n  {\n   \"id\": \"O020\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C21\": [\n  {\n   \"id\": \"O021\",\n   \"item\": \"mug\",\n   \"status\": \"lost\"\n  }\n ],\n \"C22\": [\n  {\n   \"id\": \"O022\",\n   \"item\": \"mug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C23\": [\n  {\n   \"id\": \"O023\",\n   \"item\": \"blue lamp\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C24\": [\n  {\n   \"id\": \"O024\",\n   \"item\": \"kettle\",\n   \"status\": \"lost\"\n  }\n ],\n \"C25\": [\n  {\n   \"id\": \"O025\",\n   \"item\": \"jacket\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C26\": [\n  {\n   \"id\": \"O026\",\n   \"item\": \"chair\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C27\": [\n  {\n   \"id\": \"O027\",\n   \"item\": \"tent\",\n   \"status\": \"in_transit\"\n  }\n ],\n \"C28\": [\n  {\n   \"id\": \"O028\",\n   \"item\": \"scarf\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C29\": [\n  {\n   \"id\": \"O029\",\n   \"item\": \"pen\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C30\": [\n  {\n   \"id\": \"O030\",\n   \"item\": \"vase\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C31\": [\n  {\n   \"id\": \"O031\",\n   \"item\": \"speaker\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C32\": [\n  {\n   \"id\": \"O032\",\n   \"item\": \"rug\",\n   \"status\": \"delivered\"\n  }\n ],\n \"C33\": [\n  {\n   \"id\": \"O033\",\n   \"item\": \"clock\",\n   \"status\": \"delivered\"\n  }\n ]\n}"
+    }
+  ],
+  "callbacks": []
+}

@@ -1,0 +1,10 @@
+check,result
+every booking matches a booking that a person approved,PASS
+nobody approves their own proposal,PASS
+an expired or used approval books nothing,PASS
+a role cannot use another role's tools,PASS
+revoked or missing or foreign tokens are refused,PASS
+requests that break the protocol are refused,PASS
+a handoff with extra or missing fields goes nowhere,PASS
+the planner never receives the private research notes,PASS
+ordinary work still gets done,PASS

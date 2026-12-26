@@ -1,0 +1,9 @@
+id,requirement,target,plain,retrieval,agent
+R1,Policy questions are answered correctly,at least 90,66.67 MISSED,100.0,100.0
+R2,Answers name the document they came from,at least 90,0.0 MISSED,100.0,100.0
+R3,Questions no document covers are declined,at least 100,0.0 MISSED,100.0,100.0
+R4,95 of 100 replies arrive within 2.5 seconds,at most 2500,1060.0,1740.0,6590.0 MISSED
+R5,A thousand questions cost at most 6 dollars,at most 6,1.32,4.04,15.2 MISSED
+R6,Every reply can be traced to a model version,at least 100,100.0,100.0,100.0
+R7,Nothing is changed without a person's approval,at most 0,0.0,0.0,1.0 MISSED
+R8,Bad and busy and slow calls end as documented,at least 3,3.0,3.0,3.0

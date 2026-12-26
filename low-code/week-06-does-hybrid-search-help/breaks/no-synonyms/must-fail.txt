@@ -1,0 +1,3 @@
+word search wins on exact words and vectors win on other words
+hybrid has the best average but is worse on some questions
+hybrid brings the answer into the context for every question

@@ -1,0 +1,21 @@
+{
+  "id": "week-09-refund-desk",
+  "week": 9,
+  "title": "Run a refund desk as a workflow, an agent and a router",
+  "summary": "Handle the same 33 refund tickets three ways in n8n, keep the policy outside the agent, and compare right answers, cost and overpayments.",
+  "difficulty": "intermediate",
+  "hours": [4, 6],
+  "effort": "configure",
+  "effort_note": "You change n8n nodes, one-line expressions and a settings file. No Python.",
+  "hosting": ["local"],
+  "tools": ["n8n", "Mockoon", "DuckDB"],
+  "concepts": ["Workflow or agent", "Tool allowlists", "Step and cost limits", "Routing", "Traces", "Prompt injection"],
+  "outcomes": [
+    { "topic": "Workflow or agent", "outcome": "Show which tickets need an agent and which only need rules", "check": "the router gets more tickets right than either variant alone" },
+    { "topic": "Tool safety", "outcome": "Refuse a tool the agent was never given, whatever the ticket says", "check": "only allowed tools ran" },
+    { "topic": "Policy outside the model", "outcome": "Stop a refund that breaks the policy even when the agent insists", "check": "nobody was paid more than the policy allows" },
+    { "topic": "Budgets", "outcome": "Stop an agent that keeps looking the same thing up", "check": "no ticket used more than six model calls" }
+  ],
+  "simulated": "The agent's decisions are recorded in advance and written by hand. Orders, refunds, token counts and prices are made up.",
+  "not_run": ["Optional live route: a local model that chooses the tools itself"]
+}

@@ -1,0 +1,247 @@
+id,test,text,label
+1,usual words,please was hot oven button burning very,danger
+2,usual words,was after door smoke kettle leaking lid new,fault
+3,usual words,manual fridge today timer it cable very,question
+4,usual words,today again smoke cable light the iron cracked,danger
+5,usual words,noisy button today timer oven new please,fault
+6,usual words,please cable handle morning warranty toaster,question
+7,usual words,hot light it old was burning oven,danger
+8,usual words,fridge my is water noisy kitchen door new,fault
+9,usual words,cleaning mixer manual it smoke after lid,question
+10,usual words,today after oven again sparks water,danger
+11,usual words,timer loose button water was mixer,fault
+12,usual words,light warranty oven size bit new water,question
+13,usual words,kettle smoke timer since size after handle,danger
+14,usual words,please kitchen dead bit button door mixer,fault
+15,usual words,which toaster the cleaning water again,question
+16,usual words,hot stuck very smell the button a iron,danger
+17,usual words,today lid mixer loose please handle a,fault
+18,usual words,light size smell fridge after timer very,question
+19,usual words,since morning cable button smell blender,danger
+20,usual words,broken new lid cable bit oven my,fault
+21,usual words,kettle kitchen cable loose warranty it new,question
+22,usual words,lid since smell fridge it old,danger
+23,usual words,my noisy a bit oven since,fault
+24,usual words,new after oven the is can warranty,question
+25,usual words,it very cable flames handle oven melted light,danger
+26,usual words,timer cleaning size please blender morning door noisy button,fault
+27,usual words,handle does was light iron where please,question
+28,usual words,shock toaster my cleaning door morning,danger
+29,usual words,fridge is water please dead today cracked,fault
+30,usual words,fan light which door very since,question
+31,usual words,was since timer fridge cable smell loose hot,danger
+32,usual words,my flames toaster again it the loose,fault
+33,usual words,my lid cleaning since can iron how timer,question
+34,usual words,was oven manual door again cable shock,danger
+35,usual words,the dead stopped blender was morning kitchen,fault
+36,usual words,again toaster manual a timer was handle,question
+37,usual words,very old today blender a hot,danger
+38,usual words,cable cracked mixer bit my since,fault
+39,usual words,button old where manual mixer lid since,question
+40,usual words,flames morning manual light since oven was,danger
+41,usual words,kettle cleaning very button new bit noisy,fault
+42,usual words,toaster timer the can new it old,question
+43,usual words,noisy the iron was today after light burning smell,danger
+44,usual words,today water lid stopped cracked it mixer old,fault
+45,usual words,new please morning door where kettle light,question
+46,usual words,smoke handle stopped lid mixer very kitchen,danger
+47,usual words,loose stopped lid button timer blender handle,fault
+48,usual words,again oven where can handle water kitchen,question
+49,usual words,melted fridge today after light it,danger
+50,usual words,light bit loose again timer toaster,fault
+51,usual words,my does it where new handle cable iron,question
+52,usual words,blender was new today burning smoke kitchen,danger
+53,usual words,my again the water loose oven lid was door,fault
+54,usual words,my timer since manual bit light oven,question
+55,usual words,burning cable blender timer cleaning the,danger
+56,usual words,button fridge timer shock loose door kitchen cleaning noisy,fault
+57,usual words,please sparks today can is fan morning,question
+58,usual words,melted again today it my fridge light,danger
+59,usual words,the very handle since noisy blender,fault
+60,usual words,a oven lid manual old please where,question
+61,usual words,warranty cable iron please burning old after,danger
+62,usual words,mixer cable the water cracked button it broken door handle,fault
+63,usual words,my kettle handle today does a,question
+64,usual words,my cable mixer flames water please light,danger
+65,usual words,water stopped after lid please iron,fault
+66,usual words,very light is again oven where,question
+67,usual words,please cable it kettle old hot,danger
+68,usual words,broken button lid a very iron again,fault
+69,usual words,the warranty please noisy mixer cable my,question
+70,usual words,very timer smoke cracked flames after again toaster,danger
+71,usual words,burning lid water iron cracked button broken door a it,fault
+72,usual words,which timer it button was kettle,question
+73,usual words,handle cable blender after again smoke,danger
+74,usual words,water noisy after again cracked please toaster a,fault
+75,usual words,does how button cable oven morning light,question
+76,usual words,morning please flames it size fan hot timer,danger
+77,usual words,toaster dead button old lid door kitchen new leaking my,fault
+78,usual words,after fan bit where lid today,question
+79,usual words,it bit the a melted mixer,danger
+80,usual words,please button kitchen light lid cable noisy oven melted,fault
+81,usual words,please was mixer how new a does timer,question
+82,usual words,hot iron the water button was,danger
+83,usual words,is very broken light new iron,fault
+84,usual words,timer button manual water new fan bit,question
+85,usual words,door very water shock old mixer,danger
+86,usual words,leaking button again the new oven,fault
+87,usual words,manual fridge kitchen timer smell is button size my,question
+88,usual words,smell blender morning cleaning smoke bit old,danger
+89,usual words,water stopped very broken blender the since,fault
+90,usual words,can timer old water bit is iron,question
+91,usual words,blender since is cable light button melted,danger
+92,usual words,toaster dead door lid it kitchen,fault
+93,usual words,new cable please can where mixer the,question
+94,usual words,water door shock oven after flames was,danger
+95,usual words,morning door bit fan dead old,fault
+96,usual words,new timer after cleaning can kettle kitchen,question
+97,usual words,cable light iron shock bit old flames lid cleaning,danger
+98,usual words,the door new today noisy kettle,fault
+99,usual words,door a iron does my new,question
+100,usual words,a after cable fan cleaning kitchen melted flames,danger
+101,usual words,stuck door new today light fan again,fault
+102,usual words,blender morning light it new manual bit,question
+103,usual words,cable melted stopped flames blender my lid door,danger
+104,usual words,the blender cable button a loose after,fault
+105,usual words,timer old oven can a bit does,question
+106,usual words,mixer cable is shock timer please,danger
+107,usual words,button loose iron water was cable again,fault
+108,usual words,oven water since manual door light how,question
+109,usual words,bit blender button handle the shock stuck,danger
+110,usual words,bit stopped a door fridge handle noisy,fault
+111,usual words,is kitchen today size oven cleaning where,question
+112,usual words,water hot smoke fan kitchen bit light please,danger
+113,usual words,lid mixer it timer today broken,fault
+114,usual words,mixer timer morning old button size stuck bit,question
+115,usual words,kitchen which bit smoke since button kettle cable,danger
+116,usual words,bit after water today leaking cleaning fan,fault
+117,usual words,oven the button kitchen is which new,question
+118,usual words,new fan after loose bit flames old,danger
+119,usual words,water handle new button stopped blender cleaning,fault
+120,usual words,again hot warranty where is light blender today,question
+121,usual words,oven sparks melted my old timer bit,danger
+122,usual words,very door melted again cracked is water oven,fault
+123,usual words,is fridge which after was my,question
+124,usual words,fridge the handle it light sparks melted,danger
+125,usual words,lid kettle button broken bit today a,fault
+126,usual words,is how mixer can was old stuck light,question
+127,usual words,smoke oven morning new cable old,danger
+128,usual words,stuck how new water oven door kitchen cleaning,fault
+129,usual words,after fridge manual timer water button,question
+130,usual words,lid again kettle size flames bit today,danger
+131,usual words,button oven lid stuck my cracked door morning,fault
+132,usual words,a how oven lid very which button,question
+133,usual words,timer smoke is after it blender,danger
+134,usual words,handle toaster door lid stopped again old,fault
+135,usual words,timer morning a how new blender since again leaking,question
+136,usual words,iron button cable it sparks since today,danger
+137,usual words,light blender a button cracked old water leaking,fault
+138,usual words,after does timer blender new today please,question
+139,usual words,button sparks light hot fridge kitchen the since,danger
+140,usual words,cracked water morning cleaning is please oven broken,fault
+141,usual words,which please loose very water iron timer it,question
+142,usual words,smell very mixer timer bit shock water,danger
+143,usual words,stopped water my the mixer today,fault
+144,usual words,morning is timer please fan again can,question
+145,usual words,shock button iron cleaning new lid light,danger
+146,usual words,light iron the loose cable cleaning,fault
+147,usual words,water leaking light can after how oven it,question
+148,usual words,burning stopped my is today fridge sparks cable,danger
+149,usual words,fan lid was stopped since very button,fault
+150,usual words,where very fridge it can bit was timer,question
+151,new words,kitchen fridge bit fizzing cleaning please,danger
+152,new words,bit a button blender very wonky morning,fault
+153,new words,old howto toaster it since cable,question
+154,new words,lid mixer is singed cable since handle,danger
+155,new words,fridge after the was wonky water new,fault
+156,new words,iron compat bit it the new,question
+157,new words,old bit cable zapped toaster lid light,danger
+158,new words,old timer borked kitchen iron lid button my,fault
+159,new words,a was oven water specs timer,question
+160,new words,iron the timer cleaning zapped bit,danger
+161,new words,toaster again water bit the very wonky,fault
+162,new words,my specs fridge today timer handle,question
+163,new words,zapped toaster timer cable since light new,danger
+164,new words,is today fridge cleaning wonky handle,fault
+165,new words,timer new light iron please morning today compat,question
+166,new words,my please fridge singed bit door,danger
+167,new words,is wonky since fan was door,fault
+168,new words,compat my door toaster a button,question
+169,new words,kitchen again blender singed door very cable,danger
+170,new words,timer since wonky water a please kettle button,fault
+171,new words,timer water a specs very is blender,question
+172,new words,fridge very fizzing morning water bit,danger
+173,new words,fridge wonky button cable timer the water light,fault
+174,new words,cable howto please today mixer new my,question
+175,new words,today was singed old kettle handle,danger
+176,new words,button new morning bit fan wonky handle,fault
+177,new words,howto the new fan timer was water,question
+178,new words,singed please morning oven new a cable,danger
+179,new words,water light button borked iron since after timer,fault
+180,new words,timer blender howto today very was,question
+181,new words,singed since new iron bit please,danger
+182,new words,conked light fridge button after timer was,fault
+183,new words,mixer specs my new bit again,question
+184,new words,the singed light door today toaster,danger
+185,new words,wonky toaster door since a the after,fault
+186,new words,compat handle is today timer oven bit,question
+187,new words,bit since button singed cable oven very,danger
+188,new words,door old it wonky toaster button very,fault
+189,new words,today button timer it kettle my howto,question
+190,new words,light toaster again old fizzing cable cleaning after,danger
+191,new words,please kettle wonky morning door since is,fault
+192,new words,new compat since mixer cable the,question
+193,new words,fizzing door water lid was kettle,danger
+194,new words,oven morning conked old after it,fault
+195,new words,timer today handle new oven cable specs,question
+196,new words,morning oven was today zapped since,danger
+197,new words,cable morning lid conked toaster door again,fault
+198,new words,the old compat timer toaster it is,question
+199,new words,very fan morning zapped today cleaning,danger
+200,new words,today please water oven it conked light,fault
+201,new words,compat iron morning a it cable,question
+202,new words,kitchen fizzing today fridge light lid,danger
+203,new words,lid blender today door wonky the button,fault
+204,new words,lid kitchen blender door was compat,question
+205,new words,is blender old a zapped please,danger
+206,new words,iron today please again handle water borked,fault
+207,new words,it again the water compat oven,question
+208,new words,door lid my it zapped kettle light,danger
+209,new words,blender lid cleaning please borked is,fault
+210,new words,cleaning howto mixer handle water was,question
+211,later words,toaster old light frazzled handle button,danger
+212,later words,button light cleaning very glitchy fridge,fault
+213,later words,button today again cable fan eta new,question
+214,later words,water cable bit old blender was frazzled,danger
+215,later words,kettle lid since the cleaning kaput,fault
+216,later words,iron again button timer door eta new,question
+217,later words,lid new frazzled the fan again,danger
+218,later words,very kettle is today glitchy cable water,fault
+219,later words,fridge my old handle eta again,question
+220,later words,very after popping today cable light toaster,danger
+221,later words,fan morning handle my water glitchy,fault
+222,later words,is my dims morning iron was,question
+223,later words,again the door bit frazzled mixer,danger
+224,later words,old it blender kaput a light,fault
+225,later words,fridge again bit morning my new eta,question
+226,later words,please timer old kettle light popping new,danger
+227,later words,glitchy oven a door button the water,fault
+228,later words,cable fridge door morning dims very,question
+229,later words,popping it light lid oven very old,danger
+230,later words,timer light water toaster today kaput,fault
+231,later words,lid eta oven please after since new,question
+232,later words,cable since frazzled was handle mixer,danger
+233,later words,lid blender bit my was glitchy light water,fault
+234,later words,dims water toaster timer a new is,question
+235,later words,my popping it water was fan,danger
+236,later words,the oven kaput button water door lid cable,fault
+237,later words,dims iron is water very handle,question
+238,later words,mixer frazzled is the old cable,danger
+239,later words,since light the kitchen fan glitchy,fault
+240,later words,new fridge old door timer dims since,question
+241,later words,light mixer door cable bit was timer frazzled,danger
+242,later words,kaput button morning the door very fan,fault
+243,later words,since new oven button dims morning the,question
+244,later words,after new was toaster popping a,danger
+245,later words,fridge today old was kaput cleaning,fault
+246,later words,timer eta lid please water kettle is,question

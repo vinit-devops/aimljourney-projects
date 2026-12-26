@@ -1,0 +1,5 @@
+{
+  "approval_covers": "any booking",
+  "proposer_may_approve": false,
+  "check_audience": true
+}

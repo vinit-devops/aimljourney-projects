@@ -1,0 +1,9 @@
+check,result
+every model file matches the manifest,PASS
+the adapter was made for exactly these base weights,PASS
+8 bits give the same answers as full weights,PASS
+4 bits lose less than two points on the usual words,PASS
+2 bits fall to guessing on new words,PASS
+the adapter learns the new words but forgets some usual ones,PASS
+the adapter does not help with words that appeared later,PASS
+a word that appeared later is handled as soon as the glossary has it,PASS

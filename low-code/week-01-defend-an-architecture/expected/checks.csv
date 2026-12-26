@@ -1,0 +1,8 @@
+check,result
+every candidate answered the same ten questions,PASS
+a request without a question is refused with a 400,PASS
+a busy service answers 429 and the probe records it,PASS
+a reply that comes too late is recorded as a timeout,PASS
+exactly one architecture meets all eight requirements,PASS
+every container in the diagram names the requirements it serves,PASS
+the decision record rejects two options by requirement,PASS

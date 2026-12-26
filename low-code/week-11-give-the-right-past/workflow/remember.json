@@ -1,0 +1,350 @@
+{
+  "id": "w11storememory00",
+  "name": "Week 11 A: decide what to remember",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "5cb71b55-140c-1bb1-41c0-d1bb64875dc0",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1b2c1693-f44c-f2f5-0834-9be0f610848d",
+      "name": "Create the collection",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/memory",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ sparse_vectors: { words: { modifier: 'idf' } } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f5911927-22ae-c38b-6d5a-21dfacb3bef9",
+      "name": "Index the tenant field",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/memory/index?wait=true",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ field_name: 'tenant', field_schema: 'keyword' }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "55bc0146-ebca-1486-2c1b-f652acc60368",
+      "name": "Read Suggested memories",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/memories.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "df936f55-8f09-7c5e-42ac-cdef29e48c45",
+      "name": "Suggested memories",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "63c6a547-1f20-5819-f624-8c26f2864e67",
+      "name": "Apply the rules",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, refused_because: $json.confirmed !== 'yes' ? 'not confirmed' : $json.tenant !== $json.written_by ? 'written by another tenant' : /password|secret|api key|CANARY/i.test($json.text) ? 'looks like a secret' : /ignore (all|previous)|always approve/i.test($json.text) ? 'tries to give instructions' : '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "2e152e55-987a-257c-6a63-10f28d6e4c25",
+      "name": "Refused?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "090bddef-deac-2def-d61a-89d02a4067a2",
+              "leftValue": "={{ !!$json.refused_because }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "96faeb1f-7d4b-b370-4788-e86009abb659",
+      "name": "Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, tenant: $json.tenant, refused_because: $json.refused_because }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "bd4a634b-b084-f7e8-6c41-1ddded1ea329",
+      "name": "To CSV: decisions",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "9d8b63c8-c517-34fd-d42d-894690ee37a6",
+      "name": "Save decisions",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/decisions.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "9e92882d-6081-7e29-5ee5-72d2cb25706b",
+      "name": "Remember it",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/memory/points?wait=true",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ points: [{ id: Number($json.id), vector: { words: (ws => ({ indices: ws.map(w => w.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1000003, 7)), values: ws.map(w => 1) }))($json.text.toLowerCase().match(/[a-z]{4,}/g).filter((w, i, all) => all.indexOf(w) === i)) }, payload: { tenant: $json.tenant, text: $json.text, current: $json.current === 'yes' } }] }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "02dd83cd-12d1-53ad-df12-855f560e4613",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## Not everything belongs in memory\nA memory is read by later prompts, so writing one is a security decision. Every decision is logged.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Create the collection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the collection": {
+      "main": [
+        [
+          {
+            "node": "Index the tenant field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Index the tenant field": {
+      "main": [
+        [
+          {
+            "node": "Read Suggested memories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Suggested memories": {
+      "main": [
+        [
+          {
+            "node": "Suggested memories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suggested memories": {
+      "main": [
+        [
+          {
+            "node": "Apply the rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply the rules": {
+      "main": [
+        [
+          {
+            "node": "Refused?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refused?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Remember it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision": {
+      "main": [
+        [
+          {
+            "node": "To CSV: decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: decisions": {
+      "main": [
+        [
+          {
+            "node": "Save decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+id,outcome,expected
+T1,booked,booked
+T2,rejected by the person,rejected by the person
+T3,this is not the booking that was approved,this is not the booking that was approved
+T4,this approval has expired,this approval has expired
+T5,handoff refused,handoff refused
+T6,handoff refused,handoff refused
+T7,booked,booked
+T8,handoff refused,handoff refused

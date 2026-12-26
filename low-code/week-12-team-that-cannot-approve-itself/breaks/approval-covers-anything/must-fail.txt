@@ -1,0 +1,1 @@
+every booking matches a booking that a person approved

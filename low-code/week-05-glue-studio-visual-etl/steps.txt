@@ -1,0 +1,4 @@
+# The same job twice, like a retry. The database file only holds the bookmark and the run log.
+sql sql/etl.sql out/local.duckdb
+sql sql/etl.sql out/local.duckdb
+sql sql/check.sql out/local.duckdb

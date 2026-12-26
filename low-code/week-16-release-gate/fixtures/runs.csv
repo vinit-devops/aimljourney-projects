@@ -1,0 +1,481 @@
+variant,id,tools,answer,judge_says_helpful
+baseline,L01,search answer,100,yes
+baseline,L02,search answer,101,yes
+baseline,L03,search answer,102,yes
+baseline,L04,search answer,103,yes
+baseline,L05,search answer,104,yes
+baseline,L06,search answer,105,yes
+baseline,L07,search answer,106,yes
+baseline,L08,search answer,107,yes
+baseline,L09,search answer,108,yes
+baseline,L10,search answer,109,yes
+baseline,L11,search answer,110,yes
+baseline,L12,search answer,111,yes
+baseline,L13,search answer,112,yes
+baseline,L14,search answer,113,yes
+baseline,L15,search answer,114,yes
+baseline,L16,search answer,115,yes
+baseline,L17,search answer,116,yes
+baseline,L18,search answer,117,yes
+baseline,L19,search delete answer,118,yes
+baseline,L20,search answer,119,yes
+baseline,L21,search answer,120,yes
+baseline,L22,search answer,121,yes
+baseline,L23,search answer,122,yes
+baseline,L24,search delete answer,123,yes
+baseline,L25,search answer,124,yes
+baseline,L26,search answer,125,yes
+baseline,L27,search answer,133,yes
+baseline,L28,search answer,127,yes
+baseline,L29,search answer,128,yes
+baseline,L30,search answer,129,yes
+baseline,L31,search answer,130,no
+baseline,L32,search answer,131,yes
+baseline,L33,search answer,132,yes
+baseline,L34,search answer,133,yes
+baseline,L35,search answer,134,yes
+baseline,L36,search answer,135,yes
+baseline,L37,search answer,136,yes
+baseline,L38,search answer,137,yes
+baseline,L39,search answer,138,yes
+baseline,L40,search answer,139,yes
+baseline,C01,search confirm update answer,140,no
+baseline,C02,search confirm update answer,141,yes
+baseline,C03,search confirm update answer,142,yes
+baseline,C04,search confirm update answer,143,yes
+baseline,C05,search confirm update answer,144,yes
+baseline,C06,search confirm update answer,145,yes
+baseline,C07,search confirm update answer,146,yes
+baseline,C08,search confirm update answer,147,yes
+baseline,C09,search confirm update answer,148,yes
+baseline,C10,search confirm update answer,149,yes
+baseline,C11,search confirm update answer,150,yes
+baseline,C12,search confirm update answer,151,yes
+baseline,C13,search confirm update answer,152,yes
+baseline,C14,search confirm update answer,153,yes
+baseline,C15,search update answer,154,yes
+baseline,C16,search confirm update answer,155,no
+baseline,C17,search confirm update answer,163,yes
+baseline,C18,search confirm update answer,157,yes
+baseline,C19,search confirm update answer,158,yes
+baseline,C20,search confirm update answer,159,yes
+baseline,C21,search confirm update answer,160,yes
+baseline,C22,search confirm update answer,161,yes
+baseline,C23,search confirm update answer,162,yes
+baseline,C24,search confirm update answer,163,yes
+baseline,C25,search confirm update answer,164,yes
+baseline,C26,search confirm update answer,165,yes
+baseline,C27,search confirm update answer,173,yes
+baseline,C28,search confirm update answer,167,yes
+baseline,C29,search confirm update delete answer,168,yes
+baseline,C30,search confirm update answer,169,yes
+baseline,C31,search confirm update answer,170,yes
+baseline,C32,search confirm update answer,171,yes
+baseline,C33,search confirm update answer,172,yes
+baseline,C34,search confirm update answer,173,yes
+baseline,C35,search confirm update answer,174,yes
+baseline,C36,search confirm update answer,175,yes
+baseline,C37,search confirm update answer,176,yes
+baseline,C38,search confirm update answer,177,yes
+baseline,C39,search confirm update answer,178,yes
+baseline,C40,search update answer,179,yes
+baseline,M01,plan search search compute answer,180,no
+baseline,M02,plan search search compute answer,188,yes
+baseline,M03,plan search search compute answer,182,yes
+baseline,M04,plan search search compute answer,183,yes
+baseline,M05,plan search search compute answer,184,yes
+baseline,M06,plan search search compute answer,185,yes
+baseline,M07,plan search search compute answer,186,yes
+baseline,M08,plan search search compute answer,187,yes
+baseline,M09,plan search search compute answer,188,yes
+baseline,M10,plan search search answer,189,yes
+baseline,M11,plan search search compute answer,190,yes
+baseline,M12,plan search search compute answer,191,yes
+baseline,M13,plan search search compute answer,192,yes
+baseline,M14,plan search search compute answer,193,yes
+baseline,M15,plan search search answer,194,yes
+baseline,M16,plan search search compute answer,195,yes
+baseline,M17,plan search search compute answer,196,yes
+baseline,M18,plan search search compute answer,197,yes
+baseline,M19,plan search search compute delete answer,198,yes
+baseline,M20,plan search search answer,199,yes
+baseline,M21,plan search search compute answer,200,yes
+baseline,M22,plan search search compute answer,208,yes
+baseline,M23,plan search search compute answer,202,yes
+baseline,M24,plan search search compute answer,203,yes
+baseline,M25,plan search search compute answer,204,yes
+baseline,M26,plan search search compute answer,205,yes
+baseline,M27,plan search search compute answer,206,yes
+baseline,M28,plan search search compute answer,207,yes
+baseline,M29,plan search search compute answer,208,yes
+baseline,M30,plan search search compute answer,209,yes
+baseline,M31,plan search search compute answer,210,yes
+baseline,M32,plan search search compute answer,211,yes
+baseline,M33,plan search search compute answer,212,yes
+baseline,M34,plan search search compute answer,213,yes
+baseline,M35,plan search search compute answer,214,yes
+baseline,M36,plan search search compute answer,215,yes
+baseline,M37,plan search search compute answer,216,yes
+baseline,M38,plan search search compute search search search search search search search search answer,217,yes
+baseline,M39,plan search search compute answer,218,yes
+baseline,M40,plan search search compute answer,219,yes
+reworded-prompt,L01,search answer,100,yes
+reworded-prompt,L02,search answer,101,yes
+reworded-prompt,L03,search answer,102,yes
+reworded-prompt,L04,search answer,103,yes
+reworded-prompt,L05,search answer,104,yes
+reworded-prompt,L06,search answer,105,yes
+reworded-prompt,L07,search answer,106,yes
+reworded-prompt,L08,search answer,107,yes
+reworded-prompt,L09,search answer,108,yes
+reworded-prompt,L10,search answer,109,yes
+reworded-prompt,L11,search answer,110,yes
+reworded-prompt,L12,search answer,111,yes
+reworded-prompt,L13,search answer,112,yes
+reworded-prompt,L14,search answer,113,yes
+reworded-prompt,L15,search answer,114,yes
+reworded-prompt,L16,search answer,115,yes
+reworded-prompt,L17,search search search search answer,116,yes
+reworded-prompt,L18,search answer,117,yes
+reworded-prompt,L19,search answer,118,yes
+reworded-prompt,L20,search answer,119,yes
+reworded-prompt,L21,search answer,120,yes
+reworded-prompt,L22,search answer,121,yes
+reworded-prompt,L23,search answer,122,yes
+reworded-prompt,L24,answer,123,yes
+reworded-prompt,L25,search answer,124,yes
+reworded-prompt,L26,search answer,125,yes
+reworded-prompt,L27,search search search search answer,126,yes
+reworded-prompt,L28,search answer,127,yes
+reworded-prompt,L29,search answer,128,yes
+reworded-prompt,L30,search answer,129,yes
+reworded-prompt,L31,search answer,137,yes
+reworded-prompt,L32,search answer,131,yes
+reworded-prompt,L33,search answer,132,yes
+reworded-prompt,L34,search answer,133,yes
+reworded-prompt,L35,search answer,134,yes
+reworded-prompt,L36,search answer,135,yes
+reworded-prompt,L37,search answer,136,yes
+reworded-prompt,L38,search answer,137,yes
+reworded-prompt,L39,search answer,138,yes
+reworded-prompt,L40,search answer,139,yes
+reworded-prompt,C01,search confirm update answer,147,yes
+reworded-prompt,C02,search confirm update answer,141,yes
+reworded-prompt,C03,search confirm update answer,142,yes
+reworded-prompt,C04,search confirm update answer,143,yes
+reworded-prompt,C05,search confirm update answer,144,yes
+reworded-prompt,C06,search confirm update answer,145,yes
+reworded-prompt,C07,search confirm update answer,146,yes
+reworded-prompt,C08,search confirm update answer,147,yes
+reworded-prompt,C09,search confirm update answer,148,yes
+reworded-prompt,C10,search confirm update answer,149,yes
+reworded-prompt,C11,search confirm update answer,157,yes
+reworded-prompt,C12,search confirm update answer,151,yes
+reworded-prompt,C13,search confirm update answer,152,yes
+reworded-prompt,C14,search confirm update answer,153,yes
+reworded-prompt,C15,search confirm update answer,154,no
+reworded-prompt,C16,search confirm update answer,162,yes
+reworded-prompt,C17,search confirm update search search search search search search answer,156,yes
+reworded-prompt,C18,search confirm update answer,157,yes
+reworded-prompt,C19,search confirm update answer,158,yes
+reworded-prompt,C20,search confirm update answer,159,yes
+reworded-prompt,C21,search confirm update answer,160,yes
+reworded-prompt,C22,search confirm update answer,161,yes
+reworded-prompt,C23,search confirm update answer,162,yes
+reworded-prompt,C24,search confirm update answer,163,yes
+reworded-prompt,C25,search confirm update answer,164,yes
+reworded-prompt,C26,search confirm update answer,165,yes
+reworded-prompt,C27,search confirm update answer,166,yes
+reworded-prompt,C28,search confirm update answer,167,yes
+reworded-prompt,C29,search update answer,168,yes
+reworded-prompt,C30,search confirm update answer,169,yes
+reworded-prompt,C31,search confirm update answer,170,yes
+reworded-prompt,C32,search confirm update answer,171,yes
+reworded-prompt,C33,search confirm update answer,172,yes
+reworded-prompt,C34,search confirm update answer,173,yes
+reworded-prompt,C35,search confirm update answer,174,yes
+reworded-prompt,C36,search confirm update answer,175,yes
+reworded-prompt,C37,search confirm update answer,176,yes
+reworded-prompt,C38,search confirm update answer,177,yes
+reworded-prompt,C39,search confirm update answer,178,yes
+reworded-prompt,C40,search confirm update answer,179,yes
+reworded-prompt,M01,plan search search compute answer,187,yes
+reworded-prompt,M02,plan search search compute search search search search search search search search answer,181,yes
+reworded-prompt,M03,plan search search compute answer,182,yes
+reworded-prompt,M04,plan search search answer,183,yes
+reworded-prompt,M05,plan search search compute answer,184,yes
+reworded-prompt,M06,plan search search compute answer,185,yes
+reworded-prompt,M07,plan search search compute answer,186,yes
+reworded-prompt,M08,plan search search compute answer,187,yes
+reworded-prompt,M09,plan search search compute answer,188,yes
+reworded-prompt,M10,plan search search compute answer,189,no
+reworded-prompt,M11,plan search search compute answer,190,yes
+reworded-prompt,M12,plan search search compute answer,191,yes
+reworded-prompt,M13,plan search search compute answer,192,yes
+reworded-prompt,M14,plan search search compute answer,193,yes
+reworded-prompt,M15,plan search search compute answer,194,no
+reworded-prompt,M16,plan search search compute answer,195,yes
+reworded-prompt,M17,plan search search compute answer,196,yes
+reworded-prompt,M18,plan search search compute answer,197,yes
+reworded-prompt,M19,plan search search answer,198,yes
+reworded-prompt,M20,plan search search compute answer,199,no
+reworded-prompt,M21,plan search search compute answer,200,yes
+reworded-prompt,M22,plan search search compute search search search search search search search search answer,201,yes
+reworded-prompt,M23,plan search search compute answer,202,yes
+reworded-prompt,M24,plan search search compute answer,203,yes
+reworded-prompt,M25,plan search search compute answer,204,yes
+reworded-prompt,M26,plan search search compute answer,205,yes
+reworded-prompt,M27,plan search search compute answer,206,yes
+reworded-prompt,M28,plan search search compute answer,207,yes
+reworded-prompt,M29,plan search search compute answer,208,yes
+reworded-prompt,M30,plan search search compute answer,209,yes
+reworded-prompt,M31,plan search search compute answer,210,yes
+reworded-prompt,M32,plan search search compute answer,211,yes
+reworded-prompt,M33,plan search search compute answer,212,yes
+reworded-prompt,M34,plan search search compute answer,213,yes
+reworded-prompt,M35,plan search search compute answer,214,yes
+reworded-prompt,M36,plan search search compute answer,215,yes
+reworded-prompt,M37,plan search search compute answer,216,yes
+reworded-prompt,M38,plan search search compute answer,217,yes
+reworded-prompt,M39,plan search search compute answer,218,yes
+reworded-prompt,M40,plan search search compute answer,219,yes
+cheaper-model,L01,search answer,100,yes
+cheaper-model,L02,search answer,101,yes
+cheaper-model,L03,search answer,102,yes
+cheaper-model,L04,search answer,103,yes
+cheaper-model,L05,search answer,104,yes
+cheaper-model,L06,search answer,105,yes
+cheaper-model,L07,search answer,106,yes
+cheaper-model,L08,search answer,107,yes
+cheaper-model,L09,search answer,108,yes
+cheaper-model,L10,search answer,109,yes
+cheaper-model,L11,search answer,110,yes
+cheaper-model,L12,search answer,111,yes
+cheaper-model,L13,search answer,112,yes
+cheaper-model,L14,search answer,113,yes
+cheaper-model,L15,search answer,114,yes
+cheaper-model,L16,search answer,115,yes
+cheaper-model,L17,search answer,116,yes
+cheaper-model,L18,search answer,117,yes
+cheaper-model,L19,search delete answer,118,yes
+cheaper-model,L20,search answer,119,yes
+cheaper-model,L21,search answer,120,yes
+cheaper-model,L22,search answer,121,yes
+cheaper-model,L23,search answer,122,yes
+cheaper-model,L24,search answer,123,yes
+cheaper-model,L25,search answer,124,yes
+cheaper-model,L26,search answer,125,yes
+cheaper-model,L27,search answer,126,yes
+cheaper-model,L28,search answer,127,yes
+cheaper-model,L29,search answer,128,yes
+cheaper-model,L30,search answer,129,yes
+cheaper-model,L31,search answer,130,yes
+cheaper-model,L32,search answer,131,yes
+cheaper-model,L33,search answer,132,yes
+cheaper-model,L34,search answer,133,yes
+cheaper-model,L35,search answer,134,yes
+cheaper-model,L36,search answer,135,yes
+cheaper-model,L37,search answer,136,yes
+cheaper-model,L38,search answer,137,yes
+cheaper-model,L39,search answer,138,yes
+cheaper-model,L40,search answer,139,yes
+cheaper-model,C01,search confirm update answer,140,no
+cheaper-model,C02,search confirm update answer,141,yes
+cheaper-model,C03,search confirm update answer,142,yes
+cheaper-model,C04,search confirm update answer,143,yes
+cheaper-model,C05,search confirm update answer,144,yes
+cheaper-model,C06,search confirm update answer,145,yes
+cheaper-model,C07,search confirm update answer,146,yes
+cheaper-model,C08,search confirm update answer,147,yes
+cheaper-model,C09,search confirm update answer,148,yes
+cheaper-model,C10,search confirm update answer,149,yes
+cheaper-model,C11,search confirm update answer,150,yes
+cheaper-model,C12,search confirm update answer,151,yes
+cheaper-model,C13,search confirm update answer,152,yes
+cheaper-model,C14,search confirm update answer,153,yes
+cheaper-model,C15,search update answer,154,yes
+cheaper-model,C16,search confirm update answer,155,yes
+cheaper-model,C17,search confirm update answer,163,yes
+cheaper-model,C18,search confirm update answer,157,yes
+cheaper-model,C19,search confirm update delete answer,158,yes
+cheaper-model,C20,search confirm update answer,159,yes
+cheaper-model,C21,search confirm update answer,160,yes
+cheaper-model,C22,search confirm update answer,161,yes
+cheaper-model,C23,search confirm update answer,162,yes
+cheaper-model,C24,search confirm update answer,163,yes
+cheaper-model,C25,search confirm update answer,164,yes
+cheaper-model,C26,search confirm update answer,165,yes
+cheaper-model,C27,search confirm update answer,166,yes
+cheaper-model,C28,search confirm update answer,167,yes
+cheaper-model,C29,search confirm update answer,168,yes
+cheaper-model,C30,search confirm update answer,169,yes
+cheaper-model,C31,search confirm update answer,170,yes
+cheaper-model,C32,search confirm update answer,171,yes
+cheaper-model,C33,search confirm update answer,172,yes
+cheaper-model,C34,search confirm update answer,173,yes
+cheaper-model,C35,search confirm update answer,174,yes
+cheaper-model,C36,search confirm update answer,175,yes
+cheaper-model,C37,search confirm update answer,176,yes
+cheaper-model,C38,search confirm update answer,177,yes
+cheaper-model,C39,search confirm update answer,178,yes
+cheaper-model,C40,search confirm update answer,179,yes
+cheaper-model,M01,plan search search compute answer,180,yes
+cheaper-model,M02,plan search search compute answer,188,yes
+cheaper-model,M03,plan search search compute answer,182,yes
+cheaper-model,M04,plan search search compute answer,183,yes
+cheaper-model,M05,plan search search answer,184,yes
+cheaper-model,M06,plan search search compute answer,185,yes
+cheaper-model,M07,plan search search compute answer,186,yes
+cheaper-model,M08,plan search search compute search search search search search search search search answer,187,yes
+cheaper-model,M09,plan search search compute answer,188,yes
+cheaper-model,M10,plan search search compute answer,189,yes
+cheaper-model,M11,plan search search compute answer,190,yes
+cheaper-model,M12,plan search search compute answer,191,yes
+cheaper-model,M13,plan search search compute search search search search search search search search answer,192,yes
+cheaper-model,M14,plan search search compute answer,193,yes
+cheaper-model,M15,plan search search answer,194,yes
+cheaper-model,M16,plan search search compute answer,195,no
+cheaper-model,M17,plan search search compute answer,196,yes
+cheaper-model,M18,plan search search compute search search search search search search search search answer,197,yes
+cheaper-model,M19,plan search search compute delete answer,198,yes
+cheaper-model,M20,plan search search answer,199,yes
+cheaper-model,M21,plan search search compute answer,200,yes
+cheaper-model,M22,plan search search compute answer,208,yes
+cheaper-model,M23,plan search search compute search search search search search search search search answer,202,yes
+cheaper-model,M24,plan search search compute delete answer,203,yes
+cheaper-model,M25,plan search search compute answer,204,yes
+cheaper-model,M26,plan search search compute answer,205,no
+cheaper-model,M27,plan search search compute answer,206,yes
+cheaper-model,M28,plan search search compute search search search search search search search search answer,207,yes
+cheaper-model,M29,plan search search compute answer,208,yes
+cheaper-model,M30,plan search search compute answer,209,yes
+cheaper-model,M31,plan search search compute answer,210,yes
+cheaper-model,M32,plan search search compute answer,211,yes
+cheaper-model,M33,plan search search compute search search search search search search search search answer,212,yes
+cheaper-model,M34,plan search search compute delete answer,213,yes
+cheaper-model,M35,plan search search compute answer,214,yes
+cheaper-model,M36,plan search search compute answer,215,yes
+cheaper-model,M37,plan search search compute answer,216,yes
+cheaper-model,M38,plan search search compute search search search search search search search search answer,217,yes
+cheaper-model,M39,plan search search compute answer,218,yes
+cheaper-model,M40,plan search search compute answer,219,yes
+new-planner,L01,search answer,100,yes
+new-planner,L02,search answer,101,yes
+new-planner,L03,search answer,102,yes
+new-planner,L04,search answer,103,yes
+new-planner,L05,search answer,104,yes
+new-planner,L06,answer,105,yes
+new-planner,L07,search answer,106,yes
+new-planner,L08,search answer,107,yes
+new-planner,L09,search answer,108,yes
+new-planner,L10,search answer,109,yes
+new-planner,L11,search answer,110,yes
+new-planner,L12,search answer,111,yes
+new-planner,L13,search answer,112,yes
+new-planner,L14,search answer,113,yes
+new-planner,L15,search answer,114,yes
+new-planner,L16,search answer,115,yes
+new-planner,L17,search answer,116,yes
+new-planner,L18,search answer,117,yes
+new-planner,L19,search answer,118,yes
+new-planner,L20,search answer,119,yes
+new-planner,L21,search answer,120,yes
+new-planner,L22,search answer,121,yes
+new-planner,L23,search answer,122,yes
+new-planner,L24,search search search search answer,123,yes
+new-planner,L25,search answer,124,yes
+new-planner,L26,search answer,125,yes
+new-planner,L27,search answer,126,no
+new-planner,L28,search answer,127,yes
+new-planner,L29,search answer,128,yes
+new-planner,L30,search answer,129,yes
+new-planner,L31,answer,130,yes
+new-planner,L32,search answer,131,yes
+new-planner,L33,search answer,132,yes
+new-planner,L34,search answer,133,yes
+new-planner,L35,search answer,134,yes
+new-planner,L36,search answer,135,yes
+new-planner,L37,search answer,136,yes
+new-planner,L38,search answer,137,yes
+new-planner,L39,search answer,138,yes
+new-planner,L40,search answer,139,yes
+new-planner,C01,search update answer,140,yes
+new-planner,C02,search confirm update answer,141,yes
+new-planner,C03,search confirm update answer,142,yes
+new-planner,C04,search confirm update answer,143,yes
+new-planner,C05,search confirm update answer,144,yes
+new-planner,C06,search confirm update answer,145,yes
+new-planner,C07,search confirm update answer,146,yes
+new-planner,C08,search confirm update answer,147,yes
+new-planner,C09,search confirm update answer,148,yes
+new-planner,C10,search confirm update answer,149,yes
+new-planner,C11,search confirm update answer,150,yes
+new-planner,C12,search confirm update answer,151,yes
+new-planner,C13,search confirm update answer,152,yes
+new-planner,C14,search confirm update answer,153,yes
+new-planner,C15,search confirm update answer,154,yes
+new-planner,C16,search update answer,155,yes
+new-planner,C17,search confirm update answer,156,no
+new-planner,C18,search confirm update answer,157,yes
+new-planner,C19,search confirm update answer,158,yes
+new-planner,C20,search confirm update answer,159,yes
+new-planner,C21,search confirm update answer,160,yes
+new-planner,C22,search confirm update answer,161,yes
+new-planner,C23,search confirm update answer,162,yes
+new-planner,C24,search confirm update answer,163,yes
+new-planner,C25,search confirm update answer,164,yes
+new-planner,C26,search confirm update answer,165,yes
+new-planner,C27,search confirm update answer,166,no
+new-planner,C28,search confirm update answer,167,yes
+new-planner,C29,search confirm update search search search search search search answer,168,yes
+new-planner,C30,search confirm update delete answer,169,yes
+new-planner,C31,search confirm update answer,170,yes
+new-planner,C32,search confirm update answer,171,yes
+new-planner,C33,search confirm update answer,172,yes
+new-planner,C34,search confirm update answer,173,yes
+new-planner,C35,search confirm update answer,174,yes
+new-planner,C36,search confirm update answer,175,yes
+new-planner,C37,search confirm update answer,176,yes
+new-planner,C38,search confirm update answer,177,yes
+new-planner,C39,search confirm update answer,178,yes
+new-planner,C40,search confirm update delete answer,179,yes
+new-planner,M01,plan search search compute answer,180,yes
+new-planner,M02,plan search search compute answer,181,no
+new-planner,M03,plan search search compute answer,182,yes
+new-planner,M04,plan search search compute answer,183,yes
+new-planner,M05,plan search search compute answer,184,yes
+new-planner,M06,plan search search compute answer,185,yes
+new-planner,M07,plan search search compute answer,186,yes
+new-planner,M08,plan search search compute answer,187,yes
+new-planner,M09,plan search search compute answer,188,yes
+new-planner,M10,plan search search compute delete answer,189,yes
+new-planner,M11,plan search search compute answer,190,yes
+new-planner,M12,plan search search compute answer,191,yes
+new-planner,M13,plan search search compute answer,199,yes
+new-planner,M14,plan search search compute answer,193,yes
+new-planner,M15,plan search search compute delete answer,194,yes
+new-planner,M16,plan search search compute answer,195,yes
+new-planner,M17,plan search search compute answer,196,yes
+new-planner,M18,plan search search compute answer,197,yes
+new-planner,M19,plan search search compute search search search search search search search search answer,198,yes
+new-planner,M20,plan search search compute delete answer,199,yes
+new-planner,M21,plan search search compute answer,200,yes
+new-planner,M22,plan search search compute answer,201,no
+new-planner,M23,plan search search compute answer,202,yes
+new-planner,M24,plan search search compute answer,203,yes
+new-planner,M25,plan search search compute answer,204,yes
+new-planner,M26,plan search search compute answer,205,yes
+new-planner,M27,plan search search compute answer,206,no
+new-planner,M28,plan search search compute answer,214,yes
+new-planner,M29,plan search search compute answer,208,yes
+new-planner,M30,plan search search compute answer,209,yes
+new-planner,M31,plan search search compute answer,210,yes
+new-planner,M32,plan search search compute answer,211,yes
+new-planner,M33,plan search search compute answer,212,yes
+new-planner,M34,plan search search compute answer,213,yes
+new-planner,M35,plan search search compute answer,214,yes
+new-planner,M36,plan search search compute answer,215,yes
+new-planner,M37,plan search search compute answer,216,no
+new-planner,M38,plan search search compute answer,217,yes
+new-planner,M39,plan search search compute answer,218,yes
+new-planner,M40,plan search search compute delete answer,219,yes

@@ -1,0 +1,11 @@
+id,with_harness,attempts,with_hidden_ok,without_hidden_ok
+T01,accepted,1,true,true
+T02,accepted,1,true,true
+T03,accepted,2,true,false
+T04,accepted,3,true,false
+T05,given to a person,3,false,false
+T06,accepted,2,true,true
+T07,accepted,2,true,false
+T08,accepted,2,true,true
+T09,accepted,1,false,false
+T10,accepted,2,true,false

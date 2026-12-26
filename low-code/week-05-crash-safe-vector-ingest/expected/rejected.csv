@@ -1,0 +1,4 @@
+doc,tenant,problem
+doc-17,tenant-3,repeated document
+doc-9001,tenant-1,empty text
+doc-9002,tenant-9,unknown tenant

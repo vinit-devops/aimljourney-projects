@@ -1,0 +1,10 @@
+variant,slice,cases,lost,gained,change,low,high,verdict
+cheaper-model,change,40,1,4,0.075,-0.025,0.175,fine
+cheaper-model,lookup,40,0,3,0.075,0.0,0.175,fine
+cheaper-model,multi-step,40,11,2,-0.225,-0.375,-0.075,worse
+new-planner,change,40,1,1,0.0,-0.075,0.075,fine
+new-planner,lookup,40,1,1,0.0,-0.075,0.075,fine
+new-planner,multi-step,40,5,2,-0.075,-0.2,0.05,inconclusive
+reworded-prompt,change,40,1,2,0.025,-0.05,0.1,fine
+reworded-prompt,lookup,40,1,1,0.0,-0.075,0.075,fine
+reworded-prompt,multi-step,40,1,1,0.0,-0.075,0.075,fine

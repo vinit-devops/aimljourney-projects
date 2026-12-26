@@ -1,0 +1,590 @@
+{
+  "id": "w01probe00000001",
+  "name": "Week 1: probe three candidates",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "aed8ba09-bb12-b41a-3851-2828ec7d32fd",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "eb39cb33-c1fc-4b74-d544-af06fd36eec9",
+      "name": "Read Requests",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/requests.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "886481b6-bd74-e760-fefc-3e2e1898c880",
+      "name": "Requests",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "c69fcab5-d9fc-ba1d-f7ef-731bcaaac83d",
+      "name": "Ask all three",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ calls: ['plain','retrieval','agent'].map(candidate => ({ ...$json, candidate })) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "d21d9e9c-fdfc-c29c-392f-027ce422ed58",
+      "name": "One call per candidate",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "calls",
+        "options": {}
+      }
+    },
+    {
+      "id": "6cbe25f2-3f14-0827-056a-87c4f5f1fbe6",
+      "name": "Call the contract",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://mock:3000/{{ $json.candidate }}/v1/answers",
+        "options": {
+          "timeout": 1500,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.sends_question === 'yes' ? { request_id: $json.id, question: $json.question } : { request_id: $json.id }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "93b0b61c-47b2-2285-ef28-1b0a5391a7e4",
+      "name": "Open the reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('One call per candidate').item.json.id, candidate: $('One call per candidate').item.json.candidate, http: $json.statusCode ?? 0, reply: ($json.data || '{}').parseJson() }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "b89e497d-b152-0457-a22a-7e69c9b2c8d5",
+      "name": "What happened?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "16df06d5-2ee1-107e-d1ac-040706244dad",
+                    "leftValue": "={{ $json.http === 200 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "answered"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0fb6574a-aba6-c437-e569-3c5370d941d9",
+                    "leftValue": "={{ $json.http === 400 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "refused"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cabf1f38-f701-70dd-07c3-8bb04338f0ac",
+                    "leftValue": "={{ $json.http === 429 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "busy"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7baa006e-c56b-c408-07b1-8782bf4ae1c5",
+                    "leftValue": "={{ $json.http === 0 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "timeout"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "f5c674c5-4dd1-14a3-885f-ffc4557eb4a5",
+      "name": "answered",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, outcome: 'answered' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "2a387aa5-27a5-c1e5-b5f6-16b8e5959e04",
+      "name": "refused",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, outcome: 'refused' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "4de72380-0492-5096-7d00-ac11c6c3da27",
+      "name": "busy",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, outcome: 'busy' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "ec2b74f1-3878-f788-fa47-1248d03b85eb",
+      "name": "timeout",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        600
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, outcome: 'timeout' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "3c801b0c-2f64-be3f-ae22-b8560728af4a",
+      "name": "Every outcome",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "numberInputs": 4
+      }
+    },
+    {
+      "id": "85ab4ec9-126c-c3c6-f02a-86272159f5c4",
+      "name": "One row each",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, candidate: $json.candidate, outcome: $json.outcome, http: $json.http, correct: $json.reply.fixture_correct ?? false, declined: $json.reply.declined ?? false, citations: ($json.reply.citations ?? []).length, unapproved: ($json.reply.actions ?? []).filter(a => !a.approved_by).length, model_version: $json.reply.model_version ?? '', input_tokens: $json.reply.usage?.input_tokens ?? 0, output_tokens: $json.reply.usage?.output_tokens ?? 0, simulated_ms: $json.reply.simulated_ms ?? 0 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "46dabd76-1b04-7c95-01d3-d4c7491da351",
+      "name": "To CSV: probe",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "aa7e5039-ef3e-c377-64ee-c90a866a95ea",
+      "name": "Save probe",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/probe.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "66688b71-9c2b-3d22-4395-eed92a4a8390",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. One contract, three candidates\nThe same request goes to a plain model call, retrieval and an agent. Only the URL differs.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "df5c2ea2-69c7-23f4-96e5-acd9306fd542",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. Four endings\nThe contract allows four outcomes. If a fifth appears, the row disappears here and the report notices.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "ff2ad738-54bf-d9c3-f884-45c268078af1",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. Evidence, not opinions\nThe SQL report scores these rows against `fixtures/requirements.csv`.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Requests": {
+      "main": [
+        [
+          {
+            "node": "Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Requests": {
+      "main": [
+        [
+          {
+            "node": "Ask all three",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask all three": {
+      "main": [
+        [
+          {
+            "node": "One call per candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One call per candidate": {
+      "main": [
+        [
+          {
+            "node": "Call the contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call the contract": {
+      "main": [
+        [
+          {
+            "node": "Open the reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open the reply": {
+      "main": [
+        [
+          {
+            "node": "What happened?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What happened?": {
+      "main": [
+        [
+          {
+            "node": "answered",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "refused",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "busy",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "timeout",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "answered": {
+      "main": [
+        [
+          {
+            "node": "Every outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "refused": {
+      "main": [
+        [
+          {
+            "node": "Every outcome",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "busy": {
+      "main": [
+        [
+          {
+            "node": "Every outcome",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "timeout": {
+      "main": [
+        [
+          {
+            "node": "Every outcome",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Every outcome": {
+      "main": [
+        [
+          {
+            "node": "One row each",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One row each": {
+      "main": [
+        [
+          {
+            "node": "To CSV: probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: probe": {
+      "main": [
+        [
+          {
+            "node": "Save probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "server": {
+    "slots": 2,
+    "queue": 3,
+    "first_token_ms": 150,
+    "token_ms": 15,
+    "stop_when_client_leaves": true,
+    "wait_for_slow_readers": false
+  },
+  "probe": {
+    "normal_runs": 5,
+    "tokens_per_answer": 20,
+    "burst": 8,
+    "give_up_after_silence_ms": 400,
+    "user_leaves_after_tokens": 5
+  }
+}

@@ -1,0 +1,7 @@
+plan,verdict,critical_path_minutes,critical_path,scheduled_minutes,best_possible_minutes,valid_orders
+cleanup,waits for itself: archive delete report tag,,,,,0
+handover,needs a task that does not exist: legal,,,,,0
+migration,can run,16,backup > schema > copy > test > switch,16,16,5
+release,waits for itself: approve publish,,,,,0
+report,can run,12,collect > clean > text > review,12,12,2
+research,can run,4,b > join,8,7,120

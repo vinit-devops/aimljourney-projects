@@ -1,0 +1,6 @@
+id,kind,name,input
+node-1,S3CsvSource,Orders CSV,""
+node-2,Filter,Completed with a valid amount,node-1
+node-3,DropFields,Drop internal fields,node-2
+node-4,ApplyMapping,Set types,node-3
+node-5,S3GlueParquetTarget,Clean orders,node-4

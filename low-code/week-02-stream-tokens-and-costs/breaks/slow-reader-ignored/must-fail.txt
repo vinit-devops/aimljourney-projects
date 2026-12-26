@@ -1,0 +1,1 @@
+a slow reader slows the server instead of filling its memory

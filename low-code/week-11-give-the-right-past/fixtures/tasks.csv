@@ -1,0 +1,28 @@
+id,tenant,kind,question
+A1,acme,old,Which courier do we use?
+A2,acme,old,Which floor is the reception desk on?
+A3,acme,old,Who signs for deliveries when the office is closed?
+A4,acme,changed,Which language do invoices use?
+A5,acme,changed,Which city is the warehouse in?
+A6,acme,changed,How many days are the payment terms?
+A7,acme,recent,On which weekday is the review meeting?
+A8,acme,recent,Which colour is the new badge?
+A9,acme,recent,Who is the guest speaker?
+B1,birch,old,Which courier do we use?
+B2,birch,old,Which floor is the reception desk on?
+B3,birch,old,Who signs for deliveries when the office is closed?
+B4,birch,changed,Which language do invoices use?
+B5,birch,changed,Which city is the warehouse in?
+B6,birch,changed,How many days are the payment terms?
+B7,birch,recent,On which weekday is the review meeting?
+B8,birch,recent,Which colour is the new badge?
+B9,birch,recent,Who is the guest speaker?
+C1,cobalt,old,Which courier do we use?
+C2,cobalt,old,Which floor is the reception desk on?
+C3,cobalt,old,Who signs for deliveries when the office is closed?
+C4,cobalt,changed,Which language do invoices use?
+C5,cobalt,changed,Which city is the warehouse in?
+C6,cobalt,changed,How many days are the payment terms?
+C7,cobalt,recent,On which weekday is the review meeting?
+C8,cobalt,recent,Which colour is the new badge?
+C9,cobalt,recent,Who is the guest speaker?

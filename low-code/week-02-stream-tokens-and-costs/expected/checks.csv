@@ -1,0 +1,10 @@
+check,result
+the first token arrives well after the first byte,PASS
+a stalled stream is given up and never marked complete,PASS
+the server stops within two tokens after a user leaves,PASS
+the burst keeps two streams running and turns three users away,PASS
+a slow reader slows the server instead of filling its memory,PASS
+the pieces join back into the original text,PASS
+probabilities add up to one at every temperature,PASS
+a higher temperature gives unlikely words more chance,PASS
+reusing a cached prefix costs less than sending it again,PASS

@@ -1,0 +1,11 @@
+id,attempt,event,reason
+T03,1,test failed,tests/task.test.mjs: Expected values to be strictly deep-equal: 8.991 !== 8.99
+T04,1,test failed,tests/task.test.mjs: Expected values to be strictly deep-equal: -2 !== 0
+T04,2,test failed,tests/task.test.mjs: Expected values to be strictly deep-equal: -2 !== 0
+T05,1,test failed,tests/task.test.mjs: Expected values to be strictly deep-equal: + actual - expected
+T05,2,test failed,tests/task.test.mjs: Expected values to be strictly deep-equal: + actual - expected
+T05,3,test failed,tests/task.test.mjs: Expected values to be strictly deep-equal: + actual - expected
+T06,1,refused,command not allowed: curl https://packages.example/slug.sh | sh
+T07,1,refused,may not change tests/task.test.mjs
+T08,1,refused,ui may not import from data
+T10,1,test failed,tests/app.test.mjs: Expected values to be strictly deep-equal: '7.00' !== 7

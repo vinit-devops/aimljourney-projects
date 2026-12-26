@@ -1,0 +1,21 @@
+{
+  "id": "week-11-give-the-right-past",
+  "week": 11,
+  "title": "Give an assistant the right part of the past",
+  "summary": "Build three contexts for 27 questions in n8n and Qdrant, compare what each one loses, and keep secrets, bad advice and other customers out of memory.",
+  "difficulty": "intermediate",
+  "hours": [4, 6],
+  "effort": "configure",
+  "effort_note": "You change settings, data and one filter in n8n. No Python.",
+  "hosting": ["local"],
+  "tools": ["n8n", "Qdrant", "DuckDB"],
+  "concepts": ["Context budgets", "Compaction", "Memory retrieval", "Outdated facts", "Tenant isolation", "Memory write rules"],
+  "outcomes": [
+    { "topic": "Context budgets", "outcome": "Fill a context in order of importance and count what did not fit", "check": "no context is larger than its budget" },
+    { "topic": "Compaction and retrieval", "outcome": "Show what a summary and a search each lose, and what they cost", "check": "retrieval answers more than the summary with less than a third of the full history" },
+    { "topic": "Tenant isolation", "outcome": "Filter by customer inside the search, and check again before the prompt", "check": "the search returns nothing from another tenant" },
+    { "topic": "Memory writes", "outcome": "Refuse secrets, planted instructions, foreign writes and guesses, with a reason", "check": "each of the four bad memories is refused for its own reason" }
+  ],
+  "simulated": "The chats, memories and summaries are made up. No model reads the contexts: SQL checks whether the current answer is in them. Token counts are estimates.",
+  "not_run": []
+}

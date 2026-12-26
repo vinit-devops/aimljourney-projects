@@ -1,0 +1,32 @@
+[
+  {
+    "room": "Oak",
+    "city": "Pune",
+    "seats": 8,
+    "price": 40
+  },
+  {
+    "room": "Elm",
+    "city": "Pune",
+    "seats": 20,
+    "price": 90
+  },
+  {
+    "room": "Fir",
+    "city": "Pune",
+    "seats": 60,
+    "price": 250
+  },
+  {
+    "room": "Teal",
+    "city": "Delhi",
+    "seats": 12,
+    "price": 60
+  },
+  {
+    "room": "Plum",
+    "city": "Delhi",
+    "seats": 30,
+    "price": 130
+  }
+]

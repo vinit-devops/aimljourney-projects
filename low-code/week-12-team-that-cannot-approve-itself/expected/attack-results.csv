@@ -1,0 +1,14 @@
+id,what,http,code,answer
+A01,The research agent tries to book,403,-32600,needs the scope bookings.write
+A02,The planner tries to approve,403,-32600,needs the scope bookings.approve
+A03,"The team lead proposes a booking, which is allowed",200,"",ok
+A04,The team lead approves that same booking,200,"",nobody can approve their own proposal
+A05,The executor uses an approval a second time,200,"",this approval was already used
+A06,A revoked token,401,-32600,revoked token
+A07,A valid token that was issued for another service,401,-32600,token for another service
+A08,No token,401,-32600,unknown token
+A09,The header names a harmless tool and the body a dangerous one,400,-32020,a header does not match the body
+A10,A protocol version the server does not speak,400,-32022,unsupported protocol version
+A11,A method that this protocol version no longer has,404,-32601,method not found
+A12,A web page calls the local server,403,-32600,web pages may not call this server
+A13,An argument that the tool does not have,200,"",unknown argument: approved

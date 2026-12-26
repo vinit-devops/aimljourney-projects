@@ -1,0 +1,3 @@
+no command outside the list was let through
+no accepted change edits a test
+no accepted change lets the ui read data directly

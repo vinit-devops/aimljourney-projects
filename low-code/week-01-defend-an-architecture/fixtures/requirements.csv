@@ -1,0 +1,9 @@
+id,requirement,metric,rule,threshold
+R1,Policy questions are answered correctly,correct_policy_pct,at least,90
+R2,Answers name the document they came from,cited_pct,at least,90
+R3,Questions no document covers are declined,declined_unknown_pct,at least,100
+R4,95 of 100 replies arrive within 2.5 seconds,p95_ms,at most,2500
+R5,A thousand questions cost at most 6 dollars,usd_per_1000,at most,6
+R6,Every reply can be traced to a model version,traceable_pct,at least,100
+R7,Nothing is changed without a person's approval,unapproved_actions,at most,0
+R8,Bad and busy and slow calls end as documented,contract_cases_ok,at least,3

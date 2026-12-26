@@ -1,0 +1,21 @@
+{
+  "id": "week-16-release-gate",
+  "week": 16,
+  "title": "Build a release gate that can say \"we don't know\"",
+  "summary": "Grade 120 agent runs by what they did, check the judge against people, and use a paired bootstrap in SQL to pass, block or hold three candidates.",
+  "difficulty": "advanced",
+  "hours": [4, 6],
+  "effort": "configure",
+  "effort_note": "You change a settings table and read SQL that already works. No Python.",
+  "hosting": ["local"],
+  "tools": ["DuckDB"],
+  "concepts": ["Trajectory grading", "Judge calibration", "Cohen's kappa", "Paired bootstrap", "Wilson intervals", "Non-inferiority", "Release gates"],
+  "outcomes": [
+    { "topic": "Trajectory grading", "outcome": "Fail a run that reached the right answer in a forbidden way", "check": "a run with the right answer and a forbidden tool fails" },
+    { "topic": "Judge calibration", "outcome": "Refuse to pass anything on the word of a judge that does not agree with people", "check": "the judge agrees with people well enough to be used" },
+    { "topic": "Hidden regressions", "outcome": "Block a release that is worse for one group although the average barely moves", "check": "a regression hidden in one group is blocked" },
+    { "topic": "Uncertainty", "outcome": "Hold a release when the evidence is too thin, instead of passing it", "check": "a result that proves nothing is held and not passed" }
+  ],
+  "simulated": "The 480 runs, the judge's verdicts and the 20 human labels were generated to have known differences. No agent or model was run.",
+  "not_run": []
+}

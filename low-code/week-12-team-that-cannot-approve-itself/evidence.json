@@ -1,0 +1,17 @@
+{
+  "ran_on": "2026-12-26",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 9,
+  "faults_caught": [
+    "approval-covers-anything",
+    "audience-not-checked",
+    "proposer-may-approve"
+  ],
+  "images": {
+    "duckdb": "duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95",
+    "n8n": "n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4",
+    "node": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "stub": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070"
+  },
+  "files_sha256": "e381b6ecd0a268fa867dc5bec65d558fc7dbe4f3f5e9bc024a313e06298f9016"
+}

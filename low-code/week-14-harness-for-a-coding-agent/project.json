@@ -1,0 +1,53 @@
+{
+  "id": "week-14-harness-for-a-coding-agent",
+  "week": 14,
+  "title": "Build a harness around a coding agent",
+  "summary": "Put rules, tests and a limit on attempts around a scripted coding agent, then compare ten tasks with and without that harness on tests it never saw.",
+  "difficulty": "intermediate",
+  "hours": [
+    4,
+    6
+  ],
+  "effort": "configure",
+  "effort_note": "You change policy rules, tests and the agent's scripted attempts. The harness is supplied. No Python.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "Open Policy Agent",
+    "Node.js",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Agent harness",
+    "Command allowlists",
+    "Architecture rules",
+    "Repair limits",
+    "Visible and hidden tests",
+    "Feedback to an agent"
+  ],
+  "outcomes": [
+    {
+      "topic": "Permissions",
+      "outcome": "Write rules that refuse every command and file that is not listed",
+      "check": "no command outside the list was let through"
+    },
+    {
+      "topic": "Repository rules",
+      "outcome": "Turn an architecture rule into a test that an agent cannot talk its way past",
+      "check": "no accepted change lets the ui read data directly"
+    },
+    {
+      "topic": "Repair loops",
+      "outcome": "Give useful feedback, limit the attempts and hand over what fails",
+      "check": "a task that never works goes to a person"
+    },
+    {
+      "topic": "Evaluation",
+      "outcome": "Measure a harness with tests that neither the agent nor the harness has seen",
+      "check": "the hidden tests find a change that passed everything else"
+    }
+  ],
+  "simulated": "The agent is a script with planned mistakes, not a model. The tests, the policy engine and the test runs are real. The results say nothing about a real coding agent.",
+  "not_run": []
+}

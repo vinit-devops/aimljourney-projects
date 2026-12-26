@@ -1,0 +1,8 @@
+who,tools
+research,find_rooms
+planner,propose_booking
+executor,book_room
+person,approve_booking
+team-lead,approve_booking find_rooms propose_booking
+old-executor,refused
+travel-agent,refused

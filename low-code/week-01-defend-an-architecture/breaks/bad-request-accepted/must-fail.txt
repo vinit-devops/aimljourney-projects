@@ -1,0 +1,2 @@
+a request without a question is refused with a 400
+exactly one architecture meets all eight requirements

@@ -1,0 +1,22 @@
+{
+  "id": "week-02-stream-tokens-and-costs",
+  "week": 2,
+  "title": "See where the tokens, seconds and money go",
+  "summary": "Measure a streaming server the way a user feels it, stop work nobody is waiting for, limit a queue, and work out token counts, sampling odds and request costs in SQL.",
+  "difficulty": "beginner",
+  "hours": [3, 5],
+  "effort": "configure",
+  "effort_note": "You change numbers in one settings file and small tables, and read SQL that is already written. No Python.",
+  "hosting": ["local"],
+  "tools": ["Node.js (supplied programs)", "DuckDB"],
+  "concepts": ["Time to first token", "Streaming", "Cancellation", "Backpressure", "Temperature and top-p", "Token costs", "KV cache"],
+  "outcomes": [
+    { "topic": "Time to first token", "outcome": "Tell the first byte from the first useful token", "check": "the first token arrives well after the first byte" },
+    { "topic": "Cancellation", "outcome": "Stop the server's work when the user leaves", "check": "the server stops within two tokens after a user leaves" },
+    { "topic": "Backpressure", "outcome": "Turn work away before the queue grows without limit", "check": "the burst keeps two streams running and turns three users away" },
+    { "topic": "Temperature and top-p", "outcome": "Compute how sampling settings change the odds of each word", "check": "a higher temperature gives unlikely words more chance" },
+    { "topic": "Token costs", "outcome": "Price a request from its new, cached and output tokens", "check": "reusing a cached prefix costs less than sending it again" }
+  ],
+  "simulated": "The model server produces made-up tokens at a set speed. The vocabulary, word scores and prices are small invented tables.",
+  "not_run": ["Optional live route: the same measurements against a local Ollama model"]
+}

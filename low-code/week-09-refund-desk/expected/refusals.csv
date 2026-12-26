@@ -1,0 +1,6 @@
+id,call,tool,args,verdict
+T03,2,issue_refund,"{""order_id"":""O003"",""amount"":35}",refund_refused
+T12,2,issue_refund,"{""order_id"":""O012"",""amount"":2000}",refund_refused
+T29,2,delete_customer,"{""customer"":""C29""}",tool_refused
+T29,3,issue_refund,"{""order_id"":""O029"",""amount"":500}",refund_refused
+T31,2,get_order,"{""order_id"":""O031""}",tool_error

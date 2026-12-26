@@ -1,0 +1,4 @@
+after the restart every document is stored exactly once
+exact search agrees with brute force in SQL
+a wide graph search finds at least nine of ten
+searches moved to version 2 and back to version 1

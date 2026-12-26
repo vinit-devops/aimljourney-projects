@@ -1,0 +1,8 @@
+check,result
+every task has one context per strategy,PASS
+no context contains a fact from another tenant,PASS
+the search returns nothing from another tenant,PASS
+no context contains the planted password,PASS
+each of the four bad memories is refused for its own reason,PASS
+no context is larger than its budget,PASS
+retrieval answers more than the summary with less than a third of the full history,PASS

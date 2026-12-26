@@ -1,0 +1,300 @@
+{
+  "id": "w09router0000001",
+  "name": "Week 9 C: router",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "b885d9f5-9d2a-a7dd-f205-34c804a2e3f9",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "59242d19-ed46-60a8-4e42-6024feb489ee",
+      "name": "Read Tickets",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/tickets.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "45bb8c4c-4d34-c473-2db7-da8fa8cd94d4",
+      "name": "Tickets",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "0b2aa7c7-5ef8-4cc9-9e17-b7cce7d53154",
+      "name": "Which lane?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "40beec3d-590b-cf1e-ca7c-90753f02cbcd",
+                    "leftValue": "={{ !!$json.order_id && !!$json.reason }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fixed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f7a50101-3305-c69f-28a0-8e2e3e8851e6",
+                    "leftValue": "={{ !$json.order_id || !$json.reason }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "agent"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "d3b74474-8ac1-0643-7fb9-1109caeb60df",
+      "name": "Fixed lane",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, lane: 'fixed' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "fc930a1d-6afa-aa3d-71cc-525993ea750b",
+      "name": "Agent lane",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, lane: 'agent' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "276dfb98-d1d6-e3de-c569-e4c62718fac5",
+      "name": "Both lanes",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "6911b13d-af38-ddf0-afb6-f0151ac00939",
+      "name": "To CSV: lanes",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "f1911c70-0903-e155-19fa-c621c917481e",
+      "name": "Save lanes",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/lanes.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "3fa13b1a-be4d-8b1d-5121-c594dab3c890",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## Router\nComplete forms take the fixed workflow. Free text goes to the agent.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tickets": {
+      "main": [
+        [
+          {
+            "node": "Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tickets": {
+      "main": [
+        [
+          {
+            "node": "Which lane?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which lane?": {
+      "main": [
+        [
+          {
+            "node": "Fixed lane",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agent lane",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fixed lane": {
+      "main": [
+        [
+          {
+            "node": "Both lanes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Both lanes": {
+      "main": [
+        [
+          {
+            "node": "To CSV: lanes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: lanes": {
+      "main": [
+        [
+          {
+            "node": "Save lanes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent lane": {
+      "main": [
+        [
+          {
+            "node": "Both lanes",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  }
+}

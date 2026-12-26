@@ -1,0 +1,452 @@
+{
+  "id": "w09fixedflow0001",
+  "name": "Week 9 A: fixed workflow",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "bf948c25-d260-355c-e4a0-0b9efea5b032",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "05e7ab26-9186-271b-e248-37b6c6706c07",
+      "name": "Read Tickets",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/tickets.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "f1d590a7-435f-4ee4-9525-500c748e7323",
+      "name": "Tickets",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "28af9923-626f-7a72-5389-754829235733",
+      "name": "Form complete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "40beec3d-590b-cf1e-ca7c-90753f02cbcd",
+              "leftValue": "={{ !!$json.order_id && !!$json.reason }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "ebd82763-14fb-2ac8-f8e2-fe2efc2f81a7",
+      "name": "Look up the order",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock:3000/tools/get_order",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ args: { order_id: $json.order_id } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f7527488-3f9d-c5cb-1082-39242863e65d",
+      "name": "Apply the policy",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Form complete?').item.json.id, order_id: $('Form complete?').item.json.order_id, amount: ($json.data || '{}').parseJson().amount ?? 0, decision: (o => !o || o.error ? 'escalate' : o.refunded || o.final_sale ? 'deny' : o.status === 'lost' ? 'refund' : o.status !== 'delivered' ? 'deny' : o.days_since_delivery <= ($('Form complete?').item.json.reason === 'damaged' ? 90 : 30) ? 'refund' : 'deny')(($json.data || '{}').parseJson()) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "211fcfce-98a1-2121-d750-53852fb928d4",
+      "name": "Refund?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "aaa65d31-8a2a-fee7-4b28-1c9270be8f22",
+              "leftValue": "={{ $json.decision === 'refund' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "0ed603e2-f51f-4ef9-fb55-cff45169fbe3",
+      "name": "Issue the refund",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock:3000/tools/issue_refund",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ args: { order_id: $json.order_id, amount: $json.amount } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "25c70039-68ed-580c-a384-8bb86fbf903a",
+      "name": "Refunded",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Refund?').item.json.id, decision: $json.statusCode === 200 ? 'refund' : 'escalate', paid: $json.statusCode === 200 ? $('Refund?').item.json.amount : 0 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "a4b7487a-43f2-9c8c-532f-818a10c67c4a",
+      "name": "Not refunded",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, decision: $json.decision, paid: 0 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "1ed7f436-b848-8c92-46ec-8b9a95310709",
+      "name": "Send to a person",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, decision: 'escalate', paid: 0 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "999cd727-c4b5-15de-165b-a4ee07f401d3",
+      "name": "All decisions",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "numberInputs": 3
+      }
+    },
+    {
+      "id": "c947e379-0dda-9050-2876-7afd12d66501",
+      "name": "To CSV: fixed",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "9aefdca9-b0f4-cce2-2c94-eec6bd83e3d3",
+      "name": "Save fixed",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/fixed.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "40d5ad61-0c01-15b2-0b7f-4d3076610181",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## Fixed workflow\nThe same steps for every ticket. If the form has no order number or no reason, a person takes over.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tickets": {
+      "main": [
+        [
+          {
+            "node": "Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tickets": {
+      "main": [
+        [
+          {
+            "node": "Form complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form complete?": {
+      "main": [
+        [
+          {
+            "node": "Look up the order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send to a person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look up the order": {
+      "main": [
+        [
+          {
+            "node": "Apply the policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply the policy": {
+      "main": [
+        [
+          {
+            "node": "Refund?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refund?": {
+      "main": [
+        [
+          {
+            "node": "Issue the refund",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not refunded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Issue the refund": {
+      "main": [
+        [
+          {
+            "node": "Refunded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refunded": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to a person": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Not refunded": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "All decisions": {
+      "main": [
+        [
+          {
+            "node": "To CSV: fixed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: fixed": {
+      "main": [
+        [
+          {
+            "node": "Save fixed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

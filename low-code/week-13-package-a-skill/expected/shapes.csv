@@ -1,0 +1,19 @@
+message,part,path,expected,messages,correct
+a2a card,reply,$.capabilities,present,1,1
+a2a card,reply,$.skills[0].id,expense-check,1,1
+a2a card,reply,$.supportedInterfaces[0].protocolBinding,JSONRPC,1,1
+a2a card,reply,$.supportedInterfaces[0].protocolVersion,1.0,1,1
+a2a first,request,$.method,SendMessage,8,8
+a2a first,request,$.params.message.messageId,present,8,8
+a2a first,request,$.params.message.role,ROLE_USER,8,8
+a2a first,reply,$.result.task.id,present,8,8
+a2a first,reply,$.result.task.status.state,present,8,8
+a2a second,request,$.params.message.taskId,present,2,2
+a2a second,reply,$.jsonrpc,2.0,2,2
+mcp call,request,$.jsonrpc,2.0,8,8
+mcp call,request,$.method,tools/call,8,8
+mcp call,request,"$.params._meta.""io.modelcontextprotocol/clientCapabilities""",present,8,8
+mcp call,request,"$.params._meta.""io.modelcontextprotocol/protocolVersion""",2026-07-28,8,8
+mcp call,request,$.params.name,check_expense,8,8
+mcp call,reply,$.result.content[0].type,text,8,8
+mcp call,reply,$.result.resultType,complete,8,8

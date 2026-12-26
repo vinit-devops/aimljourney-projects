@@ -1,0 +1,63 @@
+{
+  "id": "w05rollback00001",
+  "name": "Week 5: 4 roll back to version 1",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "421cc4db-edc1-382e-e776-768ae494eccc",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "54836ef6-402f-fa2f-b6ec-6764a039278a",
+      "name": "Move \"docs\" back to docs_v1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/aliases",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ actions: [{ delete_alias: { alias_name: 'docs' } }, { create_alias: { collection_name: 'docs_v1', alias_name: 'docs' } }] }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Move \"docs\" back to docs_v1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

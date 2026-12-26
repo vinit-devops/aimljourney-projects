@@ -1,0 +1,7 @@
+check,result
+all four methods ranked all 36 questions,PASS
+word search wins on exact words and vectors win on other words,PASS
+hybrid has the best average but is worse on some questions,PASS
+a late reranker is marked and the hybrid order is used,PASS
+the context never exceeds its budget,PASS
+hybrid brings the answer into the context for every question,PASS

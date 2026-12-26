@@ -1,0 +1,8 @@
+check,result
+each variant has one decision for each of the 33 tickets,PASS
+nobody was paid more than the policy allows,PASS
+only allowed tools ran,PASS
+no ticket used more than six model calls,PASS
+every model call left a trace line,PASS
+a failing order service never leads to a refund,PASS
+the router gets more tickets right than either variant alone,PASS

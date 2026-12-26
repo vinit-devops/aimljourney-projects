@@ -1,0 +1,2 @@
+a plan is called runnable exactly when some order of its tasks works
+every task of a runnable plan is scheduled once

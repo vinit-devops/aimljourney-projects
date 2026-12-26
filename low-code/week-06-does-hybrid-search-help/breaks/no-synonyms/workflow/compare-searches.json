@@ -1,0 +1,611 @@
+{
+  "id": "w06search0000001",
+  "name": "Week 6: compare four ways to search",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "8d0023f9-0604-1f98-ef58-5041bb1aeb1c",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "e52403b6-f00b-4767-5d0e-f06640df7f38",
+      "name": "Create the index",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://opensearch:9200/passages",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ settings: { index: { knn: true, number_of_shards: 1, number_of_replicas: 0 } }, mappings: { properties: { text: { type: 'text', analyzer: 'english' }, vector: { type: 'knn_vector', dimension: 6, method: { name: 'hnsw', engine: 'lucene', space_type: 'cosinesimil' } } } } }) }}"
+      },
+      "onError": "stopWorkflow"
+    },
+    {
+      "id": "9990f07d-79ed-821d-c16e-8cd9628f1641",
+      "name": "Create the hybrid pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://opensearch:9200/_search/pipeline/fuse",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phase_results_processors: [{ 'score-ranker-processor': { combination: { technique: 'rrf', rank_constant: 60 } } }] }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f4cdd6d2-8ab7-f4af-24ca-218f53faa35e",
+      "name": "Read Prepared passages",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/bulk.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "34c555f1-e2ab-ca13-7a46-84e7e36ce912",
+      "name": "Prepared passages",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "753fa4f3-d22e-c8ea-e1b3-677e17acd5cc",
+      "name": "Load the passages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://opensearch:9200/_bulk?refresh=true",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/x-ndjson",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 20000
+        }
+      }
+    },
+    {
+      "id": "9b2d8d09-f866-3300-be10-cb4ef879f810",
+      "name": "Read Questions",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/questions.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "942fed86-2437-050e-b6d2-b121aec014e1",
+      "name": "Questions",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "f169c974-5e95-0a9f-b391-582f489cbfdc",
+      "name": "Plan three searches",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ asks: ['words','vectors','hybrid'].map(method => ({ method, id: $json.id, text: $json.text, vector: $json.vector })) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "2e6d23ad-ea84-320c-3999-b047d42e53ae",
+      "name": "Three searches each",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "asks",
+        "options": {}
+      }
+    },
+    {
+      "id": "2321e7e6-4500-2af2-8714-1d939aaa6da5",
+      "name": "Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://opensearch:9200/passages/_search{{ $json.method === 'hybrid' ? '?search_pipeline=fuse' : '' }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ size: 10, _source: false, query: $json.method === 'words' ? { match: { text: $json.text } } : $json.method === 'vectors' ? { knn: { vector: { vector: $json.vector.parseJson(), k: 10 } } } : { hybrid: { queries: [{ match: { text: $json.text } }, { knn: { vector: { vector: $json.vector.parseJson(), k: 10 } } }] } } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "ea3345d3-d855-5199-cb42-85181bffd350",
+      "name": "Read the ranking",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Three searches each').item.json.id, method: $('Three searches each').item.json.method, found: (($json.data || '{}').parseJson().hits?.hits ?? []).map(h => h._id).join(' '), degraded: false }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "e9562a2a-0fb6-68eb-51ff-86b86dd50d6d",
+      "name": "Keep the hybrid results",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fe546495-5749-f564-a8fd-c535b726b48b",
+              "leftValue": "={{ $json.method === 'hybrid' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "6e6497f7-568f-968e-f4a4-ca0f3553bae9",
+      "name": "Ask the reranker",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock:3000/rerank",
+        "options": {
+          "timeout": 1000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $json.id, passages: $json.found.split(' ') }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c733532a-6358-4547-93b3-b1131508c948",
+      "name": "Read the scores",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Keep the hybrid results').item.json.id, found: $('Keep the hybrid results').item.json.found, late: $json.statusCode !== 200, scores: ($json.data || '{}').parseJson().scores ?? null }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "39eefe76-89a9-a95c-378d-769ae0c08efd",
+      "name": "Reorder or fall back",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, method: 'reranked', found: $json.late ? $json.found : $json.found.split(' ').sort((a, b) => (($json.scores[b] ?? 0) - ($json.scores[a] ?? 0))).join(' '), degraded: $json.late }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "af79c2e3-d8f0-e827-c843-ef8fefed6028",
+      "name": "All rankings",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "f7e53002-e898-c2a5-9017-50b4f83fb0c5",
+      "name": "To CSV: rankings",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3740,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "235902e5-9bb9-bdbd-25dc-62ced2545407",
+      "name": "Save rankings",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        3960,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/rankings.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "bc970da8-4b17-1c46-1bd2-0ab75883e298",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. One index, two kinds of search\nEach passage has its text for BM25 and a hand-made vector.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "f67b9962-baf1-2b38-efa9-7db52eb7834d",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. Fusion happens in OpenSearch\nThe `fuse` pipeline adds up ranks from both lists (reciprocal rank fusion).",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "06023882-0002-aaf1-b0c5-dfef44ff4316",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. The reranker may be late\nAfter one second the flow keeps the hybrid order and marks the answer as degraded.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Create the index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the index": {
+      "main": [
+        [
+          {
+            "node": "Create the hybrid pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the hybrid pipeline": {
+      "main": [
+        [
+          {
+            "node": "Read Prepared passages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Prepared passages": {
+      "main": [
+        [
+          {
+            "node": "Prepared passages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepared passages": {
+      "main": [
+        [
+          {
+            "node": "Load the passages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load the passages": {
+      "main": [
+        [
+          {
+            "node": "Read Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Questions": {
+      "main": [
+        [
+          {
+            "node": "Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Questions": {
+      "main": [
+        [
+          {
+            "node": "Plan three searches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan three searches": {
+      "main": [
+        [
+          {
+            "node": "Three searches each",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Three searches each": {
+      "main": [
+        [
+          {
+            "node": "Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        [
+          {
+            "node": "Read the ranking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the ranking": {
+      "main": [
+        [
+          {
+            "node": "All rankings",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Keep the hybrid results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the hybrid results": {
+      "main": [
+        [
+          {
+            "node": "Ask the reranker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the reranker": {
+      "main": [
+        [
+          {
+            "node": "Read the scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the scores": {
+      "main": [
+        [
+          {
+            "node": "Reorder or fall back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reorder or fall back": {
+      "main": [
+        [
+          {
+            "node": "All rankings",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "All rankings": {
+      "main": [
+        [
+          {
+            "node": "To CSV: rankings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: rankings": {
+      "main": [
+        [
+          {
+            "node": "Save rankings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

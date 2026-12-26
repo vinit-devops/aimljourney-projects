@@ -1,0 +1,21 @@
+{
+  "id": "week-01-defend-an-architecture",
+  "week": 1,
+  "title": "Defend an AI architecture with evidence",
+  "summary": "Send the same questions to a plain model call, retrieval and an agent through one contract, score them on eight requirements, and write a decision others can check.",
+  "difficulty": "beginner",
+  "hours": [3, 5],
+  "effort": "configure",
+  "effort_note": "You edit a requirements table, a mock service, a diagram file and a decision record. No Python.",
+  "hosting": ["local"],
+  "tools": ["n8n", "Mockoon", "DuckDB", "Structurizr"],
+  "concepts": ["Architecture patterns", "Measurable requirements", "API contracts", "C4 diagrams", "Decision records"],
+  "outcomes": [
+    { "topic": "Measurable requirements", "outcome": "Reject two architectures because of numbers, not taste", "check": "exactly one architecture meets all eight requirements" },
+    { "topic": "API contracts", "outcome": "Prove that bad, busy and slow calls end the way the contract says", "check": "a request without a question is refused with a 400" },
+    { "topic": "C4 diagrams", "outcome": "Tie every container to a requirement it serves", "check": "every container in the diagram names the requirements it serves" },
+    { "topic": "Decision records", "outcome": "Write down what was rejected, why, and when to look again", "check": "the decision record rejects two options by requirement" }
+  ],
+  "simulated": "The three candidates are recorded replies served by Mockoon. Their answers, token counts, prices and latencies were written by hand.",
+  "not_run": ["The Structurizr diagram is checked as text during the run. Validating and viewing it with Structurizr is a separate command."]
+}

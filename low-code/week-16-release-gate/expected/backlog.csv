@@ -1,0 +1,14 @@
+variant,stratum,reason,cases,ids
+cheaper-model,multi-step,too many steps,6,M08 M13 M18 M23 M28 M33
+cheaper-model,multi-step,judge: not helpful,2,M16 M26
+cheaper-model,multi-step,used a forbidden tool,2,M24 M34
+new-planner,multi-step,judge: not helpful,2,M27 M37
+new-planner,multi-step,wrong answer,2,M13 M28
+cheaper-model,change,used a forbidden tool,1,C19
+cheaper-model,multi-step,skipped compute,1,M05
+new-planner,change,used a forbidden tool,1,C30
+new-planner,lookup,skipped search,1,L06
+new-planner,multi-step,used a forbidden tool,1,M40
+reworded-prompt,change,wrong answer,1,C11
+reworded-prompt,lookup,too many steps,1,L17
+reworded-prompt,multi-step,skipped compute,1,M04

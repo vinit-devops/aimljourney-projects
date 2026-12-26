@@ -1,0 +1,13 @@
+order_id,order_date,product,quantity,amount,status,internal_note
+A-1001,2026-12-01,kettle,1,39.90,completed,packed by team 2
+A-1002,2026-12-01,toaster,2,59.80,completed,
+A-1003,2026-12-01,kettle,1,39.90,cancelled,customer changed their mind
+A-1004,2026-12-02,blender,1,74.50,completed,check the lid
+A-1005,2026-12-02,kettle,3,119.70,completed,
+A-1006,2026-12-02,toaster,1,see note,completed,price agreed by phone
+A-1007,2026-12-03,blender,1,74.50,completed,
+A-1008,2026-12-03,toaster,1,29.90,completed,gift wrap
+A-1009,2026-12-03,blender,2,149.00,test,made while training
+A-1010,2026-12-04,kettle,1,39.90,completed,
+A-1011,2026-12-04,toaster,1,29.90,completed,
+A-1012,2026-12-04,blender,1,74.50,completed,fragile

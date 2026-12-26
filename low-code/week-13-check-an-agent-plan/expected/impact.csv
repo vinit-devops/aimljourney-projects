@@ -1,0 +1,18 @@
+plan,if_this_fails,these_cannot_run
+migration,backup,copy schema switch test
+migration,copy,switch test
+migration,docs,switch
+migration,schema,copy switch test
+migration,switch,nothing
+migration,test,switch
+report,chart,review
+report,clean,chart review text
+report,collect,chart clean review text
+report,review,nothing
+report,text,review
+research,a,join
+research,b,join
+research,c,join
+research,d,join
+research,e,join
+research,join,nothing

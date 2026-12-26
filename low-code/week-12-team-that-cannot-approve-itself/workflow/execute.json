@@ -1,0 +1,403 @@
+{
+  "id": "w12executeplans1",
+  "name": "Week 12 B: book what was approved",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "dbcdbcc2-f5ac-01ec-9062-ba7c0738263d",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "8bb83ede-d86e-a7c5-63b6-d9e1629acc45",
+      "name": "Read Tokens",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/tokens.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "3a5d15f8-706d-494b-cf70-0fe270803946",
+      "name": "Tokens",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "39a81d31-46e4-8e42-e117-9f527559d127",
+      "name": "One pass",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "maxItems": 1
+      }
+    },
+    {
+      "id": "8e50dce6-7c6f-a12c-a031-3282022a3c06",
+      "name": "Read Approvals",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/approvals.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "284694ad-8511-5c0e-baaf-59c076883a6c",
+      "name": "Approvals",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "26599efb-0479-6211-3b84-ff7a6d8b5f9d",
+      "name": "Has an approval",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e0665f25-4efe-5e9f-21ff-9f2b1cdd3350",
+              "leftValue": "={{ !!$json.approval }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "342745a0-5a2d-7a5a-1339-f897d178dfe2",
+      "name": "Read the approved booking",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ approval: $json.approval, booking: $json.booking.parseJson(), change: $json.executor_changes_seats_to || '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "d2a75ca0-3fda-29c3-db8d-0a72372ae143",
+      "name": "Executor: prepare the booking",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json.booking, approval: $json.approval, seats: $json.change ? Number($json.change) : $json.booking.seats }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "6206064b-f15c-9db1-8fe3-d2baef453d9d",
+      "name": "Executor: book",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/mcp",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: $itemIndex + 1, method: 'tools/call', params: { name: 'book_room', arguments: $json, _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': { name: 'lab', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': { } } } }) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens').all().find(t => t.json.who === 'executor').json.token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            },
+            {
+              "name": "MCP-Protocol-Version",
+              "value": "2026-07-28"
+            },
+            {
+              "name": "Mcp-Method",
+              "value": "tools/call"
+            },
+            {
+              "name": "Mcp-Name",
+              "value": "book_room"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "612a6c1d-be19-5d0f-8400-b4a6dd6b9ba4",
+      "name": "Outcome",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Read the approved booking').item.json.booking.task, outcome: $json.data.parseJson().result.isError ? $json.data.parseJson().result.content[0].text : 'booked' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "83743440-75d5-6c77-48a0-3a11779f5324",
+      "name": "To CSV: outcomes",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "cf4a4913-ffcb-34a6-65af-1593a01b8b1d",
+      "name": "Save outcomes",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/outcomes.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "8b452d7d-b40f-4ecd-78bf-6b1b63147be3",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## The executor can only book\nIt has no right to propose or approve. In one task it changes the number of seats after the approval.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Tokens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tokens": {
+      "main": [
+        [
+          {
+            "node": "Tokens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tokens": {
+      "main": [
+        [
+          {
+            "node": "One pass",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One pass": {
+      "main": [
+        [
+          {
+            "node": "Read Approvals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Approvals": {
+      "main": [
+        [
+          {
+            "node": "Approvals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approvals": {
+      "main": [
+        [
+          {
+            "node": "Has an approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has an approval": {
+      "main": [
+        [
+          {
+            "node": "Read the approved booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the approved booking": {
+      "main": [
+        [
+          {
+            "node": "Executor: prepare the booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Executor: prepare the booking": {
+      "main": [
+        [
+          {
+            "node": "Executor: book",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Executor: book": {
+      "main": [
+        [
+          {
+            "node": "Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outcome": {
+      "main": [
+        [
+          {
+            "node": "To CSV: outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: outcomes": {
+      "main": [
+        [
+          {
+            "node": "Save outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

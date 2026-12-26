@@ -1,0 +1,2 @@
+no task starts before what it needs has finished
+no schedule beats the critical path or the best order found by brute force

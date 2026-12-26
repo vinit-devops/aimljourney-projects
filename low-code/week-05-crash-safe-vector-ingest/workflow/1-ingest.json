@@ -1,0 +1,710 @@
+{
+  "id": "w05ingest0000001",
+  "name": "Week 5: 1 ingest",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "8e5fe970-a3b9-ae45-9bc8-71c2b0e55791",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "d13656ca-3a2c-40c3-9f07-cafd25cea779",
+      "name": "Points already there",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/docs_v1/points/count",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ exact: true }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "c0894830-3a28-d688-8127-203ff4cb9e5e",
+      "name": "Note: before",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ line: [Object.values({ step: 'before ingest', points: (($('Points already there').first().json.data || '{}').parseJson().result?.count ?? 0) }).join(\",\") + \"\\n\"][0] }) }}",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "643b9677-7d1d-f285-dc91-e98390390ad9",
+      "name": "To text: before",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "line",
+        "options": {
+          "addBOM": false
+        }
+      }
+    },
+    {
+      "id": "4be49ffe-134c-bc3a-0301-6ffce8aeba59",
+      "name": "Append: before",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/history.csv",
+        "options": {
+          "append": true
+        }
+      }
+    },
+    {
+      "id": "10b9433a-7b38-f211-0e78-067b0d7dc9eb",
+      "name": "Create docs_v1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/docs_v1",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ vectors: { size: 32, distance: 'Cosine' }, hnsw_config: { m: 8, ef_construct: 64, full_scan_threshold: 10 }, optimizers_config: { indexing_threshold: 50, default_segment_number: 1 } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "998f7d1e-80e1-27e3-6edf-77645ccecada",
+      "name": "Index the tenant field v1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/docs_v1/index?wait=true",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ field_name: 'tenant', field_schema: 'keyword' }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "b32b27c5-73d7-19b0-1501-b1ceac99ecef",
+      "name": "Read Settings",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/settings.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "1a4af878-4181-d2d6-9240-1aefb67a1157",
+      "name": "Settings",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "82a38028-a411-6383-9bff-b745c73f196b",
+      "name": "Read Batches",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/batches.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "199cdf11-6ad3-18a5-83fd-356a458e532a",
+      "name": "Batches",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "52dbd903-228e-c060-1e87-62faf16dfe3d",
+      "name": "Batches for docs_v1",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3825a439-ba2c-fbad-ab61-1da8ec49e8f3",
+              "leftValue": "={{ $json.collection === 'docs_v1' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "867c947c-85b4-2147-2599-a12119d164d8",
+      "name": "One batch at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "6fb36f18-8cd2-ae8d-e84d-e54375cb3b3f",
+      "name": "Pull the plug now?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1a9e528e-2ce9-03ba-8666-0cdb209081b6",
+              "leftValue": "={{ (($('Points already there').first().json.data || '{}').parseJson().result?.count ?? 0) === 0 && Number($json.batch) > Number($('Settings').first().json.value) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "02082803-7247-3d90-e7e3-8ab10007488a",
+      "name": "Power cut",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "errorMessage": "Simulated power cut in the middle of the first run"
+      }
+    },
+    {
+      "id": "911d1853-7ca6-cd4b-dfd2-da37593c79d8",
+      "name": "Store the batch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3080,
+        200
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "=http://qdrant:6333/collections/{{ $json.collection }}/points?wait=true",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "07d000a3-272b-72b3-8ca5-3e509129f5bf",
+      "name": "Points now",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2860,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/docs_v1/points/count",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ exact: true }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "8eb701ec-a245-99c5-02b5-9c605de0aed7",
+      "name": "Note: after",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3080,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ line: [Object.values({ step: 'after ingest', points: (($('Points now').first().json.data || '{}').parseJson().result?.count ?? 0) }).join(\",\") + \"\\n\"][0] }) }}",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "f8ea0b0f-b95b-6bcf-ba59-4c1beacaee26",
+      "name": "To text: after",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "line",
+        "options": {
+          "addBOM": false
+        }
+      }
+    },
+    {
+      "id": "3e75ad35-84ce-2acd-812e-0cf00a42179c",
+      "name": "Append: after",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/history.csv",
+        "options": {
+          "append": true
+        }
+      }
+    },
+    {
+      "id": "6cc43937-7ee2-3ae7-5430-c64c4e6908cf",
+      "name": "Point \"docs\" at docs_v1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3740,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/aliases",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ actions: [{ delete_alias: { alias_name: 'docs' } }, { create_alias: { collection_name: 'docs_v1', alias_name: 'docs' } }] }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "aeeb7eb2-de6d-046d-099d-1d32103a8c2e",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## Ingest\nThe point id comes from the document name, so storing a batch twice changes nothing.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "07d9c845-70bb-ea6d-aee4-e9a69279e3ed",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## The power cut\nThe first run stops itself after batch 4. Set the number in `fixtures/settings.csv`.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "cad0e100-62c4-8364-0909-0b0dd87de6e7",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## The alias\nSearches use the name `docs`, never a version. It moves only after every batch is stored.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Points already there",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Points already there": {
+      "main": [
+        [
+          {
+            "node": "Note: before",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note: before": {
+      "main": [
+        [
+          {
+            "node": "To text: before",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To text: before": {
+      "main": [
+        [
+          {
+            "node": "Append: before",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append: before": {
+      "main": [
+        [
+          {
+            "node": "Create docs_v1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create docs_v1": {
+      "main": [
+        [
+          {
+            "node": "Index the tenant field v1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Index the tenant field v1": {
+      "main": [
+        [
+          {
+            "node": "Read Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Settings": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Batches": {
+      "main": [
+        [
+          {
+            "node": "Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Batches": {
+      "main": [
+        [
+          {
+            "node": "Batches for docs_v1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Batches for docs_v1": {
+      "main": [
+        [
+          {
+            "node": "One batch at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One batch at a time": {
+      "main": [
+        [
+          {
+            "node": "Points now",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pull the plug now?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull the plug now?": {
+      "main": [
+        [
+          {
+            "node": "Power cut",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Store the batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store the batch": {
+      "main": [
+        [
+          {
+            "node": "One batch at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Points now": {
+      "main": [
+        [
+          {
+            "node": "Note: after",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note: after": {
+      "main": [
+        [
+          {
+            "node": "To text: after",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To text: after": {
+      "main": [
+        [
+          {
+            "node": "Append: after",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append: after": {
+      "main": [
+        [
+          {
+            "node": "Point \"docs\" at docs_v1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

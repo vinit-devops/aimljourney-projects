@@ -1,0 +1,37 @@
+id,kind,text,answer
+q01,exact words,E42,d01
+q02,exact words,what does E17 mean,d02
+q03,exact words,error E55,d03
+q04,exact words,KT-200 weight,d15
+q05,exact words,KT-210 litres,d16
+q06,exact words,OV-900 grill,d17
+q07,exact words,two-step sign-in,d13
+q08,exact words,invoice email first day,d22
+q09,exact words,KT-210 steel,d16
+q10,exact words,baking soda glass,d20
+q11,exact words,gift card valid,d23
+q12,exact words,dispatch number,d11
+q13,other words,how do I get my money back,d06
+q14,other words,I cannot log in any more,d12
+q15,other words,is it dangerous when it starts burning,d18
+q16,other words,remove white crust from the boiler,d04
+q17,other words,how long until it is mended,d24
+q18,other words,I want to send this thing back,d05
+q19,other words,delete everything you know about me,d14
+q20,other words,is it guaranteed if it breaks,d07
+q21,other words,where is my package,d11
+q22,other words,how can I settle the bill,d21
+q23,other words,quickest shipping,d09
+q24,other words,protect my profile from thieves,d13
+q25,both,kettle error E42 after cleaning,d01
+q26,both,warranty five years,d08
+q27,both,refund for KT-200,d06
+q28,both,delivery to an island,d10
+q29,both,oven door E17 will not shut,d02
+q30,both,smoke from the toaster,d18
+q31,both,return without receipt,d05
+q32,both,password link expired,d12
+q33,both,fridge fan noise ice,d03
+q34,both,gift card for money,d23
+q35,both,blender blade cleaning safe,d19
+q36,both,does the warranty cover limescale,d07

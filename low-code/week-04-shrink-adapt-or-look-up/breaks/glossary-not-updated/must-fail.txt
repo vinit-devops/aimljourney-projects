@@ -1,0 +1,1 @@
+a word that appeared later is handled as soon as the glossary has it

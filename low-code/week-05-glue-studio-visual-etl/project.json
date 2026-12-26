@@ -1,0 +1,25 @@
+{
+  "id": "week-05-glue-studio-visual-etl",
+  "week": 5,
+  "order": 2,
+  "title": "Build a visual ETL job you can run twice",
+  "summary": "Clean twelve orders into nine Parquet rows with a five-step visual job, run it again without duplicates, then take the same job to AWS Glue Studio and Athena.",
+  "difficulty": "beginner",
+  "hours": [2, 4],
+  "effort": "configure",
+  "effort_note": "You read prepared SQL and fill names into prepared JSON. In AWS, Glue Studio generates a script for you. No Python to write.",
+  "hosting": ["local", "aws"],
+  "tools": ["DuckDB", "AWS Glue Studio", "Amazon Athena"],
+  "concepts": ["Visual ETL", "Data types", "Job bookmarks", "Least privilege", "Cost limits"],
+  "outcomes": [
+    { "topic": "Visual ETL", "outcome": "Describe a job as five connected steps and check that it matches its twin", "check": "the Glue job has the same five steps in the same order" },
+    { "topic": "Data types", "outcome": "Turn text into numbers and discard what can't be converted", "check": "the amount is a number and adds up" },
+    { "topic": "Job bookmarks", "outcome": "Run a job twice without writing rows twice", "check": "running the job again adds nothing" },
+    { "topic": "Least privilege", "outcome": "Give the job a role that reaches one bucket and one table", "check": "the role never allows every action or every bucket" }
+  ],
+  "simulated": "The orders are made up. The local run is a SQL twin of the Glue job, and its bookmark table imitates Glue's job bookmark.",
+  "not_run": [
+    "The AWS route: creating, running and monitoring the job in AWS Glue Studio, and the Athena queries. No AWS account was used to test this lab.",
+    "The IAM policy was checked for wide permissions but never tried on a real job"
+  ]
+}

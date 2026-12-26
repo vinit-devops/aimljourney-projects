@@ -1,0 +1,8 @@
+check,result
+every skill folder follows the format,PASS
+at least 22 of 24 requests get the right skill,PASS
+requests that no skill covers load no skill,PASS
+loading on demand needs less than half of loading everything,PASS
+complete questions get the same answer directly and over MCP and over A2A,PASS
+a missing value is asked for and answered in the same task,PASS
+every message has the fields that its protocol requires,PASS

@@ -1,0 +1,4 @@
+file,matches,fits_base
+adapter_classes.csv,true,true
+adapter_words.csv,true,true
+base_weights.csv,true,true

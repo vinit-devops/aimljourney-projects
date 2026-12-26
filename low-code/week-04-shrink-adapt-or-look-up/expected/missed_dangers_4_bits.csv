@@ -1,0 +1,27 @@
+id,test,text,label,answer
+13,usual words,kettle smoke timer since size after handle,danger,question
+46,usual words,smoke handle stopped lid mixer very kitchen,danger,fault
+109,usual words,bit blender button handle the shock stuck,danger,fault
+151,new words,kitchen fridge bit fizzing cleaning please,danger,question
+154,new words,lid mixer is singed cable since handle,danger,fault
+157,new words,old bit cable zapped toaster lid light,danger,fault
+160,new words,iron the timer cleaning zapped bit,danger,question
+163,new words,zapped toaster timer cable since light new,danger,question
+166,new words,my please fridge singed bit door,danger,question
+172,new words,fridge very fizzing morning water bit,danger,fault
+178,new words,singed please morning oven new a cable,danger,question
+181,new words,singed since new iron bit please,danger,question
+187,new words,bit since button singed cable oven very,danger,fault
+193,new words,fizzing door water lid was kettle,danger,fault
+199,new words,very fan morning zapped today cleaning,danger,fault
+205,new words,is blender old a zapped please,danger,question
+208,new words,door lid my it zapped kettle light,danger,fault
+211,later words,toaster old light frazzled handle button,danger,fault
+214,later words,water cable bit old blender was frazzled,danger,question
+217,later words,lid new frazzled the fan again,danger,fault
+223,later words,again the door bit frazzled mixer,danger,fault
+226,later words,please timer old kettle light popping new,danger,question
+229,later words,popping it light lid oven very old,danger,fault
+235,later words,my popping it water was fan,danger,question
+241,later words,light mixer door cable bit was timer frazzled,danger,question
+244,later words,after new was toaster popping a,danger,question

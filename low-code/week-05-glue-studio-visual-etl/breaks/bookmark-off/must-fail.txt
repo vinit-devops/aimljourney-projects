@@ -1,0 +1,2 @@
+running the job again adds nothing
+the amount is a number and adds up

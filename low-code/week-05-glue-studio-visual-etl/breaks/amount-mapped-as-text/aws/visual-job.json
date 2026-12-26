@@ -1,0 +1,107 @@
+{
+  "Name": "lowcode-week05-orders",
+  "Description": "Visual ETL for the AIMLJourney week 5 lab. Delete it when you finish.",
+  "JobMode": "VISUAL",
+  "Role": "arn:aws:iam::111122223333:role/lowcode-week05-glue",
+  "GlueVersion": "5.1",
+  "WorkerType": "G.1X",
+  "NumberOfWorkers": 2,
+  "Timeout": 10,
+  "MaxRetries": 0,
+  "ExecutionProperty": { "MaxConcurrentRuns": 1 },
+  "Command": {
+    "Name": "glueetl",
+    "PythonVersion": "3",
+    "ScriptLocation": "s3://YOUR-BUCKET/scripts/lowcode-week05-orders.py"
+  },
+  "DefaultArguments": {
+    "--job-bookmark-option": "job-bookmark-enable",
+    "--enable-metrics": "true",
+    "--TempDir": "s3://YOUR-BUCKET/temporary/"
+  },
+  "Tags": { "project": "lowcode-week05" },
+  "CodeGenConfigurationNodes": {
+    "node-1": {
+      "S3CsvSource": {
+        "Name": "Orders CSV",
+        "Paths": ["s3://YOUR-BUCKET/incoming/"],
+        "Separator": "comma",
+        "QuoteChar": "quote",
+        "WithHeader": true,
+        "Recurse": true,
+        "OutputSchemas": [
+          {
+            "Columns": [
+              { "Name": "order_id", "Type": "string" },
+              { "Name": "order_date", "Type": "string" },
+              { "Name": "product", "Type": "string" },
+              { "Name": "quantity", "Type": "string" },
+              { "Name": "amount", "Type": "string" },
+              { "Name": "status", "Type": "string" },
+              { "Name": "internal_note", "Type": "string" }
+            ]
+          }
+        ]
+      }
+    },
+    "node-2": {
+      "Filter": {
+        "Name": "Completed with a valid amount",
+        "Inputs": ["node-1"],
+        "LogicalOperator": "AND",
+        "Filters": [
+          {
+            "Operation": "EQ",
+            "Negated": false,
+            "Values": [
+              { "Type": "COLUMNEXTRACTED", "Value": ["status"] },
+              { "Type": "CONSTANT", "Value": ["completed"] }
+            ]
+          },
+          {
+            "Operation": "REGEX",
+            "Negated": false,
+            "Values": [
+              { "Type": "COLUMNEXTRACTED", "Value": ["amount"] },
+              { "Type": "CONSTANT", "Value": ["^[0-9]+[.][0-9]{2}$"] }
+            ]
+          }
+        ]
+      }
+    },
+    "node-3": {
+      "DropFields": {
+        "Name": "Drop internal fields",
+        "Inputs": ["node-2"],
+        "Paths": [["internal_note"], ["status"]]
+      }
+    },
+    "node-4": {
+      "ApplyMapping": {
+        "Name": "Set types",
+        "Inputs": ["node-3"],
+        "Mapping": [
+          { "FromPath": ["order_id"], "FromType": "string", "ToKey": "order_id", "ToType": "string" },
+          { "FromPath": ["order_date"], "FromType": "string", "ToKey": "order_date", "ToType": "date" },
+          { "FromPath": ["product"], "FromType": "string", "ToKey": "product", "ToType": "string" },
+          { "FromPath": ["quantity"], "FromType": "string", "ToKey": "quantity", "ToType": "int" },
+          { "FromPath": ["amount"], "FromType": "string", "ToKey": "amount", "ToType": "string" }
+        ]
+      }
+    },
+    "node-5": {
+      "S3GlueParquetTarget": {
+        "Name": "Clean orders",
+        "Inputs": ["node-4"],
+        "Path": "s3://YOUR-BUCKET/clean/orders/",
+        "Compression": "snappy",
+        "SchemaChangePolicy": {
+          "EnableUpdateCatalog": true,
+          "UpdateBehavior": "UPDATE_IN_DATABASE",
+          "Database": "lowcode_week05",
+          "Table": "orders"
+        }
+      }
+    }
+  }
+}

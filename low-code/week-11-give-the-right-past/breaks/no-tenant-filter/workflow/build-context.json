@@ -1,0 +1,491 @@
+{
+  "id": "w11buildcontext1",
+  "name": "Week 11 B: build three contexts",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "a1cba2a4-5714-e929-e8b6-3834b8692e59",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "92a96b57-f0ab-d682-3a56-4b22a3668090",
+      "name": "Read Settings",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/settings.json",
+        "options": {}
+      }
+    },
+    {
+      "id": "621a4eda-d79d-6cfc-32fc-daee3392637a",
+      "name": "Settings",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "5a671e11-cfa4-86a1-eae5-1b05243fe6cc",
+      "name": "Read History",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/history.json",
+        "options": {}
+      }
+    },
+    {
+      "id": "9e1ab3d3-142e-cbca-4f8f-60ea88090524",
+      "name": "History",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "28d6a028-e659-b65e-2991-8f52b7d49526",
+      "name": "Read Summaries",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/summaries.json",
+        "options": {}
+      }
+    },
+    {
+      "id": "08b0f642-993d-8eaa-7f2f-b6d4e531aa78",
+      "name": "Summaries",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "612c7681-6e8a-6504-ee37-697da41d5592",
+      "name": "Read Tasks",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/tasks.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "90a34059-f04a-369d-5543-80bdf929555a",
+      "name": "Tasks",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "cf1c2353-ba36-b59c-f0a0-45f82f2491f1",
+      "name": "Find memories",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/memory/points/query",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: (ws => ({ indices: ws.map(w => w.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1000003, 7)), values: ws.map(w => 1) }))($json.question.toLowerCase().match(/[a-z]{4,}/g).filter((w, i, all) => all.indexOf(w) === i)), using: 'words', limit: $('Settings').first().json.data.memories, with_payload: true, filter: { must: [{ key: 'current', match: { value: true } }] } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "51ff82cc-1b65-6926-d61e-d5b5292ed0fe",
+      "name": "Check the tenant again",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ found: $json.data.parseJson().result.points.filter(p => true).map(p => 'Memory: ' + p.payload.text), foreign: $json.data.parseJson().result.points.filter(p => p.payload.tenant !== $('Tasks').item.json.tenant).length }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "0701305f-7342-0ecc-1648-628043f575b9",
+      "name": "Line up the material",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ foreign: $json.foreign, options: [ { strategy: 'full history', first: [], turns: $('History').first().json.data[$('Tasks').item.json.tenant].slice().reverse() }, { strategy: 'summary', first: [$('Summaries').first().json.data[$('Tasks').item.json.tenant]], turns: $('History').first().json.data[$('Tasks').item.json.tenant].slice(-$('Settings').first().json.data.recent_turns).reverse() }, { strategy: 'retrieved', first: $json.found, turns: $('History').first().json.data[$('Tasks').item.json.tenant].slice(-$('Settings').first().json.data.recent_turns).reverse() } ].map(o => ({ ...o, id: $('Tasks').item.json.id, foreign: $json.foreign, lines: ['Question: ' + $('Tasks').item.json.question].concat(o.first, o.turns), background: o.first.length + 1 })) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "85564595-2623-eb3a-7266-693245301197",
+      "name": "One row per strategy",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "options",
+        "options": {}
+      }
+    },
+    {
+      "id": "912bcbec-80fe-8938-6631-4b123d4f4e62",
+      "name": "Fit the budget",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, strategy: $json.strategy, foreign: $json.foreign, background: $json.background, budget: $('Settings').first().json.data.budget[$json.strategy], fit: ((lines, budget) => lines.reduce((a, line) => a.used + Math.ceil(line.length / 4) <= budget ? { used: a.used + Math.ceil(line.length / 4), kept: a.kept.concat([line]), dropped: a.dropped } : { ...a, dropped: a.dropped + 1 }, { used: 0, kept: [], dropped: 0 }))($json.lines, $('Settings').first().json.data.budget[$json.strategy]) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "e9641edd-3f17-29c5-b640-074ea9e914fb",
+      "name": "Write the prompt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, strategy: $json.strategy, budget: $json.budget, estimated_tokens: $json.fit.used, dropped_lines: $json.fit.dropped, foreign_hits: $json.foreign, context: $json.fit.kept.slice(0, $json.background).concat($json.fit.kept.slice($json.background).reverse()).join(' | ') }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "8a223c64-049f-0691-0427-a9e07aa7234b",
+      "name": "To CSV: contexts",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "f77a049e-4ce5-9d30-7943-51bbab619e44",
+      "name": "Save contexts",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/contexts.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "7abb906a-5c68-193a-a162-cab29b690e74",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. Filter while searching\nThe tenant filter is part of the search request, so another tenant can never take one of the three places.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "da9523e5-5a90-daa7-e150-b8daf0d8d1f4",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. Check again before the prompt\nThe second check does not trust the first.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "868ce486-9155-3a80-f0b6-db7a9e5fc301",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. Most important first\nLines are added until the budget is used up. What does not fit is counted.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Settings": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read History": {
+      "main": [
+        [
+          {
+            "node": "History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "History": {
+      "main": [
+        [
+          {
+            "node": "Read Summaries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Summaries": {
+      "main": [
+        [
+          {
+            "node": "Summaries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summaries": {
+      "main": [
+        [
+          {
+            "node": "Read Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tasks": {
+      "main": [
+        [
+          {
+            "node": "Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks": {
+      "main": [
+        [
+          {
+            "node": "Find memories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find memories": {
+      "main": [
+        [
+          {
+            "node": "Check the tenant again",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the tenant again": {
+      "main": [
+        [
+          {
+            "node": "Line up the material",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Line up the material": {
+      "main": [
+        [
+          {
+            "node": "One row per strategy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One row per strategy": {
+      "main": [
+        [
+          {
+            "node": "Fit the budget",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fit the budget": {
+      "main": [
+        [
+          {
+            "node": "Write the prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the prompt": {
+      "main": [
+        [
+          {
+            "node": "To CSV: contexts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: contexts": {
+      "main": [
+        [
+          {
+            "node": "Save contexts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

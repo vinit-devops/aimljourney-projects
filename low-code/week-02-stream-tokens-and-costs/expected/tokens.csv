@@ -1,0 +1,6 @@
+id,note,characters,tokens,characters_per_token,pieces
+1,plain English,22,4,5.5,Please| refund| my| order
+2,a number,27,7,3.9,Please| refund| my| order| |55|12
+3,no spaces,19,5,3.8,Please|refund|m|y|order
+4,German,32,17,1.9,Rück|er|st|at|t|ung| |m|e|in|er| |Best|e|l|l|ung
+5,rare word,21,11,1.9,I|s| |t|h|i|s| un|refund|able|?

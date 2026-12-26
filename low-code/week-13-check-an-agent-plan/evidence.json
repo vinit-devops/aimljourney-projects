@@ -1,0 +1,13 @@
+{
+  "ran_on": "2026-12-26",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "cycle-check-looks-one-step",
+    "schedule-ignores-dependencies"
+  ],
+  "images": {
+    "duckdb": "duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95"
+  },
+  "files_sha256": "10b90af4634e647a609e09822a32d53cff8e980bde176c62989556c72923eeb0"
+}

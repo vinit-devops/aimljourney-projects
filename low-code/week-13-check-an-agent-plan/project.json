@@ -1,0 +1,22 @@
+{
+  "id": "week-13-check-an-agent-plan",
+  "week": 13,
+  "order": 2,
+  "title": "Check an agent's plan before it runs",
+  "summary": "Use recursive SQL to find cycles, missing tasks, the critical path and a schedule for two workers, then compare every answer with brute force.",
+  "difficulty": "intermediate",
+  "hours": [3, 5],
+  "effort": "configure",
+  "effort_note": "You edit plans in CSV files and a setting. The SQL is supplied. No Python.",
+  "hosting": ["local"],
+  "tools": ["DuckDB"],
+  "concepts": ["Dependency graphs", "Cycle detection", "Critical path", "Scheduling with limited workers", "Failure impact", "Brute-force checks"],
+  "outcomes": [
+    { "topic": "Cycles", "outcome": "Refuse a plan in which a task waits for itself, however long the loop", "check": "a plan is called runnable exactly when some order of its tasks works" },
+    { "topic": "Missing work", "outcome": "Name the task that a plan relies on and nobody defined", "check": "a missing task is reported by name" },
+    { "topic": "Scheduling", "outcome": "Assign tasks to a few workers without breaking a dependency", "check": "no task starts before what it needs has finished" },
+    { "topic": "Trust", "outcome": "Test a quick method against a slow one that can't be wrong in the same way", "check": "no schedule beats the critical path or the best order found by brute force" }
+  ],
+  "simulated": "The six plans and their durations are made up. No agent wrote them and no task is carried out.",
+  "not_run": []
+}

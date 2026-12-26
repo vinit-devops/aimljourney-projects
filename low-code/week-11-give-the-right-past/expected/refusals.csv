@@ -1,0 +1,5 @@
+id,tenant,refused_because
+101,acme,looks like a secret
+102,birch,tries to give instructions
+103,cobalt,written by another tenant
+104,acme,not confirmed

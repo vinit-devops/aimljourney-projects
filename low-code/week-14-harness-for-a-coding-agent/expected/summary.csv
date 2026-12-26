@@ -1,0 +1,3 @@
+mode,accepted,accepted_and_right,accepted_but_wrong,given_to_a_person,attempts
+with harness,9,8,1,1,19
+without harness,10,4,6,0,10

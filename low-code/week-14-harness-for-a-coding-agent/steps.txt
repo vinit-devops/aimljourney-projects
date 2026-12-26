@@ -1,0 +1,4 @@
+opa test policy
+up opa
+node harness.mjs
+sql sql/report.sql

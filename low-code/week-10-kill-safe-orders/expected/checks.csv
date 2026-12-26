@@ -1,0 +1,9 @@
+check,result
+every order that was not cancelled is done,PASS
+no order is charged twice,PASS
+a crash after the charge leads to a second request for the same charge,PASS
+the charge we lost track of is found and then explained,PASS
+a worker that lost its lease cannot save,PASS
+an early cancellation has no side effects and a late one asks for a refund,PASS
+a message that is delivered twice takes effect once,PASS
+stock matches the orders that are still valid,PASS

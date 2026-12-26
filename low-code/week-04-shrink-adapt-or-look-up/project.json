@@ -1,0 +1,21 @@
+{
+  "id": "week-04-shrink-adapt-or-look-up",
+  "week": 4,
+  "title": "Shrink a model, adapt it, or look it up",
+  "summary": "Run a small text classifier in SQL, round its weights to 8, 4 and 2 bits, add a low-rank adapter, compare both with a glossary, and refuse a tampered file.",
+  "difficulty": "intermediate",
+  "hours": [3, 5],
+  "effort": "configure",
+  "effort_note": "You change a glossary table, a list of bit widths and one weight. The SQL is already written. No Python.",
+  "hosting": ["local"],
+  "tools": ["DuckDB"],
+  "concepts": ["Open weights", "Quantization", "Low-rank adapters", "Fine-tuning or lookup", "Checkpoint integrity"],
+  "outcomes": [
+    { "topic": "Quantization", "outcome": "Shrink a model and find where it stops being safe", "check": "4 bits lose less than two points on the usual words" },
+    { "topic": "Low-rank adapters", "outcome": "See what an adapter gains and what it forgets", "check": "the adapter learns the new words but forgets some usual ones" },
+    { "topic": "Fine-tuning or lookup", "outcome": "Know when a table beats training", "check": "a word that appeared later is handled as soon as the glossary has it" },
+    { "topic": "Checkpoint integrity", "outcome": "Refuse weights that changed after approval", "check": "every model file matches the manifest" }
+  ],
+  "simulated": "The messages come from word lists. The classifier has 219 weights, so its scores say nothing about a language model.",
+  "not_run": ["Optional live route: comparing quantized variants of one real model with Ollama"]
+}

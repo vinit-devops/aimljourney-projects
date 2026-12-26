@@ -1,0 +1,4 @@
+variant,decision,because
+cheaper-model,block,worse on multi-step
+new-planner,hold,not enough evidence on multi-step
+reworded-prompt,pass,no slice can be worse by more than the tolerance

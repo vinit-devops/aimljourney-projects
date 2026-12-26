@@ -1,0 +1,11 @@
+{
+  "steps": [
+    "reserve",
+    "charge",
+    "confirm"
+  ],
+  "lease": 30,
+  "send_idempotency_key": true,
+  "relay_order": "send-then-mark",
+  "receiver_remembers_messages": false
+}

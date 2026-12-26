@@ -1,0 +1,4 @@
+order_id,status,amount,reason
+A-1003,cancelled,39.90,not completed
+A-1006,completed,see note,amount is not a number
+A-1009,test,149.00,not completed

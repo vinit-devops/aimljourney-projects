@@ -1,0 +1,1 @@
+a tenant search shows only documents of that tenant

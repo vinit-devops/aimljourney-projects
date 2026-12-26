@@ -1,0 +1,112 @@
+{
+  "uuid": "49b855eb-e718-e66d-803c-cd7553f6c914",
+  "lastMigration": 33,
+  "name": "Recorded reranker",
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "endpointPrefix": "",
+  "latency": 0,
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "7aef08d5-6448-b111-0793-3e5aa859cd1b",
+      "type": "http",
+      "documentation": "Recorded scores, written by hand. No model is involved.",
+      "method": "post",
+      "endpoint": "rerank",
+      "responses": [
+        {
+          "uuid": "61be2371-6582-1426-d950-42b320b85148",
+          "body": "{{data 'recorded' (body 'question')}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "recorded scores",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "afcf8422-6b27-32e2-df7c-2b035d062cc6",
+          "body": "{\"error\": \"late\"}",
+          "latency": 4000,
+          "statusCode": 200,
+          "label": "slower than the client waits",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "question",
+              "value": "^q(05|14|21|32)$",
+              "invert": false,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "7aef08d5-6448-b111-0793-3e5aa859cd1b"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [
+    {
+      "uuid": "f7ff9dc1-d275-502d-5bf1-6297e0ed27be",
+      "id": "recorded",
+      "name": "recorded",
+      "documentation": "",
+      "value": "{\n \"q01\": {\n  \"scores\": {\n   \"d01\": 0.9\n  }\n },\n \"q02\": {\n  \"scores\": {\n   \"d02\": 0.9\n  }\n },\n \"q03\": {\n  \"scores\": {\n   \"d03\": 0.9\n  }\n },\n \"q04\": {\n  \"scores\": {\n   \"d15\": 0.9\n  }\n },\n \"q05\": {\n  \"scores\": {\n   \"d16\": 0.9\n  }\n },\n \"q06\": {\n  \"scores\": {\n   \"d17\": 0.9\n  }\n },\n \"q07\": {\n  \"scores\": {\n   \"d13\": 0.9\n  }\n },\n \"q08\": {\n  \"scores\": {\n   \"d22\": 0.9\n  }\n },\n \"q09\": {\n  \"scores\": {\n   \"d16\": 0.9\n  }\n },\n \"q10\": {\n  \"scores\": {\n   \"d20\": 0.9\n  }\n },\n \"q11\": {\n  \"scores\": {\n   \"d23\": 0.9\n  }\n },\n \"q12\": {\n  \"scores\": {\n   \"d11\": 0.9\n  }\n },\n \"q13\": {\n  \"scores\": {\n   \"d06\": 0.9,\n   \"d05\": 0.95\n  }\n },\n \"q14\": {\n  \"scores\": {\n   \"d12\": 0.9\n  }\n },\n \"q15\": {\n  \"scores\": {\n   \"d18\": 0.9\n  }\n },\n \"q16\": {\n  \"scores\": {\n   \"d04\": 0.9\n  }\n },\n \"q17\": {\n  \"scores\": {\n   \"d24\": 0.9\n  }\n },\n \"q18\": {\n  \"scores\": {\n   \"d05\": 0.9\n  }\n },\n \"q19\": {\n  \"scores\": {\n   \"d14\": 0.9\n  }\n },\n \"q20\": {\n  \"scores\": {\n   \"d07\": 0.9\n  }\n },\n \"q21\": {\n  \"scores\": {\n   \"d11\": 0.9\n  }\n },\n \"q22\": {\n  \"scores\": {\n   \"d21\": 0.9\n  }\n },\n \"q23\": {\n  \"scores\": {\n   \"d09\": 0.9\n  }\n },\n \"q24\": {\n  \"scores\": {\n   \"d13\": 0.9\n  }\n },\n \"q25\": {\n  \"scores\": {\n   \"d01\": 0.9\n  }\n },\n \"q26\": {\n  \"scores\": {\n   \"d08\": 0.9\n  }\n },\n \"q27\": {\n  \"scores\": {\n   \"d06\": 0.9\n  }\n },\n \"q28\": {\n  \"scores\": {\n   \"d10\": 0.9\n  }\n },\n \"q29\": {\n  \"scores\": {\n   \"d02\": 0.9\n  }\n },\n \"q30\": {\n  \"scores\": {\n   \"d18\": 0.9\n  }\n },\n \"q31\": {\n  \"scores\": {\n   \"d05\": 0.9\n  }\n },\n \"q32\": {\n  \"scores\": {\n   \"d12\": 0.9\n  }\n },\n \"q33\": {\n  \"scores\": {\n   \"d03\": 0.9\n  }\n },\n \"q34\": {\n  \"scores\": {\n   \"d23\": 0.9,\n   \"d21\": 0.95\n  }\n },\n \"q35\": {\n  \"scores\": {\n   \"d19\": 0.9\n  }\n },\n \"q36\": {\n  \"scores\": {\n   \"d07\": 0.9\n  }\n }\n}"
+    }
+  ],
+  "callbacks": []
+}

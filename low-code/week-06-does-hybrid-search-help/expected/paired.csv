@@ -1,0 +1,4 @@
+compared_with,hybrid_better,same,hybrid_worse,worse_on
+reranked,1,28,7,q08 q13 q17 q19 q24 q27 q28
+vectors,4,28,4,q13 q14 q19 q24
+words,11,21,4,q05 q08 q27 q28

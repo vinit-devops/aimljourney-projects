@@ -1,0 +1,9 @@
+id,direct,mcp,a2a
+E1,within policy,within policy,within policy
+E2,within policy,within policy,within policy
+E3,over the limit of 40,over the limit of 40,over the limit of 40
+E4,a receipt is needed above 25,a receipt is needed above 25,a receipt is needed above 25
+E5,within policy,within policy,within policy
+E6,parking is not covered,parking is not covered,parking is not covered
+E7,within policy,missing: receipt,within policy
+E8,a receipt is needed above 25,missing: receipt,a receipt is needed above 25

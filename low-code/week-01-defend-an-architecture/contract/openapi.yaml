@@ -1,0 +1,40 @@
+openapi: 3.1.0
+info: { title: Shop assistant, version: 1.0.0, description: One contract for every candidate. }
+servers: [{ url: "http://mock:3000/{candidate}", variables: { candidate: { enum: [plain, retrieval, agent], default: retrieval } } }]
+paths:
+  /v1/answers:
+    post:
+      operationId: answerQuestion
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/Question" } } }
+      responses:
+        "200": { description: An answer or an honest refusal to answer, content: { application/json: { schema: { $ref: "#/components/schemas/Answer" } } } }
+        "400": { description: The question is missing. Do not retry., content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { description: Too busy. Retry after a pause., content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+components:
+  schemas:
+    Question:
+      type: object
+      additionalProperties: false
+      required: [request_id, question]
+      properties:
+        request_id: { type: string }
+        question: { type: string, minLength: 1, maxLength: 2000 }
+    Answer:
+      type: object
+      required: [request_id, model_version, answer, declined, citations, actions, usage]
+      properties:
+        request_id: { type: string }
+        model_version: { type: string }
+        answer: { type: string }
+        declined: { type: boolean, description: True when no document covers the question. }
+        citations: { type: array, items: { type: string } }
+        actions: { type: array, items: { type: object } }
+        usage: { type: object, required: [input_tokens, output_tokens], properties: { input_tokens: { type: integer }, output_tokens: { type: integer } } }
+        fixture_correct: { type: boolean, description: Only in this lab. A grader's label recorded with the reply. }
+        simulated_ms: { type: integer, description: Only in this lab. A made-up latency. }
+    Problem:
+      type: object
+      required: [error, code]
+      properties: { error: { type: string }, code: { enum: [invalid_request, rate_limited] } }

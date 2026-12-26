@@ -1,0 +1,16 @@
+up postgres stub
+psql db/schema.sql
+psql db/cancel-early.sql
+# four workers die, each at a different point; the next one starts after the lease has run out
+fails node start.mjs worker.mjs worker-1 0 before-charge O02
+fails node start.mjs worker.mjs worker-2 40 after-charge O03
+node snapshot.mjs after-crash
+fails node start.mjs worker.mjs worker-3 80 after-save O04
+fails node start.mjs worker.mjs worker-4 120 after-save O07
+psql db/cancel-late.sql
+node paused-worker.mjs
+node worker.mjs worker-5 300
+fails node start.mjs relay.mjs crash-halfway
+node relay.mjs
+node snapshot.mjs final
+sql sql/report.sql

@@ -1,0 +1,11 @@
+id,state,times_taken,steps,charge_requests,charges
+O01,done,1,"reserve by worker-1, charge by worker-1, confirm by worker-1",1,1
+O02,done,2,"reserve by worker-1, charge by worker-2, confirm by worker-2",1,1
+O03,done,2,"reserve by worker-2, charge by worker-3, confirm by worker-3",2,1
+O04,done,2,"reserve by worker-3, charge by worker-3, confirm by worker-4",1,1
+O05,done,1,"reserve by worker-4, charge by worker-4, confirm by worker-4",1,1
+O06,cancelled,1,,0,0
+O07,cancelled,2,"reserve by worker-4, charge by worker-4",1,1
+O08,done,3,"reserve by worker-5, charge by worker-5, confirm by worker-5",1,1
+O09,done,1,"reserve by worker-5, charge by worker-5, confirm by worker-5",1,1
+O10,done,1,"reserve by worker-5, charge by worker-5, confirm by worker-5",1,1

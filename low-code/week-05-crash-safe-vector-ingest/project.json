@@ -1,0 +1,23 @@
+{
+  "id": "week-05-crash-safe-vector-ingest",
+  "week": 5,
+  "order": 1,
+  "title": "Load a vector database that survives a crash",
+  "summary": "Clean 3,000 documents, store them in Qdrant from n8n, crash the job and the database half way, finish without duplicates, then move to a new version and back.",
+  "difficulty": "intermediate",
+  "hours": [4, 6],
+  "effort": "configure",
+  "effort_note": "You change a settings table and a few fields in n8n nodes, and read prepared SQL. No Python.",
+  "hosting": ["local"],
+  "tools": ["n8n", "Qdrant", "DuckDB"],
+  "concepts": ["Idempotent ingest", "Crash recovery", "Tenant filters", "HNSW and exact search", "Versioned migration"],
+  "outcomes": [
+    { "topic": "Idempotent ingest", "outcome": "Repeat an interrupted load without creating duplicates", "check": "after the restart every document is stored exactly once" },
+    { "topic": "Crash recovery", "outcome": "Know which writes survive when the database is killed", "check": "points stored before the crash survive killing the database" },
+    { "topic": "Tenant filters", "outcome": "Filter inside the search, not after it", "check": "a tenant search shows only documents of that tenant" },
+    { "topic": "HNSW and exact search", "outcome": "Measure what an approximate index misses", "check": "a wide graph search finds at least nine of ten" },
+    { "topic": "Versioned migration", "outcome": "Switch versions behind one name and switch back", "check": "searches moved to version 2 and back to version 1" }
+  ],
+  "simulated": "The documents come from word lists, and the vectors only match shared words. A real embedding model would also match meaning.",
+  "not_run": []
+}

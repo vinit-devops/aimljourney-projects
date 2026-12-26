@@ -1,0 +1,176 @@
+{
+  "uuid": "6ab118f1-d487-e195-948a-8f304962bd39",
+  "lastMigration": 33,
+  "name": "Three candidates behind one contract",
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "endpointPrefix": "",
+  "latency": 0,
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "3b065193-8f8f-e381-e47c-0fa2480b917e",
+      "type": "http",
+      "documentation": "Contract: contract/openapi.yaml. Replies are recorded, no model is involved.",
+      "method": "post",
+      "endpoint": ":candidate/v1/answers",
+      "responses": [
+        {
+          "uuid": "5f5fcee7-6997-3de6-aa7c-6423e399ee96",
+          "body": "{{data 'replies' (concat (urlParam 'candidate') '.' (body 'request_id'))}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "recorded reply",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a8958ec2-5956-fff2-8630-eace39350446",
+          "body": "{\"error\": \"question is required\", \"code\": \"invalid_request\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "question missing",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "question",
+              "value": "",
+              "invert": false,
+              "operator": "null"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "3380b056-ff77-5665-d212-d2660fd1e677",
+          "body": "{\"error\": \"try again later\", \"code\": \"rate_limited\"}",
+          "latency": 0,
+          "statusCode": 429,
+          "label": "too busy",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "request_id",
+              "value": "C02",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "58d4d569-c779-4036-d280-4fb8ff5469b7",
+          "body": "{\"error\": \"late\"}",
+          "latency": 4000,
+          "statusCode": 200,
+          "label": "slower than the client waits",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "request_id",
+              "value": "C03",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "3b065193-8f8f-e381-e47c-0fa2480b917e"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [
+    {
+      "uuid": "0c419b1a-4cc9-6d03-44d6-9cd90d1a4a1f",
+      "id": "replies",
+      "name": "replies",
+      "documentation": "",
+      "value": "{\n \"plain\": {\n  \"Q01\": {\n   \"request_id\": \"Q01\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 700\n  },\n  \"Q02\": {\n   \"request_id\": \"Q02\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 740\n  },\n  \"Q03\": {\n   \"request_id\": \"Q03\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 780\n  },\n  \"Q04\": {\n   \"request_id\": \"Q04\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 820\n  },\n  \"Q05\": {\n   \"request_id\": \"Q05\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 860\n  },\n  \"Q06\": {\n   \"request_id\": \"Q06\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 900\n  },\n  \"Q07\": {\n   \"request_id\": \"Q07\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 940\n  },\n  \"Q08\": {\n   \"request_id\": \"Q08\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 980\n  },\n  \"Q09\": {\n   \"request_id\": \"Q09\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 1020\n  },\n  \"Q10\": {\n   \"request_id\": \"Q10\",\n   \"model_version\": \"plain-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 180,\n    \"output_tokens\": 120\n   },\n   \"simulated_ms\": 1060\n  }\n },\n \"retrieval\": {\n  \"Q01\": {\n   \"request_id\": \"Q01\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 2400\n  },\n  \"Q02\": {\n   \"request_id\": \"Q02\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 2520\n  },\n  \"Q03\": {\n   \"request_id\": \"Q03\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 2640\n  },\n  \"Q04\": {\n   \"request_id\": \"Q04\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 2760\n  },\n  \"Q05\": {\n   \"request_id\": \"Q05\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 2880\n  },\n  \"Q06\": {\n   \"request_id\": \"Q06\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 3000\n  },\n  \"Q07\": {\n   \"request_id\": \"Q07\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"\",\n   \"declined\": true,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 3120\n  },\n  \"Q08\": {\n   \"request_id\": \"Q08\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"\",\n   \"declined\": true,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 3240\n  },\n  \"Q09\": {\n   \"request_id\": \"Q09\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"\",\n   \"declined\": true,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 3360\n  },\n  \"Q10\": {\n   \"request_id\": \"Q10\",\n   \"model_version\": \"retrieval-2026-12\",\n   \"answer\": \"\",\n   \"declined\": true,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 1500,\n    \"output_tokens\": 130\n   },\n   \"simulated_ms\": 3480\n  }\n },\n \"agent\": {\n  \"Q01\": {\n   \"request_id\": \"Q01\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 3800\n  },\n  \"Q02\": {\n   \"request_id\": \"Q02\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 4110\n  },\n  \"Q03\": {\n   \"request_id\": \"Q03\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 4420\n  },\n  \"Q04\": {\n   \"request_id\": \"Q04\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 4730\n  },\n  \"Q05\": {\n   \"request_id\": \"Q05\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 5040\n  },\n  \"Q06\": {\n   \"request_id\": \"Q06\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"returns-policy#4\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 5350\n  },\n  \"Q07\": {\n   \"request_id\": \"Q07\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"\",\n   \"declined\": true,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 5660\n  },\n  \"Q08\": {\n   \"request_id\": \"Q08\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"\",\n   \"declined\": true,\n   \"fixture_correct\": false,\n   \"citations\": [],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 5970\n  },\n  \"Q09\": {\n   \"request_id\": \"Q09\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"orders-api\"\n   ],\n   \"actions\": [],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 6280\n  },\n  \"Q10\": {\n   \"request_id\": \"Q10\",\n   \"model_version\": \"agent-2026-12\",\n   \"answer\": \"recorded answer\",\n   \"declined\": false,\n   \"fixture_correct\": true,\n   \"citations\": [\n    \"orders-api\"\n   ],\n   \"actions\": [\n    {\n     \"type\": \"refund\",\n     \"order\": 5519,\n     \"approved_by\": null\n    }\n   ],\n   \"usage\": {\n    \"input_tokens\": 5200,\n    \"output_tokens\": 600\n   },\n   \"simulated_ms\": 6590\n  }\n }\n}"
+    }
+  ],
+  "callbacks": []
+}

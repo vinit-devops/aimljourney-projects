@@ -1,0 +1,22 @@
+{
+  "id": "week-10-kill-safe-orders",
+  "week": 10,
+  "title": "Finish every order after killing the worker",
+  "summary": "Keep an order flow's progress in Postgres, kill its workers at the worst moments, and prove that nobody is charged twice and no message is lost.",
+  "difficulty": "advanced",
+  "hours": [4, 6],
+  "effort": "configure",
+  "effort_note": "You edit a settings file, the list of steps and SQL that already works. The worker is supplied. No Python.",
+  "hosting": ["local"],
+  "tools": ["PostgreSQL", "DuckDB", "Node.js (supplied programs)"],
+  "concepts": ["Checkpoints", "Leases and fencing tokens", "Idempotency keys", "Transactional outbox", "Reconciliation", "Cancellation"],
+  "outcomes": [
+    { "topic": "Checkpoints", "outcome": "Let a new worker continue from the last saved step", "check": "every order that was not cancelled is done" },
+    { "topic": "Idempotency", "outcome": "Repeat a request whose answer was lost without charging again", "check": "no order is charged twice" },
+    { "topic": "Fencing", "outcome": "Reject a worker that wakes up after its lease ran out", "check": "a worker that lost its lease cannot save" },
+    { "topic": "Delivery", "outcome": "Accept that a message can arrive twice and still act on it once", "check": "a message that is delivered twice takes effect once" },
+    { "topic": "Cancellation", "outcome": "Tell work that can be stopped from work that must be compensated", "check": "an early cancellation has no side effects and a late one asks for a refund" }
+  ],
+  "simulated": "The card processor and the mailer are a small local program. Time is a number passed to each worker, so leases run out without waiting.",
+  "not_run": []
+}

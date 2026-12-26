@@ -1,0 +1,8 @@
+check,result
+a plan is called runnable exactly when some order of its tasks works,PASS
+a missing task is reported by name,PASS
+no task starts before what it needs has finished,PASS
+no worker does two things at once,PASS
+no schedule beats the critical path or the best order found by brute force,PASS
+the quick schedule is at most a quarter longer than the best one,PASS
+every task of a runnable plan is scheduled once,PASS

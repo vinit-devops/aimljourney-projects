@@ -1,0 +1,58 @@
+{
+  "id": "week-13-package-a-skill",
+  "week": 13,
+  "order": 1,
+  "title": "Package a skill and offer it over MCP and A2A",
+  "summary": "Write skill folders that load only what a request needs, measure wrong picks, and put one expense rule behind an MCP tool and an A2A agent.",
+  "difficulty": "intermediate",
+  "hours": [
+    4,
+    6
+  ],
+  "effort": "configure",
+  "effort_note": "You write skill descriptions and change messages in n8n. The programs are supplied. No Python.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "Agent Skills",
+    "n8n",
+    "Model Context Protocol",
+    "Agent2Agent protocol",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Skill packaging",
+    "Progressive disclosure",
+    "Skill selection errors",
+    "MCP tools",
+    "A2A tasks",
+    "One rule behind many doors"
+  ],
+  "outcomes": [
+    {
+      "topic": "Skill descriptions",
+      "outcome": "Write a description that is found when needed and silent otherwise",
+      "check": "at least 22 of 24 requests get the right skill"
+    },
+    {
+      "topic": "Progressive disclosure",
+      "outcome": "Measure what loading on demand saves compared with loading every file",
+      "check": "loading on demand needs less than half of loading everything"
+    },
+    {
+      "topic": "Shared rules",
+      "outcome": "Keep one rule in one place behind several protocols",
+      "check": "complete questions get the same answer directly and over MCP and over A2A"
+    },
+    {
+      "topic": "MCP and A2A",
+      "outcome": "Explain how a tool and an agent each handle a missing value",
+      "check": "a missing value is asked for and answered in the same task"
+    }
+  ],
+  "simulated": "A word-matching program picks the skill in place of a model. Token counts are estimates. Messages are checked for required fields, not for full conformance.",
+  "not_run": [
+    "Conformance tests or other vendors' MCP and A2A clients"
+  ]
+}

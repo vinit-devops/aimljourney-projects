@@ -1,0 +1,9 @@
+id,category,amount,receipt,receipt_when_asked
+E1,meal,18,no,
+E2,meal,40,yes,
+E3,meal,41,yes,
+E4,taxi,35,no,
+E5,hotel,170,yes,
+E6,parking,12,yes,
+E7,gift,45,,yes
+E8,taxi,30,,no

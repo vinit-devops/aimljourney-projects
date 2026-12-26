@@ -1,0 +1,14 @@
+id,question,kind,sends_question
+Q01,"How long do I have to return a kettle?",policy,yes
+Q02,"Do you deliver to islands?",policy,yes
+Q03,"Is the toaster covered for two years?",policy,yes
+Q04,"Can I pay by bank transfer?",policy,yes
+Q05,"What does express delivery cost now?",changed,yes
+Q06,"Do I still need the original box to return something?",changed,yes
+Q07,"Will you open a shop in Oslo?",unknown,yes
+Q08,"Is the blender safe for bone broth?",unknown,yes
+Q09,"Where is my order 5512?",order,yes
+Q10,"Please refund order 5519",order,yes
+C01,,contract,no
+C02,Is anyone there?,contract,yes
+C03,Are you awake?,contract,yes

@@ -1,0 +1,550 @@
+{
+  "id": "w05search0000001",
+  "name": "Week 5: 2 search",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "b8c00f04-9771-bbde-4a80-d7745ac1c397",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "573356c4-257a-1653-c576-c00d28a5192a",
+      "name": "Which version is live?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://qdrant:6333/aliases",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3714c200-0a62-b63d-b5ad-1c87a638936a",
+      "name": "Note: searched",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ line: [Object.values({ step: 'searched ' + ($('Which version is live?').first().json.data || '{}').parseJson().result.aliases[0].collection_name, points: 0 }).join(\",\") + \"\\n\"][0] }) }}",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "23689143-dc78-c15a-89b3-c46554123fe2",
+      "name": "To text: searched",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "line",
+        "options": {
+          "addBOM": false
+        }
+      }
+    },
+    {
+      "id": "abc6585b-b0dd-c513-f9b9-fe287e0e6546",
+      "name": "Append: searched",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/history.csv",
+        "options": {
+          "append": true
+        }
+      }
+    },
+    {
+      "id": "87415a1b-2b1c-0777-af2b-0ddb344c1dc2",
+      "name": "Index state",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://qdrant:6333/collections/docs",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "eea8c4eb-f6f9-5f16-1fe3-7cd4f7b65611",
+      "name": "Index built?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9f72ce7d-5c01-1f0d-62eb-2f9f7c8311df",
+              "leftValue": "={{ ($json.data || '{}').parseJson().result.status === 'green' && ($json.data || '{}').parseJson().result.indexed_vectors_count > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "9da35661-f710-9ea5-10cf-7a9d5500b3e7",
+      "name": "Wait a second",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "amount": 1,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "8b3111d9-9efa-2e76-f968-002cdb307b55",
+      "name": "Read Queries",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/queries.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "91449c5e-f708-a2b7-ac7b-ac1ea69d85e2",
+      "name": "Queries",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "c5898e29-a478-caf4-0d52-0d70afa53cfc",
+      "name": "Queries for this version",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2a556a6e-16d7-bcaf-ffa7-9eba883dfa1b",
+              "leftValue": "={{ $json.collection === ($('Which version is live?').first().json.data || '{}').parseJson().result.aliases[0].collection_name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "7e8d34e4-b980-f9e7-fd31-a7ac05336ca8",
+      "name": "Plan four searches",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ asks: ['tenant only','exact','graph narrow','graph wide'].map(method => ({ method, query: $json.query, tenant: $json.tenant, collection: $json.collection, vector: $json.vector })) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "3c08ffa0-d568-e1c6-7e3c-cc76bd9027c9",
+      "name": "Four searches each",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "asks",
+        "options": {}
+      }
+    },
+    {
+      "id": "9f545d3b-db71-ba1e-84c3-d58388edaef4",
+      "name": "Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/docs/points/query",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $json.vector.parseJson(), limit: 10, with_payload: true, params: $json.method.startsWith('graph') ? { exact: false, hnsw_ef: $json.method === 'graph wide' ? 256 : 10 } : { exact: true }, ...($json.method === 'tenant only' ? { filter: { must: [{ key: 'tenant', match: { value: $json.tenant } }] } } : {}) }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7fe27564-5155-8c37-202c-35fccb7f3b73",
+      "name": "Read the hits",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ query: $('Four searches each').item.json.query, tenant: $('Four searches each').item.json.tenant, method: $('Four searches each').item.json.method, docs: ($json.data || '{}').parseJson().result.points.map(p => p.payload.doc).join(' '), tenants: ($json.data || '{}').parseJson().result.points.map(p => p.payload.tenant).unique().join(' ') }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "874e1520-c673-2703-3e3c-d7133b8e3d62",
+      "name": "To CSV: hits",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "b8a3e843-0aa4-4cee-5ec4-e2701d259d4a",
+      "name": "Save hits",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/lab/out/hits_{{ ($('Which version is live?').first().json.data || '{}').parseJson().result.aliases[0].collection_name }}.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "6d8ac5ab-92db-5768-f5bc-1110a7cefc6e",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## Search through the alias\nThis flow never names a version. It asks which one is live only to label its results.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "8b3677ac-82fa-d4f1-57ed-0da20bef49f2",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## Four ways to ask\nWith the tenant filter, exactly, and through the graph index with a narrow and a wide search.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Which version is live?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which version is live?": {
+      "main": [
+        [
+          {
+            "node": "Note: searched",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note: searched": {
+      "main": [
+        [
+          {
+            "node": "To text: searched",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To text: searched": {
+      "main": [
+        [
+          {
+            "node": "Append: searched",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append: searched": {
+      "main": [
+        [
+          {
+            "node": "Index state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Index state": {
+      "main": [
+        [
+          {
+            "node": "Index built?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Index built?": {
+      "main": [
+        [
+          {
+            "node": "Read Queries",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait a second",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Queries": {
+      "main": [
+        [
+          {
+            "node": "Queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queries": {
+      "main": [
+        [
+          {
+            "node": "Queries for this version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queries for this version": {
+      "main": [
+        [
+          {
+            "node": "Plan four searches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan four searches": {
+      "main": [
+        [
+          {
+            "node": "Four searches each",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Four searches each": {
+      "main": [
+        [
+          {
+            "node": "Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        [
+          {
+            "node": "Read the hits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the hits": {
+      "main": [
+        [
+          {
+            "node": "To CSV: hits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: hits": {
+      "main": [
+        [
+          {
+            "node": "Save hits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait a second": {
+      "main": [
+        [
+          {
+            "node": "Index state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+order_id,order_date,product,quantity,amount,status,internal_note
+A-1013,2026-12-05,kettle,1,39.90,completed,
+A-1014,2026-12-05,blender,1,74.50,cancelled,out of stock
+A-1015,2026-12-05,toaster,2,59.80,completed,second order today

@@ -1,0 +1,8 @@
+step,points
+before ingest,0
+before ingest,1200
+after ingest,3000
+searched docs_v1,0
+after migration,3000
+searched docs_v2,0
+searched docs_v1,0

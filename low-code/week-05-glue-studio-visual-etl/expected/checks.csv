@@ -1,0 +1,9 @@
+check,result
+twelve rows in and nine rows out,PASS
+running the job again adds nothing,PASS
+the internal fields are gone,PASS
+the amount is a number and adds up,PASS
+the Glue job has the same five steps in the same order,PASS
+the Glue job maps the same columns and types,PASS
+the Glue job is small and stops and remembers finished files,PASS
+the role never allows every action or every bucket,PASS

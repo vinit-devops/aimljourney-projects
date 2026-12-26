@@ -1,0 +1,9 @@
+{
+  "recent_turns": 6,
+  "memories": 3,
+  "budget": {
+    "full history": 100000,
+    "summary": 260,
+    "retrieved": 200
+  }
+}

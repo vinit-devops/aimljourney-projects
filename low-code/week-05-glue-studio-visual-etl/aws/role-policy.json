@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadIncomingAndScript",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": ["arn:aws:s3:::YOUR-BUCKET/incoming/*", "arn:aws:s3:::YOUR-BUCKET/scripts/*"]
+    },
+    {
+      "Sid": "WriteCleanAndTemporary",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": ["arn:aws:s3:::YOUR-BUCKET/clean/*", "arn:aws:s3:::YOUR-BUCKET/temporary/*"]
+    },
+    {
+      "Sid": "ListOnlyThisBucket",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": "arn:aws:s3:::YOUR-BUCKET"
+    },
+    {
+      "Sid": "KeepOneCatalogTable",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetTable", "glue:CreateTable", "glue:UpdateTable"],
+      "Resource": [
+        "arn:aws:glue:YOUR-REGION:111122223333:catalog",
+        "arn:aws:glue:YOUR-REGION:111122223333:database/lowcode_week05",
+        "arn:aws:glue:YOUR-REGION:111122223333:table/lowcode_week05/orders"
+      ]
+    },
+    {
+      "Sid": "UseTheBookmark",
+      "Effect": "Allow",
+      "Action": ["glue:GetJob", "glue:GetJobRun", "glue:GetJobBookmark"],
+      "Resource": "arn:aws:glue:YOUR-REGION:111122223333:job/lowcode-week05-orders"
+    },
+    {
+      "Sid": "WriteLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:YOUR-REGION:111122223333:log-group:/aws-glue/*"
+    },
+    {
+      "Sid": "WriteGlueMetrics",
+      "Effect": "Allow",
+      "Action": "cloudwatch:PutMetricData",
+      "Resource": "*",
+      "Condition": { "StringEquals": { "cloudwatch:namespace": "Glue" } }
+    }
+  ]
+}

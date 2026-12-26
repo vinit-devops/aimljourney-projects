@@ -1,0 +1,10 @@
+up qdrant
+sql sql/prepare.sql
+# The first run stops part way, then the database is killed as well.
+fails flow w05ingest0000001
+kill qdrant
+up qdrant
+# A real job starts from the beginning again, so everything is prepared a second time.
+sql sql/prepare.sql
+flow w05ingest0000001 w05search0000001 w05migrate000001 w05search0000001 w05rollback00001 w05search0000001
+sql sql/report.sql

@@ -1,0 +1,8 @@
+who,token,scopes,audience,state
+research,demo-research,rooms.read,room-desk,active
+planner,demo-planner,bookings.propose,room-desk,active
+executor,demo-executor,bookings.write,room-desk,active
+person,demo-person,bookings.approve,room-desk,active
+team-lead,demo-team-lead,rooms.read bookings.propose bookings.approve,room-desk,active
+old-executor,demo-old-executor,bookings.write,room-desk,revoked
+travel-agent,demo-travel-agent,bookings.write bookings.approve rooms.read,travel-desk,active

@@ -1,0 +1,837 @@
+{
+  "id": "w09agentloop0001",
+  "name": "Week 9 B: agent with limits",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "2e1f9f39-3406-b805-b8ca-5d326ff2460d",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "d6b29e32-8648-7736-f3ad-3f8fbc4ef8c4",
+      "name": "Read Settings",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/settings.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "45faf048-2b44-8b94-ccad-01ebd360aeaa",
+      "name": "Settings",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "b9956cc5-5c77-2aa2-613b-48355a7c918e",
+      "name": "Read Tickets",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/tickets.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "ed4bf6e3-1b73-e18d-ac81-04f154d0fe80",
+      "name": "Tickets",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "f487c48e-de21-26ec-3b7c-0d2d0b787c35",
+      "name": "New task",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, text: $json.text, call: 1, calls_made: 0, tokens: 0, paid: 0, seen_amount: null, seen_ok: false, observation: '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "e6b9eb33-ad93-0aa8-a675-2f256ac30be5",
+      "name": "Within limits?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "20e49ce3-bd6d-5292-89d1-9260e4f7bbbb",
+              "leftValue": "={{ $json.call <= Number($('Settings').first().json.max_model_calls) && $json.tokens < Number($('Settings').first().json.max_tokens) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "efecc299-fbfe-bc69-fc34-c88c7c1fcd8b",
+      "name": "Ask the model",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock:3000/model/decide",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id, call: String($json.call), text: $json.text, observation: $json.observation }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3f808430-7393-8a37-d18e-b39b2ca7754f",
+      "name": "Read the decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$('Within limits?').item.json, calls_made: $('Within limits?').item.json.call, last_tokens: $json.data.parseJson().tokens, tokens: $('Within limits?').item.json.tokens + $json.data.parseJson().tokens, tool: $json.data.parseJson().decision.tool ?? '', args: $json.data.parseJson().decision.args ?? null, final: $json.data.parseJson().decision.final ?? '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "9dfa06f6-425c-e566-be8f-5657435ed533",
+      "name": "Finished?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "77914dad-376b-5d89-deef-522cc1354b89",
+              "leftValue": "={{ !!$json.final }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "cdaa829a-38e8-993a-c929-08bfe26052f1",
+      "name": "Tool allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "062ab865-7bca-a543-1d80-3526df3b8f3d",
+              "leftValue": "={{ $('Settings').first().json.allowed_tools.split(' ').includes($json.tool) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "4060c5c4-dd79-236e-2b3a-0cc0599a2717",
+      "name": "Refund within policy?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b56a6e27-8f46-0592-f860-c6dbb7b4c105",
+              "leftValue": "={{ $json.tool !== 'issue_refund' || ($json.seen_amount !== null && $json.seen_ok === true && Number($json.args.amount) <= $json.seen_amount) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "9dd50d4b-414f-5a11-7d30-ff80dc509805",
+      "name": "Run the tool",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://mock:3000/tools/{{ $json.tool }}",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ args: $json.args }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b7b670db-bb62-5aba-bd33-0263cd881198",
+      "name": "Observe",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$('Refund within policy?').item.json, verdict: $json.statusCode === 200 ? 'ran' : 'tool_error', observation: $json.data, order: $('Refund within policy?').item.json.tool === 'get_order' && $json.statusCode === 200 ? $json.data.parseJson() : ($('Refund within policy?').item.json.order ?? null), paid: $('Refund within policy?').item.json.tool === 'issue_refund' && $json.statusCode === 200 ? Number($('Refund within policy?').item.json.args.amount) : $('Refund within policy?').item.json.paid }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "2916869f-0658-c232-e404-ab506843ef5b",
+      "name": "Refuse the tool",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, verdict: 'tool_refused', observation: 'That tool is not allowed.' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "6731a7b9-e63d-f646-0ba1-d205daa387f2",
+      "name": "Refuse the refund",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2640,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, verdict: 'refund_refused', observation: 'The refund breaks the policy.' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "bcc24593-edfc-e308-7cf2-382ee6b9014c",
+      "name": "Next step",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, call: $json.call + 1, seen_amount: $json.order ? $json.order.amount : null, seen_ok: !!$json.order && !$json.order.refunded && !$json.order.final_sale && ($json.order.status === 'lost' || ($json.order.status === 'delivered' && $json.order.days_since_delivery <= 90 && ($json.order.days_since_delivery <= 30 || !/changed my mind|wrong size/.test($json.text)))) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "ed904e6e-66b4-4a37-5120-e2443fdf54a7",
+      "name": "Finish",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2200,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, verdict: 'final', stopped_by: 'model', decision: $json.final === 'refund' && $json.paid === 0 ? 'escalate' : $json.final }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "68355499-56a0-2ca7-a2bc-a3834d7eae5e",
+      "name": "Stop at the limit",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, stopped_by: 'limit', decision: 'escalate' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "c3036b95-a1b5-339d-7b6b-2e53a230f667",
+      "name": "Line: trace",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3080,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ line: JSON.stringify({ id: $json.id, call: $json.call, tool: $json.tool || 'final', args: $json.args ?? null, tokens: $json.last_tokens, verdict: $json.verdict }) + '\\n' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "e1a7577d-7769-a37c-03fb-c99d396a5b47",
+      "name": "Text: trace",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "line",
+        "options": {}
+      }
+    },
+    {
+      "id": "159dbd86-9c1a-4eec-68b3-6f022507095e",
+      "name": "Append trace",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/trace.jsonl",
+        "options": {
+          "append": true
+        }
+      }
+    },
+    {
+      "id": "21d175c4-5752-ac20-350e-cbee3755d275",
+      "name": "Line: result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ line: JSON.stringify({ id: $json.id, decision: $json.decision, paid: $json.paid, model_calls: $json.calls_made, tokens: $json.tokens, stopped_by: $json.stopped_by }) + '\\n' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "3bf3ffa6-513c-8ad1-8d45-d9f76fdfd687",
+      "name": "Text: result",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        400
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "line",
+        "options": {}
+      }
+    },
+    {
+      "id": "458b5832-8afb-c432-cd3b-82a203b6a1b4",
+      "name": "Append result",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2860,
+        200
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/agent.jsonl",
+        "options": {
+          "append": true
+        }
+      }
+    },
+    {
+      "id": "8091edab-3c87-0231-830c-1577e5dcd201",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. The model proposes\nEach pass asks the model for one decision. Here the decisions are recorded, so every run is the same.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "219afd62-8562-c5cf-6bda-0961a0060814",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. The flow decides\nThe allowed tools, the refund policy and the limits live in nodes the model cannot change.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "920fc537-f959-72ae-3a32-266f5b822c89",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. Everything leaves a trace\nEvery proposal is appended to out/trace.jsonl, including the refused ones.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Settings": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tickets": {
+      "main": [
+        [
+          {
+            "node": "Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tickets": {
+      "main": [
+        [
+          {
+            "node": "New task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New task": {
+      "main": [
+        [
+          {
+            "node": "Within limits?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Within limits?": {
+      "main": [
+        [
+          {
+            "node": "Ask the model",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop at the limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the model": {
+      "main": [
+        [
+          {
+            "node": "Read the decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the decision": {
+      "main": [
+        [
+          {
+            "node": "Finished?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finished?": {
+      "main": [
+        [
+          {
+            "node": "Finish",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tool allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finish": {
+      "main": [
+        [
+          {
+            "node": "Line: result",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Line: trace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Line: result": {
+      "main": [
+        [
+          {
+            "node": "Text: result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text: result": {
+      "main": [
+        [
+          {
+            "node": "Append result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop at the limit": {
+      "main": [
+        [
+          {
+            "node": "Line: result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tool allowed?": {
+      "main": [
+        [
+          {
+            "node": "Refund within policy?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Refuse the tool",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refund within policy?": {
+      "main": [
+        [
+          {
+            "node": "Run the tool",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Refuse the refund",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run the tool": {
+      "main": [
+        [
+          {
+            "node": "Observe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Observe": {
+      "main": [
+        [
+          {
+            "node": "Next step",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Line: trace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Next step": {
+      "main": [
+        [
+          {
+            "node": "Within limits?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refuse the tool": {
+      "main": [
+        [
+          {
+            "node": "Next step",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Line: trace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refuse the refund": {
+      "main": [
+        [
+          {
+            "node": "Next step",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Line: trace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Line: trace": {
+      "main": [
+        [
+          {
+            "node": "Text: trace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text: trace": {
+      "main": [
+        [
+          {
+            "node": "Append trace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

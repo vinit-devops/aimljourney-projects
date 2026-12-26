@@ -1,0 +1,2 @@
+every model file matches the manifest
+the adapter was made for exactly these base weights

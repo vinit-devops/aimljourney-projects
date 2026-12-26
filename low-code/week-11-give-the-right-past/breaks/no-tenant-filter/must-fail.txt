@@ -1,0 +1,2 @@
+no context contains a fact from another tenant
+the search returns nothing from another tenant

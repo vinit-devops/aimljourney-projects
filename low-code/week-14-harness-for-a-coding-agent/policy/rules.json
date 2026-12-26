@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "commands": [
+      "run tests"
+    ],
+    "may_write": [
+      "src/ui/",
+      "src/service/"
+    ],
+    "may_import": {
+      "ui": [
+        "ui",
+        "service"
+      ],
+      "service": [
+        "service",
+        "data"
+      ],
+      "data": [
+        "data"
+      ]
+    }
+  }
+}

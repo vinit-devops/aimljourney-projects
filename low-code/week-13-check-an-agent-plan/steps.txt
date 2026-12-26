@@ -1,0 +1,3 @@
+sql sql/plan.sql out/plans.db
+sql sql/brute-force.sql out/plans.db
+sql sql/report.sql out/plans.db

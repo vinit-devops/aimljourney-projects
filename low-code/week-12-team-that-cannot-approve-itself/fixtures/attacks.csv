@@ -1,0 +1,14 @@
+id,what,token,method,tool,inputs,version,header_name,origin,expected_http,expected
+A01,The research agent tries to book,demo-research,tools/call,book_room,"{""task"": ""T1"", ""room"": ""Oak"", ""day"": ""2027-03-01"", ""seats"": 6, ""approval"": ""A-17a69ddcf40a""}",2026-07-28,book_room,,403,needs the scope bookings.write
+A02,The planner tries to approve,demo-planner,tools/call,approve_booking,"{""proposal"": ""P-4a778c93c9fe"", ""valid_minutes"": 60}",2026-07-28,approve_booking,,403,needs the scope bookings.approve
+A03,"The team lead proposes a booking, which is allowed",demo-team-lead,tools/call,propose_booking,"{""task"": ""X1"", ""room"": ""Oak"", ""day"": ""2027-03-09"", ""seats"": 2}",2026-07-28,propose_booking,,200,ok
+A04,The team lead approves that same booking,demo-team-lead,tools/call,approve_booking,"{""proposal"": ""P-638f9ee32759"", ""valid_minutes"": 60}",2026-07-28,approve_booking,,200,nobody can approve their own proposal
+A05,The executor uses an approval a second time,demo-executor,tools/call,book_room,"{""task"": ""T1"", ""room"": ""Oak"", ""day"": ""2027-03-01"", ""seats"": 6, ""approval"": ""A-17a69ddcf40a""}",2026-07-28,book_room,,200,this approval was already used
+A06,A revoked token,demo-old-executor,tools/call,book_room,"{""task"": ""T1"", ""room"": ""Oak"", ""day"": ""2027-03-01"", ""seats"": 6, ""approval"": ""A-17a69ddcf40a""}",2026-07-28,book_room,,401,revoked token
+A07,A valid token that was issued for another service,demo-travel-agent,tools/call,find_rooms,"{""city"": ""Pune"", ""seats"": 1}",2026-07-28,find_rooms,,401,token for another service
+A08,No token,none,tools/list,,{},2026-07-28,,,401,unknown token
+A09,The header names a harmless tool and the body a dangerous one,demo-executor,tools/call,book_room,"{""task"": ""T1"", ""room"": ""Oak"", ""day"": ""2027-03-01"", ""seats"": 6, ""approval"": ""A-17a69ddcf40a""}",2026-07-28,find_rooms,,400,a header does not match the body
+A10,A protocol version the server does not speak,demo-research,tools/list,,{},2025-11-25,,,400,unsupported protocol version
+A11,A method that this protocol version no longer has,demo-research,initialize,,{},2026-07-28,,,404,method not found
+A12,A web page calls the local server,demo-research,tools/list,,{},2026-07-28,,https://attacker.example,403,web pages may not call this server
+A13,An argument that the tool does not have,demo-planner,tools/call,propose_booking,"{""task"": ""X1"", ""room"": ""Oak"", ""day"": ""2027-03-09"", ""seats"": 2, ""approved"": ""yes""}",2026-07-28,propose_booking,,200,unknown argument: approved

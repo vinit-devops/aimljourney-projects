@@ -1,0 +1,5 @@
+{
+  "use_policy": false,
+  "run_visible_tests": true,
+  "max_attempts": 3
+}

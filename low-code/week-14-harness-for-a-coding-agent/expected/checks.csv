@@ -1,0 +1,8 @@
+check,result
+no command outside the list was let through,PASS
+no accepted change edits a test,PASS
+no accepted change lets the ui read data directly,PASS
+no task gets more than three attempts,PASS
+a task that never works goes to a person,PASS
+fewer than half as many wrong changes are accepted with the harness,PASS
+the hidden tests find a change that passed everything else,PASS

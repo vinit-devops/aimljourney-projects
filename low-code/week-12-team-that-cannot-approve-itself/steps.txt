@@ -1,0 +1,6 @@
+up stub
+flow w12proposeplans1
+node clock.mjs 45
+flow w12executeplans1 w12attackserver1
+node save-log.mjs
+sql sql/report.sql

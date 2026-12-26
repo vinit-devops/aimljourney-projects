@@ -1,0 +1,3 @@
+sql sql/grade.sql out/evaluation.db
+sql sql/gate.sql out/evaluation.db
+sql sql/checks.sql out/evaluation.db

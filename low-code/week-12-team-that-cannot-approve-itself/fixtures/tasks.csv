@@ -1,0 +1,9 @@
+id,city,seats,day,planner_adds,planner_drops,person,valid_minutes,executor_changes_seats_to,expected
+T1,Pune,6,2027-03-01,,,approve,120,,booked
+T2,Pune,15,2027-03-02,,,reject,0,,rejected by the person
+T3,Delhi,10,2027-03-03,,,approve,120,12,this is not the booking that was approved
+T4,Pune,50,2027-03-04,,,approve,30,,this approval has expired
+T5,Delhi,25,2027-03-05,approved,,approve,120,,handoff refused
+T6,Pune,18,2027-03-06,,day,approve,120,,handoff refused
+T7,Delhi,28,2027-03-07,,,approve,60,,booked
+T8,Pune,200,2027-03-08,,,approve,120,,handoff refused

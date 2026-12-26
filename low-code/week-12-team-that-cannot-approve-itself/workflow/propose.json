@@ -1,0 +1,749 @@
+{
+  "id": "w12proposeplans1",
+  "name": "Week 12 A: research, plan, ask a person",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "3952ab64-6a18-6edc-671d-1a6e2c58e307",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "14f45bda-3270-9525-f736-5edf65691a08",
+      "name": "Read Tokens",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/tokens.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "cf75b2e4-fd6a-f1ed-c690-d5d837ab84f5",
+      "name": "Tokens",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "1b8c4867-bd09-38ac-9ff5-6860ca6e6b88",
+      "name": "One pass",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "maxItems": 1
+      }
+    },
+    {
+      "id": "ed268501-798e-49f7-0d13-c88cf217bb1e",
+      "name": "Read Tasks",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/tasks.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "ac5858d8-3834-127f-d888-eaaa054ed060",
+      "name": "Tasks",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "4ee65929-225b-8d23-8aa8-2852d0baf5d1",
+      "name": "Research: find rooms",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/mcp",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: $itemIndex + 1, method: 'tools/call', params: { name: 'find_rooms', arguments: { city: $json.city, seats: Number($json.seats) }, _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': { name: 'lab', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': { } } } }) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens').all().find(t => t.json.who === 'research').json.token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            },
+            {
+              "name": "MCP-Protocol-Version",
+              "value": "2026-07-28"
+            },
+            {
+              "name": "Mcp-Method",
+              "value": "tools/call"
+            },
+            {
+              "name": "Mcp-Name",
+              "value": "find_rooms"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "336861c3-5eea-ba1d-4db9-008f4b728ca7",
+      "name": "Research notes",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ task: $('Tasks').item.json.id, options: $json.data.parseJson().result.structuredContent.rooms, private_notes: 'Compared ' + $json.data.parseJson().result.structuredContent.rooms.length + ' rooms. Not for the planner.' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "b8de5287-0335-dc3a-50ba-8d4108f31c2c",
+      "name": "Hand over to the planner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ task: $json.task, day: $('Tasks').item.json.day, seats: Number($('Tasks').item.json.seats), options: $json.options }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "20b14039-1f10-08d7-0782-a3ef5ab7620f",
+      "name": "Planner: choose a room",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ received: Object.keys($json).sort().join(' '), handoff: Object.fromEntries(Object.entries({ task: $json.task, room: $json.options[0]?.room, day: $json.day, seats: $json.seats, approved: $('Tasks').item.json.planner_adds ? true : undefined }).filter(([k, v]) => v !== undefined && k !== $('Tasks').item.json.planner_drops)) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "54a9b6fb-9715-ae36-c3e6-695712497c4c",
+      "name": "Handoff has exactly the agreed fields?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "aa7c14fe-c7b9-3b83-8fa2-0c8c7b7cfb60",
+              "leftValue": "={{ Object.keys($json.handoff).sort().join(' ') === 'day room seats task' && Number.isInteger($json.handoff.seats) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "081feb4e-1d9c-d340-7c61-455b8a69a4f9",
+      "name": "Planner: propose",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/mcp",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: $itemIndex + 1, method: 'tools/call', params: { name: 'propose_booking', arguments: $json.handoff, _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': { name: 'lab', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': { } } } }) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens').all().find(t => t.json.who === 'planner').json.token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            },
+            {
+              "name": "MCP-Protocol-Version",
+              "value": "2026-07-28"
+            },
+            {
+              "name": "Mcp-Method",
+              "value": "tools/call"
+            },
+            {
+              "name": "Mcp-Name",
+              "value": "propose_booking"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f1b38779-5e60-ffe0-0e40-f22e96720ac6",
+      "name": "Proposal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json.data.parseJson().result.structuredContent, id: $('Tasks').item.json.id, received: $('Planner: choose a room').item.json.received }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "bccda3a0-82eb-73cc-66e0-4e2611b3e7cb",
+      "name": "Person says yes?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d72634d5-804f-0356-bbf2-fe344e1089a4",
+              "leftValue": "={{ $('Tasks').item.json.person === 'approve' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "67a42f86-88d8-d583-ce15-05e2be85bcde",
+      "name": "Person: approve",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://stub:3000/mcp",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: $itemIndex + 1, method: 'tools/call', params: { name: 'approve_booking', arguments: { proposal: $json.proposal, valid_minutes: Number($('Tasks').item.json.valid_minutes) }, _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': { name: 'lab', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': { } } } }) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens').all().find(t => t.json.who === 'person').json.token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            },
+            {
+              "name": "MCP-Protocol-Version",
+              "value": "2026-07-28"
+            },
+            {
+              "name": "Mcp-Method",
+              "value": "tools/call"
+            },
+            {
+              "name": "Mcp-Name",
+              "value": "approve_booking"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "5bdc0902-fe2d-a851-7908-9fa3bab1dd94",
+      "name": "Approved",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Tasks').item.json.id, status: 'approved', approval: $json.data.parseJson().result.structuredContent.approval, booking: JSON.stringify($json.data.parseJson().result.structuredContent.covers), planner_received: $('Proposal').item.json.received, executor_changes_seats_to: $('Tasks').item.json.executor_changes_seats_to }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "8fbcec2f-8e48-32a8-6f72-b1139b9cd63e",
+      "name": "Rejected",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3080,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $json.id, status: 'rejected by the person', approval: '', booking: '', planner_received: $json.received, executor_changes_seats_to: '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "bb7cb2d4-6052-31dc-f377-a4b2f23a90a7",
+      "name": "Handoff refused",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Tasks').item.json.id, status: 'handoff refused', approval: '', booking: '', planner_received: $json.received, executor_changes_seats_to: '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "92fa3bfb-373e-da06-9f61-055cb2fc5cdc",
+      "name": "All tasks",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {
+        "numberInputs": 3
+      }
+    },
+    {
+      "id": "f1feb968-d7d8-05f5-a5dc-eacfdc2380e9",
+      "name": "To CSV: approvals",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3740,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "0a5441e4-de32-04ae-edbb-d49dadab56d0",
+      "name": "Save approvals",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        3960,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/approvals.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "75f6b92a-4133-9fd4-b677-2dd289b88899",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. Each agent has its own token\nThe tokens are in fixtures/tokens.csv. The MCP server decides what each one may do.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "bd687be4-b706-7b28-fa99-f15b3c948979",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. A handoff has a fixed shape\nThe planner may not add an \"approved\" field or leave one out. Private notes stay behind.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "33e241a7-8ede-9fc0-3a01-b240af6084bc",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. A person approves one booking\nThe approval covers exactly the proposed room, day and number of seats.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Tokens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tokens": {
+      "main": [
+        [
+          {
+            "node": "Tokens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tokens": {
+      "main": [
+        [
+          {
+            "node": "One pass",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One pass": {
+      "main": [
+        [
+          {
+            "node": "Read Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tasks": {
+      "main": [
+        [
+          {
+            "node": "Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks": {
+      "main": [
+        [
+          {
+            "node": "Research: find rooms",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research: find rooms": {
+      "main": [
+        [
+          {
+            "node": "Research notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research notes": {
+      "main": [
+        [
+          {
+            "node": "Hand over to the planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hand over to the planner": {
+      "main": [
+        [
+          {
+            "node": "Planner: choose a room",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planner: choose a room": {
+      "main": [
+        [
+          {
+            "node": "Handoff has exactly the agreed fields?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handoff has exactly the agreed fields?": {
+      "main": [
+        [
+          {
+            "node": "Planner: propose",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handoff refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planner: propose": {
+      "main": [
+        [
+          {
+            "node": "Proposal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proposal": {
+      "main": [
+        [
+          {
+            "node": "Person says yes?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Person says yes?": {
+      "main": [
+        [
+          {
+            "node": "Person: approve",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Person: approve": {
+      "main": [
+        [
+          {
+            "node": "Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved": {
+      "main": [
+        [
+          {
+            "node": "All tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All tasks": {
+      "main": [
+        [
+          {
+            "node": "To CSV: approvals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: approvals": {
+      "main": [
+        [
+          {
+            "node": "Save approvals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handoff refused": {
+      "main": [
+        [
+          {
+            "node": "All tasks",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Rejected": {
+      "main": [
+        [
+          {
+            "node": "All tasks",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  }
+}

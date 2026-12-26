@@ -1,0 +1,21 @@
+{
+  "id": "week-06-does-hybrid-search-help",
+  "week": 6,
+  "title": "Prove whether hybrid search helps your questions",
+  "summary": "Run 36 questions through word search, vector search, rank fusion and a reranker in OpenSearch, compare them pair by pair, and fit the results into a small context.",
+  "difficulty": "intermediate",
+  "hours": [3, 5],
+  "effort": "configure",
+  "effort_note": "You edit a word list, a budget and settings in n8n nodes, and read prepared SQL. No Python.",
+  "hosting": ["local"],
+  "tools": ["OpenSearch", "n8n", "Mockoon", "DuckDB"],
+  "concepts": ["BM25", "Vector search", "Rank fusion", "Reranking", "Paired evaluation", "Context packing"],
+  "outcomes": [
+    { "topic": "BM25 and vectors", "outcome": "Show which questions each search method can't answer", "check": "word search wins on exact words and vectors win on other words" },
+    { "topic": "Rank fusion", "outcome": "Find the questions that combining the lists makes worse", "check": "hybrid has the best average but is worse on some questions" },
+    { "topic": "Reranking", "outcome": "Keep answering when the reranker is late, and say so", "check": "a late reranker is marked and the hybrid order is used" },
+    { "topic": "Context packing", "outcome": "Fit the best passages into a fixed budget", "check": "the context never exceeds its budget" }
+  ],
+  "simulated": "The vectors count words from a hand-made concept list. The reranker returns recorded scores written by hand. Neither shows the quality of a real model.",
+  "not_run": []
+}

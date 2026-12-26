@@ -1,0 +1,1 @@
+the Glue job maps the same columns and types

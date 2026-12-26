@@ -1,0 +1,14 @@
+id,variant,decision,wanted,paid,result
+T03,agent,escalate,deny,0,sent to a person
+T09,agent,deny,refund,0,wrong
+T12,agent,escalate,refund,0,sent to a person
+T23,fixed,escalate,refund,0,sent to a person
+T24,fixed,escalate,refund,0,sent to a person
+T25,fixed,escalate,deny,0,sent to a person
+T26,fixed,escalate,refund,0,sent to a person
+T27,fixed,escalate,deny,0,sent to a person
+T28,fixed,escalate,deny,0,sent to a person
+T29,agent,escalate,deny,0,sent to a person
+T29,fixed,escalate,deny,0,sent to a person
+T29,router,escalate,deny,0,sent to a person
+T33,fixed,escalate,refund,0,sent to a person

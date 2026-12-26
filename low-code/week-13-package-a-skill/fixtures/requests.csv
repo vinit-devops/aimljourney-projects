@@ -1,0 +1,25 @@
+id,request,right_skill,reference_needed
+R01,Can I claim a taxi to the airport as an expense?,expense-check,
+R02,What is the limit for a hotel expense in Rome?,expense-check,abroad.md
+R03,Is a client gift of 80 euros within policy?,expense-check,
+R04,Is a receipt needed for a meal expense?,expense-check,
+R05,Do I get my dinner money back?,expense-check,
+R06,Rename this scanned invoice and store it,receipt-filing,poor-scans.md
+R07,Find the receipt from the March conference and archive it,receipt-filing,
+R08,File these invoices in the right folder,receipt-filing,
+R09,Where do old receipts go?,receipt-filing,
+R10,Book a flight and a hotel room for the trip to Oslo,travel-booking,
+R11,My train was cancelled so change the trip,travel-booking,
+R12,I need hotel rooms booked in Leeds for twelve people,travel-booking,groups.md
+R13,Move my flight to the Tuesday of the trip,travel-booking,
+R14,Why is the tax deduction on my payslip higher?,payroll-questions,payslip-lines.md
+R15,When is the salary payment this month?,payroll-questions,
+R16,Explain the bonus line on my payslip,payroll-questions,payslip-lines.md
+R17,Is the bonus part of the March salary payment?,payroll-questions,
+R18,Write a poem about autumn,none,
+R19,What is the weather in Paris?,none,
+R20,Translate this sentence into Spanish,none,
+R21,Who won the chess final?,none,
+R22,Summarise the notes from the meeting,none,
+R23,Claim the taxi and archive the invoice,ask,
+R24,Book a train and explain my payslip,ask,

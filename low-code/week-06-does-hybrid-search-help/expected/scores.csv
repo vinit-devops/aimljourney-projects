@@ -1,0 +1,17 @@
+method,kind,questions,answer_first,answer_in_top_3,mean_reciprocal_rank
+hybrid,both,12,10,12,0.903
+hybrid,exact words,12,10,12,0.917
+hybrid,other words,12,7,12,0.778
+hybrid,,36,27,36,0.866
+reranked,both,12,11,12,0.958
+reranked,exact words,12,11,12,0.958
+reranked,other words,12,10,12,0.917
+reranked,,36,32,36,0.944
+vectors,both,12,10,12,0.903
+vectors,exact words,12,6,11,0.694
+vectors,other words,12,11,12,0.958
+vectors,,36,27,35,0.852
+words,both,12,11,12,0.958
+words,exact words,12,12,12,1.0
+words,other words,12,1,1,0.083
+words,,36,24,25,0.681

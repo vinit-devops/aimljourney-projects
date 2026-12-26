@@ -1,0 +1,7 @@
+id,name,new_input_tokens,cached_input_tokens,output_tokens
+A,short question,120,0,80
+B,short question with a long answer,120,0,1200
+C,question with ten pages attached,9000,0,80
+D,same ten pages from the cache,120,8880,80
+E,chat after thirty turns,6500,0,150
+F,agent run of eight steps,42000,0,2400

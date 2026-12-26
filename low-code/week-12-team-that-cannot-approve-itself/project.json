@@ -1,0 +1,22 @@
+{
+  "id": "week-12-team-that-cannot-approve-itself",
+  "week": 12,
+  "title": "Build an agent team that cannot approve itself",
+  "summary": "Connect three agent roles to a small MCP server in n8n, give each its own rights, and make a booking impossible without a person's approval of exactly that booking.",
+  "difficulty": "advanced",
+  "hours": [5, 7],
+  "effort": "configure",
+  "effort_note": "You change roles, tokens, tasks and attacks in tables and n8n. The MCP server is supplied. No Python.",
+  "hosting": ["local"],
+  "tools": ["n8n", "Model Context Protocol", "DuckDB"],
+  "concepts": ["Agent roles and handoffs", "MCP over HTTP", "Scoped tokens", "Approval bound to content", "Separation of duties", "Expiry and single use"],
+  "outcomes": [
+    { "topic": "Approval", "outcome": "Bind an approval to one exact booking, so that a later change makes it worthless", "check": "every booking matches a booking that a person approved" },
+    { "topic": "Separation of duties", "outcome": "Stop a caller who holds both rights from approving its own proposal", "check": "nobody approves their own proposal" },
+    { "topic": "Scoped tools", "outcome": "Give each role only its own tools and enforce that on the server", "check": "a role cannot use another role's tools" },
+    { "topic": "Protocol", "outcome": "Read MCP requests and explain why a malformed one is refused", "check": "requests that break the protocol are refused" },
+    { "topic": "Handoffs", "outcome": "Pass only agreed fields between agents", "check": "a handoff with extra or missing fields goes nowhere" }
+  ],
+  "simulated": "The three agents and the person follow scripted rules, not a model. Tokens are plain demo strings, not OAuth. Rooms and bookings are made up.",
+  "not_run": ["OAuth sign-in for MCP, which a real server needs"]
+}

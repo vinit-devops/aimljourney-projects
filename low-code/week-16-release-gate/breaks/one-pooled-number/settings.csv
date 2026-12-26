@@ -1,0 +1,8 @@
+setting,value
+compare_by,everything
+confidence,0.95
+tolerance,0.15
+when_inconclusive,hold
+minimum_kappa,0.60
+resamples,2000
+seed,16

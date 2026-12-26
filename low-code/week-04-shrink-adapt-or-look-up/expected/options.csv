@@ -1,0 +1,7 @@
+option,bytes,usual_words_pct,new_words_pct,later_words_pct
+1 full weights,876,94.0,51.7,44.4
+2 shrunk to 8 bits,231,94.0,51.7,44.4
+3 shrunk to 4 bits,121,93.3,56.7,47.2
+4 shrunk to 2 bits,66,91.3,33.3,33.3
+5 full weights and adapter,1484,85.3,100.0,25.0
+6 4 bits and glossary,121,93.3,100.0,100.0

@@ -1,0 +1,4 @@
+up opensearch mock
+sql sql/prepare.sql
+flow w06search0000001
+sql sql/report.sql

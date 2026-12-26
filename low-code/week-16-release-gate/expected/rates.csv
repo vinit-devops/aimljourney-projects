@@ -1,0 +1,13 @@
+variant,stratum,passed,cases,rate,low,high
+baseline,change,33,40,0.825,0.681,0.913
+baseline,lookup,36,40,0.9,0.769,0.96
+baseline,multi-step,32,40,0.8,0.652,0.895
+cheaper-model,change,36,40,0.9,0.769,0.96
+cheaper-model,lookup,39,40,0.975,0.871,0.996
+cheaper-model,multi-step,23,40,0.575,0.422,0.715
+new-planner,change,33,40,0.825,0.681,0.913
+new-planner,lookup,36,40,0.9,0.769,0.96
+new-planner,multi-step,29,40,0.725,0.572,0.839
+reworded-prompt,change,34,40,0.85,0.709,0.929
+reworded-prompt,lookup,36,40,0.9,0.769,0.96
+reworded-prompt,multi-step,32,40,0.8,0.652,0.895
