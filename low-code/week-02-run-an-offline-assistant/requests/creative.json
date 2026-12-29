@@ -1,0 +1,15 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a poet."
+    },
+    {
+      "role": "user",
+      "content": "Write one line about rain."
+    }
+  ],
+  "temperature": 1.5,
+  "seed": 7,
+  "max_tokens": 30
+}

@@ -1,0 +1,7 @@
+check,result
+all queries are scored,PASS
+the shortlist contains every relevant article,PASS
+the boost improves mean NDCG,PASS
+no query gets worse,PASS
+every first result solves the task,PASS
+ranking preserves the candidate set,PASS

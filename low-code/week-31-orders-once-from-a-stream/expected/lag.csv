@@ -1,0 +1,4 @@
+partition,last_message,last_done,waiting
+0,8,8,0
+1,11,7,4
+2,3,3,0

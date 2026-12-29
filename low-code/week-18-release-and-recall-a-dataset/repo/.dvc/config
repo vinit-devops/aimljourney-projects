@@ -1,0 +1,6 @@
+[core]
+    remote = store
+    analytics = false
+    check_update = false
+['remote "store"']
+    url = /lab/store

@@ -1,0 +1,4 @@
+O6|{"event": "E20", "order": "O6", "type": "shipped"}
+O9|{"event": "E21", "order": "O9", "type": "paid", "amount": 10}
+O8|{"event": "E22", "order": "O8", "type": "paid", "amount": 20}
+O5|{"event": "E23", "order": "O5", "type": "shipped"}

@@ -1,0 +1,17 @@
+{
+  "ran_on": "2026-12-27",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "builder-signs-quality",
+    "old-evidence",
+    "risk-without-owner"
+  ],
+  "images": {
+    "cosign": "ghcr.io/sigstore/cosign/cosign:v3.0.5@sha256:be924970ba7438c22e18067dec5637946d6566eac711f5bedd1584e7137008fb",
+    "node": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "opa": "openpolicyagent/opa:1.23.3@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74",
+    "program checks.mjs": "e7479d164851eebca0dd814829e99469f605a8fbac1db539b2810868f3c7f006"
+  },
+  "files_sha256": "fbe49c7d158b3daf12e20fa9facfec8be8c4fc7e629e7d2f1658052b18211982"
+}

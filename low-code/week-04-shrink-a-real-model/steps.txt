@@ -1,0 +1,5 @@
+# Make the small model from the full one, then give both the same messages.
+onnx shrink
+onnx judge
+
+check checks.json

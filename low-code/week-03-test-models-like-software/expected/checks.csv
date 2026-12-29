@@ -1,0 +1,8 @@
+check,result
+every model and prompt answered the same 24 tickets,PASS
+every answer is valid JSON with one of the four categories,PASS
+with the short prompt fewer than half of the answers are right,PASS
+the prompt with rules gets more tickets right than the short one,PASS
+the grader agrees with a count made outside promptfoo,PASS
+no model is shown the right category,PASS
+no choice reaches the 90 percent that the team asked for,PASS

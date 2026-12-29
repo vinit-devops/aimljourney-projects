@@ -1,0 +1,3 @@
+the shortlist contains every relevant article
+the boost improves mean NDCG
+every first result solves the task

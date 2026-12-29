@@ -1,0 +1,9 @@
+# Rollback: everybody gets the old version again. The new one keeps running, but nobody reaches it.
+{
+	auto_https off
+}
+:8080 {
+	reverse_proxy llama:8080 {
+		header_down X-Answered-By {rp.upstream.host}
+	}
+}

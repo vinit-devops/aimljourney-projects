@@ -1,0 +1,8 @@
+{
+  "key": "sk-lab-batch-001",
+  "key_alias": "batch",
+  "models": [
+    "assistant"
+  ],
+  "max_budget": 1
+}

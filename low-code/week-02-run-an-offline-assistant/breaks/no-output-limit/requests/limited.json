@@ -1,0 +1,14 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You write long stories."
+    },
+    {
+      "role": "user",
+      "content": "Tell a story about a lighthouse."
+    }
+  ],
+  "temperature": 0,
+  "seed": 7
+}

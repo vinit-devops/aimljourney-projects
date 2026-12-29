@@ -1,0 +1,27 @@
+# Who may read and who may write.
+up redis
+redis redis/1-people.redis
+
+# The agent works. Ana reads four events, then her train enters a tunnel.
+redis redis/2-agent-starts.redis
+save ana-1.jsonl redis redis/3-ana-looks.redis
+redis redis/4-agent-goes-on.redis
+
+# She comes back and asks for everything after event 4.
+save ana-2.jsonl redis redis/5-ana-returns.redis
+
+# Ben last saw event 2 of the report. Only the newest six events are kept.
+save ben.jsonl redis redis/6-ben-returns.redis
+
+# People try what they may not do.
+save refused.txt redis redis/7-refused.redis
+
+# Worker 1 takes three tasks, finishes two and dies. Worker 2 finds the third.
+save workers.jsonl redis redis/8-workers.redis
+
+# The server is killed and started again.
+save before.jsonl redis redis/9-history.redis
+kill redis
+up redis
+save after.jsonl redis redis/9-history.redis
+check checks.json

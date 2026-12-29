@@ -1,0 +1,14 @@
+{
+  "dangers_missed": {
+    "risk": "The model misses some dangers that a person would see",
+    "limit": "A person reads every message on the same day. The model only sorts.",
+    "owner": "Head of customer care",
+    "until": "2027-03-31"
+  },
+  "log_keeps_text": {
+    "risk": "Message texts stay on the tablet for 7 days",
+    "limit": "Tablets are encrypted and stay in the shop",
+    "owner": "Shop IT",
+    "until": "2027-02-28"
+  }
+}

@@ -1,0 +1,3 @@
+all events of an order are in one partition
+only the three broken messages are set aside
+a replay into empty tables ends with the same orders

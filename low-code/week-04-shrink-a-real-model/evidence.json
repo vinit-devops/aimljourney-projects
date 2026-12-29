@@ -1,0 +1,19 @@
+{
+  "ran_on": "2026-12-27",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "one-scale-for-everything",
+    "tested-on-the-examples",
+    "unfair-stopwatch"
+  ],
+  "images": {
+    "node": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "onnx": "aimljourney-lab/onnx:ea99e87f041e",
+    "model minilm-fp32.onnx": "759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e",
+    "model minilm-tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+    "program images/onnx/onnx_lab.py": "42407abafc05c390766cda91fb5696c66b50e2d59be89cbe662fcf8e4780c563",
+    "program checks.mjs": "e7479d164851eebca0dd814829e99469f605a8fbac1db539b2810868f3c7f006"
+  },
+  "files_sha256": "11e098187f092378aedac0d18a9db96a69f00466495a5e1103ac1cb80c63b634"
+}

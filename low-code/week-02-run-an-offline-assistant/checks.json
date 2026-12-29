@@ -1,0 +1,27 @@
+{
+  "load": {
+    "short": "out/short.json",
+    "handbook": "out/handbook.json",
+    "again": "out/handbook-again.json",
+    "same": "out/same.json",
+    "one": "out/creative-1.json",
+    "two": "out/creative-2.json",
+    "limited": "out/limited.json",
+    "tooLong": "out/too-long.json",
+    "status": "out/too-long-status.txt",
+    "essay": "out/essay.txt",
+    "slots": "out/slots.json",
+    "after": "out/after-leaving.json",
+    "metrics": "out/metrics.txt"
+  },
+  "checks": {
+    "reading a long prompt takes longer than reading a short one": "handbook.timings.prompt_n > 10 * short.timings.prompt_n && handbook.timings.prompt_ms > short.timings.prompt_ms",
+    "the second question about the handbook reads only what is new": "again.usage.prompt_tokens_details.cached_tokens > 300 && again.timings.prompt_n < 60",
+    "the same request gives the same answer when temperature is 0": "same.choices[0].message.content === short.choices[0].message.content",
+    "a high temperature with another seed gives another answer": "one.choices[0].message.content !== two.choices[0].message.content",
+    "an answer stops at its token limit and says so": "limited.choices[0].finish_reason === 'length' && limited.usage.completion_tokens === 20",
+    "a prompt that is too long is refused instead of cut": "status === '400' && tooLong.error.type === 'exceed_context_size_error'",
+    "tokens arrive one by one": "essay.split('data: ').length > 10",
+    "the model stops working when the reader leaves": "!essay.includes('[DONE]') && after.choices[0].finish_reason === 'stop' && slots.every(s => !s.is_processing) && Number(metrics.match(/^llamacpp:tokens_predicted_total (\\d+)/m)[1]) < 1000"
+  }
+}

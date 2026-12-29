@@ -1,0 +1,15 @@
+{
+  "tokenizer": "/models/minilm-tokenizer.json",
+  "examples": "fixtures/examples.csv",
+  "tests": "fixtures/tests.csv",
+  "shrink": {
+    "weights": "int8",
+    "one_scale_per_channel": true,
+    "parts": ["MatMul", "Gather"]
+  },
+  "models": {
+    "full": { "file": "/models/minilm-fp32.onnx", "threads": 1, "max_tokens": 64 },
+    "small": { "file": "out/small.onnx", "threads": 4, "max_tokens": 64 }
+  },
+  "timing": { "warm_up_rounds": 3, "rounds": 15 }
+}

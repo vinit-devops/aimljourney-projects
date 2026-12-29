@@ -1,0 +1,8 @@
+url = "http://llama:8080/v1/chat/completions"
+json = "@requests/limited.json"
+output = "out/limited.json"
+next
+url = "http://llama:8080/v1/chat/completions"
+json = "@requests/too-long.json"
+output = "out/too-long.json"
+write-out = "%output{out/too-long-status.txt}%{http_code}"

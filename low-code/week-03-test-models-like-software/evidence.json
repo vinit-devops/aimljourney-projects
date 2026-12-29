@@ -1,0 +1,20 @@
+{
+  "ran_on": "2026-12-27",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "answer-in-the-prompt",
+    "kind-grader",
+    "no-schema"
+  ],
+  "images": {
+    "llama": "ghcr.io/ggml-org/llama.cpp:server@sha256:39d531ef01cf30b251ab62fcab590bd8476e8a47f03f371ac6b0830859759365",
+    "llama-b": "ghcr.io/ggml-org/llama.cpp:server@sha256:39d531ef01cf30b251ab62fcab590bd8476e8a47f03f371ac6b0830859759365",
+    "node": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "promptfoo": "ghcr.io/promptfoo/promptfoo:0.128.0@sha256:19b002614059f5bac94e987af2ee4b9ae6881b20aa3dd3de71808225a267abe8",
+    "model qwen3-0.6b-q4_0.gguf": "da2572f16c06133561ce56accaa822216f2391ef4d37fba427801cd6736417d4",
+    "model qwen3-0.6b-q8_0.gguf": "361cc68159042c36ebff7715dc5a2e4612153e88f3e9c9c234820849d6dc9e1d",
+    "program checks.mjs": "e7479d164851eebca0dd814829e99469f605a8fbac1db539b2810868f3c7f006"
+  },
+  "files_sha256": "fc0abbe32d696a851f1df9ec8d7eb2f8b61c29cf6efb8b80d613ddd9f0865021"
+}

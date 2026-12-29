@@ -1,0 +1,9 @@
+check,result
+a team gets an answer without knowing which server gave it,PASS
+a request with an unknown key is refused,PASS
+a team cannot make a key for itself,PASS
+a team cannot use a model it was not given,PASS
+the third request in a minute is refused,PASS
+a team that has passed its budget is refused,PASS
+the backup answers while the main server is down,PASS
+every cost matches the tokens and the price list,PASS

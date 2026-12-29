@@ -1,0 +1,3 @@
+release 2 has no row from the recalled file
+the recall changed no other row
+the recalled rows are gone from the shared store

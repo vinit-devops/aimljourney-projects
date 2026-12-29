@@ -1,0 +1,9 @@
+check,result
+after the crash Kafka delivers the morning again,PASS
+an event takes effect once however often it arrives,PASS
+the payments match the till,PASS
+all events of an order are in one partition,PASS
+only the three broken messages are set aside,PASS
+support can read the broken messages in their own topic,PASS
+the evening messages show up as lag before they are handled,PASS
+a replay into empty tables ends with the same orders,PASS

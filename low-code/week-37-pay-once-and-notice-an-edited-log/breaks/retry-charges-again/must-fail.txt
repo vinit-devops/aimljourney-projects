@@ -1,0 +1,3 @@
+a repeated payment request moves money once
+a key cannot be used again for another amount
+the bank statement shows exactly one payment we do not know

@@ -1,0 +1,14 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You answer in one short sentence."
+    },
+    {
+      "role": "user",
+      "content": "How long can I keep a book?"
+    }
+  ],
+  "temperature": 1.5,
+  "max_tokens": 60
+}

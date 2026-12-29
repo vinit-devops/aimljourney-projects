@@ -1,0 +1,12 @@
+up postgres opensearch qdrant
+psql db/1-schema.sql
+save changes.csv psql db/read-changes.sql
+flow w30applychange01
+# The company renames a column and a customer asks to be forgotten.
+psql db/2-rename.sql
+psql db/3-erase.sql
+save changes.csv psql db/read-changes.sql
+flow w30applychange01 w30rebuildcopy01 w30readcopies001
+save source.csv psql db/read-source.sql
+save log-about-c3.csv psql db/read-log.sql
+sql sql/compare.sql

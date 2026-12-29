@@ -1,0 +1,10 @@
+# The model has one place. This question is answered only when the long story has stopped.
+url = "http://llama:8080/v1/chat/completions"
+json = "@requests/short.json"
+output = "out/after-leaving.json"
+next
+url = "http://llama:8080/slots"
+output = "out/slots.json"
+next
+url = "http://llama:8080/metrics"
+output = "out/metrics.txt"

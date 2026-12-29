@@ -1,0 +1,12 @@
+{
+  "model": "assistant",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Name one use of a paper clip. Answer in one short sentence."
+    }
+  ],
+  "temperature": 0,
+  "seed": 7,
+  "max_tokens": 40
+}

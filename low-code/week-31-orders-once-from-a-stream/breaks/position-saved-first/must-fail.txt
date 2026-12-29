@@ -1,0 +1,4 @@
+after the crash Kafka delivers the morning again
+the payments match the till
+only the three broken messages are set aside
+a replay into empty tables ends with the same orders

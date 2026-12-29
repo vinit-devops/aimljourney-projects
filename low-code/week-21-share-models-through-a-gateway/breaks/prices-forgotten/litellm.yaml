@@ -1,0 +1,29 @@
+# The gateway's settings. Change a value and run the lab again.
+model_list:
+  # Teams ask for "assistant". They don't know which server answers.
+  - model_name: assistant
+    litellm_params:
+      model: openai/big
+      api_base: http://llama:8080/v1
+      api_key: none
+  - model_name: assistant-backup
+    litellm_params:
+      model: openai/small
+      api_base: http://llama-b:8080/v1
+      api_key: none
+
+router_settings:
+  # When "assistant" fails, ask the backup.
+  fallbacks: [{ assistant: [assistant-backup] }]
+  num_retries: 1
+  timeout: 60
+  # After this many failures, leave the server alone for a while.
+  allowed_fails: 1
+  cooldown_time: 60
+
+litellm_settings:
+  telemetry: false
+
+general_settings:
+  # Write costs to the database every second. The usual value is higher.
+  proxy_batch_write_at: 1

@@ -5,7 +5,7 @@ root=$(cd "$(dirname "$0")/.." && pwd -P)
 tmp=$(cd "$(mktemp -d)" && pwd -P)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/bin" "$tmp/low-code/week-01-good/expected" "$tmp/low-code/week-01-good/breaks/bad-data" "$tmp/low-code/week-02-other" "$tmp/outside"
-cp "$root/lab.sh" "$root/compose.yaml" "$root/images.txt" "$tmp/low-code/"
+cp "$root/lab.sh" "$root/compose.yaml" "$root/images.txt" "$root/models.txt" "$tmp/low-code/"
 echo keep > "$tmp/outside/precious"
 echo keep > "$tmp/low-code/week-02-other/precious"
 printf 'up mock\nsql sql/report.sql\n' > "$tmp/low-code/week-01-good/steps.txt"
@@ -63,7 +63,7 @@ ln -s "$tmp/outside" "$tmp/low-code/week-01-good/link"
 lab run week-01; refused "refuses a lab that contains a link"
 rm "$tmp/low-code/week-01-good/link"
 
-for step in 'rm -rf .' 'sql ../x.sql' 'sql /etc/passwd' 'sql a;id' 'up mock --privileged' 'node $(id)' 'up -v' \
+for step in 'git push' 'git clone remote local' 'cosign login' 'dvc remote list' 'opa run' 'curl a.yaml' 'redis a.json' 'promptfoo a.yaml x/b.json' 'onnx unknown' 'up desk' 'up mock n8n-ui' 'kill desk' 'fails fails' 'save x save' 'rm -rf .' 'sql ../x.sql' 'sql /etc/passwd' 'sql a;id' 'up mock --privileged' 'node $(id)' 'up -v' \
   'fails rm x' 'save x.txt rm y' 'save x.txt fails sh y' 'fails' 'save x'; do
   echo "$step" > "$tmp/low-code/week-01-good/steps.txt"
   lab run week-01; ok "refuses the step '$step'" '[ $code = 2 ] && ! grep -qE " (up|run) " "$FAKE_LOG"'
@@ -79,5 +79,83 @@ lab run week-01; ok "a failed step shows what the tool said" '[ $code = 2 ] && e
 mkdir "$tmp/low-code/week-01-good/workflow"
 printf 'sql first.sql\nflow abc\nsql later.sql\n' > "$tmp/low-code/week-01-good/steps.txt"
 lab open week-01; ok "open runs only the steps before the first flow" '[ $code = 0 ] && grep -q first.sql "$FAKE_LOG" && ! grep -qE "later.sql|run .*n8n abc" "$FAKE_LOG"'
+
+for step in 'git ../x' 'git log /etc' 'git -C ../x log' 'git clone ext::sh x' \
+  'save ../x git log' 'save -x git log' 'save x git log ../y' 'save x sql -v' 'fails git log /etc' 'outcome ../x git log' \
+  'outcome x cosign sign-blob ../y' 'outcome x rm y' 'redis ../x' 'redis -h x' 'caddy /etc/x' 'k6 a.js b 1 -e' 'cosign sign-blob /etc/passwd' 'opa eval $(id)' 'save x fails save ../y git log' 'dvc add a;id' 'dvc add $(id)' 'curl -o x' 'promptfoo --help x' 'check ../x.json'; do
+  echo "$step" > "$tmp/low-code/week-01-good/steps.txt"
+  lab run week-01; ok "refuses the step '$step'" '[ $code = 2 ] && ! grep -qE " (up|run) " "$FAKE_LOG"'
+done
+# Structurizr reads one .dsl file. Caddy takes one .caddy file. k6 takes a .js file, a plain .jsonl name and a count from 1 to 100.
+for step in structurizr 'structurizr validate' 'structurizr local a.dsl' 'structurizr push a.dsl' 'structurizr validate a.json' 'structurizr validate ../a.dsl' \
+  'structurizr validate https://example.com/a.dsl' 'structurizr validate a.dsl json' 'structurizr export a.dsl' 'structurizr export a.dsl theme' 'structurizr export a.dsl json -o' \
+  caddy 'caddy a.txt' 'caddy a.caddy b.caddy' 'caddy ../a.caddy' 'caddy /a.caddy' 'caddy --config a.caddy' 'caddy .caddy' 'caddy a.caddy --force' \
+  k6 'k6 a.js' 'k6 a.js b.jsonl' 'k6 a.js b.jsonl 5 6' 'k6 a.js b.jsonl 0' 'k6 a.js b.jsonl 05' 'k6 a.js b.jsonl -5' 'k6 a.js b.jsonl 1.5' 'k6 a.js b.jsonl ten' \
+  'k6 a.js b.jsonl 101' 'k6 a.js b.jsonl 99999999999999999999' 'k6 a.txt b.jsonl 5' 'k6 a.js b.txt 5' 'k6 a.js x/b.jsonl 5' 'k6 a.js .b.jsonl 5' 'k6 a.js ../b.jsonl 5' \
+  'k6 ../a.js b.jsonl 5' 'k6 /a.js b.jsonl 5' 'k6 https://example.com/a.js b.jsonl 5' 'k6 a.js b.jsonl 5 --vus' 'k6 --vus a.js b.jsonl' 'k6 a.js b.jsonl $(id)' \
+  'save x.txt k6 a.js b.jsonl 101' 'fails caddy a.txt' 'outcome x k6 a.js b.jsonl'; do
+  echo "$step" > "$tmp/low-code/week-01-good/steps.txt"
+  lab run week-01; ok "refuses the step '$step'" '[ $code = 2 ] && ! grep -qE " (up|run|exec) " "$FAKE_LOG"'
+done
+for count in 1 100; do
+  echo "k6 a.js b-1.jsonl $count" > "$tmp/low-code/week-01-good/steps.txt"
+  lab run week-01; ok "k6 may send $count requests" '[ $code = 0 ] && grep -q -- "--pull never k6 run .*--console-output out/b-1.jsonl -e COUNT=$count a.js" "$FAKE_LOG"'
+done
+echo 'structurizr export workspace.dsl json' > "$tmp/low-code/week-01-good/steps.txt"
+lab run week-01; ok "structurizr exports into out/" '[ $code = 0 ] && grep -q -- "--pull never structurizr export -w workspace.dsl -f json -o out/json" "$FAKE_LOG"'
+echo 'caddy caddy/half.caddy' > "$tmp/low-code/week-01-good/steps.txt"
+lab run week-01; ok "caddy loads one settings file" 'grep -q "exec -T caddy caddy reload --adapter caddyfile --config /lab/caddy/half.caddy" "$FAKE_LOG"'
+ok "no service publishes a port except the desk, on this computer only" '[ "$(grep -c "ports:" "$root/compose.yaml")" = 1 ] && ! grep "ports:" "$root/compose.yaml" | grep -vq "127.0.0.1:"'
+
+echo 'git commit -m first' > "$tmp/low-code/week-01-good/steps.txt"
+lab run week-01; ok "git may take options" '[ $code = 0 ] && grep -q "git commit -m first" "$FAKE_LOG"'
+echo 'save x.csv git show v1:data/x.csv' > "$tmp/low-code/week-01-good/steps.txt"
+lab run week-01; ok "save may be followed by a git step with a revision" '[ $code = 0 ] && grep -q "git show v1:data/x.csv" "$FAKE_LOG"'
+outcomes=$tmp/low-code/.lab/week-01-good/out/outcomes
+printf 'outcome good sql a.sql\noutcome bad sql broken.sql\n' > "$tmp/low-code/week-01-good/steps.txt"
+lab run week-01; ok "outcome records a refusal and goes on" '[ $code = 0 ] && [ "$(cat "$outcomes/good.json")" = "{\"good\": 0}" ] && [ "$(cat "$outcomes/bad.json")" = "{\"bad\": 1}" ]'
+
+# Model files. The fake curl writes FAKE_BODY to the file named after -o.
+cat > "$tmp/bin/curl" <<'E'
+#!/bin/sh
+while [ $# -gt 0 ]; do [ "$1" != -o ] || { printf '%s' "$FAKE_BODY" > "$2"; exit 0; }; shift; done
+E
+chmod +x "$tmp/bin/curl"
+models=$tmp/low-code/.models list=$tmp/low-code/models.txt
+sum=$(printf good | { sha256sum 2> /dev/null || shasum -a 256; } | cut -c1-64)
+echo "tiny.gguf 1MB MIT $sum https://huggingface.co/x/tiny.gguf" > "$list"
+echo 'LLAMA_ARG_MODEL=/models/tiny.gguf' > "$tmp/low-code/week-01-good/llama.env"
+echo 'up llama' > "$tmp/low-code/week-01-good/steps.txt"
+export FAKE_BODY=good
+lab setup week-01; ok "setup alone downloads no model" '[ $code = 0 ] && [ ! -e "$models" ] && echo "$output" | grep -q "model tiny.gguf"'
+lab setup week-01 --download; ok "keeps a model whose checksum matches" '[ $code = 0 ] && [ "$(cat "$models/tiny.gguf")" = good ]'
+echo precious > "$models/other.gguf"
+echo old > "$models/tiny.gguf"
+FAKE_BODY=bad
+lab setup week-01 --download
+ok "never gives a wrong download a model's name" '[ $code = 2 ] && [ "$(cat "$models/tiny.gguf")" = old ] && [ -z "$(find "$models" -name "incoming.*" -size +0)" ]'
+ok "keeps the download file private" '[ -z "$(find "$models" -name "incoming.*" ! -perm 600)" ] && [ -n "$(find "$models" -name "incoming.*")" ]'
+ok "leaves other files in the model folder alone" '[ "$(cat "$models/other.gguf")" = precious ]'
+FAKE_BODY=good
+for name in ../../outside/precious /etc/x .hidden -rf 'a$(id)'; do
+  echo "$name 1MB MIT $sum https://huggingface.co/x" > "$list"
+  echo "LLAMA_ARG_MODEL=$name" > "$tmp/low-code/week-01-good/llama.env"
+  lab setup week-01 --download; ok "refuses the model name '$name'" '[ $code = 2 ] && echo "$output" | grep -q "bad file name" && [ "$(cat "$tmp/outside/precious")" = keep ]'
+done
+echo "tiny.gguf 1MB MIT $sum https://example.com/tiny.gguf" > "$list"
+echo 'LLAMA_ARG_MODEL=/models/tiny.gguf' > "$tmp/low-code/week-01-good/llama.env"
+lab setup week-01 --download; ok "refuses a model from another address" '[ $code = 2 ] && echo "$output" | grep -q "unexpected address"'
+echo "tiny.gguf 1MB MIT $sum https://huggingface.co/x/tiny.gguf" > "$list"
+ln -s "$tmp/outside/precious" "$models/incoming.part"
+lab setup week-01 --download; ok "ignores a file planted under the old download name" '[ $code = 0 ] && [ "$(cat "$tmp/outside/precious")" = keep ]'
+ln -sf "$tmp/outside/precious" "$models/tiny.gguf"
+lab setup week-01 --download; ok "refuses a model name that is a link to a file" '[ $code = 2 ] && echo "$output" | grep -q "not a plain file" && [ "$(cat "$tmp/outside/precious")" = keep ]'
+ln -sfn "$tmp/outside" "$models/tiny.gguf"
+lab setup week-01 --download; ok "refuses a model name that is a link to a folder" '[ $code = 2 ] && echo "$output" | grep -q "not a plain file" && [ "$(ls "$tmp/outside")" = precious ]'
+ln -sfn "$tmp/outside/missing" "$models/tiny.gguf"
+lab setup week-01 --download; ok "refuses a model name that is a broken link" '[ $code = 2 ] && echo "$output" | grep -q "not a plain file" && [ ! -e "$tmp/outside/missing" ]'
+mv "$models" "$tmp/models-moved"; ln -s "$tmp/outside" "$models"
+lab setup week-01 --download; ok "refuses a linked model folder" '[ $code = 2 ] && echo "$output" | grep -q "symbolic link" && [ ! -e "$tmp/outside/tiny.gguf" ]'
+
 echo "$((total - failed))/$total lab.sh safety tests passed"
 [ $failed = 0 ]

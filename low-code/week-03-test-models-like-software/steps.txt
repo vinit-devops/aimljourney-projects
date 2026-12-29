@@ -1,0 +1,5 @@
+# Two sizes of one model, side by side.
+up llama llama-b
+# 24 tickets, two models and two prompts make 96 real answers. This takes a minute or two.
+save table.txt promptfoo promptfooconfig.yaml results.json
+check checks.json

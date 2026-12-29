@@ -11,6 +11,7 @@
       5,
       6,
       7,
+      8,
       9,
       10,
       11,
@@ -32,8 +33,17 @@
       27,
       28,
       29,
+      30,
+      31,
+      32,
       33,
-      36
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
     ],
     "total_weeks": 40
   },
@@ -142,6 +152,55 @@
       "workflow_urls": []
     },
     {
+      "id": "week-02-run-an-offline-assistant",
+      "track": "low-code",
+      "week": 2,
+      "order": 2,
+      "phase": "Foundation",
+      "week_title": "LLM internals and token economics",
+      "title": "Run a real assistant without the internet",
+      "summary": "Start a real language model on your own computer, then see how it reads prompts, reuses work, picks words, runs out of room and stops when the reader leaves.",
+      "difficulty": "beginner",
+      "hours": [
+        2,
+        4
+      ],
+      "concepts": [
+        "Tokens",
+        "Context window",
+        "Prompt cache",
+        "Temperature and seed",
+        "Streaming",
+        "Cancellation",
+        "Local models"
+      ],
+      "tools": [
+        "llama.cpp",
+        "curl"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 8,
+        "faults_caught": [
+          "no-output-limit",
+          "no-prompt-cache",
+          "random-answers"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-02-run-an-offline-assistant/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-02-run-an-offline-assistant",
+      "workflow_urls": []
+    },
+    {
       "id": "week-03-compare-model-providers",
       "track": "low-code",
       "week": 3,
@@ -194,6 +253,54 @@
       ]
     },
     {
+      "id": "week-03-test-models-like-software",
+      "track": "low-code",
+      "week": 3,
+      "order": 2,
+      "phase": "Foundation",
+      "week_title": "Model APIs, structured outputs and model evaluation",
+      "title": "Test two models and two prompts like software",
+      "summary": "Let promptfoo ask two real models the same 24 tickets with two prompts, and decide from kept-back tickets whether any of them is good enough to release.",
+      "difficulty": "beginner",
+      "hours": [
+        2,
+        4
+      ],
+      "concepts": [
+        "Evaluation",
+        "Structured output",
+        "JSON Schema",
+        "Tuning and final test sets",
+        "Prompt comparison",
+        "Release gates"
+      ],
+      "tools": [
+        "promptfoo",
+        "llama.cpp"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 7,
+        "faults_caught": [
+          "answer-in-the-prompt",
+          "kind-grader",
+          "no-schema"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-03-test-models-like-software/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-03-test-models-like-software",
+      "workflow_urls": []
+    },
+    {
       "id": "week-04-shrink-adapt-or-look-up",
       "track": "low-code",
       "week": 4,
@@ -238,6 +345,53 @@
       ],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-04-shrink-adapt-or-look-up/README.md",
       "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-04-shrink-adapt-or-look-up",
+      "workflow_urls": []
+    },
+    {
+      "id": "week-04-shrink-a-real-model",
+      "track": "low-code",
+      "week": 4,
+      "order": 2,
+      "phase": "Foundation",
+      "week_title": "Open-weight models and fine-tuning choice",
+      "title": "Shrink a real model and find what it lost",
+      "summary": "Quantize a real language model to 8 bits yourself, then compare its file size, its answers on messages it has never seen and its warm speed under equal conditions.",
+      "difficulty": "intermediate",
+      "hours": [
+        2,
+        4
+      ],
+      "concepts": [
+        "Quantization",
+        "INT8",
+        "Scale per channel",
+        "Held-out tests",
+        "Generalization",
+        "Fair timing"
+      ],
+      "tools": [
+        "ONNX Runtime"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 7,
+        "faults_caught": [
+          "one-scale-for-everything",
+          "tested-on-the-examples",
+          "unfair-stopwatch"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-04-shrink-a-real-model/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-04-shrink-a-real-model",
       "workflow_urls": []
     },
     {
@@ -450,6 +604,57 @@
         "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-07-knowledge-base-that-forgets/workflow/1-deliver.json",
         "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-07-knowledge-base-that-forgets/workflow/2-ask.json",
         "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-07-knowledge-base-that-forgets/workflow/3-look-behind-the-gateway.json"
+      ]
+    },
+    {
+      "id": "week-08-grade-the-grader",
+      "track": "low-code",
+      "week": 8,
+      "order": 1,
+      "phase": "RAG & Knowledge",
+      "week_title": "RAG evaluation and multimodal introduction",
+      "title": "Grade the grader before you trust a release",
+      "summary": "Let a recorded judge and two people grade 48 answers, find out how many wrong answers the judge misses, and decide in n8n whether the new version may be released.",
+      "difficulty": "intermediate",
+      "hours": [
+        3,
+        5
+      ],
+      "concepts": [
+        "RAG evaluation",
+        "Human labels",
+        "Cohen's kappa",
+        "Paired comparison",
+        "Critical groups"
+      ],
+      "tools": [
+        "n8n",
+        "Mockoon",
+        "DuckDB"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-29",
+        "checks_passed": 7,
+        "faults_caught": [
+          "grader-not-checked",
+          "judge-changes-its-format",
+          "second-person-in-a-hurry"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-08-grade-the-grader/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-08-grade-the-grader",
+      "workflow_urls": [
+        "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-08-grade-the-grader/workflow/1-grade.json",
+        "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-08-grade-the-grader/workflow/2-decide.json"
       ]
     },
     {
@@ -1018,6 +1223,54 @@
       "workflow_urls": []
     },
     {
+      "id": "week-18-release-and-recall-a-dataset",
+      "track": "low-code",
+      "week": 18,
+      "order": 2,
+      "phase": "AI Security & Ops",
+      "week_title": "AI data provenance, supply chain and governance",
+      "title": "Release a dataset, then take a file back",
+      "summary": "Version a dataset with Git and DVC, let a colleague rebuild it byte for byte, recall one source file, and find every place where its rows still live.",
+      "difficulty": "intermediate",
+      "hours": [
+        2,
+        4
+      ],
+      "concepts": [
+        "Data versioning",
+        "Reproducible builds",
+        "Data contracts",
+        "Lineage",
+        "Recall and deletion",
+        "Release tags"
+      ],
+      "tools": [
+        "DVC",
+        "Git"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 7,
+        "faults_caught": [
+          "recall-without-cleaning",
+          "recall-without-rebuild",
+          "time-in-the-data"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-18-release-and-recall-a-dataset/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-18-release-and-recall-a-dataset",
+      "workflow_urls": []
+    },
+    {
       "id": "week-19-trace-an-agent-incident",
       "track": "low-code",
       "week": 19,
@@ -1264,6 +1517,56 @@
       "not_run": [],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-21-scale-gpus-or-buy-answers/README.md",
       "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-21-scale-gpus-or-buy-answers",
+      "workflow_urls": []
+    },
+    {
+      "id": "week-21-share-models-through-a-gateway",
+      "track": "low-code",
+      "week": 21,
+      "order": 3,
+      "phase": "Serving & Platform",
+      "week_title": "AI gateway and enterprise platform design",
+      "title": "Share two models through a real gateway",
+      "summary": "Give three teams their own keys, limits and budgets in LiteLLM, kill the main model server, and check every cost against the gateway's own ledger.",
+      "difficulty": "intermediate",
+      "hours": [
+        3,
+        5
+      ],
+      "concepts": [
+        "AI gateway",
+        "Virtual keys",
+        "Rate limits",
+        "Budgets",
+        "Fallback",
+        "Cooldown",
+        "Cost records"
+      ],
+      "tools": [
+        "LiteLLM",
+        "llama.cpp",
+        "PostgreSQL"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 8,
+        "faults_caught": [
+          "backup-not-allowed",
+          "no-rate-limit",
+          "prices-forgotten"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-21-share-models-through-a-gateway/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-21-share-models-through-a-gateway",
       "workflow_urls": []
     },
     {
@@ -1771,6 +2074,156 @@
       ]
     },
     {
+      "id": "week-30-one-source-two-copies",
+      "track": "low-code",
+      "week": 30,
+      "order": 1,
+      "phase": "Principal System Design",
+      "week_title": "Data architecture and enterprise retrieval",
+      "title": "Keep one source and two copies in step",
+      "summary": "Keep a search index and a vector store in step with Postgres through n8n flows, rename a column without downtime, erase a customer everywhere and prove it.",
+      "difficulty": "intermediate",
+      "hours": [
+        4,
+        6
+      ],
+      "concepts": [
+        "Source of truth",
+        "Change log",
+        "Rebuildable projections",
+        "Expand and contract",
+        "Erasure",
+        "Tenant partitioning"
+      ],
+      "tools": [
+        "PostgreSQL",
+        "OpenSearch",
+        "Qdrant",
+        "n8n",
+        "DuckDB"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-29",
+        "checks_passed": 7,
+        "faults_caught": [
+          "rebuild-loses-the-tenant",
+          "the-log-remembers",
+          "vectors-never-forget"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-30-one-source-two-copies/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-30-one-source-two-copies",
+      "workflow_urls": [
+        "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-30-one-source-two-copies/workflow/apply-changes.json",
+        "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-30-one-source-two-copies/workflow/read-copies.json",
+        "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-30-one-source-two-copies/workflow/rebuild-copies.json"
+      ]
+    },
+    {
+      "id": "week-31-orders-once-from-a-stream",
+      "track": "low-code",
+      "week": 31,
+      "order": 1,
+      "phase": "Principal System Design",
+      "week_title": "Messaging and workflow correctness",
+      "title": "Handle every order once from a stream that repeats itself",
+      "summary": "Send order events through Kafka, crash the reader, and keep a Postgres order book that still matches the till, with broken messages set aside.",
+      "difficulty": "intermediate",
+      "hours": [
+        3,
+        5
+      ],
+      "concepts": [
+        "Partitions and keys",
+        "Consumer groups and offsets",
+        "Idempotent inbox",
+        "Dead letters",
+        "Lag",
+        "Replay"
+      ],
+      "tools": [
+        "Apache Kafka",
+        "PostgreSQL"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 8,
+        "faults_caught": [
+          "key-by-event",
+          "offset-is-the-id",
+          "position-saved-first"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-31-orders-once-from-a-stream/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-31-orders-once-from-a-stream",
+      "workflow_urls": []
+    },
+    {
+      "id": "week-32-reserve-room-for-quiet-tenants",
+      "track": "low-code",
+      "week": 32,
+      "order": 1,
+      "phase": "Principal System Design",
+      "week_title": "Reliability at multi-tenant scale",
+      "title": "Reserve room for quiet tenants",
+      "summary": "A batch import fills the assistant queue before the support desk can get a reply. Claim real PostgreSQL rows under a four-slot limit and test fairness, retry limits and deadlines.",
+      "difficulty": "advanced",
+      "hours": [
+        2,
+        4
+      ],
+      "concepts": [
+        "Noisy neighbours",
+        "Capacity limits",
+        "Task deadlines",
+        "Deadline propagation",
+        "Retry budgets",
+        "Transactional claims"
+      ],
+      "tools": [
+        "PostgreSQL"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-29",
+        "checks_passed": 6,
+        "faults_caught": [
+          "expired",
+          "fifo",
+          "retry-storm"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-32-reserve-room-for-quiet-tenants/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-32-reserve-room-for-quiet-tenants",
+      "workflow_urls": []
+    },
+    {
       "id": "week-33-prove-the-threat-model",
       "track": "low-code",
       "week": 33,
@@ -1821,6 +2274,99 @@
       ]
     },
     {
+      "id": "week-34-follow-agent-runs-without-gaps",
+      "track": "low-code",
+      "week": 34,
+      "order": 1,
+      "phase": "System Case Studies",
+      "week_title": "Real-time agent events and observability",
+      "title": "Follow an agent live without missing a step",
+      "summary": "Keep agent events in Redis Streams so that viewers can come back after a lost connection, see what is gone, read only their own runs, and find the history again after the server process was killed.",
+      "difficulty": "intermediate",
+      "hours": [
+        2,
+        4
+      ],
+      "concepts": [
+        "Event stream",
+        "Resume after disconnect",
+        "Retention and gaps",
+        "Access control",
+        "Consumer groups",
+        "Durability"
+      ],
+      "tools": [
+        "Redis Streams"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 7,
+        "faults_caught": [
+          "nothing-is-saved",
+          "only-what-is-new",
+          "viewers-may-write"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-34-follow-agent-runs-without-gaps/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-34-follow-agent-runs-without-gaps",
+      "workflow_urls": []
+    },
+    {
+      "id": "week-35-find-the-missing-result",
+      "track": "low-code",
+      "week": 35,
+      "order": 1,
+      "phase": "System Case Studies",
+      "week_title": "Search/recommendation design interviews",
+      "title": "Find the missing search result",
+      "summary": "Search a help centre with DuckDB. Change the shortlist depth and the weight of editorial verification separately, then use independent judgments to explain why the right article disappeared.",
+      "difficulty": "advanced",
+      "hours": [
+        2,
+        4
+      ],
+      "concepts": [
+        "Evaluation coverage",
+        "Candidate recall",
+        "NDCG",
+        "Per-query regressions",
+        "Top result quality",
+        "Two-stage ranking"
+      ],
+      "tools": [
+        "DuckDB"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-29",
+        "checks_passed": 6,
+        "faults_caught": [
+          "no-boost",
+          "too-narrow"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-35-find-the-missing-result/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-35-find-the-missing-result",
+      "workflow_urls": []
+    },
+    {
       "id": "week-36-captions-people-edit-together",
       "track": "low-code",
       "week": 36,
@@ -1867,6 +2413,203 @@
       ],
       "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-36-captions-people-edit-together/README.md",
       "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-36-captions-people-edit-together",
+      "workflow_urls": []
+    },
+    {
+      "id": "week-37-pay-once-and-notice-an-edited-log",
+      "track": "low-code",
+      "week": 37,
+      "order": 1,
+      "phase": "System Case Studies",
+      "week_title": "Payments, auditability, change management",
+      "title": "Pay once, approve changes and notice an edited log",
+      "summary": "Build a Postgres ledger that survives retries, let an OPA policy decide who may approve refunds, and prove when someone rewrote the log.",
+      "difficulty": "advanced",
+      "hours": [
+        4,
+        6
+      ],
+      "concepts": [
+        "Double-entry ledger",
+        "Idempotency keys",
+        "Separation of duties",
+        "Policy tests",
+        "Hash chain and anchor",
+        "Reconciliation"
+      ],
+      "tools": [
+        "PostgreSQL",
+        "Open Policy Agent"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 11,
+        "faults_caught": [
+          "anchor-in-the-same-database",
+          "approve-your-own",
+          "retry-charges-again"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-37-pay-once-and-notice-an-edited-log/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-37-pay-once-and-notice-an-edited-log",
+      "workflow_urls": []
+    },
+    {
+      "id": "week-38-move-a-model-service-step-by-step",
+      "track": "low-code",
+      "week": 38,
+      "order": 1,
+      "phase": "Principal Review",
+      "week_title": "Migration and continual improvement strategy",
+      "title": "Move a model service step by step",
+      "summary": "Send one request in five to a new model version, then half, kill it and go back. In 37 requests, one after another, Caddy routes around the dead server and k6 records who answered.",
+      "difficulty": "intermediate",
+      "hours": [
+        2,
+        4
+      ],
+      "concepts": [
+        "Gradual release",
+        "Baseline",
+        "Failover",
+        "Rollback",
+        "Sampling bias"
+      ],
+      "tools": [
+        "Caddy",
+        "Grafana k6",
+        "llama.cpp"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 6,
+        "faults_caught": [
+          "half-a-rollback",
+          "healthy-but-refusing",
+          "no-second-try"
+        ]
+      },
+      "not_run": [
+        "The same release on Kubernetes with KServe"
+      ],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-38-move-a-model-service-step-by-step/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-38-move-a-model-service-step-by-step",
+      "workflow_urls": []
+    },
+    {
+      "id": "week-39-release-verdict-from-signed-evidence",
+      "track": "low-code",
+      "week": 39,
+      "order": 1,
+      "phase": "Capstone & Interviews",
+      "week_title": "Principal engineer capstone defense",
+      "title": "Defend a release with signed evidence",
+      "summary": "Bind test results to one exact release with signatures, let a tested policy give the verdict, and defend a go that comes with conditions.",
+      "difficulty": "advanced",
+      "hours": [
+        4,
+        6
+      ],
+      "concepts": [
+        "Signed evidence",
+        "Separation of duties",
+        "Release verdict",
+        "Risk acceptance",
+        "Policy tests",
+        "Capstone defence"
+      ],
+      "tools": [
+        "Cosign",
+        "Open Policy Agent"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-27",
+        "checks_passed": 7,
+        "faults_caught": [
+          "builder-signs-quality",
+          "old-evidence",
+          "risk-without-owner"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-39-release-verdict-from-signed-evidence/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-39-release-verdict-from-signed-evidence",
+      "workflow_urls": []
+    },
+    {
+      "id": "week-40-hand-over-a-pilot-that-matches-its-diagram",
+      "track": "low-code",
+      "week": 40,
+      "order": 1,
+      "phase": "Architect + FDE Integration",
+      "week_title": "Provider-neutral architecture defense and customer delivery",
+      "title": "Hand over a pilot that matches its diagram",
+      "summary": "Give a law office a working assistant and a recovery plan. Stop each provider, trace where the notes went and compare the live routes with the architecture decisions.",
+      "difficulty": "advanced",
+      "hours": [
+        2,
+        4
+      ],
+      "concepts": [
+        "Architecture drift",
+        "Data boundaries",
+        "Failover",
+        "Degraded service",
+        "Decision records",
+        "Operational ownership"
+      ],
+      "tools": [
+        "Structurizr",
+        "LiteLLM",
+        "llama.cpp",
+        "curl",
+        "Node.js"
+      ],
+      "effort": "configure",
+      "effort_label": "Configure: edit prepared settings, YAML or SQL",
+      "hosting": [
+        "local"
+      ],
+      "hosting_labels": [
+        "Your computer (Docker)"
+      ],
+      "tested": {
+        "ran_on": "2026-12-29",
+        "checks_passed": 6,
+        "faults_caught": [
+          "decided-in-a-meeting",
+          "handy-fallback",
+          "no-second-way"
+        ]
+      },
+      "not_run": [],
+      "guide_url": "https://github.com/vinit-devops/aimljourney-projects/blob/main/low-code/week-40-hand-over-a-pilot-that-matches-its-diagram/README.md",
+      "files_url": "https://github.com/vinit-devops/aimljourney-projects/tree/main/low-code/week-40-hand-over-a-pilot-that-matches-its-diagram",
       "workflow_urls": []
     }
   ]

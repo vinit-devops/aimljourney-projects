@@ -1,0 +1,4 @@
+q,relevant,before_rank,after_rank,baseline_ndcg,ndcg
+a,2,2,1,0.6309,1.0
+b,4,2,1,0.6309,1.0
+c,5,1,1,1.0,1.0

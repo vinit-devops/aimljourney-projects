@@ -1,0 +1,4 @@
+ACL SETUSER agent on nopass resetkeys ~run:* -@all +xadd
+ACL SETUSER ana on nopass resetkeys ~run:booking -@all +xread +xadd +xinfo|stream
+ACL SETUSER ben on nopass resetkeys %R~run:booking %R~run:report -@all +xread +xinfo|stream
+ACL SETUSER cal on nopass resetkeys -@all +xread +xinfo|stream

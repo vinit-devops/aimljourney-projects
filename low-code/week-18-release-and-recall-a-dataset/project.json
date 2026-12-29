@@ -1,0 +1,58 @@
+{
+  "id": "week-18-release-and-recall-a-dataset",
+  "week": 18,
+  "order": 2,
+  "title": "Release a dataset, then take a file back",
+  "summary": "Version a dataset with Git and DVC, let a colleague rebuild it byte for byte, recall one source file, and find every place where its rows still live.",
+  "difficulty": "intermediate",
+  "hours": [
+    2,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "You change a short list of Git and DVC commands and small data files. The build script is supplied. No Python.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "DVC",
+    "Git"
+  ],
+  "concepts": [
+    "Data versioning",
+    "Reproducible builds",
+    "Data contracts",
+    "Lineage",
+    "Recall and deletion",
+    "Release tags"
+  ],
+  "outcomes": [
+    {
+      "topic": "Reproducible builds",
+      "outcome": "Get the same bytes on another copy of the project",
+      "check": "a colleague builds exactly the same dataset from Git and the store"
+    },
+    {
+      "topic": "Data contracts",
+      "outcome": "Keep broken rows out, and keep the reason",
+      "check": "every broken row is set aside with a reason"
+    },
+    {
+      "topic": "Lineage",
+      "outcome": "Name every model that learned from one file",
+      "check": "the history names both models that learned from the recalled file"
+    },
+    {
+      "topic": "Recall",
+      "outcome": "Release again without the file and prove that nothing else changed",
+      "check": "the recall changed no other row"
+    },
+    {
+      "topic": "Deletion",
+      "outcome": "Find the copies that a recall doesn't reach",
+      "check": "cleaning the store does not reach a copy that a colleague made"
+    }
+  ],
+  "simulated": "The messages, the partner and the list of models are made up. The shared store is a folder and the colleague is a second copy of the project on your computer.",
+  "not_run": []
+}

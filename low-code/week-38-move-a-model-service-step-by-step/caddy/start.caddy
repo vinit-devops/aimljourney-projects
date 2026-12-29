@@ -1,0 +1,9 @@
+# Step 0: everybody gets the old version.
+{
+	auto_https off
+}
+:8080 {
+	reverse_proxy llama:8080 {
+		header_down X-Answered-By {rp.upstream.host}
+	}
+}

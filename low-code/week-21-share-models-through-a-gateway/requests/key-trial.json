@@ -1,0 +1,9 @@
+{
+  "key": "sk-lab-trial-001",
+  "key_alias": "trial",
+  "models": [
+    "assistant"
+  ],
+  "max_budget": 0.0005,
+  "rpm_limit": 100
+}

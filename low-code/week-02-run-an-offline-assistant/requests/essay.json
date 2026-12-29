@@ -1,0 +1,16 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You write long stories."
+    },
+    {
+      "role": "user",
+      "content": "Tell a very long story about a lighthouse."
+    }
+  ],
+  "temperature": 0,
+  "seed": 7,
+  "max_tokens": 1500,
+  "stream": true
+}

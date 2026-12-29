@@ -1,0 +1,22 @@
+{
+  "id": "week-39-release-verdict-from-signed-evidence",
+  "week": 39,
+  "title": "Defend a release with signed evidence",
+  "summary": "Bind test results to one exact release with signatures, let a tested policy give the verdict, and defend a go that comes with conditions.",
+  "difficulty": "advanced",
+  "hours": [4, 6],
+  "effort": "configure",
+  "effort_note": "You edit evidence, risks and limits in JSON files and write a one-page defence. The policy and its tests are supplied.",
+  "hosting": ["local"],
+  "tools": ["Cosign", "Open Policy Agent"],
+  "concepts": ["Signed evidence", "Separation of duties", "Release verdict", "Risk acceptance", "Policy tests", "Capstone defence"],
+  "outcomes": [
+    { "topic": "Signed evidence", "outcome": "Tie each result to the exact file that was tested", "check": "every piece of evidence is signed by its owner for exactly this release" },
+    { "topic": "Changes after approval", "outcome": "Refuse a file that was edited after the tests", "check": "the same evidence is refused for a file that was edited afterwards" },
+    { "topic": "Separation of duties", "outcome": "Keep builders from vouching for their own work", "check": "the people who built the release cannot vouch for its quality" },
+    { "topic": "Risk acceptance", "outcome": "Give every known risk an owner, a limit and an end date", "check": "every accepted risk has an owner and a limit and an end date" },
+    { "topic": "Release verdict", "outcome": "Give a verdict that names its conditions", "check": "the release gets a go with two conditions" }
+  ],
+  "simulated": "The company, the people, the security review and the rollback trial are made up. The quality and speed numbers come from our run of the week 4 lab. Keys, signatures, checks and the verdict are real.",
+  "not_run": []
+}

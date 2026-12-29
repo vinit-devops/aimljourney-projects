@@ -1,0 +1,29 @@
+{
+  "load": {
+    "sneaky": "out/sneaky.txt",
+    "nobody": "out/nobody.txt",
+    "support1": "out/support-1.txt",
+    "trialforbidden": "out/trial-forbidden.txt",
+    "batch1": "out/batch-1.txt",
+    "batch2": "out/batch-2.txt",
+    "batch3": "out/batch-3.txt",
+    "trial1": "out/trial-1.txt",
+    "trial2": "out/trial-2.txt",
+    "outage1": "out/outage-1.txt",
+    "outage2": "out/outage-2.txt",
+    "outage3": "out/outage-3.txt",
+    "support1body": "out/support-1.json",
+    "trial2body": "out/trial-2.json",
+    "spend": "out/spend.csv"
+  },
+  "checks": {
+    "a team gets an answer without knowing which server gave it": "/^HTTP\\S+ 200/.test(support1) && support1body.model === 'assistant' && support1body.usage.completion_tokens > 0",
+    "a request with an unknown key is refused": "/^HTTP\\S+ 401/.test(nobody)",
+    "a team cannot make a key for itself": "/^HTTP\\S+ 401/.test(sneaky)",
+    "a team cannot use a model it was not given": "/^HTTP\\S+ 403/.test(trialforbidden)",
+    "the third request in a minute is refused": "/^HTTP\\S+ 200/.test(batch1) && /^HTTP\\S+ 200/.test(batch2) && /^HTTP\\S+ 429/.test(batch3)",
+    "a team that has passed its budget is refused": "/^HTTP\\S+ 200/.test(trial1) && !/^HTTP\\S+ 200/.test(trial2) && trial2body.error.type === 'budget_exceeded'",
+    "the backup answers while the main server is down": "[outage1, outage2, outage3].every(h => /^HTTP\\S+ 200/.test(h) && h.includes('http://llama-b:8080'))",
+    "every cost matches the tokens and the price list": "spend.length >= 3 && spend.every(r => Math.abs(r.cost - (r.server.includes('llama-b') ? 0.5 : 1) * (r.tokens_in * 0.00001 + r.tokens_out * 0.00003)) < 0.000002) && ['support', 'batch', 'trial'].every(t => { const own = spend.filter(r => r.team === t); return own.length > 0 && Math.abs(own.reduce((n, r) => n + Number(r.cost), 0) - own[0].key_total) < 0.000002; })"
+  }
+}

@@ -1,0 +1,8 @@
+check,result
+every piece of evidence is signed by its owner for exactly this release,PASS
+the same evidence is refused for a file that was edited afterwards,PASS
+the people who built the release cannot vouch for its quality,PASS
+all evidence is less than 30 days old,PASS
+every accepted risk has an owner and a limit and an end date,PASS
+the release gets a go with two conditions,PASS
+the edited file gets a no with a reason for each kind of evidence,PASS

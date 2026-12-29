@@ -1,0 +1,3 @@
+a case note waits when the office model is down
+no case note reached the cloud
+the diagram shows exactly the paths that were used

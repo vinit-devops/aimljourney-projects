@@ -1,0 +1,9 @@
+id,state,amount,paid,payments
+O1,shipped,40,40,1
+O2,shipped,25,25,1
+O3,shipped,60,60,1
+O4,cancelled,15,0,0
+O5,shipped,80,80,1
+O6,shipped,35,35,2
+O7,placed,50,0,0
+O8,paid,20,20,1

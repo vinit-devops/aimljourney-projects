@@ -1,0 +1,10 @@
+{
+  "model": "assistant-backup",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Say hello."
+    }
+  ],
+  "max_tokens": 10
+}

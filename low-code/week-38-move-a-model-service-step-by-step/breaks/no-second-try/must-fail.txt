@@ -1,0 +1,1 @@
+no customer sees an error when the new version dies

@@ -1,0 +1,2 @@
+an event takes effect once however often it arrives
+the payments match the till

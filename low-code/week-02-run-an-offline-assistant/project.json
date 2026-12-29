@@ -1,0 +1,59 @@
+{
+  "id": "week-02-run-an-offline-assistant",
+  "week": 2,
+  "order": 2,
+  "title": "Run a real assistant without the internet",
+  "summary": "Start a real language model on your own computer, then see how it reads prompts, reuses work, picks words, runs out of room and stops when the reader leaves.",
+  "difficulty": "beginner",
+  "hours": [
+    2,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "You change one settings file and short request files. No code.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "llama.cpp",
+    "curl"
+  ],
+  "concepts": [
+    "Tokens",
+    "Context window",
+    "Prompt cache",
+    "Temperature and seed",
+    "Streaming",
+    "Cancellation",
+    "Local models"
+  ],
+  "outcomes": [
+    {
+      "topic": "Prompt cache",
+      "outcome": "Reuse a long beginning instead of reading it again",
+      "check": "the second question about the handbook reads only what is new"
+    },
+    {
+      "topic": "Temperature and seed",
+      "outcome": "Get the same answer twice, or a different one on purpose",
+      "check": "the same request gives the same answer when temperature is 0"
+    },
+    {
+      "topic": "Context window",
+      "outcome": "See what happens when a prompt does not fit",
+      "check": "a prompt that is too long is refused instead of cut"
+    },
+    {
+      "topic": "Token limits",
+      "outcome": "Recognise an answer that was cut off",
+      "check": "an answer stops at its token limit and says so"
+    },
+    {
+      "topic": "Cancellation",
+      "outcome": "Stop the model when the reader leaves",
+      "check": "the model stops working when the reader leaves"
+    }
+  ],
+  "simulated": "The library and its rules are made up. The model, its answers, token counts and times are real.",
+  "not_run": []
+}

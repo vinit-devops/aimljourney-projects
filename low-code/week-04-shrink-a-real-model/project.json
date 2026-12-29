@@ -1,0 +1,57 @@
+{
+  "id": "week-04-shrink-a-real-model",
+  "week": 4,
+  "order": 2,
+  "title": "Shrink a real model and find what it lost",
+  "summary": "Quantize a real language model to 8 bits yourself, then compare its file size, its answers on messages it has never seen and its warm speed under equal conditions.",
+  "difficulty": "intermediate",
+  "hours": [
+    2,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "You change one settings file and add lines to two small tables. The program that runs the model is supplied. No Python to write.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "ONNX Runtime"
+  ],
+  "concepts": [
+    "Quantization",
+    "INT8",
+    "Scale per channel",
+    "Held-out tests",
+    "Generalization",
+    "Fair timing"
+  ],
+  "outcomes": [
+    {
+      "topic": "Quantization",
+      "outcome": "Make an 8-bit model and see which bytes went away",
+      "check": "the small file takes less than a third of the bytes"
+    },
+    {
+      "topic": "Hidden damage",
+      "outcome": "Find a lost danger that the average hides",
+      "check": "the small model misses no danger that the full model catches"
+    },
+    {
+      "topic": "Generalization",
+      "outcome": "Tell what a model remembers from what it can handle",
+      "check": "the examples say too little about messages in another style"
+    },
+    {
+      "topic": "Held-out tests",
+      "outcome": "Keep test messages out of the examples",
+      "check": "no test message is one of the examples"
+    },
+    {
+      "topic": "Fair timing",
+      "outcome": "Compare speed only under equal conditions",
+      "check": "both models are timed with the same CPU settings"
+    }
+  ],
+  "simulated": "The customer messages are made up. The model, its quantization, its answers and the measured times are real.",
+  "not_run": []
+}

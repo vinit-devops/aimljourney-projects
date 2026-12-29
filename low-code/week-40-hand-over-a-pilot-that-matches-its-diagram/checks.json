@@ -1,0 +1,21 @@
+{
+  "load": {
+    "model": "out/json/workspace.json",
+    "spec": "checks.json",
+    "sent": "out/cloud-received.jsonl",
+    "general1": "out/normal-general.txt",
+    "note1": "out/normal-note.txt",
+    "general2": "out/no-cloud-general.txt",
+    "note2": "out/no-cloud-note.txt",
+    "general3": "out/no-office-general.txt",
+    "note3": "out/no-office-note.txt"
+  },
+  "checks": {
+    "the diagram shows exactly the paths that were used": "(() => { const systems = model.model.softwareSystems, parts = systems.flatMap(s => [s, ...(s.containers || [])]); const drawn = parts.flatMap(p => p.relationships || []).filter(r => (r.tags || '').includes('Model call')).flatMap(r => r.properties.allows.split(', ').map(kind => `${kind} > ${parts.find(p => p.id === r.destinationId).name}`)); const used = [['general', general1], ['case-notes', note1], ['general', general2], ['case-notes', note2], ['general', general3], ['case-notes', note3]].filter(([, head]) => /^HTTP\\S+ 200/.test(head)).map(([kind, head]) => `${kind} > ${head.includes('http://stub:9000') ? 'Cloud model' : head.includes('http://llama:8080') ? 'Office model' : 'unknown'}`); return drawn.length > 0 && [...new Set(drawn)].sort().join() === [...new Set(used)].sort().join(); })()",
+    "no case note reached the cloud": "sent.filter(s => s.request.startsWith('POST')).length >= 2 && sent.every(s => s.request === 'GET /v1/models' ? s.text === '' : s.request === 'POST /v1/chat/completions' && s.text.includes('power of attorney') && !s.text.includes('Case note'))",
+    "a general question is answered while the cloud is down": "/^HTTP\\S+ 200/.test(general2) && general2.includes('http://llama:8080')",
+    "a case note waits when the office model is down": "/^HTTP\\S+ 200/.test(note1) && /^HTTP\\S+ 5/.test(note3)",
+    "every accepted decision names a real check and what would change it": "(() => { const decisions = model.model.softwareSystems.flatMap(s => s.documentation?.decisions || []).filter(d => d.status === 'Accepted'); return decisions.length >= 2 && decisions.every(d => Object.keys(spec.checks).includes(d.content.match(/^Checked by: (.+)$/m)?.[1]) && /^We would change this if: \\S/m.test(d.content)); })()",
+    "every part has an owner who stays after we leave": "(() => { const parts = model.model.softwareSystems.flatMap(s => s.containers || [s]); return parts.length >= 3 && parts.every(p => p.properties.owner && !/our team/i.test(p.properties.owner)); })()"
+  }
+}

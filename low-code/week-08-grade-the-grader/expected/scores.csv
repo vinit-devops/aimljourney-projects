@@ -1,0 +1,9 @@
+graded_by,kind,questions,old_supported,new_supported
+grader,all,24,18,23
+grader,fact,10,7,10
+grader,no answer,6,5,6
+grader,number,8,6,7
+people,all,24,18,17
+people,fact,10,7,8
+people,no answer,6,5,2
+people,number,8,6,7

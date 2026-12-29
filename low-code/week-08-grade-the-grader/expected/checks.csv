@@ -1,0 +1,8 @@
+check,result
+every answer has one verdict,PASS
+two people agree well enough to be the reference,PASS
+a third person settled every disagreement,PASS
+the judge alone would release the new version,PASS
+a check against people stops the judge,PASS
+people hold the new version back,PASS
+the simple rule agrees with people when there is no answer,PASS

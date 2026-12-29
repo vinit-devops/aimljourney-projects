@@ -1,0 +1,36 @@
+# Release 1. Git keeps the recipe and the hashes. DVC keeps the data, and copies it to the shared store.
+git init -q -b main
+dvc add raw/forum.csv raw/generated.csv raw/partner.csv raw/tickets.csv
+dvc repro
+git add .
+git commit -q -m release-1
+git tag v1
+dvc push
+
+# A colleague starts with Git only, fetches the raw data and builds everything again.
+git clone -q . colleague
+dvc --cd colleague pull
+dvc --cd colleague repro --force
+save rebuild.txt git -C colleague status --porcelain
+
+# The partner takes back its file. Remove it and release again.
+dvc remove raw/partner.csv.dvc --outs
+dvc repro
+git add .
+git commit -q -m release-2
+git tag v2
+dvc push
+save diff.json dvc diff v1 v2 --json
+save v1-raw.txt git ls-tree -r --name-only v1 raw
+save v2-raw.txt git ls-tree -r --name-only v2 raw
+save v1-files.csv git show v1:data/files.csv
+save v2-files.csv git show v2:data/files.csv
+save rejected.csv git show v1:data/rejected.csv
+
+# Is it gone? Release 1 can still be fetched, with the partner's rows.
+dvc get . data/dataset.csv --rev v1 -o out/v1-before.csv
+dvc get . data/dataset.csv --rev v2 -o out/v2.csv
+# Delete everything that the current release doesn't need, here and in the shared store.
+dvc gc --workspace --cloud --force
+save after-cleaning.txt dvc status --cloud --all-tags
+check checks.json

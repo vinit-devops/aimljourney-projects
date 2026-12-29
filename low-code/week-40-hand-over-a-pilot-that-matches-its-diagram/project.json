@@ -1,0 +1,64 @@
+{
+  "id": "week-40-hand-over-a-pilot-that-matches-its-diagram",
+  "week": 40,
+  "title": "Hand over a pilot that matches its diagram",
+  "summary": "Give a law office a working assistant and a recovery plan. Stop each provider, trace where the notes went and compare the live routes with the architecture decisions.",
+  "difficulty": "advanced",
+  "hours": [
+    2,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "Edit a gateway configuration, an architecture diagram and decision records.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "Structurizr",
+    "LiteLLM",
+    "llama.cpp",
+    "curl",
+    "Node.js"
+  ],
+  "concepts": [
+    "Architecture drift",
+    "Data boundaries",
+    "Failover",
+    "Degraded service",
+    "Decision records",
+    "Operational ownership"
+  ],
+  "outcomes": [
+    {
+      "topic": "Architecture drift",
+      "outcome": "Compare permitted paths with observed calls",
+      "check": "the diagram shows exactly the paths that were used"
+    },
+    {
+      "topic": "Data boundaries",
+      "outcome": "Check the provider log for case notes",
+      "check": "no case note reached the cloud"
+    },
+    {
+      "topic": "Failover",
+      "outcome": "Keep general questions working during an outage",
+      "check": "a general question is answered while the cloud is down"
+    },
+    {
+      "topic": "Degraded service",
+      "outcome": "Refuse a sensitive request when the office model fails",
+      "check": "a case note waits when the office model is down"
+    },
+    {
+      "topic": "Decision records",
+      "outcome": "Tie decisions to checks and review triggers",
+      "check": "every accepted decision names a real check and what would change it"
+    },
+    {
+      "topic": "Operational ownership",
+      "outcome": "Name an owner for each component",
+      "check": "every part has an owner who stays after we leave"
+    }
+  ],
+  "simulated": "The office, case notes and cloud responses are synthetic. Both outages happen on one laptop."
+}

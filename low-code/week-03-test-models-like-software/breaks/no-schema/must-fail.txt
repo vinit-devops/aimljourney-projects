@@ -1,0 +1,2 @@
+every answer is valid JSON with one of the four categories
+the prompt with rules gets more tickets right than the short one

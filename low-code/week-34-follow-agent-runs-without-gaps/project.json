@@ -1,0 +1,22 @@
+{
+  "id": "week-34-follow-agent-runs-without-gaps",
+  "week": 34,
+  "title": "Follow an agent live without missing a step",
+  "summary": "Keep agent events in Redis Streams so that viewers can come back after a lost connection, see what is gone, read only their own runs, and find the history again after the server process was killed.",
+  "difficulty": "intermediate",
+  "hours": [2, 4],
+  "effort": "configure",
+  "effort_note": "You change short files of Redis commands and one settings file. No program to write.",
+  "hosting": ["local"],
+  "tools": ["Redis Streams"],
+  "concepts": ["Event stream", "Resume after disconnect", "Retention and gaps", "Access control", "Consumer groups", "Durability"],
+  "outcomes": [
+    { "topic": "Resume", "outcome": "Continue after a lost connection without gaps or repeats", "check": "a viewer who comes back gets every event exactly once" },
+    { "topic": "Retention", "outcome": "Tell a viewer honestly what is gone", "check": "a viewer can tell which events are already gone" },
+    { "topic": "Access control", "outcome": "Let people read their own runs and write nothing", "check": "a viewer cannot write into the history" },
+    { "topic": "Consumer groups", "outcome": "Hand a dead worker's task to another worker", "check": "a task left by a dead worker is found and finished" },
+    { "topic": "Durability", "outcome": "Recover the history after the server process was killed", "check": "the history is back after the server process was killed" }
+  ],
+  "simulated": "The agent, its events, the viewers and the workers are lines in command files. The streams, access rules and takeover happen in a real Redis server, and its process is really killed. Power loss and disk failure are not tested. The users have no passwords, which is only acceptable inside this lab.",
+  "not_run": []
+}

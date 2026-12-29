@@ -1,0 +1,22 @@
+{
+  "id": "week-37-pay-once-and-notice-an-edited-log",
+  "week": 37,
+  "title": "Pay once, approve changes and notice an edited log",
+  "summary": "Build a Postgres ledger that survives retries, let an OPA policy decide who may approve refunds, and prove when someone rewrote the log.",
+  "difficulty": "advanced",
+  "hours": [4, 6],
+  "effort": "configure",
+  "effort_note": "You edit policy rules and their tests, SQL that already works, and CSV files. No program to write.",
+  "hosting": ["local"],
+  "tools": ["PostgreSQL", "Open Policy Agent"],
+  "concepts": ["Double-entry ledger", "Idempotency keys", "Separation of duties", "Policy tests", "Hash chain and anchor", "Reconciliation"],
+  "outcomes": [
+    { "topic": "Idempotency", "outcome": "Let a client retry a payment without moving money twice", "check": "a repeated payment request moves money once" },
+    { "topic": "Ledger", "outcome": "Make the database refuse money that appears or vanishes", "check": "no transfer creates or loses money" },
+    { "topic": "Approvals", "outcome": "Keep approval rules in a tested policy", "check": "only changes approved by enough other people move money" },
+    { "topic": "Audit", "outcome": "Notice a log whose hashes were all rebuilt", "check": "a log with all hashes rebuilt or lines missing is noticed" },
+    { "topic": "Reconciliation", "outcome": "Find payments that only the bank knows", "check": "the bank statement shows exactly one payment we do not know" }
+  ],
+  "simulated": "The customers, payments and bank statement are made up. The attacks on the log run inside the lab and are undone.",
+  "not_run": []
+}

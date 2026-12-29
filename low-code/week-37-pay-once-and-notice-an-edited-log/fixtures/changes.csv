@@ -1,0 +1,7 @@
+id,kind,amount,payer,payee,requested_by,approved_by,note
+C1,refund,45.50,shop-music,customer-ben,sam,lee,wrong record sent
+C2,refund,60.00,shop-books,customer-cho,sam,sam,Sam approves Sam
+C3,refund,800.00,shop-books,customer-ana,sam,lee,large refund with one approval
+C4,refund,110.00,shop-books,customer-ana,sam,lee mia,over 100 with two approvals
+C5,refund,20.00,shop-books,customer-ben,sam,tom,Tom works in support and may not approve
+C6,gift,10.00,shop-books,customer-cho,sam,lee,nobody wrote a rule for gifts

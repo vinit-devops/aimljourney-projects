@@ -1,0 +1,7 @@
+id,amount,requested_by,approved_by,allowed,reasons
+C1,45.50,sam,lee,t,""
+C2,60.00,sam,sam,f,0 of 1 valid approvals
+C3,800.00,sam,lee,f,1 of 2 valid approvals
+C4,110.00,sam,lee mia,t,""
+C5,20.00,sam,tom,f,0 of 1 valid approvals
+C6,10.00,sam,lee,f,this kind of change is not allowed

@@ -1,0 +1,576 @@
+{
+  "id": "w30readcopies001",
+  "name": "Week 30: read every copy back",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "e229933e-978d-7dca-7d76-4d3d9bdd88ae",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ed57ce77-6932-4df6-439e-c0555d210964",
+      "name": "Send an old change again",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://opensearch:9200/docs/_doc/3?refresh=true&version=1&version_type=external",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tenant: 'acme', title: 'Parcel 403 is late' }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b7d87356-d363-48a5-a214-0a1bb5373073",
+      "name": "Was it refused?",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ document: 3, status: $json.statusCode }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "f0566b76-7383-3ba9-0154-647088814576",
+      "name": "To CSV: old change",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "f086c22a-3a04-35cf-42eb-5b89e0d031cf",
+      "name": "Save old change",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/old_change.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "6332e4c2-aad8-05d7-f3f6-0709556b3a87",
+      "name": "All in search, live",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://opensearch:9200/docs/_search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ size: 500, query: { match_all: {} } }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "7a47a396-d4a0-db42-be2f-df80ea22a48a",
+      "name": "Search rows, live",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "hits.hits",
+        "options": {}
+      }
+    },
+    {
+      "id": "7ceb2c82-ecbc-c136-e60e-7fe6b483f60c",
+      "name": "Search copy, live",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ store: 'search live', id: $json._id, tenant: $json._source.tenant ?? '', customer: $json._source.customer, title: $json._source.title, plan: $json._source.plan }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "79fab5fc-b58d-5fdb-79a1-1d2591221e26",
+      "name": "All in vectors, live",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/docs/points/scroll",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ limit: 500, with_payload: true }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "ca65b9a3-709b-aaf8-4bb5-aecd5a4ff26c",
+      "name": "Vector rows, live",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "fieldToSplitOut": "result.points",
+        "options": {}
+      }
+    },
+    {
+      "id": "66a94871-51a9-f083-bd04-3e0e976198a8",
+      "name": "Vector copy, live",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ store: 'vectors live', id: $json.id, tenant: $json.payload.tenant ?? '', customer: $json.payload.customer, title: $json.payload.title, plan: $json.payload.plan }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "3e3cd1b8-b806-ca5c-009e-7029254afd22",
+      "name": "All in search, rebuilt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://opensearch:9200/docs_rebuilt/_search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ size: 500, query: { match_all: {} } }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "71f754fa-b0cf-d6ed-1949-f555d94653f3",
+      "name": "Search rows, rebuilt",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        400
+      ],
+      "parameters": {
+        "fieldToSplitOut": "hits.hits",
+        "options": {}
+      }
+    },
+    {
+      "id": "3cf86179-d816-ba9d-6979-1e1154d9d230",
+      "name": "Search copy, rebuilt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ store: 'search rebuilt', id: $json._id, tenant: $json._source.tenant ?? '', customer: $json._source.customer, title: $json._source.title, plan: $json._source.plan }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "26725272-35d6-2930-1f64-76402b2eba91",
+      "name": "All in vectors, rebuilt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        600
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/docs_rebuilt/points/scroll",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ limit: 500, with_payload: true }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "7b2aca5c-dd8e-efe9-524d-bd522d82fd90",
+      "name": "Vector rows, rebuilt",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        600
+      ],
+      "parameters": {
+        "fieldToSplitOut": "result.points",
+        "options": {}
+      }
+    },
+    {
+      "id": "62ee315c-2d0c-fdcd-e1ad-86635b017755",
+      "name": "Vector copy, rebuilt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        600
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ store: 'vectors rebuilt', id: $json.id, tenant: $json.payload.tenant ?? '', customer: $json.payload.customer, title: $json.payload.title, plan: $json.payload.plan }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "93e3d528-2791-30c4-84d5-364bb322825b",
+      "name": "All copies",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "numberInputs": 4
+      }
+    },
+    {
+      "id": "a9050e63-89a7-c1e9-31a3-551fd7215432",
+      "name": "To CSV: copies",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "67e2d4e5-c22b-80f2-4703-fa60cbff2025",
+      "name": "Save copies",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/copies.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "2b397379-8bb7-2330-3cb0-d8c64d1f48f7",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## Trust nothing\nThis flow reads all four copies back. The report compares them with the source, field by field.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Send an old change again",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an old change again": {
+      "main": [
+        [
+          {
+            "node": "Was it refused?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Was it refused?": {
+      "main": [
+        [
+          {
+            "node": "To CSV: old change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: old change": {
+      "main": [
+        [
+          {
+            "node": "Save old change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save old change": {
+      "main": [
+        [
+          {
+            "node": "All in search, live",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "All in vectors, live",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "All in search, rebuilt",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "All in vectors, rebuilt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All in search, live": {
+      "main": [
+        [
+          {
+            "node": "Search rows, live",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search rows, live": {
+      "main": [
+        [
+          {
+            "node": "Search copy, live",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All in vectors, live": {
+      "main": [
+        [
+          {
+            "node": "Vector rows, live",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vector rows, live": {
+      "main": [
+        [
+          {
+            "node": "Vector copy, live",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All in search, rebuilt": {
+      "main": [
+        [
+          {
+            "node": "Search rows, rebuilt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search rows, rebuilt": {
+      "main": [
+        [
+          {
+            "node": "Search copy, rebuilt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All in vectors, rebuilt": {
+      "main": [
+        [
+          {
+            "node": "Vector rows, rebuilt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vector rows, rebuilt": {
+      "main": [
+        [
+          {
+            "node": "Vector copy, rebuilt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search copy, live": {
+      "main": [
+        [
+          {
+            "node": "All copies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vector copy, live": {
+      "main": [
+        [
+          {
+            "node": "All copies",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Search copy, rebuilt": {
+      "main": [
+        [
+          {
+            "node": "All copies",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Vector copy, rebuilt": {
+      "main": [
+        [
+          {
+            "node": "All copies",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "All copies": {
+      "main": [
+        [
+          {
+            "node": "To CSV: copies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: copies": {
+      "main": [
+        [
+          {
+            "node": "Save copies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

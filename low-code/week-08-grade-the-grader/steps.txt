@@ -1,0 +1,5 @@
+up mock
+flow w08grade00000001
+sql sql/evidence.sql
+flow w08decide0000001
+sql sql/checks.sql

@@ -7,7 +7,7 @@
 #   sh low-code/lab.sh run   <lab>             run it and print the results
 #   sh low-code/lab.sh check <lab>             run it and compare with expected/
 #   sh low-code/lab.sh break <lab> [<fault>]   inject a fault; the named checks must fail
-#   sh low-code/lab.sh open  <lab>             open the workflow in n8n at http://localhost:5678
+#   sh low-code/lab.sh open  <lab>             open the lab's web page, such as the n8n editor
 #   sh low-code/lab.sh stop  <lab>             delete its containers, networks and scratch files
 #
 # <lab> can be any unique prefix, such as week-03. Work happens in low-code/.lab/<lab>, a private
@@ -47,17 +47,75 @@ src=$here/$lab
 scratch=$here/.lab
 LAB_DIR=$scratch/$lab
 LAB_USER=$(id -u):$(id -g)
-export LAB_DIR LAB_USER
+MODELS_DIR=$here/.models        # the only folder model files are ever written to
+DESK_TO=n8n-ui:5678 DESK_PORT=5678 # what `open` shows, and on which local port
+export LAB_DIR LAB_USER MODELS_DIR DESK_TO DESK_PORT
 project=aimlj-lc-$lab
 
 dc() { docker compose --progress quiet --env-file /dev/null -p "$project" -f "$here/compose.yaml" "$@"; }
 
-known_step() { # known_step verb "arguments": is this a step we know? Prefixes are checked too.
+plain_args() { case $1 in '' | *[!A-Za-z0-9_./\ -]* | *..* | -* | *' -'* | /* | *' /'*) die "steps.txt: unsafe arguments" ;; esac; }
+lab_file() { # lab_file extension path: a file inside the lab with exactly this extension and a visible name
+  case $2 in *[!A-Za-z0-9_./-]* | /* | -* | */-* | *..* | *//*) die "steps.txt: unsafe file name" ;; esac
+  case ${2##*/} in .*) die "steps.txt: unsafe file name" ;; ?*".$1") ;; *) die "steps.txt: expected a .$1 file" ;; esac
+}
+known_step() { # known_step verb "arguments": is this a safe step we know? What follows a prefix is checked as a step too.
   case $1 in
-    up | flow | sql | psql | node | opa | structurizr | kill) ;;
-    kafka-topic | kafka-send | kafka-read) ;;
-    fails) known_step "${2%% *}" "${2#* }" ;;
-    save) rest=${2#* }; known_step "${rest%% *}" "${rest#* }" ;;
+    # These see only the scratch copy and can't reach the internet, so they may take options.
+    git | dvc | cosign | opa)
+      case $2 in '' | *[!A-Za-z0-9_./:\ ~=-]* | *::* | *..* | /* | *' /'*) die "steps.txt: unsafe arguments" ;; esac
+      case "$1 ${2%% *}" in
+        'opa test' | 'opa eval' | 'git init' | 'git add' | 'git commit' | 'git tag' | 'git ls-tree' | 'git show' | 'git log' | \
+        'dvc add' | 'dvc diff' | 'dvc gc' | 'dvc get' | 'dvc push' | 'dvc remove' | 'dvc repro' | 'dvc status' | \
+        'cosign attest-blob' | 'cosign verify-blob-attestation' | 'cosign signing-config' | 'cosign generate-key-pair') ;;
+        *) case "$1 $2" in
+          'git clone -q . colleague' | 'git -C colleague status --porcelain' | 'dvc --cd colleague pull' | 'dvc --cd colleague repro --force') ;;
+          *) die "steps.txt: unsupported tool command" ;;
+        esac ;;
+      esac ;;
+    up | kill)
+      plain_args "$2"
+      for service in $2; do
+        case $service in
+          mock | opa | qdrant | postgres | opensearch | kafka | stub | llama | llama-b | litellm | redis | caddy) ;;
+          *) die "steps.txt: unknown lab service" ;;
+        esac
+      done ;;
+    flow | sql | psql | node) plain_args "$2" ;;
+    structurizr) # exactly: validate or inspect a .dsl file, or export it as json or static
+      plain_args "$2"
+      # shellcheck disable=SC2086  # checked above and meant to split
+      set -- $2
+      case "$# $1 ${3:-}" in '2 validate ' | '2 inspect ' | '3 export json' | '3 export static') ;; *) die "steps.txt: unknown structurizr step" ;; esac
+      lab_file dsl "$2" ;;
+    kafka-topic | kafka-send | kafka-read) plain_args "$2" ;;
+    curl | check | redis)
+      plain_args "$2"
+      case $1 in curl) lab_file curl "$2" ;; check) lab_file json "$2" ;; redis) lab_file redis "$2" ;; esac ;;
+    onnx) case $2 in shrink | judge) ;; *) die "steps.txt: unknown ONNX action" ;; esac ;;
+    promptfoo)
+      plain_args "$2"
+      # shellcheck disable=SC2086
+      set -- $2
+      [ $# = 2 ] || die "steps.txt: promptfoo takes a config and output name"
+      lab_file yaml "$1"
+      lab_file json "$2"
+      case $2 in */*) die "steps.txt: use a plain output name" ;; esac ;;
+    caddy) # exactly one settings file
+      plain_args "$2"
+      case $2 in *' '*) die "steps.txt: caddy takes one file" ;; esac
+      lab_file caddy "$2" ;;
+    k6) # exactly a script, a plain name for the results, and 1 to 100 requests
+      plain_args "$2"
+      # shellcheck disable=SC2086  # checked above and meant to split; set -f keeps * and ? as they are
+      set -- $2
+      [ $# = 3 ] || die "steps.txt: k6 takes a script, a results file and a count"
+      lab_file js "$1"
+      lab_file jsonl "$2"
+      case $2 in */*) die "steps.txt: k6 results need a plain file name" ;; esac
+      case $3 in [1-9] | [1-9][0-9] | 100) ;; *) die "steps.txt: k6 sends 1 to 100 requests" ;; esac ;;
+    fails) case $2 in *" "*) ;; *) die "steps.txt: missing step" ;; esac; known_step "${2%% *}" "${2#* }" ;;
+    save | outcome) case $2 in *" "*" "*) ;; *) die "steps.txt: missing step" ;; esac; plain_args "${2%% *}"; rest=${2#* }; known_step "${rest%% *}" "${rest#* }" ;;
     *) die "steps.txt: unknown step '$1'" ;;
   esac
 }
@@ -66,13 +124,12 @@ steps() {
   while read -r verb args || [ -n "$verb" ]; do
     case $verb in '' | '#'*) continue ;; esac
     known_step "$verb" "$args"
-    case $args in '' | *[!A-Za-z0-9_./\ -]* | *..* | -* | *' -'* | /* | *' /'*) die "steps.txt: unsafe arguments" ;; esac
     echo "$verb $args"
   done < "$1/steps.txt"
 }
 services() { # compose services this lab uses
   steps "$src" | while read -r verb args; do
-    while [ "$verb" = fails ] || [ "$verb" = save ]; do # look behind the prefixes
+    while [ "$verb" = fails ] || [ "$verb" = save ] || [ "$verb" = outcome ]; do # look behind the prefixes
       [ "$verb" = fails ] || args=${args#* }
       verb=${args%% *} args=${args#* }
     done
@@ -80,11 +137,49 @@ services() { # compose services this lab uses
       up) echo "$args" | tr ' ' '\n' ;;
       flow) echo n8n ;;
       sql) echo duckdb ;;
-      node | opa | structurizr) echo "$verb" ;;
+      node | opa | structurizr | curl | promptfoo | git | dvc | onnx | cosign | k6) echo "$verb" ;;
+      check) echo node ;;
     esac
   done
   [ ! -d "$src/workflow" ] || printf 'n8n\nnode\n' # `open` needs the editor and its port forwarder
+  [ ! -f "$src/open.txt" ] || echo node
 }
+get_image() { # pull a published image, or build one of ours from images/<service>
+  if [ -d "$here/images/$1" ]; then
+    docker build -q -t "$(dc config --images "$1")" "$here/images/$1"
+  else
+    dc pull "$1"
+  fi
+}
+models() { # the lines of models.txt for the model files this lab names in its settings
+  grep -v '^#' "$here/models.txt" | while read -r name rest; do
+    ! grep -rqF --include='*.env' --include='*.yaml' --include='*.json' -- "$name" "$src" || echo "$name $rest"
+  done
+}
+own_models() { # stop unless the model folder is a plain folder exactly where we expect it
+  [ -n "$here" ] && [ "$MODELS_DIR" = "$here/.models" ] || die "unexpected model folder"
+  [ ! -L "$here/.models" ] || die "the model folder is a symbolic link; refusing to use it"
+  mkdir -p "$here/.models"
+  [ "$(cd "$here/.models" && pwd -P)" = "$here/.models" ] || die "the model folder is outside low-code"
+}
+plain_or_absent() { [ ! -L "./$1" ] && { [ ! -e "./$1" ] || [ -f "./$1" ]; } || die "$1 is not a plain file; refusing to use it"; }
+sha256() { if command -v sha256sum > /dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -c1-64; }
+get_model() ( # get_model name sha256 url: a file gets its real name only after its checksum matched
+  case $1 in '' | .* | -* | *[!a-z0-9._-]*) die "models.txt: bad file name" ;; esac
+  case $3 in https://huggingface.co/*) ;; *) die "models.txt: unexpected address for $1" ;; esac
+  own_models
+  cd "$here/.models" || die "cannot open the model folder"
+  plain_or_absent "$1"
+  if [ -f "./$1" ] && [ "$(sha256 "./$1")" = "$2" ]; then exit 0; fi
+  part=$(mktemp ./incoming.XXXXXXXX) || die "cannot create a private download file" # new, and only yours
+  trap ': > "$part"' EXIT # after any failure: empty our own file; nothing is ever deleted here
+  trap 'exit 130' INT TERM
+  curl -fL --retry 3 -o "$part" "$3" || die "could not download $1"
+  [ "$(sha256 "$part")" = "$2" ] || die "$1 has the wrong checksum and was not kept"
+  plain_or_absent "$1"
+  mv -f "$part" "./$1"
+  trap - EXIT
+)
 
 own_project() { # refuse to touch a Compose project that another file created
   other=$(docker ps -a --filter "label=com.docker.compose.project=$project" \
@@ -116,7 +211,22 @@ step() { # step verb arguments...
     flow) once n8n "$@" ;;
     sql) once duckdb duckdb -bail -f "$@" ;;                       # sql file.sql [database-file]
     psql) dc exec -T postgres psql -qX -v ON_ERROR_STOP=1 -U lab -f "/lab/$1" ;;
-    opa | structurizr | node) once "$verb" "$@" ;;
+    caddy) dc exec -T caddy caddy reload --adapter caddyfile --config "/lab/$1" ;; # new settings, no restart
+    k6) # k6 script.js out.jsonl count, where the script prints one JSON line for each request
+      once k6 run --quiet --no-usage-report --log-format raw --console-output "out/$2" -e "COUNT=$3" "$1" ;;
+    redis) dc exec -T redis redis-cli --json < "$LAB_DIR/$1" ;;    # redis commands.redis, one JSON answer per line
+    structurizr) # structurizr validate|inspect file.dsl, or export file.dsl json|static into out/json or out/static
+      case $1 in
+        validate) once structurizr validate -w "$2" ;;
+        inspect) once structurizr inspect -w "$2" -s error ;;
+        export) once structurizr export -w "$2" -f "$3" -o "out/$3" ;;
+      esac ;;
+    opa | node | onnx | cosign) once "$verb" "$@" ;;
+    git | dvc) once "$verb" "$@" ;;                                # in the lab's repo/ folder
+    curl) once curl -sS --config "$1" ;;                           # curl requests.curl
+    promptfoo) # promptfoo config.yaml results.json; 100 means a failed assertion, which is a result
+      once promptfoo eval --config "$1" --output "out/$2" --no-cache --no-progress-bar || [ $? = 100 ] ;;
+    check) once node /checks.mjs "$1" ;;                           # check checks.json
     kafka-topic) # kafka-topic name partitions
       kafka topics --create --topic "$1" --partitions "$2" ;;
     kafka-send) # kafka-send name file, where each line is key|message
@@ -127,6 +237,10 @@ step() { # step verb arguments...
         --command-property "enable.auto.commit=$keep" --formatter-property print.key=true \
         --formatter-property print.partition=true --formatter-property print.offset=true --formatter-property 'key.separator=|' ;;
     save) name=$1; shift; (step "$@") > "$LAB_DIR/out/$(basename "$name")" ;; # keep what a step prints
+    outcome) # outcome name <step>: a refusal is a result, so keep the exit code in out/outcomes/name.json
+      name=$(basename "$1") code=0; shift; mkdir -p "$LAB_DIR/out/outcomes"
+      (step "$@") || code=$?
+      printf '{"%s": %s}\n' "$name" "$code" > "$LAB_DIR/out/outcomes/$name.json" ;;
     fails) if (step "$@"); then echo "this step should have failed: $*" >&2; return 1; fi ;;
   esac
 }
@@ -176,10 +290,15 @@ fi
 
 case $action in
   setup)
+    steps "$src" > /dev/null
     for service in $(services | sort -u); do
       line=$(grep -E "^$service " "$here/images.txt") || die "images.txt has no entry for $service"
       echo "  $line"
-      [ "${3:-}" != --download ] || dc pull "$service"
+      [ "${3:-}" != --download ] || get_image "$service"
+    done
+    models | while read -r name size licence sum url; do
+      echo "  model $name $size, $licence"
+      [ "${3:-}" != --download ] || get_model "$name" "$sum" "$url"
     done
     [ $# = 3 ] || echo "sizes are compressed downloads; add --download to fetch them" ;;
   run)
@@ -215,7 +334,22 @@ case $action in
     done
     exit $status ;;
   open)
-    [ -d "$src/workflow" ] || die "$lab has no n8n workflow; its README says how to open its tools"
+    if [ -f "$src/open.txt" ]; then # "service port": run the lab, then leave that service's page open
+      read -r page port < "$src/open.txt"
+      is_slug "$page" || die "open.txt: bad service name"
+      case $port in '' | *[!0-9]*) die "open.txt: bad port" ;; esac
+      prepare
+      steps "$LAB_DIR" > "$LAB_DIR/.steps"
+      trap down EXIT
+      run_steps
+      DESK_TO=$page:$port DESK_PORT=$port
+      dc up -d --wait --no-deps --pull never desk
+      trap - EXIT
+      echo "$page is ready at http://localhost:$port and has no internet access."
+      echo "When you finish: sh low-code/lab.sh stop $lab"
+      exit 0
+    fi
+    [ -d "$src/workflow" ] || die "$lab has no web page to open; its README says how to look inside"
     prepare
     extra=$(steps "$src" | sed -n 's/^up //p' | xargs)
     echo "starting n8n; this can take half a minute"

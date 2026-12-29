@@ -1,0 +1,6 @@
+{
+  "model": "general",
+  "messages": [{ "role": "user", "content": "In one sentence: what is a power of attorney?" }],
+  "temperature": 0,
+  "max_tokens": 50
+}

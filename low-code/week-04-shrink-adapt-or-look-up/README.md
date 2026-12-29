@@ -50,14 +50,14 @@ The whole model is three small CSV files. Each word has one weight for each clas
 You need Docker with Compose v2. From the repository root:
 
 ```sh
-sh low-code/lab.sh setup week-04             # shows what would be downloaded
-sh low-code/lab.sh setup week-04 --download  # downloads it, about 33 MB
+sh low-code/lab.sh setup week-04-shrink-adapt-or-look-up             # shows what would be downloaded
+sh low-code/lab.sh setup week-04-shrink-adapt-or-look-up --download  # downloads it, about 33 MB
 ```
 
 ## Run it
 
 ```sh
-sh low-code/lab.sh check week-04
+sh low-code/lab.sh check week-04-shrink-adapt-or-look-up
 ```
 
 Read `expected/options.csv`. Each score is the percentage of messages sorted correctly:
@@ -89,7 +89,7 @@ The glossary's perfect score is partly by design: each new word has an exact old
 
 ## Experiments
 
-Change a file, then use `sh low-code/lab.sh run week-04`. Results are in `low-code/.lab/week-04-shrink-adapt-or-look-up/out/`.
+Change a file, then use `sh low-code/lab.sh run week-04-shrink-adapt-or-look-up`. Results are in `low-code/.lab/week-04-shrink-adapt-or-look-up/out/`.
 
 ### 1. Try 3 bits
 
@@ -118,7 +118,7 @@ Change one digit in `model/base_weights.csv` and run the lab. Then update the ha
 ## Failure modes
 
 ```sh
-sh low-code/lab.sh break week-04
+sh low-code/lab.sh break week-04-shrink-adapt-or-look-up
 ```
 
 | Fault | What happens | What catches it |
@@ -128,7 +128,7 @@ sh low-code/lab.sh break week-04
 
 ## Verify your work
 
-- `sh low-code/lab.sh check week-04` ends with "all checks passed".
+- `sh low-code/lab.sh check week-04-shrink-adapt-or-look-up` ends with "all checks passed".
 - You have a one-page decision: which option you ship, its size, its worst group of messages and what would make you train an adapter instead.
 - Your decision names the dangers it still misses.
 
@@ -143,7 +143,7 @@ sh low-code/lab.sh break week-04
 The lab runs on your machine, needs no account and has no internet access.
 
 ```sh
-sh low-code/lab.sh stop week-04
+sh low-code/lab.sh stop week-04-shrink-adapt-or-look-up
 ```
 
 ### Optional: a real model at two sizes

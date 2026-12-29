@@ -50,7 +50,7 @@ SECRET = re.compile(
     r"|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[\w-]{15,}\.eyJ[\w-]{15,}"
 )
 EMAIL = re.compile(r"[\w.+-]+@([\w-]+\.)+[a-z]{2,}", re.I)
-LAB_HOSTS = {"mock", "opa", "qdrant", "node", "stub", "opensearch"}
+LAB_HOSTS = {"mock", "opa", "qdrant", "node", "stub", "opensearch", "llama", "litellm"}
 BLOCKED_NODES = {"executeCommand", "ssh", "localFileTrigger", "webhook", "emailSend"}
 Text = Annotated[str, Field(min_length=3)]
 EFFORT = {
@@ -145,8 +145,8 @@ def steps(folder: Path) -> list[list[str]]:
     lines = (folder / "steps.txt").read_text().splitlines()
     found = [line.split() for line in lines if line.strip() and not line.startswith("#")]
     for step in found:  # look behind the prefixes: `fails flow x`, `save file.txt opa test policy`
-        while step[0] in {"fails", "save"}:
-            del step[: 2 if step[0] == "save" else 1]
+        while step[0] in {"fails", "save", "outcome"}:
+            del step[: 1 if step[0] == "fails" else 2]
     return found
 
 
@@ -156,19 +156,33 @@ def images(folder: Path) -> dict[str, str]:
     anchors: dict[str, str] = {}
     service = ""
     for line in (TRACK / "compose.yaml").read_text().splitlines():
-        if match := re.match(r"  ([a-z0-9-]+):$", line):
+        if match := re.match(r"  ([a-z0-9-]+):(?: &[\w-]+)?$", line):
             service = match[1]
-        elif match := re.match(r"    image: (?:&(\w+) )?(\S+)$", line):
+        elif match := re.match(r"    image: (?:&([\w-]+) )?(\S+)$", line):
             anchor, image = match[1], match[2]
             if anchor:
                 anchors[anchor] = image
             pins[service] = anchors[image[1:]] if image.startswith("*") else image
     used = {"flow": ["n8n"], "sql": ["duckdb"], "node": ["node"], "opa": ["opa"]}
     used |= {"structurizr": ["structurizr"], "psql": ["postgres"], "kafka-topic": ["kafka"]}
+    same_name = ("curl", "promptfoo", "git", "dvc", "onnx", "cosign", "k6")
+    used |= {"check": ["node"]} | {n: [n] for n in same_name}
     names = {
         n for verb, *args in steps(folder) for n in (args if verb == "up" else used.get(verb, []))
     }
-    return {name: pins[name] for name in sorted(names)}
+    # A model file counts like an image: changing it makes the evidence stale.
+    kinds = {".env", ".yaml", ".json"}
+    settings = "".join(p.read_text() for p in files(folder) if p.suffix in kinds)
+    listed = [x.split() for x in (TRACK / "models.txt").read_text().splitlines() if x[:1] != "#"]
+    models = {f"model {x[0]}": x[3] for x in listed if x[0] in settings}
+    # So does the supplied program that a step runs.
+    helpers = {"check": "checks.mjs", "onnx": "images/onnx/onnx_lab.py"}
+    supplied = {
+        f"program {helpers[verb]}": hashlib.sha256((TRACK / helpers[verb]).read_bytes()).hexdigest()
+        for verb, *_ in steps(folder)
+        if verb in helpers
+    }
+    return {name: pins[name] for name in sorted(names)} | models | supplied
 
 
 def checks(path: Path) -> dict[str, str]:

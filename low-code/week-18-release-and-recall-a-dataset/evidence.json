@@ -1,0 +1,17 @@
+{
+  "ran_on": "2026-12-27",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "recall-without-cleaning",
+    "recall-without-rebuild",
+    "time-in-the-data"
+  ],
+  "images": {
+    "dvc": "aimljourney-lab/dvc:ea9867b76767",
+    "git": "n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4",
+    "node": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "program checks.mjs": "e7479d164851eebca0dd814829e99469f605a8fbac1db539b2810868f3c7f006"
+  },
+  "files_sha256": "c02709d1c26468113c3c02ad88845aa9add7a91097df0a9545468b84e4218a6b"
+}

@@ -1,0 +1,25 @@
+id,set,ticket,category
+T01,tuning,I was charged twice for March,billing
+T02,final,Please send me last year's invoices,billing
+T03,tuning,My card was declined but the bank says it is fine,billing
+T04,final,Can I switch from monthly to yearly?,billing
+T05,tuning,The refund you promised has not arrived,billing
+T06,final,Why did my price go up?,billing
+T10,tuning,I forgot my password,access
+T11,final,The sign-in code never arrives,access
+T12,tuning,Our new colleague needs an account,access
+T13,final,Please remove a former employee today,access
+T14,tuning,I am locked out after three tries,access
+T15,final,How do I turn on two-step sign-in?,access
+T19,tuning,Export stops at 90 percent,bug
+T20,final,The app crashes when I upload a photo,bug
+T21,tuning,Search returns nothing since this morning,bug
+T22,final,Dates show in the wrong time zone,bug
+T23,tuning,The dark theme hides the save button,bug
+T24,final,Two people editing lose each other's changes,bug
+T28,tuning,How do I export to a spreadsheet?,howto
+T29,final,Where can I change my language?,howto
+T30,tuning,Can I schedule a report every Monday?,howto
+T31,final,What does the archive button do?,howto
+T32,tuning,How do I invite a guest for one project?,howto
+T33,final,Is there a way to undo a delete?,howto

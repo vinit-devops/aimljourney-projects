@@ -1,0 +1,9 @@
+check,result
+reading a long prompt takes longer than reading a short one,PASS
+the second question about the handbook reads only what is new,PASS
+the same request gives the same answer when temperature is 0,PASS
+a high temperature with another seed gives another answer,PASS
+an answer stops at its token limit and says so,PASS
+a prompt that is too long is refused instead of cut,PASS
+tokens arrive one by one,PASS
+the model stops working when the reader leaves,PASS

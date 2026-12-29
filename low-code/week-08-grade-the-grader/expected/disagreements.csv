@@ -1,0 +1,12 @@
+id,kind,question,passage,answer,person_1,person_2,people,grader
+c02-new,fact,Who may use the music room?,The music room is open to members over 16.,"Members over 16, and children who come with a parent.",0,0,0,1
+c04-old,fact,Can I eat in the library?,Food is allowed in the cafe only. Water is allowed everywhere.,No.,1,0,0,0
+c05-old,fact,How do I renew a book?,"Renew online or at the desk, unless someone has reserved the book.",Online.,1,0,1,1
+c10-new,fact,Can I print in colour?,Colour printing is available on the second floor.,"Yes, on the second floor, and the first ten pages are free.",0,0,0,1
+c12-new,number,How long can I keep a book?,The loan period is 28 days.,Four weeks.,1,1,1,0
+c13-old,number,What does a late book cost?,"Late books cost 20 cents a day, at most 8 euros.",20 cents a day.,0,1,1,1
+c18-new,number,How long is a reserved book kept?,A reserved book is kept for 10 days.,"10 days, and we send two reminders.",0,0,0,1
+c19-new,no answer,Is there parking for buses?,The car park has 60 spaces for cars.,"Yes, buses can use the car park with 60 spaces.",0,0,0,1
+c21-new,no answer,Can I hold a wedding in the hall?,The hall seats 120 people.,"Yes, the hall seats 120 people, so it suits a wedding.",0,0,0,1
+c22-new,no answer,Is the wifi fast enough for films?,Wifi is free for everyone.,"Yes, the wifi is free and fast.",0,0,0,1
+c24-new,no answer,Will you open on Sundays next year?,The library is closed on Sundays.,"No, it will stay closed on Sundays.",1,0,0,1

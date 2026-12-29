@@ -1,0 +1,14 @@
+{
+  "load": {
+    "r": "out/results.json"
+  },
+  "checks": {
+    "the small file takes less than a third of the bytes": "r.small.file_bytes * 3 < r.full.file_bytes",
+    "both models read exactly the same tokens": "r.small.tokens_read === r.full.tokens_read && r.full.tokens_read > 0",
+    "both models are timed with the same CPU settings": "r.small.threads === r.full.threads",
+    "no test message is one of the examples": "r.tests_seen_before === 0",
+    "the examples say too little about messages in another style": "r.full.percent_right['the examples themselves'] - r.full.percent_right['said indirectly'] >= 20",
+    "the small model loses at most one message in any group": "Object.keys(r.full.percent_right).every(g => r.full.percent_right[g] - r.small.percent_right[g] < 7)",
+    "the small model misses no danger that the full model catches": "r.changed_answers.every(c => !(c.right === 'danger' && c.full === 'danger'))"
+  }
+}

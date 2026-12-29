@@ -1,0 +1,2 @@
+AUTH ana x
+XREAD COUNT 4 STREAMS run:booking 0

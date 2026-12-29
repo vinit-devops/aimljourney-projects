@@ -1,0 +1,22 @@
+{
+  "id": "week-38-move-a-model-service-step-by-step",
+  "week": 38,
+  "title": "Move a model service step by step",
+  "summary": "Send one request in five to a new model version, then half, kill it and go back. In 37 requests, one after another, Caddy routes around the dead server and k6 records who answered.",
+  "difficulty": "intermediate",
+  "hours": [2, 4],
+  "effort": "configure",
+  "effort_note": "You change short Caddy settings files and a list of steps. The k6 script is supplied.",
+  "hosting": ["local"],
+  "tools": ["Caddy", "Grafana k6", "llama.cpp"],
+  "concepts": ["Gradual release", "Baseline", "Failover", "Rollback", "Sampling bias"],
+  "outcomes": [
+    { "topic": "Gradual release", "outcome": "Limit how many customers a new version can hurt", "check": "the first step sends one request in five to the new version" },
+    { "topic": "Fair comparison", "outcome": "Notice when a new version has seen only part of the work", "check": "the new version has answered every kind of message in the first step" },
+    { "topic": "Quality gate", "outcome": "Check answers, not only health", "check": "the new version finds every order number" },
+    { "topic": "Failover", "outcome": "Route around a dead server, shown with six requests sent one after another", "check": "no customer sees an error when the new version dies" },
+    { "topic": "Rollback", "outcome": "Go back completely and prove it", "check": "after the rollback nobody reaches the new version" }
+  ],
+  "simulated": "The customers and their messages are made up, and 37 requests arrive one after another. The two models, the routing, the killed server and the rollback are real, on one computer. The server is killed between two requests, never during an answer, so this does not show that a busy service would lose nothing.",
+  "not_run": ["The same release on Kubernetes with KServe"]
+}

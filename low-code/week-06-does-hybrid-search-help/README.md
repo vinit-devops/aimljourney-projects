@@ -150,5 +150,5 @@ sh low-code/lab.sh stop week-06
 - [OpenSearch: hybrid search](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/index/)
 - [OpenSearch: score ranker processor](https://docs.opensearch.org/latest/search-plugins/search-pipelines/score-ranker-processor/)
 - [OpenSearch: k-NN query](https://docs.opensearch.org/latest/query-dsl/specialized/k-nn/index/)
-- [Reciprocal rank fusion, the original paper](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf)
+- [Reciprocal rank fusion and a worked example](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 - [Mockoon: response rules](https://mockoon.com/docs/latest/route-responses/dynamic-rules/)

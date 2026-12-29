@@ -1,0 +1,54 @@
+{
+  "id": "week-30-one-source-two-copies",
+  "week": 30,
+  "title": "Keep one source and two copies in step",
+  "summary": "Keep a search index and a vector store in step with Postgres through n8n flows, rename a column without downtime, erase a customer everywhere and prove it.",
+  "difficulty": "intermediate",
+  "hours": [
+    4,
+    6
+  ],
+  "effort": "configure",
+  "effort_note": "You change nodes and connections in two n8n flows and edit short SQL files for the rename and the erasure.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "PostgreSQL",
+    "OpenSearch",
+    "Qdrant",
+    "n8n",
+    "DuckDB"
+  ],
+  "concepts": [
+    "Source of truth",
+    "Change log",
+    "Rebuildable projections",
+    "Expand and contract",
+    "Erasure",
+    "Tenant partitioning"
+  ],
+  "outcomes": [
+    {
+      "topic": "Projections",
+      "outcome": "Feed two stores from one change log and prove that they match the source",
+      "check": "both live copies hold exactly the source documents"
+    },
+    {
+      "topic": "Rebuilds",
+      "outcome": "Throw a copy away and build it again from the source",
+      "check": "both rebuilt copies hold exactly the source documents"
+    },
+    {
+      "topic": "Erasure",
+      "outcome": "Remove a customer from every copy, including the log that feeds them",
+      "check": "the change log holds nothing about the erased customer"
+    },
+    {
+      "topic": "Schema change",
+      "outcome": "Rename a column while two versions of the application write",
+      "check": "rows from the old and the new application both survived the rename"
+    }
+  ],
+  "simulated": "The documents and customers are made up, and each vector is three hand-written numbers in place of an embedding. All three stores are real."
+}

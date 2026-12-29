@@ -1,0 +1,1 @@
+a log with all hashes rebuilt or lines missing is noticed

@@ -1,0 +1,9 @@
+{
+  "key": "sk-lab-support-1",
+  "key_alias": "support",
+  "models": [
+    "assistant"
+  ],
+  "max_budget": 1,
+  "rpm_limit": 100
+}

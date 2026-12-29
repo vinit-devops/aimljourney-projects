@@ -1,0 +1,7 @@
+{
+  "rules": {
+    "kinds": ["refund"],
+    "two_approvals_above": 100,
+    "roles": { "sam": "finance", "lee": "finance", "mia": "finance", "tom": "support" }
+  }
+}

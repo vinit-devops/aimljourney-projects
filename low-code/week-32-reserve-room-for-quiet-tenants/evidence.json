@@ -1,0 +1,14 @@
+{
+  "ran_on": "2026-12-29",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 6,
+  "faults_caught": [
+    "expired",
+    "fifo",
+    "retry-storm"
+  ],
+  "images": {
+    "postgres": "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325"
+  },
+  "files_sha256": "8e662d20ddc0dcc5f4081ed912d53e5afe6f89ea6d5b4baf7d7e9c142a7a1ef5"
+}

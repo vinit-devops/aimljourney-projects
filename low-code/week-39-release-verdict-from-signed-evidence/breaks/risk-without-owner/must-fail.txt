@@ -1,0 +1,2 @@
+every accepted risk has an owner and a limit and an end date
+the release gets a go with two conditions

@@ -1,0 +1,15 @@
+# The gateway's settings. This file decides what happens. The diagram only says what should happen.
+model_list:
+  - model_name: general
+    litellm_params: { model: openai/cloud, api_base: "http://stub:9000/v1", api_key: none }
+  - model_name: case-notes
+    litellm_params: { model: openai/office, api_base: "http://llama:8080/v1", api_key: none }
+
+router_settings:
+  # The second way for general questions is in the diagram, but nobody ever set it up.
+  num_retries: 0
+  timeout: 60
+  disable_cooldowns: true
+
+litellm_settings:
+  telemetry: false

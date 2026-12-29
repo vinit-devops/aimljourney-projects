@@ -1,0 +1,15 @@
+{
+  "ran_on": "2026-12-27",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 11,
+  "faults_caught": [
+    "anchor-in-the-same-database",
+    "approve-your-own",
+    "retry-charges-again"
+  ],
+  "images": {
+    "opa": "openpolicyagent/opa:1.23.3@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74",
+    "postgres": "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325"
+  },
+  "files_sha256": "3698668104aaf7d35b56abcdbc2b996d755bdc0cc4231204ef7a366245135c8d"
+}

@@ -1,0 +1,8 @@
+check,result
+a viewer who comes back gets every event exactly once,PASS
+a viewer can tell which events are already gone,PASS
+two viewers read the same history without taking events from each other,PASS
+a person without access gets nothing,PASS
+a viewer cannot write into the history,PASS
+a task left by a dead worker is found and finished,PASS
+the history is back after the server process was killed,PASS

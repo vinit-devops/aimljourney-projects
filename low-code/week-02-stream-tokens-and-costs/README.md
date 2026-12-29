@@ -49,14 +49,14 @@ flowchart LR
 You need Docker with Compose v2 and 1 GB of free disk. From the repository root:
 
 ```sh
-sh low-code/lab.sh setup week-02             # shows what would be downloaded
-sh low-code/lab.sh setup week-02 --download  # downloads it, about 115 MB
+sh low-code/lab.sh setup week-02-stream-tokens-and-costs             # shows what would be downloaded
+sh low-code/lab.sh setup week-02-stream-tokens-and-costs --download  # downloads it, about 115 MB
 ```
 
 ## Run it
 
 ```sh
-sh low-code/lab.sh check week-02
+sh low-code/lab.sh check week-02-stream-tokens-and-costs
 ```
 
 Then open the results in `low-code/.lab/week-02-stream-tokens-and-costs/out/`:
@@ -77,7 +77,7 @@ You control everything from `settings.json` and the tables in `fixtures/`. The p
 
 ## Experiments
 
-Change a file, then use `sh low-code/lab.sh run week-02`.
+Change a file, then use `sh low-code/lab.sh run week-02-stream-tokens-and-costs`.
 
 ### 1. Buy two more slots
 
@@ -106,7 +106,7 @@ Request B costs less than request C. In `fixtures/requests.csv`, raise B's outpu
 ## Failure modes
 
 ```sh
-sh low-code/lab.sh break week-02
+sh low-code/lab.sh break week-02-stream-tokens-and-costs
 ```
 
 | Fault | What happens | What catches it |
@@ -117,7 +117,7 @@ sh low-code/lab.sh break week-02
 
 ## Verify your work
 
-- `sh low-code/lab.sh check week-02` ends with "all checks passed".
+- `sh low-code/lab.sh check week-02-stream-tokens-and-costs` ends with "all checks passed".
 - You can say which number a dashboard should show, and what it would have shown before.
 - You have one sentence on why no partial answer may be stored as complete.
 
@@ -132,7 +132,7 @@ sh low-code/lab.sh break week-02
 The lab runs on your machine, needs no account and has no internet access.
 
 ```sh
-sh low-code/lab.sh stop week-02
+sh low-code/lab.sh stop week-02-stream-tokens-and-costs
 ```
 
 ### Optional: a real local model

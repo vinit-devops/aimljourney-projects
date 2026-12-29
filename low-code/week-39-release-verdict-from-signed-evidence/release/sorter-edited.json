@@ -1,0 +1,11 @@
+{
+  "name": "message-sorter",
+  "version": "1.0.0",
+  "model": "minilm-int8, one scale per channel",
+  "classes": [
+    "danger",
+    "fault",
+    "question"
+  ],
+  "unsure_goes_to_a_person": false
+}

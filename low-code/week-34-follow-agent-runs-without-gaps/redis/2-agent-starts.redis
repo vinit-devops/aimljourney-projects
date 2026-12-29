@@ -1,0 +1,13 @@
+AUTH agent x
+XADD run:booking 1-0 kind started text "Book a room for six people"
+XADD run:booking 2-0 kind tool_called text "calendar"
+XADD run:booking 3-0 kind tool_finished text "Tuesday is free"
+XADD run:booking 4-0 kind tool_called text "prices"
+XADD run:booking 5-0 kind tool_finished text "Three rooms found"
+XADD run:booking 6-0 kind waiting text "Room 2 costs 80 euros. Shall I book it?"
+XADD run:report 1-0 kind started text "Write the monthly report"
+XADD run:report 2-0 kind tool_called text "sales"
+XADD run:report 3-0 kind tool_failed text "sales: no answer"
+XADD run:report 4-0 kind tool_called text "sales"
+XADD run:report 5-0 kind tool_finished text "31 rows"
+XADD run:report 6-0 kind tool_called text "costs"

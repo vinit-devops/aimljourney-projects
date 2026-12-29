@@ -1,0 +1,1 @@
+both models are timed with the same CPU settings

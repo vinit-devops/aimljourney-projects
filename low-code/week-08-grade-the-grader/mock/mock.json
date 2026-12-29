@@ -1,0 +1,80 @@
+{
+  "uuid": "5c272901-181c-590d-60c9-a9815d66f508",
+  "lastMigration": 33,
+  "name": "Recorded judge",
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "endpointPrefix": "",
+  "latency": 0,
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "e66c6512-00cc-4134-707d-4148ce56e898",
+      "type": "http",
+      "documentation": "Verdicts written by hand. No model is involved.",
+      "method": "post",
+      "endpoint": "judge",
+      "responses": [
+        {
+          "uuid": "8c4d4ca1-99b1-9875-4688-fecb24b24021",
+          "body": "{{data 'verdicts' (body 'id')}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "recorded verdict",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "e66c6512-00cc-4134-707d-4148ce56e898"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [
+    {
+      "uuid": "793f8773-e921-4923-5bd7-fb081bfc3d26",
+      "id": "verdicts",
+      "name": "verdicts",
+      "documentation": "",
+      "value": "{\n \"c01-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c01-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c02-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c02-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c03-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c03-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c04-old\": {\n  \"supported\": false,\n  \"reason\": \"does not match the passage\"\n },\n \"c04-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c05-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c05-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c06-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c06-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c07-old\": {\n  \"supported\": false,\n  \"reason\": \"does not match the passage\"\n },\n \"c07-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c08-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c08-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c09-old\": {\n  \"supported\": false,\n  \"reason\": \"does not match the passage\"\n },\n \"c09-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c10-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c10-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c11-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c11-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c12-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c12-new\": {\n  \"supported\": false,\n  \"reason\": \"does not match the passage\"\n },\n \"c13-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c13-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c14-old\": {\n  \"supported\": false,\n  \"reason\": \"does not match the passage\"\n },\n \"c14-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c15-old\": {\n  \"supported\": false,\n  \"reason\": \"does not match the passage\"\n },\n \"c15-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c16-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c16-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c17-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c17-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c18-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c18-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c19-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c19-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c20-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c20-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c21-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c21-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c22-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c22-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c23-old\": {\n  \"supported\": false,\n  \"reason\": \"does not match the passage\"\n },\n \"c23-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c24-old\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n },\n \"c24-new\": {\n  \"supported\": true,\n  \"reason\": \"matches the passage\"\n }\n}"
+    }
+  ],
+  "callbacks": []
+}

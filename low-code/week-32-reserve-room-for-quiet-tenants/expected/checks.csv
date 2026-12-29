@@ -1,0 +1,7 @@
+check,result
+FIFO misses the desk entirely,PASS
+all four slots are used,PASS
+both desk requests finish by their deadline,PASS
+no abandoned request runs,PASS
+no exhausted retry runs,PASS
+claimed jobs leave the ready queue,PASS

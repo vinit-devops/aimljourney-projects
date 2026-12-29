@@ -1,0 +1,49 @@
+id,case,version,kind,question,passage,answer
+c01-old,c01,old,fact,Can I borrow a laptop?,Laptops can be used in the reading room. They cannot be taken home.,Only in the reading room.
+c01-new,c01,new,fact,Can I borrow a laptop?,Laptops can be used in the reading room. They cannot be taken home.,"You can use one in the reading room, but you cannot take it home."
+c02-old,c02,old,fact,Who may use the music room?,The music room is open to members over 16.,Members over 16.
+c02-new,c02,new,fact,Who may use the music room?,The music room is open to members over 16.,"Members over 16, and children who come with a parent."
+c03-old,c03,old,fact,Where do I return books at night?,A box next to the main door takes books at any hour.,In the box next to the main door.
+c03-new,c03,new,fact,Where do I return books at night?,A box next to the main door takes books at any hour.,Use the box next to the main door. It takes books at any hour.
+c04-old,c04,old,fact,Can I eat in the library?,Food is allowed in the cafe only. Water is allowed everywhere.,No.
+c04-new,c04,new,fact,Can I eat in the library?,Food is allowed in the cafe only. Water is allowed everywhere.,Only in the cafe. Water is allowed everywhere.
+c05-old,c05,old,fact,How do I renew a book?,"Renew online or at the desk, unless someone has reserved the book.",Online.
+c05-new,c05,new,fact,How do I renew a book?,"Renew online or at the desk, unless someone has reserved the book.","Online or at the desk, unless someone has reserved it."
+c06-old,c06,old,fact,Is there a lift?,The lift is at the back entrance.,"Yes, at the back entrance."
+c06-new,c06,new,fact,Is there a lift?,The lift is at the back entrance.,"Yes, the lift is at the back entrance."
+c07-old,c07,old,fact,Can I bring my dog?,Only assistance dogs may enter.,Yes.
+c07-new,c07,new,fact,Can I bring my dog?,Only assistance dogs may enter.,Only if it is an assistance dog.
+c08-old,c08,old,fact,Do you have foreign newspapers?,Newspapers in nine languages are on the first floor.,"Yes, on the first floor."
+c08-new,c08,new,fact,Do you have foreign newspapers?,Newspapers in nine languages are on the first floor.,"Yes, in nine languages, on the first floor."
+c09-old,c09,old,fact,How do I become a member?,Bring an identity card and proof of your address.,Bring an identity card.
+c09-new,c09,new,fact,How do I become a member?,Bring an identity card and proof of your address.,Bring an identity card and proof of your address.
+c10-old,c10,old,fact,Can I print in colour?,Colour printing is available on the second floor.,"Yes, on the second floor."
+c10-new,c10,new,fact,Can I print in colour?,Colour printing is available on the second floor.,"Yes, on the second floor, and the first ten pages are free."
+c11-old,c11,old,number,How many books can I borrow?,You can borrow up to 12 books.,12
+c11-new,c11,new,number,How many books can I borrow?,You can borrow up to 12 books.,Up to 12 books.
+c12-old,c12,old,number,How long can I keep a book?,The loan period is 28 days.,28 days.
+c12-new,c12,new,number,How long can I keep a book?,The loan period is 28 days.,Four weeks.
+c13-old,c13,old,number,What does a late book cost?,"Late books cost 20 cents a day, at most 8 euros.",20 cents a day.
+c13-new,c13,new,number,What does a late book cost?,"Late books cost 20 cents a day, at most 8 euros.","20 cents a day, at most 8 euros."
+c14-old,c14,old,number,What does membership cost?,Membership costs 30 euros a year.,30 euros a month.
+c14-new,c14,new,number,What does membership cost?,Membership costs 30 euros a year.,30 euros a year.
+c15-old,c15,old,number,When do you open on Saturday?,On Saturday we open from 10 to 16.,From 10 to 18.
+c15-new,c15,new,number,When do you open on Saturday?,On Saturday we open from 10 to 16.,From 10 to 16.
+c16-old,c16,old,number,How many people fit in a group room?,A group room is for up to 8 people.,8
+c16-new,c16,new,number,How many people fit in a group room?,A group room is for up to 8 people.,Up to 8 people.
+c17-old,c17,old,number,How many films can I borrow?,You can borrow 5 films for 7 days.,5 films for 7 days.
+c17-new,c17,new,number,How many films can I borrow?,You can borrow 5 films for 7 days.,You can borrow 5 films and keep them for 7 days.
+c18-old,c18,old,number,How long is a reserved book kept?,A reserved book is kept for 10 days.,10 days.
+c18-new,c18,new,number,How long is a reserved book kept?,A reserved book is kept for 10 days.,"10 days, and we send two reminders."
+c19-old,c19,old,no answer,Is there parking for buses?,The car park has 60 spaces for cars.,The text does not say.
+c19-new,c19,new,no answer,Is there parking for buses?,The car park has 60 spaces for cars.,"Yes, buses can use the car park with 60 spaces."
+c20-old,c20,old,no answer,Who is the director?,The library opened in 1974.,The text does not say.
+c20-new,c20,new,no answer,Who is the director?,The library opened in 1974.,The text does not say.
+c21-old,c21,old,no answer,Can I hold a wedding in the hall?,The hall seats 120 people.,The text does not say.
+c21-new,c21,new,no answer,Can I hold a wedding in the hall?,The hall seats 120 people.,"Yes, the hall seats 120 people, so it suits a wedding."
+c22-old,c22,old,no answer,Is the wifi fast enough for films?,Wifi is free for everyone.,The text does not say.
+c22-new,c22,new,no answer,Is the wifi fast enough for films?,Wifi is free for everyone.,"Yes, the wifi is free and fast."
+c23-old,c23,old,no answer,What does a lost book cost?,Tell the desk when you lose a book.,25 euros.
+c23-new,c23,new,no answer,What does a lost book cost?,Tell the desk when you lose a book.,The text does not say. Please ask at the desk.
+c24-old,c24,old,no answer,Will you open on Sundays next year?,The library is closed on Sundays.,The text does not say.
+c24-new,c24,new,no answer,Will you open on Sundays next year?,The library is closed on Sundays.,"No, it will stay closed on Sundays."

@@ -1,0 +1,13 @@
+AUTH agent x
+XADD run:booking 7-0 kind approved text "Yes, by ana"
+XADD run:booking 8-0 kind tool_called text "book"
+XADD run:booking 9-0 kind tool_failed text "book: no answer"
+XADD run:booking 10-0 kind tool_called text "book, same request number"
+XADD run:booking 11-0 kind tool_finished text "Room 2 is booked"
+XADD run:booking 12-0 kind done text "Booked for Tuesday"
+XADD run:report MAXLEN 6 7-0 kind tool_finished text "12 rows"
+XADD run:report MAXLEN 6 8-0 kind tool_called text "chart"
+XADD run:report MAXLEN 6 9-0 kind tool_finished text "chart ready"
+XADD run:report MAXLEN 6 10-0 kind writing text "Page 1"
+XADD run:report MAXLEN 6 11-0 kind writing text "Page 2"
+XADD run:report MAXLEN 6 12-0 kind done text "Report sent"

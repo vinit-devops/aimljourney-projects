@@ -1,0 +1,11 @@
+url = "http://litellm:4000/v1/chat/completions"
+header = "Authorization: Bearer sk-lab"
+json = "@requests/general.json"
+output = "out/no-office-general.json"
+dump-header = "out/no-office-general.txt"
+next
+url = "http://litellm:4000/v1/chat/completions"
+header = "Authorization: Bearer sk-lab"
+json = "@requests/case-note.json"
+output = "out/no-office-note.json"
+dump-header = "out/no-office-note.txt"

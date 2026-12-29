@@ -1,0 +1,15 @@
+id,text,label,source,created
+E101,The export stops halfway on page 27,bug,own,2026-01-10
+E102,My card was declined on page 48,billing,own,2026-02-11
+E103,Please unlock my account on page 66,access,own,2026-03-12
+E104,The export stops halfway on page 88,bug,own,2026-04-13
+E105,Please refund the second charge on page 29,billing,own,2026-05-14
+E106,Please unlock my account on page 40,access,own,2026-06-15
+E107,The page is blank on page 2,bug,own,2026-07-16
+E108,Please refund the second charge on page 53,billing,own,2026-08-17
+E109,I cannot sign in on page 53,access,own,2026-09-18
+E110,Search finds nothing on page 46,bug,own,2026-01-10
+E111,My card was declined on page 75,billing,own,2026-02-11
+E112,Please unlock my account on page 36,access,own,2026-03-12
+E113,The page is blank on page 78,bug,own,2026-04-13
+E114,My card was declined on page 40,billing,own,2026-05-14

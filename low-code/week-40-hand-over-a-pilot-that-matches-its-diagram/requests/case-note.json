@@ -1,0 +1,6 @@
+{
+  "model": "case-notes",
+  "messages": [{ "role": "user", "content": "Summarise in one sentence. Case note 17: Ms Example wants to end her lease early because the heating has been broken since October. The landlord has not answered two letters." }],
+  "temperature": 0,
+  "max_tokens": 50
+}

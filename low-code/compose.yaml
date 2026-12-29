@@ -9,6 +9,8 @@ networks:
 services:
   # Mock HTTP services from mock/mock.json. Open that file in the Mockoon desktop app to edit it.
   mock:
+    cpus: 2
+    mem_limit: 2g
     image: mockoon/cli:9.12.0@sha256:7612ba6e56074c5a908629c2771a53595c2e97e827c15a20d5d9f7b47200315c
     user: "${LAB_USER:?}"
     command: ["--data", "/lab/mock/mock.json", "--port", "3000", "--disable-admin-api"]
@@ -22,6 +24,8 @@ services:
 
   # A fresh n8n with no saved state: imports every workflow, then runs the ones it is given.
   n8n:
+    cpus: 2
+    mem_limit: 2g
     image: &n8n n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4
     user: "${LAB_USER:?}"
     environment: &n8n-env
@@ -42,6 +46,8 @@ services:
 
   # The visual editor, for `lab.sh open`. Same network as the checks: it cannot reach the internet.
   n8n-ui:
+    cpus: 2
+    mem_limit: 2g
     image: *n8n
     user: "${LAB_USER:?}"
     environment: *n8n-env
@@ -55,15 +61,20 @@ services:
       timeout: 3s
       retries: 45
 
-  # Docker does not publish ports from an internal network, so this forwards one local port to n8n.
+  # Docker does not publish ports from an internal network, so this forwards one local port to a tool.
   desk:
+    cpus: 1
+    mem_limit: 256m
     image: &node node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
     user: "${LAB_USER:?}"
-    command: ["node", "-e", "require('net').createServer(a=>{const b=require('net').connect(5678,'n8n-ui');a.pipe(b).pipe(a);a.on('error',()=>b.destroy());b.on('error',()=>a.destroy())}).listen(5678)"]
+    environment: { TO: "${DESK_TO:?}" }
+    command: ["node", "-e", "const [h,p]=process.env.TO.split(':');require('net').createServer(a=>{const b=require('net').connect(p,h);a.pipe(b).pipe(a);a.on('error',()=>b.destroy());b.on('error',()=>a.destroy())}).listen(5678)"]
     networks: [lab, desk]
-    ports: ["127.0.0.1:5678:5678"]
+    ports: ["127.0.0.1:${DESK_PORT:?}:5678"]
 
   duckdb:
+    cpus: 2
+    mem_limit: 2g
     image: duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95
     user: "${LAB_USER:?}"
     environment: { HOME: /tmp }
@@ -72,6 +83,8 @@ services:
     network_mode: none
 
   opa:
+    cpus: 2
+    mem_limit: 2g
     image: openpolicyagent/opa:1.23.3@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74
     user: "${LAB_USER:?}"
     command: ["run", "--server", "--addr=0.0.0.0:8181", "--disable-telemetry", "--log-level=error", "/lab/policy"]
@@ -80,6 +93,8 @@ services:
     networks: [lab]
 
   qdrant:
+    cpus: 2
+    mem_limit: 2g
     image: qdrant/qdrant:v1.20.4@sha256:82ffd84c4e2fff9634e7d2ef1e48c17f397585e0f96e6d90362b95c89d8e6439
     environment: { QDRANT__TELEMETRY_DISABLED: "true", QDRANT__LOG_LEVEL: ERROR }
     networks: [lab]
@@ -90,9 +105,13 @@ services:
     volumes: ["${LAB_DIR:?}:/lab"]
     working_dir: /lab
     networks: [lab]
+    cpus: 2
+    mem_limit: 1g
 
   # Reachable only from the lab network, with made-up data, so it needs no password.
   postgres:
+    cpus: 2
+    mem_limit: 2g
     image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     environment: { POSTGRES_USER: lab, POSTGRES_HOST_AUTH_METHOD: trust }
     volumes: ["${LAB_DIR:?}:/lab:ro"]
@@ -104,6 +123,8 @@ services:
       retries: 40
 
   opensearch:
+    cpus: 2
+    mem_limit: 2g
     image: opensearchproject/opensearch@sha256:e4376b22e50c281676aba06a35eefcb28c6481d956ac751c71f2a4551eb4a108
     environment:
       discovery.type: single-node
@@ -119,6 +140,8 @@ services:
 
   # One broker for labs about messages. Topics disappear with the container.
   kafka:
+    cpus: 2
+    mem_limit: 2g
     image: apache/kafka:4.3.1@sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837
     environment:
       KAFKA_NODE_ID: "1"
@@ -142,6 +165,8 @@ services:
 
   # A lab's own long-running service, from stub/server.mjs.
   stub:
+    cpus: 2
+    mem_limit: 2g
     image: *node
     user: "${LAB_USER:?}"
     command: ["node", "stub/server.mjs"]
@@ -151,9 +176,184 @@ services:
 
   # Small supplied programs (stubs, load generators). Learners change their settings, not their code.
   node:
+    cpus: 2
+    mem_limit: 2g
     image: *node
     entrypoint: ["node"]
+    user: "${LAB_USER:?}"
+    volumes: ["${LAB_DIR:?}:/lab", "./checks.mjs:/checks.mjs:ro"]
+    working_dir: /lab
+    networks: [lab]
+
+  # A real language model on the processor. Its settings are in the lab's llama.env.
+  llama: &llama
+    image: &llama-image ghcr.io/ggml-org/llama.cpp:server@sha256:39d531ef01cf30b251ab62fcab590bd8476e8a47f03f371ac6b0830859759365
+    user: "${LAB_USER:?}"
+    env_file: [{ path: "${LAB_DIR:?}/llama.env", required: false }]
+    environment: { LLAMA_ARG_HOST: 0.0.0.0, LLAMA_ARG_PORT: "8080", HOME: /tmp }
+    volumes: ["${MODELS_DIR:?}:/models:ro"]
+    networks: [lab]
+    cpus: 4
+    mem_limit: 2500m
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/health"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  # A second model server, for labs that compare two. Its settings are in llama-b.env.
+  llama-b:
+    <<: *llama
+    image: *llama-image
+    env_file: [{ path: "${LAB_DIR:?}/llama-b.env", required: false }]
+
+  # Gateway for model calls, set up by the lab's litellm.yaml. Its key opens nothing outside the lab.
+  litellm:
+    cpus: 2
+    image: ghcr.io/berriai/litellm:v1.112.9@sha256:ce8b88299038cd2edeead957e7dd93612b3598e6b33b41be98d85f91998f0ff9
+    user: "${LAB_USER:?}"
+    env_file: [{ path: "${LAB_DIR:?}/litellm.env", required: false }]
+    environment: { HOME: /tmp, LITELLM_MASTER_KEY: sk-lab, LITELLM_LOCAL_MODEL_COST_MAP: "True" }
+    command: ["--config", "/lab/litellm.yaml", "--port", "4000"]
+    volumes: ["${LAB_DIR:?}:/lab:ro"]
+    networks: [lab]
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://localhost:4000/health/liveliness')"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  otel:
+    cpus: 2
+    mem_limit: 2g
+    image: otel/opentelemetry-collector-contrib:0.167.0@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
+    user: "${LAB_USER:?}"
+    command: ["--config", "/lab/otel.yaml"]
+    volumes: ["${LAB_DIR:?}:/lab"]
+    networks: [lab]
+
+  jaeger:
+    cpus: 2
+    mem_limit: 2g
+    image: jaegertracing/jaeger:2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e
+    networks: [lab]
+
+  promptfoo:
+    cpus: 2
+    mem_limit: 2g
+    image: ghcr.io/promptfoo/promptfoo:0.128.0@sha256:19b002614059f5bac94e987af2ee4b9ae6881b20aa3dd3de71808225a267abe8
+    entrypoint: ["promptfoo"]
+    user: "${LAB_USER:?}"
+    environment:
+      HOME: /tmp
+      PROMPTFOO_CONFIG_DIR: /tmp/promptfoo
+      PROMPTFOO_DISABLE_TELEMETRY: "1"
+      PROMPTFOO_DISABLE_UPDATE: "1"
+      PROMPTFOO_DISABLE_REMOTE_GENERATION: "1"
+    volumes: ["${LAB_DIR:?}:/lab"]
+    working_dir: /lab
+    networks: [lab]
+
+  curl:
+    cpus: 2
+    mem_limit: 2g
+    image: curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+    entrypoint: ["curl"]
     user: "${LAB_USER:?}"
     volumes: ["${LAB_DIR:?}:/lab"]
     working_dir: /lab
     networks: [lab]
+
+  # Git comes with the n8n image. It works in the lab's repo/ folder and has no network.
+  git:
+    cpus: 2
+    mem_limit: 2g
+    image: *n8n
+    entrypoint: ["git"]
+    user: "${LAB_USER:?}"
+    environment:
+      HOME: /tmp
+      GIT_AUTHOR_NAME: Lab
+      GIT_AUTHOR_EMAIL: lab@example.com
+      GIT_COMMITTER_NAME: Lab
+      GIT_COMMITTER_EMAIL: lab@example.com
+    volumes: ["${LAB_DIR:?}:/lab", "${LAB_DIR:?}/.passwd:/etc/passwd:ro"]
+    working_dir: /lab/repo
+    network_mode: none
+
+  # A web server in front of other services. It starts with the lab's caddy/start.caddy.
+  caddy:
+    image: caddy:2.11.9@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
+    user: "${LAB_USER:?}"
+    command: ["caddy", "run", "--adapter", "caddyfile", "--config", "/lab/caddy/start.caddy"]
+    environment: { HOME: /tmp, XDG_CONFIG_HOME: /tmp, XDG_DATA_HOME: /tmp }
+    volumes: ["${LAB_DIR:?}:/lab:ro"]
+    networks: [lab]
+    cpus: 1
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  # Sends requests and measures the answers.
+  k6:
+    image: grafana/k6:2.4.0@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+    user: "${LAB_USER:?}"
+    environment: { HOME: /tmp }
+    volumes: ["${LAB_DIR:?}:/lab"]
+    working_dir: /lab
+    networks: [lab]
+    cpus: 1
+    mem_limit: 512m
+
+  # Set up by the lab's redis.conf, which keeps its files in out/.
+  redis:
+    cpus: 2
+    mem_limit: 2g
+    image: redis:7.4.12@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+    user: "${LAB_USER:?}"
+    command: ["redis-server", "/lab/redis.conf"]
+    volumes: ["${LAB_DIR:?}:/lab"]
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  # Signs and verifies files. The lab makes throwaway keys, and nothing is sent to Sigstore's services.
+  cosign:
+    cpus: 2
+    mem_limit: 2g
+    image: ghcr.io/sigstore/cosign/cosign:v3.0.5@sha256:be924970ba7438c22e18067dec5637946d6566eac711f5bedd1584e7137008fb
+    user: "${LAB_USER:?}"
+    environment: { HOME: /tmp, COSIGN_PASSWORD: "" }
+    volumes: ["${LAB_DIR:?}:/lab"]
+    working_dir: /lab
+    network_mode: none
+
+  # Built on your computer from images/<name>. The tag is a hash of its Dockerfile and requirements.
+  dvc:
+    cpus: 2
+    mem_limit: 2g
+    image: aimljourney-lab/dvc:ea9867b76767
+    entrypoint: ["dvc"]
+    user: "${LAB_USER:?}"
+    environment: { HOME: /tmp, DVC_NO_ANALYTICS: "1" }
+    volumes: ["${LAB_DIR:?}:/lab", "${LAB_DIR:?}/.passwd:/etc/passwd:ro"]
+    working_dir: /lab/repo
+    network_mode: none
+
+  onnx:
+    mem_limit: 2g
+    image: aimljourney-lab/onnx:ea99e87f041e
+    entrypoint: ["python", "/tools/onnx_lab.py"]
+    user: "${LAB_USER:?}"
+    environment: { HOME: /tmp }
+    volumes: ["${LAB_DIR:?}:/lab", "${MODELS_DIR:?}:/models:ro", "./images/onnx/onnx_lab.py:/tools/onnx_lab.py:ro"]
+    working_dir: /lab
+    network_mode: none
+    cpus: 4

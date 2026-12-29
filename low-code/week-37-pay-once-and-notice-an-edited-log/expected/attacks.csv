@@ -1,0 +1,6 @@
+attack,stopped,broken_line,anchor_missing
+none,no,-,f
+the application edits a line,by the database,-,f
+the owner edits a line,no,5,f
+the owner edits a line and rebuilds all hashes,no,-,t
+the owner deletes the last lines,no,-,t

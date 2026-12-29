@@ -1,0 +1,21 @@
+{
+  "ran_on": "2026-12-29",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 6,
+  "faults_caught": [
+    "decided-in-a-meeting",
+    "handy-fallback",
+    "no-second-way"
+  ],
+  "images": {
+    "curl": "curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c",
+    "litellm": "ghcr.io/berriai/litellm:v1.112.9@sha256:ce8b88299038cd2edeead957e7dd93612b3598e6b33b41be98d85f91998f0ff9",
+    "llama": "ghcr.io/ggml-org/llama.cpp:server@sha256:39d531ef01cf30b251ab62fcab590bd8476e8a47f03f371ac6b0830859759365",
+    "node": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "structurizr": "structurizr/structurizr:2026.10.26@sha256:8aebde645a7cc8d3b9e1e774cd6d75a84ce45d74ae70eb783876182fe7db31a2",
+    "stub": "node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "model qwen3-0.6b-q4_0.gguf": "da2572f16c06133561ce56accaa822216f2391ef4d37fba427801cd6736417d4",
+    "program checks.mjs": "e7479d164851eebca0dd814829e99469f605a8fbac1db539b2810868f3c7f006"
+  },
+  "files_sha256": "b1e327937e6d3a2b5b928a920dbc0d78334acd45748f0dd916a74ce6a6bb2758"
+}

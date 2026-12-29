@@ -1,0 +1,22 @@
+id,tenant,customer,title,plan
+1,acme,C1,Your invoice for June,basic
+2,bolt,C2,Refund for order 402,basic
+4,bolt,C4,New address for June,basic
+5,acme,C5,Your invoice for July,gold
+6,bolt,C6,Refund for order 406,basic
+7,acme,C1,Parcel 407 is late,basic
+10,bolt,C4,Refund for order 410,gold
+11,acme,C5,Parcel 411 is late,basic
+12,bolt,C6,New address for May,basic
+13,acme,C1,Your invoice for June,basic
+14,bolt,C2,Refund for order 414,basic
+16,bolt,C4,New address for June,basic
+17,acme,C5,Your invoice for July,basic
+18,bolt,C6,Refund for order 418,basic
+19,acme,C1,Parcel 419 is late,basic
+20,bolt,C2,New address for July,gold
+22,bolt,C4,Refund for order 422,basic
+23,acme,C5,Parcel 423 is late,basic
+24,bolt,C6,New address for May,basic
+25,acme,C1,Written by the old version,gold
+26,bolt,C2,Written by the new version,gold

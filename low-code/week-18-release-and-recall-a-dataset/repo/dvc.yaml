@@ -1,0 +1,9 @@
+# The recipe. DVC runs it only when something it depends on has changed.
+stages:
+  dataset:
+    cmd: sh build.sh
+    deps: [raw, build.sh]
+    outs:
+      - data/dataset.csv
+      - data/files.csv: { cache: false }
+      - data/rejected.csv: { cache: false }

@@ -1,0 +1,17 @@
+{
+  "load": {
+    "old": "out/0-old.jsonl",
+    "few": "out/1-one-in-five.jsonl",
+    "half": "out/2-half.jsonl",
+    "dead": "out/3-new-is-dead.jsonl",
+    "back": "out/4-back.jsonl"
+  },
+  "checks": {
+    "the old version was measured before the move": "old.length === 6 && old.every(r => r.by === 'old' && r.right)",
+    "the first step sends one request in five to the new version": "few.length === 15 && few.filter(r => r.by === 'new').length === 3",
+    "the new version has answered every kind of message in the first step": "new Set(few.filter(r => r.by === 'new').map(r => r.kind)).size === new Set(few.map(r => r.kind)).size",
+    "the new version finds every order number": "[...few, ...half].filter(r => r.by === 'new').length >= 5 && [...few, ...half].filter(r => r.by === 'new').every(r => r.status === 200 && r.right)",
+    "no customer sees an error when the new version dies": "dead.length === 6 && dead.every(r => r.status === 200 && r.by === 'old')",
+    "after the rollback nobody reaches the new version": "back.length === 4 && back.every(r => r.status === 200 && r.by === 'old')"
+  }
+}

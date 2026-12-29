@@ -1,0 +1,19 @@
+# The policy proves itself first, then runs as a service that the database side asks.
+opa test policy
+up postgres opa
+psql db/ledger.sql
+psql db/audit.sql
+psql db/pay.sql
+psql db/ask-policy.sql
+psql db/apply-changes.sql
+
+# The anchor is one line kept outside the database. Postgres can read this folder but not write to it.
+save anchor.txt psql db/anchor.sql
+psql db/attacks.sql
+
+save payments.csv psql db/report-payments.sql
+save balances.csv psql db/report-balances.sql
+save bank_differences.csv psql db/report-bank.sql
+save decisions.csv psql db/report-decisions.sql
+save attacks.csv psql db/report-attacks.sql
+save checks.csv psql db/checks.sql

@@ -1,0 +1,6 @@
+up postgres
+psql db/queue.sql
+psql db/policy.sql
+psql db/claim.sql
+save dispatch.csv psql db/report.sql
+save checks.csv psql db/checks.sql

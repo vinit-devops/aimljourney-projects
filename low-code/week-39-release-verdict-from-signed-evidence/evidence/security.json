@@ -1,0 +1,11 @@
+{
+  "made": "2026-12-18",
+  "network_needed": false,
+  "licence": "Apache-2.0",
+  "findings": [
+    {
+      "severity": "low",
+      "text": "The log keeps the message text for 7 days"
+    }
+  ]
+}

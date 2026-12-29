@@ -1,0 +1,58 @@
+{
+  "id": "week-03-test-models-like-software",
+  "week": 3,
+  "order": 2,
+  "title": "Test two models and two prompts like software",
+  "summary": "Let promptfoo ask two real models the same 24 tickets with two prompts, and decide from kept-back tickets whether any of them is good enough to release.",
+  "difficulty": "beginner",
+  "hours": [
+    2,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "You change prompts, one YAML file and a CSV of tickets. The assertions are one line each. No Python.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "promptfoo",
+    "llama.cpp"
+  ],
+  "concepts": [
+    "Evaluation",
+    "Structured output",
+    "JSON Schema",
+    "Tuning and final test sets",
+    "Prompt comparison",
+    "Release gates"
+  ],
+  "outcomes": [
+    {
+      "topic": "Structured output",
+      "outcome": "Force valid JSON with a schema, and know what that doesn't prove",
+      "check": "every answer is valid JSON with one of the four categories"
+    },
+    {
+      "topic": "Prompt comparison",
+      "outcome": "Compare prompts and models on the same cases",
+      "check": "the prompt with rules gets more tickets right than the short one"
+    },
+    {
+      "topic": "Graders",
+      "outcome": "Check the grader before you trust its score",
+      "check": "the grader agrees with a count made outside promptfoo"
+    },
+    {
+      "topic": "Data leaks",
+      "outcome": "Prove that no model sees the answer",
+      "check": "no model is shown the right category"
+    },
+    {
+      "topic": "Release gates",
+      "outcome": "Say no when nothing is good enough",
+      "check": "no choice reaches the 90 percent that the team asked for"
+    }
+  ],
+  "simulated": "The tickets and their categories are made up. Both models and all 96 answers are real.",
+  "not_run": []
+}

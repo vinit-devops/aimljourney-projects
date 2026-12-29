@@ -1,0 +1,9 @@
+# Start the model. Everything after this line is a real request to it.
+up llama
+curl requests/1-prompts.curl
+curl requests/2-sampling.curl
+curl requests/3-limits.curl
+# A reader who leaves: curl hangs up after three seconds, in the middle of a long answer.
+fails curl requests/4-leave.curl
+curl requests/5-server.curl
+check checks.json

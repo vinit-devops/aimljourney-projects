@@ -1,0 +1,12 @@
+check,result
+a repeated payment request moves money once,PASS
+a key cannot be used again for another amount,PASS
+no transfer creates or loses money,PASS
+nobody spends money they do not have,PASS
+the bank statement shows exactly one payment we do not know,PASS
+only changes approved by enough other people move money,PASS
+every payment attempt and every change is in the log,PASS
+an untouched log raises no alarm,PASS
+the application cannot change the log,PASS
+an edited line breaks the chain where it was edited,PASS
+a log with all hashes rebuilt or lines missing is noticed,PASS

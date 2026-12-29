@@ -1,0 +1,7 @@
+check,result
+the diagram shows exactly the paths that were used,PASS
+no case note reached the cloud,PASS
+a general question is answered while the cloud is down,PASS
+a case note waits when the office model is down,PASS
+every accepted decision names a real check and what would change it,PASS
+every part has an owner who stays after we leave,PASS

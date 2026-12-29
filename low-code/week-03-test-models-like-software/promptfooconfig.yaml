@@ -1,0 +1,26 @@
+description: Which model and prompt sort tickets best?
+prompts:
+  - { id: file://prompts/short.json, label: short }
+  - { id: file://prompts/rules.json, label: rules }
+providers:
+  - id: openai:chat:big
+    label: big
+    config: &settings
+      apiBaseUrl: http://llama:8080/v1
+      apiKey: none
+      temperature: 0
+      seed: 7
+      max_tokens: 30
+      response_format:
+        type: json_schema
+        json_schema: { name: ticket, strict: true, schema: file://schema.json }
+  - id: openai:chat:small
+    label: small
+    config: { <<: *settings, apiBaseUrl: http://llama-b:8080/v1 }
+defaultTest:
+  assert:
+    - { type: is-json, value: file://schema.json, metric: format }
+    - { type: javascript, value: "(typeof output === 'string' ? JSON.parse(output) : output).category === context.vars.category", metric: right }
+tests: file://fixtures/tickets.csv
+evaluateOptions: { maxConcurrency: 2 }
+sharing: false

@@ -1,0 +1,13 @@
+id,text,label,source,created
+E001,I cannot sign in on page 17,access,licensed,2026-01-10
+E002,Search finds nothing on page 59,bug,licensed,2026-02-11
+E003,Please refund the second charge on page 32,billing,licensed,2026-03-12
+E004,I cannot sign in on page 64,access,licensed,2026-04-13
+E005,Search finds nothing on page 65,bug,licensed,2026-05-14
+E006,The invoice total is wrong on page 63,billing,licensed,2026-06-15
+E007,The code never arrives on page 60,access,licensed,2026-07-16
+E008,The page is blank on page 27,bug,licensed,2026-08-17
+E009,Please refund the second charge on page 17,billing,licensed,2026-09-18
+E010,The code never arrives on page 68,access,licensed,2026-01-10
+E011,Search finds nothing on page 24,bug,licensed,2026-02-11
+E012,The invoice total is wrong on page 23,billing,licensed,2026-03-12

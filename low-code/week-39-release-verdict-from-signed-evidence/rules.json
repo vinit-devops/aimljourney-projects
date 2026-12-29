@@ -1,0 +1,15 @@
+{
+  "today": "2026-12-27",
+  "oldest_evidence_days": 30,
+  "signed_by": {
+    "quality": "tester",
+    "speed": "tester",
+    "security": "security",
+    "rollback": "operations"
+  },
+  "least_right_usual_words": 95,
+  "least_right_said_indirectly": 50,
+  "most_dangers_lost_by_shrinking": 0,
+  "slowest_ms": 50,
+  "longest_rollback_minutes": 15
+}

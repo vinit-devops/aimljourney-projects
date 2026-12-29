@@ -1,0 +1,60 @@
+{
+  "id": "week-32-reserve-room-for-quiet-tenants",
+  "week": 32,
+  "title": "Reserve room for quiet tenants",
+  "summary": "A batch import fills the assistant queue before the support desk can get a reply. Claim real PostgreSQL rows under a four-slot limit and test fairness, retry limits and deadlines.",
+  "difficulty": "advanced",
+  "hours": [
+    2,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "Adjust the prepared SQL policy and inspect the dispatch report.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "PostgreSQL"
+  ],
+  "concepts": [
+    "Noisy neighbours",
+    "Capacity limits",
+    "Task deadlines",
+    "Deadline propagation",
+    "Retry budgets",
+    "Transactional claims"
+  ],
+  "outcomes": [
+    {
+      "topic": "Noisy neighbours",
+      "outcome": "Measure starvation under arrival order",
+      "check": "FIFO misses the desk entirely"
+    },
+    {
+      "topic": "Capacity limits",
+      "outcome": "Fill the available slots",
+      "check": "all four slots are used"
+    },
+    {
+      "topic": "Task deadlines",
+      "outcome": "Protect the support desk during a burst",
+      "check": "both desk requests finish by their deadline"
+    },
+    {
+      "topic": "Deadline propagation",
+      "outcome": "Drop expired work",
+      "check": "no abandoned request runs"
+    },
+    {
+      "topic": "Retry budgets",
+      "outcome": "Bound retries",
+      "check": "no exhausted retry runs"
+    },
+    {
+      "topic": "Transactional claims",
+      "outcome": "Remove dispatched work from eligibility",
+      "check": "claimed jobs leave the ready queue"
+    }
+  ],
+  "simulated": "Requests and time are synthetic. Each slot finishes one job in one tick. No inference service runs."
+}

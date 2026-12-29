@@ -1,0 +1,4 @@
+AUTH ben x
+XINFO STREAM run:report
+XREAD STREAMS run:report 2-0
+XREAD STREAMS run:booking 0

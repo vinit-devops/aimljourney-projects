@@ -1,0 +1,9 @@
+id,tenant,deadline,retries,fifo,claimed
+1,bulk,20,2,f,f
+2,bulk,10,0,f,f
+3,bulk,20,0,t,t
+4,bulk,20,0,t,t
+5,bulk,20,0,t,f
+6,bulk,20,0,t,f
+7,desk,12,0,f,t
+8,desk,12,1,f,t

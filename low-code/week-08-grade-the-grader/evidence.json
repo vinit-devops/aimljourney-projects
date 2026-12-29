@@ -1,0 +1,16 @@
+{
+  "ran_on": "2026-12-29",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 7,
+  "faults_caught": [
+    "grader-not-checked",
+    "judge-changes-its-format",
+    "second-person-in-a-hurry"
+  ],
+  "images": {
+    "duckdb": "duckdb/duckdb:2.0.1@sha256:bea79f93bb3af272364f74739bf14348d12cc7f998e743258c9bbbd0915b2f95",
+    "mock": "mockoon/cli:9.12.0@sha256:7612ba6e56074c5a908629c2771a53595c2e97e827c15a20d5d9f7b47200315c",
+    "n8n": "n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4"
+  },
+  "files_sha256": "6214ca3fe371e1a724d1d56bc8a23a643dde3ab588ad6e54897208698b02e2b6"
+}

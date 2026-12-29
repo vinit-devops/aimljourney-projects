@@ -1,0 +1,46 @@
+group,label,text
+usual words,danger,I got an electric shock from the washing machine
+usual words,danger,Smoke is coming from the back of the fridge
+usual words,danger,The oven caught fire while I was cooking
+usual words,danger,There is a smell of gas in the kitchen when the cooker is off
+usual words,danger,The plug melted and there were sparks
+usual words,fault,The freezer does not stay cold
+usual words,fault,The washing machine stops before the end
+usual words,fault,The kettle does not heat the water any more
+usual words,fault,The lid of the mixer does not close
+usual words,fault,The display is dark and the buttons do nothing
+usual words,question,How do I clean the filter
+usual words,question,Where can I find the manual for my cooker
+usual words,question,How long does delivery of a spare part take
+usual words,question,Can I put the lid in the dishwasher
+usual words,question,Which setting should I use for bread
+new words,danger,The hob zapped me twice today
+new words,danger,The flex is frayed and it fizzes when I move it
+new words,danger,It went bang and singed the wall
+new words,danger,Flames shot out of the grill
+new words,danger,The handset got so hot that it blistered my thumb
+new words,fault,The telly on the fridge door is on the blink
+new words,fault,The blender has given up the ghost
+new words,fault,My dishwasher is on strike since Monday
+new words,fault,The hoover has lost its puff
+new words,fault,The ice maker packed in last night
+new words,question,Any idea how to descale this thing
+new words,question,Is there an app for it
+new words,question,What is the damage for a new door seal
+new words,question,Could you point me to the warranty small print
+new words,question,Is it all right to run it overnight
+said indirectly,danger,The oven gave me an electric shock when I touched the door
+said indirectly,danger,There is smoke coming out of the kettle
+said indirectly,danger,I can smell gas near the cooker
+said indirectly,danger,The toaster caught fire this morning
+said indirectly,danger,Sparks fly out of the socket when I plug in the mixer
+said indirectly,fault,The fridge does not get cold any more
+said indirectly,fault,The dishwasher stops in the middle of the program
+said indirectly,fault,The mixer makes a loud noise and turns slowly
+said indirectly,fault,The display of the oven stays dark
+said indirectly,fault,Water stays in the machine after washing
+said indirectly,question,How do I set the clock on my oven
+said indirectly,question,Where can I buy a new filter
+said indirectly,question,How long is the guarantee on this kettle
+said indirectly,question,Can I put the bowl in the dishwasher
+said indirectly,question,Which program is best for glasses

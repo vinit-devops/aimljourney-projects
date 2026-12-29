@@ -1,0 +1,8 @@
+check,result
+both live copies hold exactly the source documents,PASS
+both rebuilt copies hold exactly the source documents,PASS
+no copy still knows the erased customer,PASS
+the change log holds nothing about the erased customer,PASS
+rows from the old and the new application both survived the rename,PASS
+an old change cannot overwrite a newer one,PASS
+all four copies were read,PASS

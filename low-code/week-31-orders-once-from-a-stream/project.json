@@ -1,0 +1,23 @@
+{
+  "id": "week-31-orders-once-from-a-stream",
+  "week": 31,
+  "title": "Handle every order once from a stream that repeats itself",
+  "summary": "Send order events through Kafka, crash the reader, and keep a Postgres order book that still matches the till, with broken messages set aside.",
+  "difficulty": "intermediate",
+  "hours": [3, 5],
+  "effort": "configure",
+  "effort_note": "You edit the list of Kafka steps, messages and SQL that already works. No program to write.",
+  "hosting": ["local"],
+  "tools": ["Apache Kafka", "PostgreSQL"],
+  "concepts": ["Partitions and keys", "Consumer groups and offsets", "Idempotent inbox", "Dead letters", "Lag", "Replay"],
+  "outcomes": [
+    { "topic": "Delivery", "outcome": "Predict which messages come again after a crash", "check": "after the crash Kafka delivers the morning again" },
+    { "topic": "Idempotency", "outcome": "Make an event take effect once, also when the sender repeats it", "check": "an event takes effect once however often it arrives" },
+    { "topic": "Ordering", "outcome": "Choose a key that keeps related events in order", "check": "all events of an order are in one partition" },
+    { "topic": "Dead letters", "outcome": "Set broken messages aside without stopping the others", "check": "only the three broken messages are set aside" },
+    { "topic": "Lag", "outcome": "Measure how far a group is behind in each partition", "check": "the evening messages show up as lag before they are handled" },
+    { "topic": "Replay", "outcome": "Rebuild the order book from the stream", "check": "a replay into empty tables ends with the same orders" }
+  ],
+  "simulated": "The shop, its orders and the till are made up. The crash is a reader that ends without saving its position.",
+  "not_run": []
+}

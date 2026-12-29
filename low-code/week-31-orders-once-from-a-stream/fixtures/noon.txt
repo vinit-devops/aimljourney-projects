@@ -1,0 +1,11 @@
+O2|{"event": "E11", "order": "O2", "type": "shipped"}
+O6|{"event": "E12", "order": "O6", "type": "placed", "amount": 35}
+O5|{"event":"E13","order":"O5","type":"paid","amou
+O5|{"event": "E14", "order": "O5", "type": "paid", "amount": 80}
+O5|{"event": "E14", "order": "O5", "type": "paid", "amount": 80}
+O6|{"event": "E15", "order": "O6", "type": "paid", "amount": 20}
+O6|{"event": "E24", "order": "O6", "type": "paid", "amount": 15}
+O7|{"event": "E16", "order": "O7", "type": "placed", "amount": 50}
+O7|{"event": "E17", "order": "O7", "type": "paid", "amount": "fifty"}
+O3|{"event": "E18", "order": "O3", "type": "shipped"}
+O8|{"event": "E19", "order": "O8", "type": "placed", "amount": 20}

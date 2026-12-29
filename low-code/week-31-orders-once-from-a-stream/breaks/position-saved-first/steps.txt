@@ -1,0 +1,35 @@
+up kafka postgres
+psql db/schema.sql
+kafka-topic orders 3
+kafka-topic orders-dead 1
+
+# Morning. The worker reads 10 messages and Kafka notes the position. Then the worker dies before it saves anything.
+kafka-send orders fixtures/morning.txt
+save read-1.txt kafka-read orders shop 10
+
+# Noon. The worker restarts in the same group, and Kafka sends only the new messages.
+kafka-send orders fixtures/noon.txt
+save read-2.txt kafka-read orders shop 11
+psql db/work-2.sql
+
+# Evening. New messages wait. A second group looks at the whole topic to measure how far behind the shop is.
+kafka-send orders fixtures/evening.txt
+save audit.txt kafka-read orders auditor 25 forget
+psql db/lag.sql
+save read-3.txt kafka-read orders shop 4
+psql db/work-3.sql
+
+# Messages nobody can use go to their own topic, with the reason.
+save dead.txt psql db/dead.sql
+kafka-send orders-dead out/dead.txt
+save dead-read.txt kafka-read orders-dead support 3
+
+# A new group replays the topic into empty tables.
+save replay.txt kafka-read orders replay 25
+psql db/replay.sql
+
+save orders.csv psql db/orders.sql
+save dead_letters.csv psql db/dead-letters.sql
+save lag.csv psql db/lag-report.sql
+save deliveries.csv psql db/deliveries.sql
+save checks.csv psql db/checks.sql

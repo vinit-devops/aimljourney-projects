@@ -1,0 +1,383 @@
+{
+  "id": "w30rebuildcopy01",
+  "name": "Week 30: rebuild both copies",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "f3992eb0-32ca-6293-7834-8dd222112593",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "fb6ef1fc-a3e1-9aa6-1fbd-2c9a54752bb9",
+      "name": "Create the search index",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://opensearch:9200/docs_rebuilt",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ settings: { number_of_replicas: 0, 'index.gc_deletes': '1h' }, mappings: { properties: { tenant: { type: 'keyword' }, customer: { type: 'keyword' }, plan: { type: 'keyword' }, title: { type: 'text' } } } }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "3a6bb782-3183-2d56-48ef-d7a6605e8058",
+      "name": "Create the vector collection",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/docs_rebuilt",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ vectors: { size: 3, distance: 'Cosine' } }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "id": "d6411227-ae98-3d8f-c6af-9c3ed90af362",
+      "name": "Read Changes",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/changes.csv",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "d80c413f-ef1d-3360-931d-2079956c5531",
+      "name": "Changes",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "8c458cc9-e7ff-626c-26a8-c8968886e225",
+      "name": "Deleted at the source?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b7cd1e5a-457a-950e-402f-ada06b7713ef",
+              "leftValue": "={{ $json.op === 'delete' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "e4a14b0f-f606-fb3d-d065-61f59b7fdec5",
+      "name": "Delete from search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "method": "DELETE",
+        "url": "=http://opensearch:9200/docs_rebuilt/_doc/{{ $json.document }}?refresh=true&version={{ $json.seq }}&version_type=external",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "4dbd1c38-ba0a-5d8a-4e02-2c64c44f5a56",
+      "name": "Delete from vectors",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://qdrant:6333/collections/docs_rebuilt/points/delete?wait=true",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ points: [Number($json.document)] }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "434d90a8-400a-fe13-5225-ffc4e4614ee7",
+      "name": "Write to search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        400
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "=http://opensearch:9200/docs_rebuilt/_doc/{{ $json.document }}?refresh=true&version={{ $json.seq }}&version_type=external",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ customer: $json.customer, title: $json.title, plan: $json.plan }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "8f78ff02-4bb3-aee6-1c39-fe90115ad2a9",
+      "name": "Write to vectors",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        600
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "http://qdrant:6333/collections/docs_rebuilt/points?wait=true",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ points: [{ id: Number($json.document), vector: $json.topic.parseJson(), payload: { customer: $json.customer, title: $json.title, plan: $json.plan } }] }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "aa3cead5-524d-ced9-ec2a-1c048e06ad6a",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## The copies must exist first\nCreating them again is harmless: both stores answer that they already exist.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "e58b9157-db72-f293-3ab4-248956cb9dd9",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## One change, two copies\nEvery change goes to search and to vectors. The change number protects search from older news.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "79b53834-dda7-5cab-a3a8-d03bf0db35d8",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## Deleting is a change too\nIf a store is missing on the \"true\" side, it keeps what everybody else forgot.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Create the search index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the search index": {
+      "main": [
+        [
+          {
+            "node": "Create the vector collection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the vector collection": {
+      "main": [
+        [
+          {
+            "node": "Read Changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Changes": {
+      "main": [
+        [
+          {
+            "node": "Changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changes": {
+      "main": [
+        [
+          {
+            "node": "Deleted at the source?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deleted at the source?": {
+      "main": [
+        [
+          {
+            "node": "Delete from search",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete from vectors",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Write to search",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Write to vectors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

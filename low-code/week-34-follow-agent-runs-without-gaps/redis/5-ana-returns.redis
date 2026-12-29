@@ -1,0 +1,2 @@
+AUTH ana x
+XREAD STREAMS run:booking 4-0

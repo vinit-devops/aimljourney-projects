@@ -1,0 +1,10 @@
+O1|{"event": "E01", "order": "O1", "type": "placed", "amount": 40}
+O2|{"event": "E02", "order": "O2", "type": "placed", "amount": 25}
+O1|{"event": "E03", "order": "O1", "type": "paid", "amount": 40}
+O3|{"event": "E04", "order": "O3", "type": "placed", "amount": 60}
+O2|{"event": "E05", "order": "O2", "type": "paid", "amount": 25}
+O4|{"event": "E06", "order": "O4", "type": "placed", "amount": 15}
+O1|{"event": "E07", "order": "O1", "type": "shipped"}
+O5|{"event": "E08", "order": "O5", "type": "placed", "amount": 80}
+O3|{"event": "E09", "order": "O3", "type": "paid", "amount": 60}
+O4|{"event": "E10", "order": "O4", "type": "cancelled"}

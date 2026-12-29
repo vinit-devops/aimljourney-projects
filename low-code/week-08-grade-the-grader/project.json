@@ -1,0 +1,22 @@
+{
+  "id": "week-08-grade-the-grader",
+  "week": 8,
+  "order": 1,
+  "title": "Grade the grader before you trust a release",
+  "summary": "Let a recorded judge and two people grade 48 answers, find out how many wrong answers the judge misses, and decide in n8n whether the new version may be released.",
+  "difficulty": "intermediate",
+  "hours": [3, 5],
+  "effort": "configure",
+  "effort_note": "You change two n8n flows, limits and labels, and read prepared SQL. No Python.",
+  "hosting": ["local"],
+  "tools": ["n8n", "Mockoon", "DuckDB"],
+  "concepts": ["RAG evaluation", "Human labels", "Cohen's kappa", "Paired comparison", "Critical groups"],
+  "outcomes": [
+    { "topic": "Human labels", "outcome": "Measure whether two people agree before you use them as a reference", "check": "two people agree well enough to be the reference" },
+    { "topic": "Automatic judges", "outcome": "Stop a judge that agrees often but misses wrong answers", "check": "a check against people stops the judge" },
+    { "topic": "Paired comparison", "outcome": "Compare two versions on the same questions and on a critical group", "check": "people hold the new version back" },
+    { "topic": "Simple rules", "outcome": "Use a plain rule where it is more reliable than a judge", "check": "the simple rule agrees with people when there is no answer" }
+  ],
+  "simulated": "The answers, the labels of all three people and the judge's verdicts were written by hand for this lab. No model and no real people were involved.",
+  "not_run": []
+}

@@ -1,0 +1,5 @@
+AUTH cal x
+XREAD STREAMS run:booking 0
+AUTH ana x
+XREAD STREAMS run:report 0
+XADD run:booking 13-0 kind approved text "Yes, book the big room too"

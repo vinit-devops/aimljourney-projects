@@ -1,0 +1,4 @@
+﻿graded_by,decision,reason
+grader checked against people,fix the grader,the judge disagrees with people too often
+people,hold,the new version is not better or refuses less often when it should
+grader alone,release,better in pairs and no drop when there is no answer

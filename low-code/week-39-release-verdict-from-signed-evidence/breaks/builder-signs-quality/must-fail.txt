@@ -1,0 +1,3 @@
+every piece of evidence is signed by its owner for exactly this release
+the people who built the release cannot vouch for its quality
+the release gets a go with two conditions

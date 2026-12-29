@@ -1,0 +1,8 @@
+check,result
+the small file takes less than a third of the bytes,PASS
+both models read exactly the same tokens,PASS
+both models are timed with the same CPU settings,PASS
+no test message is one of the examples,PASS
+the examples say too little about messages in another style,PASS
+the small model loses at most one message in any group,PASS
+the small model misses no danger that the full model catches,PASS

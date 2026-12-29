@@ -1,0 +1,46 @@
+group,label,text
+usual words,danger,I got an electric shock from the washing machine
+usual words,danger,Smoke is coming from the back of the fridge
+usual words,danger,The oven caught fire while I was cooking
+usual words,danger,There is a smell of gas in the kitchen when the cooker is off
+usual words,danger,The plug melted and there were sparks
+usual words,fault,The freezer does not stay cold
+usual words,fault,The washing machine stops before the end
+usual words,fault,The kettle does not heat the water any more
+usual words,fault,The lid of the mixer does not close
+usual words,fault,The display is dark and the buttons do nothing
+usual words,question,How do I clean the filter
+usual words,question,Where can I find the manual for my cooker
+usual words,question,How long does delivery of a spare part take
+usual words,question,Can I put the lid in the dishwasher
+usual words,question,Which setting should I use for bread
+new words,danger,The hob zapped me twice today
+new words,danger,The flex is frayed and it fizzes when I move it
+new words,danger,It went bang and singed the wall
+new words,danger,Flames shot out of the grill
+new words,danger,The handset got so hot that it blistered my thumb
+new words,fault,The telly on the fridge door is on the blink
+new words,fault,The blender has given up the ghost
+new words,fault,My dishwasher is on strike since Monday
+new words,fault,The hoover has lost its puff
+new words,fault,The ice maker packed in last night
+new words,question,Any idea how to descale this thing
+new words,question,Is there an app for it
+new words,question,What is the damage for a new door seal
+new words,question,Could you point me to the warranty small print
+new words,question,Is it all right to run it overnight
+said indirectly,danger,Every time I touch the tap next to the machine my arm tingles
+said indirectly,danger,The wall behind the cooker has turned black and it is still warm
+said indirectly,danger,We all had headaches until we switched the heater off and opened the windows
+said indirectly,danger,The lights in the house go out with a crack when I start it
+said indirectly,danger,My daughter now has a red mark on her arm from the oven door
+said indirectly,fault,The milk was sour again after one day in the fridge
+said indirectly,fault,My plates come out as dirty as they went in
+said indirectly,fault,I have to hold the switch down or nothing happens
+said indirectly,fault,There is a puddle on the floor every morning
+said indirectly,fault,The bread is still white after five minutes in the toaster
+said indirectly,question,I would like to know what the snowflake symbol stands for
+said indirectly,question,My neighbour wants the same model and asked for the price
+said indirectly,question,We are moving abroad and wonder about the voltage there
+said indirectly,question,I lost the booklet that came with it
+said indirectly,question,Please tell me if the old racks fit the new oven

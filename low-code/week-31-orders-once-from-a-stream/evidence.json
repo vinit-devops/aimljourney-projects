@@ -1,0 +1,15 @@
+{
+  "ran_on": "2026-12-27",
+  "platform": "Darwin arm64, Docker",
+  "checks_passed": 8,
+  "faults_caught": [
+    "key-by-event",
+    "offset-is-the-id",
+    "position-saved-first"
+  ],
+  "images": {
+    "kafka": "apache/kafka:4.3.1@sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837",
+    "postgres": "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325"
+  },
+  "files_sha256": "fda8c7ba0101c8c29860a8651ac3c50ffcf99d7080d6a11f8e5865dabcf5e3c8"
+}

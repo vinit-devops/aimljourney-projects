@@ -1,0 +1,60 @@
+{
+  "id": "week-21-share-models-through-a-gateway",
+  "week": 21,
+  "order": 3,
+  "title": "Share two models through a real gateway",
+  "summary": "Give three teams their own keys, limits and budgets in LiteLLM, kill the main model server, and check every cost against the gateway's own ledger.",
+  "difficulty": "intermediate",
+  "hours": [
+    3,
+    5
+  ],
+  "effort": "configure",
+  "effort_note": "You change one YAML file and short request files. No code.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "LiteLLM",
+    "llama.cpp",
+    "PostgreSQL"
+  ],
+  "concepts": [
+    "AI gateway",
+    "Virtual keys",
+    "Rate limits",
+    "Budgets",
+    "Fallback",
+    "Cooldown",
+    "Cost records"
+  ],
+  "outcomes": [
+    {
+      "topic": "Virtual keys",
+      "outcome": "Give each team only the models it needs",
+      "check": "a team cannot use a model it was not given"
+    },
+    {
+      "topic": "Rate limits",
+      "outcome": "Stop one team from taking all the capacity",
+      "check": "the third request in a minute is refused"
+    },
+    {
+      "topic": "Budgets",
+      "outcome": "Stop spending, and know by how much a budget can be passed",
+      "check": "a team that has passed its budget is refused"
+    },
+    {
+      "topic": "Fallback",
+      "outcome": "Keep answering when a model server dies",
+      "check": "the backup answers while the main server is down"
+    },
+    {
+      "topic": "Cost records",
+      "outcome": "Check the gateway's bill against tokens and prices",
+      "check": "every cost matches the tokens and the price list"
+    }
+  ],
+  "simulated": "The three teams and the prices are made up. The gateway, both models, the crash, the refusals and the cost records are real.",
+  "not_run": []
+}

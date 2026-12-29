@@ -1,0 +1,12 @@
+up postgres llama llama-b
+up litellm
+curl requests/1-keys.curl
+curl requests/2-teams.curl
+psql db/wait.sql
+curl requests/3-over-budget.curl
+# The main model's server dies. Nobody tells the teams.
+kill llama
+curl requests/4-outage.curl
+psql db/settle.sql
+save spend.csv psql db/spend.sql
+check checks.json

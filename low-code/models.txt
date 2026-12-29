@@ -1,0 +1,6 @@
+# file size licence sha256 url. `lab.sh setup --download` keeps them in low-code/.models.
+qwen3-0.6b-q4_0.gguf 429MB Apache-2.0 da2572f16c06133561ce56accaa822216f2391ef4d37fba427801cd6736417d4 https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF/resolve/afe8ad3577aa22500b3cd1c880f153b3b0e1cae8/Qwen3-0.6B-Q4_0.gguf
+qwen3-0.6b-q8_0.gguf 805MB Apache-2.0 361cc68159042c36ebff7715dc5a2e4612153e88f3e9c9c234820849d6dc9e1d https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF/resolve/afe8ad3577aa22500b3cd1c880f153b3b0e1cae8/Qwen3-0.6B-Q8_0.gguf
+minilm-fp32.onnx 90MB Apache-2.0 759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/onnx/model.onnx
+minilm-int8.onnx 23MB Apache-2.0 afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1 https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/onnx/model_int8.onnx
+minilm-tokenizer.json 1MB Apache-2.0 da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0 https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/tokenizer.json

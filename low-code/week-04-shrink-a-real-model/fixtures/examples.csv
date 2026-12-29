@@ -1,0 +1,25 @@
+label,text
+danger,The oven gave me an electric shock when I touched the door
+danger,There is smoke coming out of the kettle
+danger,I can smell gas near the cooker
+danger,The toaster caught fire this morning
+danger,Sparks fly out of the socket when I plug in the mixer
+danger,The cable is melted and the metal wire is bare
+danger,My son burned his hand on the outside of the oven
+danger,The microwave smells of burning plastic
+fault,The fridge does not get cold any more
+fault,The dishwasher stops in the middle of the program
+fault,The mixer makes a loud noise and turns slowly
+fault,The display of the oven stays dark
+fault,Water stays in the machine after washing
+fault,The coffee machine no longer heats the water
+fault,The door of the freezer does not close properly
+fault,The timer button is stuck
+question,How do I set the clock on my oven
+question,Where can I buy a new filter
+question,How long is the guarantee on this kettle
+question,Can I put the bowl in the dishwasher
+question,Which program is best for glasses
+question,Do you deliver spare parts to other countries
+question,What does the blue light mean
+question,Can I get the manual in another language

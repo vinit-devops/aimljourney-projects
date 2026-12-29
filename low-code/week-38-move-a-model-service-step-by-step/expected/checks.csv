@@ -1,0 +1,7 @@
+check,result
+the old version was measured before the move,PASS
+the first step sends one request in five to the new version,PASS
+the new version has answered every kind of message in the first step,PASS
+the new version finds every order number,PASS
+no customer sees an error when the new version dies,PASS
+after the rollback nobody reaches the new version,PASS

@@ -53,8 +53,8 @@ The gate covers a small part of the NIST AI Risk Management Framework. The contr
 You need Docker with Compose v2 and about 2 GB of free memory. From the repository root:
 
 ```sh
-sh low-code/lab.sh setup week-18             # shows what would be downloaded
-sh low-code/lab.sh setup week-18 --download  # downloads it, at most 120 MB
+sh low-code/lab.sh setup week-18-dataset-release-gate             # shows what would be downloaded
+sh low-code/lab.sh setup week-18-dataset-release-gate --download  # downloads it, at most 120 MB
 ```
 
 Images you already have from another lab are not downloaded again.
@@ -62,7 +62,7 @@ Images you already have from another lab are not downloaded again.
 ## Run it
 
 ```sh
-sh low-code/lab.sh check week-18
+sh low-code/lab.sh check week-18-dataset-release-gate
 ```
 
 The lab builds and signs the datasets, builds them again, changes one label to test the signature, and then runs the report. Read `expected/recall.csv` first. It shows the path from the recalled file to each thing it touched:
@@ -88,7 +88,7 @@ Then read `expected/gate.csv`. `sorter-2-small` is blocked because its package l
 
 ## Experiments
 
-Edit the files in `low-code/week-18-dataset-release-gate/`, then use `sh low-code/lab.sh run week-18` to see the new results. `git checkout low-code/week-18-dataset-release-gate` puts the originals back.
+Edit the files in `low-code/week-18-dataset-release-gate/`, then use `sh low-code/lab.sh run week-18-dataset-release-gate` to see the new results. `git checkout low-code/week-18-dataset-release-gate` puts the originals back.
 
 ### 1. Recall a different file
 
@@ -119,9 +119,9 @@ The signature check finds an edited label. Now think like an attacker who can wr
 Each fault replaces prepared files. The lab passes only if exactly the checks that should catch the fault fail.
 
 ```sh
-sh low-code/lab.sh break week-18 unsorted-build
-sh low-code/lab.sh break week-18 rejected-rows-vanish
-sh low-code/lab.sh break week-18 lineage-stops-early
+sh low-code/lab.sh break week-18-dataset-release-gate unsorted-build
+sh low-code/lab.sh break week-18-dataset-release-gate rejected-rows-vanish
+sh low-code/lab.sh break week-18-dataset-release-gate lineage-stops-early
 ```
 
 | Fault | What happens | What catches it |
@@ -132,7 +132,7 @@ sh low-code/lab.sh break week-18 lineage-stops-early
 
 ## Verify your work
 
-- `sh low-code/lab.sh check week-18` ends with "all checks passed".
+- `sh low-code/lab.sh check week-18-dataset-release-gate` ends with "all checks passed".
 - You can follow one recalled row from the raw file to a product.
 - You can say what the signature proves (these bytes were signed with this key) and what it does not (that the data is good, or who signed it).
 - Every blocked model has a reason that someone could act on.
@@ -150,7 +150,7 @@ The signing key is created when the lab runs and is stored next to the data, so 
 The lab runs on your machine and needs no account or key. It costs disk space and electricity. All data is made up, and the containers have no internet access.
 
 ```sh
-sh low-code/lab.sh stop week-18
+sh low-code/lab.sh stop week-18-dataset-release-gate
 ```
 
 This removes the containers, networks and scratch files. The images stay until you delete them with `docker image rm`.

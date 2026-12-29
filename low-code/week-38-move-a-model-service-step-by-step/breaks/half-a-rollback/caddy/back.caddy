@@ -1,0 +1,10 @@
+# Rollback, but somebody left the new version in the list.
+{
+	auto_https off
+}
+:8080 {
+	reverse_proxy llama:8080 llama-b:8080 {
+		lb_policy weighted_round_robin 3 1
+		header_down X-Answered-By {rp.upstream.host}
+	}
+}

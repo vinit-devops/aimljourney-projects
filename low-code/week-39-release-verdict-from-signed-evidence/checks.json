@@ -1,0 +1,24 @@
+{
+  "load": {
+    "file": "out/verdict.json",
+    "risks": "risks.json",
+    "sorter_quality": "out/outcomes/sorter-quality.json",
+    "sorter_speed": "out/outcomes/sorter-speed.json",
+    "sorter_security": "out/outcomes/sorter-security.json",
+    "sorter_rollback": "out/outcomes/sorter-rollback.json",
+    "edited_quality": "out/outcomes/edited-quality.json",
+    "edited_speed": "out/outcomes/edited-speed.json",
+    "edited_security": "out/outcomes/edited-security.json",
+    "edited_rollback": "out/outcomes/edited-rollback.json",
+    "builder_quality": "out/outcomes/builder-quality.json"
+  },
+  "checks": {
+    "every piece of evidence is signed by its owner for exactly this release": "sorter_quality['sorter-quality'] === 0 && sorter_speed['sorter-speed'] === 0 && sorter_security['sorter-security'] === 0 && sorter_rollback['sorter-rollback'] === 0",
+    "the same evidence is refused for a file that was edited afterwards": "edited_quality['edited-quality'] !== 0 && edited_speed['edited-speed'] !== 0 && edited_security['edited-security'] !== 0 && edited_rollback['edited-rollback'] !== 0",
+    "the people who built the release cannot vouch for its quality": "builder_quality['builder-quality'] !== 0",
+    "all evidence is less than 30 days old": "Object.keys(file.result[0].expressions[0].value.said).length === 4 && !file.result[0].expressions[0].value.problems.some(p => p.includes('older'))",
+    "every accepted risk has an owner and a limit and an end date": "Object.values(risks).length === 2 && !file.result[0].expressions[0].value.problems.some(p => p.startsWith('risk'))",
+    "the release gets a go with two conditions": "file.result[0].expressions[0].value.verdict.sorter.decision === 'go' && file.result[0].expressions[0].value.verdict.sorter.conditions.length === 2",
+    "the edited file gets a no with a reason for each kind of evidence": "file.result[0].expressions[0].value.verdict.edited.decision === 'no' && ['quality', 'speed', 'security', 'rollback'].every(k => file.result[0].expressions[0].value.verdict.edited.reasons.some(r => r.startsWith(k + ': not signed')))"
+  }
+}

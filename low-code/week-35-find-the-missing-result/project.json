@@ -1,0 +1,60 @@
+{
+  "id": "week-35-find-the-missing-result",
+  "week": 35,
+  "title": "Find the missing search result",
+  "summary": "Search a help centre with DuckDB. Change the shortlist depth and the weight of editorial verification separately, then use independent judgments to explain why the right article disappeared.",
+  "difficulty": "advanced",
+  "hours": [
+    2,
+    4
+  ],
+  "effort": "configure",
+  "effort_note": "Change two numbers in the prepared SQL settings and compare CSV reports.",
+  "hosting": [
+    "local"
+  ],
+  "tools": [
+    "DuckDB"
+  ],
+  "concepts": [
+    "Evaluation coverage",
+    "Candidate recall",
+    "NDCG",
+    "Per-query regressions",
+    "Top result quality",
+    "Two-stage ranking"
+  ],
+  "outcomes": [
+    {
+      "topic": "Evaluation coverage",
+      "outcome": "Count misses in the denominator",
+      "check": "all queries are scored"
+    },
+    {
+      "topic": "Candidate recall",
+      "outcome": "Identify a retrieval failure",
+      "check": "the shortlist contains every relevant article"
+    },
+    {
+      "topic": "NDCG",
+      "outcome": "Compare discounted gains",
+      "check": "the boost improves mean NDCG"
+    },
+    {
+      "topic": "Per-query regressions",
+      "outcome": "Check individual losses",
+      "check": "no query gets worse"
+    },
+    {
+      "topic": "Top result quality",
+      "outcome": "Verify the top result",
+      "check": "every first result solves the task"
+    },
+    {
+      "topic": "Two-stage ranking",
+      "outcome": "Keep ranking inside its shortlist",
+      "check": "ranking preserves the candidate set"
+    }
+  ],
+  "simulated": "The articles, search terms and judgments are synthetic. The score is a hand-written rule with no training or live clicks."
+}

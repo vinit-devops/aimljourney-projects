@@ -1,0 +1,22 @@
+{
+  "load": {
+    "rebuild": "out/rebuild.txt",
+    "colleague": "repo/colleague/data/dataset.csv",
+    "v1": "repo/out/v1-before.csv",
+    "v2": "repo/out/v2.csv",
+    "rejected": "out/rejected.csv",
+    "v1raw": "out/v1-raw.txt",
+    "v2raw": "out/v2-raw.txt",
+    "models": "fixtures/models.csv",
+    "cleaned": "out/after-cleaning.txt"
+  },
+  "checks": {
+    "a colleague builds exactly the same dataset from Git and the store": "rebuild.trim() === '' && JSON.stringify(colleague) === JSON.stringify(v1) && v1.length === 45",
+    "every broken row is set aside with a reason": "rejected.length === 4 && rejected.every(r => r.reason && r.file === 'partner.csv')",
+    "the history names both models that learned from the recalled file": "models.filter(m => ({ v1: v1raw, v2: v2raw })[m.release].includes('raw/partner.csv.dvc')).map(m => m.model).join() === 'sorter-1,sorter-1-small'",
+    "release 2 has no row from the recalled file": "v2.length > 0 && v2.every(r => r.file !== 'partner.csv')",
+    "the recall changed no other row": "JSON.stringify(v2) === JSON.stringify(v1.filter(r => r.file !== 'partner.csv'))",
+    "the recalled rows are gone from the shared store": "/missing:\\s+raw\\/partner\\.csv/.test(cleaned) && /missing:\\s+data\\/dataset\\.csv/.test(cleaned)",
+    "cleaning the store does not reach a copy that a colleague made": "colleague.filter(r => r.file === 'partner.csv').length === 11"
+  }
+}

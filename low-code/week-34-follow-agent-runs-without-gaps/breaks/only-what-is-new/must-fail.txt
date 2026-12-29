@@ -1,0 +1,1 @@
+a viewer who comes back gets every event exactly once

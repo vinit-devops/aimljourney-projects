@@ -1,0 +1,10 @@
+XADD tasks 1-0 do "send the invitation"
+XADD tasks 2-0 do "order coffee"
+XADD tasks 3-0 do "print the badges"
+XGROUP CREATE tasks desk 0
+XREADGROUP GROUP desk worker-1 COUNT 3 STREAMS tasks >
+XACK tasks desk 1-0 2-0
+XPENDING tasks desk - + 10
+XAUTOCLAIM tasks desk worker-2 0 0
+XACK tasks desk 3-0
+XPENDING tasks desk - + 10

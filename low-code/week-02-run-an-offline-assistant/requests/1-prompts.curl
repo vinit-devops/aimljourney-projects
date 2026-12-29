@@ -1,0 +1,11 @@
+url = "http://llama:8080/v1/chat/completions"
+json = "@requests/short.json"
+output = "out/short.json"
+next
+url = "http://llama:8080/v1/chat/completions"
+json = "@requests/handbook.json"
+output = "out/handbook.json"
+next
+url = "http://llama:8080/v1/chat/completions"
+json = "@requests/handbook-again.json"
+output = "out/handbook-again.json"

@@ -1,0 +1,2 @@
+no test message is one of the examples
+the examples say too little about messages in another style

@@ -1,0 +1,4 @@
+key,reason,message
+O5,not valid JSON,"{""event"":""E13"",""order"":""O5"",""type"":""paid"",""amou"
+O7,amount is not a number,"{""event"": ""E17"", ""order"": ""O7"", ""type"": ""paid"", ""amount"": ""fifty""}"
+O9,paid is not possible from state none,"{""event"": ""E21"", ""order"": ""O9"", ""type"": ""paid"", ""amount"": 10}"

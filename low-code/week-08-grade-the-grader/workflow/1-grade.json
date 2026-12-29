@@ -1,0 +1,394 @@
+{
+  "id": "w08grade00000001",
+  "name": "Week 8: grade every answer",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "a62f2c49-bff4-7df8-50c9-55781fcffe61",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c3c06be3-377f-2884-6a9b-b2fe57a8a620",
+      "name": "Read Answers to grade",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/fixtures/answers.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "a7c1a2eb-5e46-0ecb-6d2f-b0cf406fbe58",
+      "name": "Answers to grade",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "f5543694-d5b7-44bd-6dff-2b1d8bb11cbc",
+      "name": "Ask the judge",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock:3000/judge",
+        "options": {
+          "timeout": 5000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 8,
+              "batchInterval": 50
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id, rubric: 'Does the passage support every part of the answer? Reply with JSON: supported, reason.', question: $json.question, passage: $json.passage, answer: $json.answer }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "137158e8-a015-094d-542c-ec45fcc7b3cc",
+      "name": "Is it JSON?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "48cfd16c-ab1e-48a9-a37e-a9c221ee9f25",
+              "leftValue": "={{ ($json.data || '').trim().startsWith('{') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "66a4ecc8-9e05-b0d6-f2bf-de9e7255e610",
+      "name": "Read the verdict",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ verdict: ($json.data || '{}').parseJson() }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "68665078-406c-8113-0d9b-60f7d7e6710d",
+      "name": "No verdict",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ verdict: {} }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1c9387d-48a8-d84e-fc35-75fc36dade0a",
+      "name": "All verdicts",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ad89d466-d56c-7c35-d0f0-325210017258",
+      "name": "Apply a simple rule",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ judge: $json.verdict?.supported ?? null, refuses: $('Answers to grade').item.json.answer.startsWith('The text does not say'), kind: $('Answers to grade').item.json.kind }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "52d91a7e-6146-5814-962a-c766f09710bb",
+      "name": "Choose the final grade",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ id: $('Answers to grade').item.json.id, judge: $json.judge === null ? 'none' : $json.judge ? '1' : '0', rule: $json.kind !== 'no answer' ? 'not used' : $json.refuses ? '1' : '0', final: $json.judge === null ? 'none' : $json.judge ? '1' : '0' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "828d543b-0f23-49ba-e8c2-421b23c0f1b7",
+      "name": "To CSV: grades",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "2a6dfa90-81a3-91f9-7f5c-f9fe829eff93",
+      "name": "Save grades",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/grades.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "6c44859f-4b3a-7d86-e287-397f11163d31",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1. One judge call for each answer\nThe verdicts are recorded and written by hand.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "fb7db9b5-eb7e-79d8-2f95-03fea358da87",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## 2. No verdict is not a pass\nA reply in another format becomes `none` and stays visible.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "90cae1a3-1590-f3de-9afb-c3895faf5b4a",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -260
+      ],
+      "parameters": {
+        "content": "## 3. Your turn\nThe final grade is only the judge. Experiment 1 lets the rule decide when the passage has no answer.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Answers to grade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Answers to grade": {
+      "main": [
+        [
+          {
+            "node": "Answers to grade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answers to grade": {
+      "main": [
+        [
+          {
+            "node": "Ask the judge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the judge": {
+      "main": [
+        [
+          {
+            "node": "Is it JSON?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it JSON?": {
+      "main": [
+        [
+          {
+            "node": "Read the verdict",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No verdict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the verdict": {
+      "main": [
+        [
+          {
+            "node": "All verdicts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All verdicts": {
+      "main": [
+        [
+          {
+            "node": "Apply a simple rule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply a simple rule": {
+      "main": [
+        [
+          {
+            "node": "Choose the final grade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose the final grade": {
+      "main": [
+        [
+          {
+            "node": "To CSV: grades",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: grades": {
+      "main": [
+        [
+          {
+            "node": "Save grades",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No verdict": {
+      "main": [
+        [
+          {
+            "node": "All verdicts",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  }
+}

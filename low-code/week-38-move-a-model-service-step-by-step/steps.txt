@@ -1,0 +1,22 @@
+up llama llama-b caddy
+
+# Step 0. Measure the old version, so that you have something to compare with.
+k6 load.js 0-old.jsonl 6
+
+# Step 1. One request in five goes to the new version.
+caddy caddy/one-in-five.caddy
+k6 load.js 1-one-in-five.jsonl 15
+
+# Step 2. Half of them.
+caddy caddy/half.caddy
+k6 load.js 2-half.jsonl 6
+
+# The new version dies while it has half of the traffic.
+kill llama-b
+k6 load.js 3-new-is-dead.jsonl 6
+
+# It comes back, but the team has seen enough and returns to the old version.
+up llama-b
+caddy caddy/back.caddy
+k6 load.js 4-back.jsonl 4
+check checks.json

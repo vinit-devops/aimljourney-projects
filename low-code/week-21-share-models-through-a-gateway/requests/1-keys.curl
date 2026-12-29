@@ -1,0 +1,23 @@
+url = "http://litellm:4000/key/generate"
+header = "Authorization: Bearer sk-lab"
+json = "@requests/key-support.json"
+output = "out/support.json"
+dump-header = "out/support.txt"
+next
+url = "http://litellm:4000/key/generate"
+header = "Authorization: Bearer sk-lab"
+json = "@requests/key-batch.json"
+output = "out/batch.json"
+dump-header = "out/batch.txt"
+next
+url = "http://litellm:4000/key/generate"
+header = "Authorization: Bearer sk-lab"
+json = "@requests/key-trial.json"
+output = "out/trial.json"
+dump-header = "out/trial.txt"
+next
+url = "http://litellm:4000/key/generate"
+header = "Authorization: Bearer sk-lab-support-1"
+json = "@requests/key-sneaky.json"
+output = "out/sneaky.json"
+dump-header = "out/sneaky.txt"

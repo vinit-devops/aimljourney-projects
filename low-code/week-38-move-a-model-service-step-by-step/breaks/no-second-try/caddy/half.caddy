@@ -1,0 +1,10 @@
+# Step 2: half of the requests go to the new version. Nothing happens if a server can't be reached.
+{
+	auto_https off
+}
+:8080 {
+	reverse_proxy llama:8080 llama-b:8080 {
+		lb_policy weighted_round_robin 1 1
+		header_down X-Answered-By {rp.upstream.host}
+	}
+}

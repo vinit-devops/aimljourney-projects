@@ -1,0 +1,9 @@
+attempt,idempotency_key,payer,payee,amount,note
+1,pay-001,customer-ana,shop-books,120.00,order 881
+2,pay-002,customer-ben,shop-music,45.50,order 882
+3,pay-002,customer-ben,shop-music,45.50,the answer was lost so the app sent it again
+4,pay-003,customer-ana,shop-music,30.00,order 883
+5,pay-003,customer-ana,shop-music,300.00,same key with another amount
+6,pay-004,customer-cho,shop-books,900.00,more than Cho has
+7,pay-005,customer-cho,shop-books,60.00,order 885
+8,pay-006,customer-ben,shop-books,45.50,order 886

@@ -1,0 +1,459 @@
+{
+  "id": "w08decide0000001",
+  "name": "Week 8: decide about the release",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "7de2a440-17bf-2c84-1bed-83bc93bbb104",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "8ab23e59-8c52-9183-4d05-df079f92de80",
+      "name": "Read Evidence",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/lab/out/evidence.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "aa3dcdcf-14e0-d6b6-469e-f8765df8ef74",
+      "name": "Evidence",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "46065a8b-9352-1d71-4792-66f570a78942",
+      "name": "Your limits",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$json, min_agreement: 0.6, max_drop_no_answer: 0 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "c47027dd-7d27-3978-d93a-1b3f43c6cdcd",
+      "name": "What does the evidence allow?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "aa8c8a6c-7fbd-ef91-dd2a-2ecff485f7d0",
+                    "leftValue": "={{ Number($json.people_agreement) < $json.min_agreement }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Label again"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "28512bb7-6069-f81e-dc04-d8695040e8d9",
+                    "leftValue": "={{ $json.grader_agreement !== 'not checked' && Number($json.grader_agreement) < $json.min_agreement }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Fix the grader"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b827f359-e2f8-0544-bab7-807ae6a62631",
+                    "leftValue": "={{ Number($json.no_answer_change) < -$json.max_drop_no_answer || Number($json.better) <= Number($json.worse) }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Hold"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ed719bc5-731b-4bb0-0e5a-947e93f830bc",
+                    "leftValue": "={{ true }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Release"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "fa385100-3893-47ef-fb43-552c909ca9dd",
+      "name": "Label again",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ graded_by: $json.graded_by, decision: 'label again', reason: 'the two people disagree too often' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "2daca102-e95c-26a9-009f-7b620be46d62",
+      "name": "Fix the grader",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ graded_by: $json.graded_by, decision: 'fix the grader', reason: 'the judge disagrees with people too often' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "834303f2-ef81-18c0-d724-0a3a54c007b1",
+      "name": "Hold",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ graded_by: $json.graded_by, decision: 'hold', reason: 'the new version is not better or refuses less often when it should' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "ef1a990d-260b-b97a-7c44-892cf9289283",
+      "name": "Release",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        600
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ graded_by: $json.graded_by, decision: 'release', reason: 'better in pairs and no drop when there is no answer' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "8759543f-fbc7-0039-b458-758b465b0ceb",
+      "name": "All decisions",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "numberInputs": 4
+      }
+    },
+    {
+      "id": "c7ca5eb4-23fc-891c-474b-9552fd05ca73",
+      "name": "To CSV: decisions",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "ba492d83-df40-1542-cbe4-9eb2ab99c697",
+      "name": "Save decisions",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "/lab/out/decisions.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "85332bab-bfd1-7c6a-b0b6-c9f63ae63ec0",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## Your limits\nChange them before you look at the result, not after.",
+        "width": 430,
+        "height": 200
+      }
+    },
+    {
+      "id": "9ecc04ad-a190-6ead-0093-ba92785123c7",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -260
+      ],
+      "parameters": {
+        "content": "## The order matters\nFirst ask whether the measurement can be trusted. Only then ask who won.",
+        "width": 430,
+        "height": 200
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Evidence": {
+      "main": [
+        [
+          {
+            "node": "Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evidence": {
+      "main": [
+        [
+          {
+            "node": "Your limits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your limits": {
+      "main": [
+        [
+          {
+            "node": "What does the evidence allow?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What does the evidence allow?": {
+      "main": [
+        [
+          {
+            "node": "Label again",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fix the grader",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hold",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Release",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label again": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fix the grader": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Hold": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Release": {
+      "main": [
+        [
+          {
+            "node": "All decisions",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "All decisions": {
+      "main": [
+        [
+          {
+            "node": "To CSV: decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To CSV: decisions": {
+      "main": [
+        [
+          {
+            "node": "Save decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

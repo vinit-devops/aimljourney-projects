@@ -51,14 +51,14 @@ n8n runs the flow, Mockoon plays the three providers and DuckDB grades the resul
 You need Docker with Compose v2, about 2 GB of free disk and 2 GB of free memory. From the repository root:
 
 ```sh
-sh low-code/lab.sh setup week-03             # shows what would be downloaded
-sh low-code/lab.sh setup week-03 --download  # downloads it, about 530 MB
+sh low-code/lab.sh setup week-03-compare-model-providers             # shows what would be downloaded
+sh low-code/lab.sh setup week-03-compare-model-providers --download  # downloads it, about 530 MB
 ```
 
 ## Run it
 
 ```sh
-sh low-code/lab.sh check week-03
+sh low-code/lab.sh check week-03-compare-model-providers
 ```
 
 This starts an empty n8n, imports the workflow, runs it and compares the results with `expected/`. It takes under a minute. Read `expected/providers.csv` first:
@@ -72,12 +72,12 @@ This starts an empty n8n, imports the workflow, runs it and compares the results
 Then open the flow and look at the data moving through it:
 
 ```sh
-sh low-code/lab.sh open week-03
+sh low-code/lab.sh open week-03-compare-model-providers
 ```
 
 Go to <http://localhost:5678>, create the local owner account with a made-up email, open **Week 3: three providers, one contract** and choose **Execute workflow**. Click the node **Parse reply** to see which answers were not JSON, then **Name the outcome: reply** to see how each was classified.
 
-To keep an edited workflow, use **Download** in the n8n menu and save it over `workflow/compare-providers.json`. Then run `sh low-code/lab.sh run week-03` to see its results.
+To keep an edited workflow, use **Download** in the n8n menu and save it over `workflow/compare-providers.json`. Then run `sh low-code/lab.sh run week-03-compare-model-providers` to see its results.
 
 | File | What it is |
 | --- | --- |
@@ -118,8 +118,8 @@ Read `expected/paired.csv`. alpha and beta disagree on nine tickets: alpha alone
 Each fault replaces one file. The lab passes only if exactly the checks that should catch the fault fail.
 
 ```sh
-sh low-code/lab.sh break week-03 repair-never-works
-sh low-code/lab.sh break week-03 schema-check-too-loose
+sh low-code/lab.sh break week-03-compare-model-providers repair-never-works
+sh low-code/lab.sh break week-03-compare-model-providers schema-check-too-loose
 ```
 
 | Fault | What happens | What catches it |
@@ -129,7 +129,7 @@ sh low-code/lab.sh break week-03 schema-check-too-loose
 
 ## Verify your work
 
-- `sh low-code/lab.sh check week-03` ends with "all checks passed".
+- `sh low-code/lab.sh check week-03-compare-model-providers` ends with "all checks passed".
 - Your routing decision names the threshold, the evidence for each kind of ticket and what would change your mind.
 - You can point to one ticket for each error type: timeout, rate limit, refusal, broken schema and wrong meaning.
 
@@ -146,7 +146,7 @@ A timed-out request is counted here as free. A real provider may still charge fo
 The lab runs on your machine and needs no account or key. It costs disk space and electricity. All tickets are made up, and the containers have no internet access.
 
 ```sh
-sh low-code/lab.sh stop week-03
+sh low-code/lab.sh stop week-03-compare-model-providers
 ```
 
 This removes the containers, networks and scratch files. The images stay until you delete them with `docker image rm`.

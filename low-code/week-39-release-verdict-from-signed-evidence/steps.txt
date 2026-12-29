@@ -1,0 +1,31 @@
+# The rules prove themselves first.
+opa test policy rules:rules.json
+
+# Everyone who vouches for something has a key. In real life each person keeps their own.
+cosign generate-key-pair --output-key-prefix keys/builder
+cosign generate-key-pair --output-key-prefix keys/tester
+cosign generate-key-pair --output-key-prefix keys/security
+cosign generate-key-pair --output-key-prefix keys/operations
+# Sign on this computer only, without Sigstore's public services.
+cosign signing-config create --no-default-fulcio --no-default-rekor --no-default-oidc --no-default-tsa --out keys/offline.json
+
+# Each owner signs the evidence together with the hash of the release file it is about.
+cosign attest-blob --yes --key keys/tester.key --signing-config keys/offline.json --type custom --predicate evidence/quality.json --bundle signed/quality/bundle.json release/sorter.json
+cosign attest-blob --yes --key keys/tester.key --signing-config keys/offline.json --type custom --predicate evidence/speed.json --bundle signed/speed/bundle.json release/sorter.json
+cosign attest-blob --yes --key keys/security.key --signing-config keys/offline.json --type custom --predicate evidence/security.json --bundle signed/security/bundle.json release/sorter.json
+cosign attest-blob --yes --key keys/operations.key --signing-config keys/offline.json --type custom --predicate evidence/rollback.json --bundle signed/rollback/bundle.json release/sorter.json
+
+# Verify every signature, first for the release and then for a file that was edited afterwards.
+outcome sorter-quality cosign verify-blob-attestation --key keys/tester.pub --type custom --insecure-ignore-tlog --bundle signed/quality/bundle.json release/sorter.json
+outcome sorter-speed cosign verify-blob-attestation --key keys/tester.pub --type custom --insecure-ignore-tlog --bundle signed/speed/bundle.json release/sorter.json
+outcome sorter-security cosign verify-blob-attestation --key keys/security.pub --type custom --insecure-ignore-tlog --bundle signed/security/bundle.json release/sorter.json
+outcome sorter-rollback cosign verify-blob-attestation --key keys/operations.pub --type custom --insecure-ignore-tlog --bundle signed/rollback/bundle.json release/sorter.json
+outcome edited-quality cosign verify-blob-attestation --key keys/tester.pub --type custom --insecure-ignore-tlog --bundle signed/quality/bundle.json release/sorter-edited.json
+outcome edited-speed cosign verify-blob-attestation --key keys/tester.pub --type custom --insecure-ignore-tlog --bundle signed/speed/bundle.json release/sorter-edited.json
+outcome edited-security cosign verify-blob-attestation --key keys/security.pub --type custom --insecure-ignore-tlog --bundle signed/security/bundle.json release/sorter-edited.json
+outcome edited-rollback cosign verify-blob-attestation --key keys/operations.pub --type custom --insecure-ignore-tlog --bundle signed/rollback/bundle.json release/sorter-edited.json
+# Would evidence from the people who built it be good enough?
+outcome builder-quality cosign verify-blob-attestation --key keys/builder.pub --type custom --insecure-ignore-tlog --bundle signed/quality/bundle.json release/sorter.json
+
+save verdict.json opa eval --format=json --data policy/verdict.rego --data rules:rules.json --data risks:risks.json --data signed:signed --data outcome:out/outcomes data.verdict
+check checks.json

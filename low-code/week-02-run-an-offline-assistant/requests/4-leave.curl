@@ -1,0 +1,5 @@
+url = "http://llama:8080/v1/chat/completions"
+json = "@requests/essay.json"
+output = "out/essay.txt"
+no-buffer
+max-time = 3

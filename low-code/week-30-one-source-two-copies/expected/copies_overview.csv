@@ -1,0 +1,6 @@
+store,documents,acme,bolt,gold
+postgres (source),21,9,12,5
+search live,21,9,12,5
+search rebuilt,21,9,12,5
+vectors live,21,9,12,5
+vectors rebuilt,21,9,12,5

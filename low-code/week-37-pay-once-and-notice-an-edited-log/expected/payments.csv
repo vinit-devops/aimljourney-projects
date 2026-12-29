@@ -1,0 +1,9 @@
+attempt,idempotency_key,amount,answer
+1,pay-001,120.00,done
+2,pay-002,45.50,done
+3,pay-002,45.50,already done
+4,pay-003,30.00,done
+5,pay-003,300.00,refused: key was used for another request
+6,pay-004,900.00,refused: not enough money in customer-cho
+7,pay-005,60.00,done
+8,pay-006,45.50,done

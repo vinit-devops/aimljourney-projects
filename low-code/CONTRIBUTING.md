@@ -26,7 +26,12 @@
 | `sql file.sql [database]` | Run a DuckDB script in `/lab` |
 | `psql db/file.sql` | Run a Postgres script |
 | `node file.mjs [args]` | Run a supplied program |
-| `opa ...`, `structurizr ...` | Run these tools' own commands |
+| `opa ...`, `git ...`, `dvc ...`, `cosign ...` | Run the pinned CLI in the isolated scratch environment |
+| `structurizr validate file.dsl`, `inspect`, `export file.dsl json` or `static` | Validate, inspect or export a workspace into out/ |
+| `curl requests.curl`, `redis commands.redis` | Run a prepared request file or Redis commands |
+| `promptfoo config.yaml results.json`, `onnx shrink` or `onnx judge` | Evaluate models or use the supplied offline ONNX adapter |
+| `caddy file.caddy`, `k6 test.js log.jsonl count` | Reload routing or send 1–100 requests |
+| `check checks.json`, `outcome name <step>` | Evaluate assertions or record the exit status in out/outcomes/ |
 | `kafka-topic <name> <partitions>` | Create a topic (after `up kafka`) |
 | `kafka-send <name> <file>` | Send each `key\|message` line |
 | `kafka-read <name> <group> <count> [forget]` | Read as a consumer group; `forget` does not save the position, like a crash |
